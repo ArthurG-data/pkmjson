@@ -126,8 +126,9 @@ def all_sets(spine: uuids.Spine) -> dict[str, dict]:
 
 
 def all_cards_and_printings(spine: uuids.Spine) -> tuple[dict[str, dict], dict[str, dict]]:
-    """AllCards, keyed `<region>/<card id>`, and AllPrintings, keyed `<region>/<printing id>`. A card lists its
-    printings by key; a printing names its card, set and oracle by UUID and carries its image link."""
+    """AllCards, keyed `<region>/<card id>`, and AllPrintings, keyed `<region>/<printing id>`, each record with its
+    key as id. A card lists its printings by key; a printing names its card, set and oracle by UUID and carries its
+    image link."""
     cards, prints = {}, {}
     for body in spine.cards.values():
         region, set_id = body["region"], body["set"]
@@ -137,18 +138,19 @@ def all_cards_and_printings(spine: uuids.Spine) -> tuple[dict[str, dict], dict[s
             card_key = f"{region}/{card['id']}"
             flat = [p for p in printings(card)]
             record = {k: v for k, v in card.items() if k not in ("versions", "imageLanguages")}
-            record = {"uuid": card["uuid"], "id": card["id"], "region": region, "set": set_id, "setUuid": s["uuid"],
+            record = {"uuid": card["uuid"], "id": card_key, "region": region, "set": set_id, "setUuid": s["uuid"],
                       **{k: v for k, v in record.items() if k not in ("uuid", "id")},
                       "printings": [f"{region}/{p['id']}" for p in flat]}
             cards[card_key] = record
             images = set(card.get("imageLanguages", []))
             for p in flat:
-                printing = {"uuid": p["uuid"], "id": p["id"], "cardUuid": card["uuid"], "oracleId": card["oracleId"],
+                key = f"{region}/{p['id']}"
+                printing = {"uuid": p["uuid"], "id": key, "cardUuid": card["uuid"], "oracleId": card["oracleId"],
                             "card": card_key, "region": region, "set": set_id, "setUuid": s["uuid"],
                             "localId": card["localId"], **{k: v for k, v in p.items() if k not in ("uuid", "id")}}
                 if p["language"] in images and serie:
                     printing["image"] = image(serie, set_id, card["localId"], p["language"])
-                prints[f"{region}/{p['id']}"] = printing
+                prints[key] = printing
     return cards, prints
 
 
