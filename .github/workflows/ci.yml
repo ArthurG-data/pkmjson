@@ -100,10 +100,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-  # A merge into main that changes the data is released as the next patch version, so AutoMana, which reads the
-  # latest release, gets it the same day. The daily TCGdex refresh (daily.yml) arrives this way. A minor version is
-  # still a tag pushed by hand. The release is created through the API, and a tag made with the workflow's token
-  # starts no other run, so the release job above does not run a second time.
+  # A merge into main that leaves the data different from the latest release is released as the next patch version,
+  # so AutoMana, which reads the latest release, gets it the same day. The daily TCGdex refresh (daily.yml) arrives
+  # this way. A minor version is still a tag pushed by hand. The release is created through the API, and a tag made
+  # with the workflow's token starts no other run, so the release job above does not run a second time.
   publish:
     needs: [validate]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -111,24 +111,25 @@ jobs:
     permissions:
       contents: write
     steps:
+      # The whole history and every tag, so the diff can reach the latest release and next_version.sh can read the
+      # tags.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
+      # If a merge's release failed, the next merge releases its data, even a merge that changes no data itself. So
+      # this compares the data with the latest release, not with the commit before the push. A run started again
+      # after a newer release checks out a commit older than that release, and releases nothing: it would publish
+      # older data under a newer version.
       - id: version
         run: |
-          before=HEAD^
-          if [ "$BEFORE" != 0000000000000000000000000000000000000000 ] && git cat-file -e "$BEFORE^{commit}" 2> /dev/null; then
-            before=$BEFORE
-          fi
-          if git diff --quiet "$before" HEAD -- sets data mappings/sources.json; then
-            echo "the data did not change: nothing to release"
-          elif git tag --points-at HEAD | grep -q '^v'; then
-            echo "HEAD is already released"
+          latest=$(tools/next_version.sh --latest)
+          if ! git merge-base --is-ancestor "$latest" HEAD; then
+            echo "HEAD is older than $latest, the latest release: nothing to release"
+          elif git diff --quiet "$latest" HEAD -- sets data mappings/sources.json; then
+            echo "the data is as $latest released it: nothing to release"
           else
             echo "tag=$(tools/next_version.sh)" >> "$GITHUB_OUTPUT"
           fi
-        env:
-          BEFORE: ${{ github.event.before }}
       - if: steps.version.outputs.tag
         uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
         with:
