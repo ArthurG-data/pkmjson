@@ -229,8 +229,11 @@ and when started by hand, not on every pull request.
   `bot/tcgdex-refresh`, listing the counts that moved, or brings the open one up to date. `main` takes changes only
   through a reviewed pull request, so a person approves and merges it. The other importers stay manual: their
   review files need a person, and their sites are not to be read every day.
-- **A merge into `main` that changes `sets/` or `data/`** is released as the next patch version
-  (`tools/next_version.sh`) by CI's `publish` job, so readers of the latest release get it the same day.
+- **A merge into `main` that leaves `sets/`, `data/` or the TCGdex pin different from the latest release** is
+  released as the next patch version (`tools/next_version.sh`) by CI's `publish` job, so readers of the latest
+  release get it the same day. It compares with the latest release, not with the commit before the merge, so when a
+  release fails the next merge releases what it missed. A release job killed before gh published its draft leaves
+  the draft behind, and the next one publishes it.
 - **A minor version** is a tag pushed by hand (`git tag -a v0.4.0`). CI builds it and attaches the files
   (`tools/release.sh`).
 
