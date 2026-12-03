@@ -74,8 +74,7 @@ AutoMana issue 3692. It waits for this release only to have a file to read.
 A card's and a printing's `id` gains the region and becomes its key (`ADV1-001` becomes `asia/ADV1-001`), and
 `meta.contractVersion` becomes `2`. AutoMana's loader reads a card's `id` as TCGdex's card id
 (`pkmjson_catalog.py`, the banned sets and the merged catalog), so that pull request merges only after AutoMana issue
-3751 is on prod, and is released by a hand-pushed `v0.5.0` tag straight after the merge
-(`2026-12-03-automana-region-ids.md`).
+3751 is on prod, and is released by a hand-pushed `v0.5.0` tag straight after the merge.
 
 ## Order
 

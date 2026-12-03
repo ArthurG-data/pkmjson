@@ -48,10 +48,6 @@ def test_the_committed_data_builds_release_files_their_schemas_describe():
     assert promo["printing"] == printing["uuid"] and printing["card"] == "international/svp-159"
     card = files["AllCards.json"]["data"]["international/svp-159"]
     assert printing["cardUuid"] == card["uuid"] and printing["oracleId"] == card["oracleId"]
-    assert card["id"] == "international/svp-159" and printing["id"] == "international/svp-159~fr"
-    # Contract version 2 is a mark on the four record files; the registry pkmjson published before keeps its meta.
-    assert {files[f"{n}.json"]["meta"].get("contractVersion") for n in release_schema.RECORD_FILES} == {2}
-    assert "contractVersion" not in files["AllUuids.json"]["meta"]
     assert "international/svp-159~fr" in card["printings"]
     ids = files["AllUuids.json"]["data"]
     assert ids["printings"][printing["uuid"]] == ["international/svp-159", "fr", ""]
@@ -143,16 +139,13 @@ def test_the_record_files_meet_the_shared_release_schema(tmp_path):
     # The registry pkmjson published before keeps its schema and its meta.
     assert files["AllUuids.schema.json"]["$id"].endswith("/AllUuids.schema.json")
     assert files["AllUuids.json"]["meta"] == META
-    assert files["AllCards.json"]["meta"] == {**META, "contractVersion": 2}
 
 
-def test_a_record_whose_id_is_not_its_key_is_refused():
-    records = {"AllSets": {"international/zz1": {"id": "international/zz2"}},
-               "AllCards": {"international/zz1-1": {"id": "international/zz1-1"}},
+def test_a_set_or_product_whose_id_is_not_its_key_is_refused():
+    records = {"AllSets": {"international/zz1": {"id": "international/zz2"}}, "AllCards": {},
                "AllPrintings": {"international/zz1-1~en": {"id": "zz1-1~en"}}, "AllProducts": {"zz1-box:en": {}}}
     assert release_schema.id_errors(records) == [
-        "AllSets.json: international/zz1: id is international/zz2, not its key",
-        "AllPrintings.json: international/zz1-1~en: id is zz1-1~en, not its key",
+        "AllSets.json: international/zz1: id is international/zz2, not international/zz1",
         "AllProducts.json: zz1-box:en: has no id"]
 
 

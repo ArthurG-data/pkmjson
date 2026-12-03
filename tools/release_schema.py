@@ -27,8 +27,6 @@ SHARED_FILES = ("dataset_release.schema.json", "dataset_uuids.schema.json")
 RECORD_FILES = ("AllSets", "AllCards", "AllPrintings", "AllProducts")
 # Errors listed per file: a field gone wrong on every printing would otherwise list 172,000 lines.
 MAX_ERRORS = 20
-# meta.contractVersion of the four record files: AutoMana's docs/architecture/DATASET_UUID_CONTRACT.md.
-CONTRACT_VERSION = 2
 SOURCES = {"description": "The snapshot of each source the data was built from: the TCGdex cards-database commit.",
            "type": "object", "additionalProperties": {"type": "string"}}
 
@@ -155,10 +153,7 @@ def schemas() -> dict[str, dict]:
     uuid = family["uuid"]
     card["properties"].pop("versions")
     card["properties"].pop("imageLanguages")
-    card["properties"].update(id={"description": "Its key: <region>/<TCGdex card id>. TCGdex's card id is the id "
-                                                 "without its region.", "type": "string",
-                                  "pattern": "^(international|asia)/[^/]+-[^/]+$"},
-                              region=family["region"], set=family["set"], setUuid=uuid,
+    card["properties"].update(region=family["region"], set=family["set"], setUuid=uuid,
                               printings={"description": "The AllPrintings keys of the card's printings.",
                                          "type": "array", "items": {"type": "string"}})
     card["required"] = ["uuid", "id", "region", "set", "setUuid", "oracleId", "localId", "category", "name",
@@ -169,8 +164,7 @@ def schemas() -> dict[str, dict]:
         "required": ["uuid", "id", "cardUuid", "oracleId", "card", "region", "set", "setUuid", "localId", "language",
                      "versionKey", "finishes"],
         "properties": {
-            "uuid": uuid, "id": {"description": "Its key: <region>/<card id>~<language>[~<promo types>].",
-                                 "type": "string", "pattern": "^(international|asia)/[^/~]+~[^/~]+(~[^/~]+)?$"},
+            "uuid": uuid, "id": {"description": "<card id>~<language>[~<promo types>]", "type": "string"},
             "cardUuid": uuid, "oracleId": uuid, "card": {"description": "The AllCards key of the card.", "type": "string"},
             "region": family["region"], "set": family["set"], "setUuid": uuid, "localId": {"type": "string"},
             "language": {"type": "string"}, "versionKey": {"type": "string"},
@@ -221,21 +215,17 @@ def schemas() -> dict[str, dict]:
     }
 
 
-def documents(records: dict[str, dict], meta: dict) -> dict[str, dict]:
-    """{record file: {"meta": meta and contractVersion 2, "data": its records}} for the four record files. A release
-    meets contract version 2: these files, Uuids.json and every record's id."""
-    meta = {**meta, "contractVersion": CONTRACT_VERSION}
-    return {name: {"meta": meta, "data": records[name]} for name in RECORD_FILES}
-
-
 def id_errors(records: dict[str, dict]) -> list[str]:
-    """Each record of the four record files whose id is not its key. JSON Schema cannot compare the two."""
+    """Each record of the four record files whose id is not its key. JSON Schema cannot compare the two. A card's
+    and a printing's id is still TCGdex's, without the region its key has (pkmjson issue 15), so for them it is the
+    key without the region."""
     out = []
     for name in RECORD_FILES:
         found = []
         for key, record in records[name].items():
-            if record.get("id") != key:
-                found.append(f"{name}.json: {key}: " + (f"id is {record['id']}, not its key" if "id" in record
+            want = key.split("/", 1)[1] if name in ("AllCards", "AllPrintings") else key
+            if record.get("id") != want:
+                found.append(f"{name}.json: {key}: " + (f"id is {record['id']}, not {want}" if "id" in record
                                                         else "has no id"))
         out += found[:MAX_ERRORS] + ([f"{name}.json: and {len(found) - MAX_ERRORS} more"] if len(found) > MAX_ERRORS else [])
     return out
