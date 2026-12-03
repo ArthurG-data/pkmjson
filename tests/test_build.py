@@ -1,14 +1,20 @@
 """The release build, the loss check and the one-command pipeline."""
 import collections
+import gzip
+import hashlib
 import json
+import os
+import subprocess
 import sys
 
 import pytest
+from jsonschema import Draft202012Validator
 
 import build
 import check_losses
 import import_pokepedia
 import refresh
+import release_schema
 import uuids
 from conftest import card, write_spine
 from pkmjson import ROOT, Family
@@ -33,9 +39,10 @@ def _unused_sets(tmp_path, *set_ids):
 def test_the_committed_data_builds_release_files_their_schemas_describe():
     files = build.outputs(uuids.Spine.load(), META)
     assert set(files) == {f"{n}{s}" for n in ("AllSets", "AllCards", "AllPrintings", "AllProducts", "AllUuids",
-                                              "AllTranslations") for s in (".json", ".schema.json")}
+                                              "AllTranslations") for s in (".json", ".schema.json")} | {"Uuids.json"}
     product = files["AllProducts.json"]["data"]["sv08-etb:fr"]
-    assert {"uuid", "familyUuid", "familyId", "language"} <= set(product)
+    assert {"uuid", "familyUuid", "familyId", "language"} <= set(product) and product["id"] == "sv08-etb:fr"
+    assert files["AllSets.json"]["data"]["international/sv08"]["id"] == "international/sv08"
     promo = product["contents"]["cards"][0]
     printing = files["AllPrintings.json"]["data"]["international/svp-159~fr"]
     assert promo["printing"] == printing["uuid"] and printing["card"] == "international/svp-159"
@@ -47,6 +54,14 @@ def test_the_committed_data_builds_release_files_their_schemas_describe():
     assert ids["cards"][card["uuid"]] == ["international/svp-159", card["oracleId"]]
     assert "international/svp-159" in ids["oracles"][card["oracleId"]]
     assert ids["productReleases"][product["uuid"]] == ["sv08-etb:fr", product["familyUuid"]]
+    # Uuids.json, the registry the four datasets share: each record by its key, and what replaced a retired UUID.
+    shared = files["Uuids.json"]["data"]
+    assert shared["printings"][printing["uuid"]] == {"id": "international/svp-159~fr", "oracleId": card["oracleId"]}
+    assert shared["products"][product["uuid"]] == {"id": "sv08-etb:fr"}
+    assert shared["productFamilies"][product["familyUuid"]] == {"id": "sv08-etb"}
+    assert shared["cards"][card["uuid"]] == {"id": "international/svp-159"}
+    galaxy = next(e for e in shared["printings"].values() if e.get("id") == "international/base3-17~en~galaxy-foil")
+    assert galaxy["status"] == "retired" and shared["printings"][galaxy["successors"][0]]["id"] == "international/base3-17~en"
     # What AutoMana's TCGdex loader read from the API: CardTrader ids, the ban list and the enum translations.
     assert files["AllCards.json"]["data"]["international/bw3-67"]["banned"] == ["expanded"]
     assert "banned" not in card
@@ -80,9 +95,58 @@ def test_invalid_data_stops_the_build_before_any_file_is_written(tmp_path):
 
 
 def test_the_build_is_dated_by_the_data_not_the_day():
-    assert build.data_date() == __import__("subprocess").run(
-        ["git", "log", "-1", "--format=%cs", "--", "sets", "data"], cwd=ROOT, capture_output=True, text=True
-    ).stdout.strip()
+    assert build.data_date() == subprocess.run(
+        ["git", "log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%d", "--", "sets", "data"], cwd=ROOT,
+        capture_output=True, text=True, env={**os.environ, "TZ": "UTC"}).stdout.strip()
+
+
+def test_the_date_is_the_utc_day_of_the_commit(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "x.json").write_text("{}")
+    late = {**os.environ, "GIT_AUTHOR_DATE": "2026-12-02T20:40:00-05:00", "GIT_COMMITTER_DATE": "2026-12-02T20:40:00-05:00"}
+    for command in (["git", "init", "-q"], ["git", "add", "-A"],
+                    ["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "data"]):
+        subprocess.run(command, cwd=tmp_path, env=late, check=True)
+    assert build.data_date(tmp_path) == "2026-12-03"
+
+
+def test_the_assets_are_every_file_its_schemas_gzip_copies_and_their_sums(tmp_path):
+    files = build.outputs(_spine(tmp_path), META, sets_path=tmp_path / "sets" / "sets.json",
+                          series_path=tmp_path / "sets" / "series.json")
+    assets = build.assets(files)
+    assert assets == build.assets(files)   # the gzip copies hold no time
+    shared = {"dataset_release.schema.json", "dataset_uuids.schema.json"}
+    assert set(assets) == {*files, *shared, *(f"{n}.gz" for n in [*files, *shared]), "SHA256SUMS"}
+    assert gzip.decompress(assets["Uuids.json.gz"]) == assets["Uuids.json"]
+    assert assets["dataset_release.schema.json"] == (release_schema.SHARED / "dataset_release.schema.json").read_bytes()
+    sums = dict(reversed(line.split("  ")) for line in assets["SHA256SUMS"].decode().splitlines())
+    assert set(sums) == set(assets) - {"SHA256SUMS"}
+    assert all(hashlib.sha256(assets[n]).hexdigest() == h for n, h in sums.items())
+
+
+def test_the_record_files_meet_the_shared_release_schema(tmp_path):
+    files = build.outputs(_spine(tmp_path), META, sets_path=tmp_path / "sets" / "sets.json",
+                          series_path=tmp_path / "sets" / "series.json")
+    for name, shared in (("AllSets", "setsFile"), ("AllCards", "cardsFile"), ("AllPrintings", "printingsFile"),
+                         ("AllProducts", "productsFile")):
+        validator = Draft202012Validator({"$ref": f"dataset_release.schema.json#/$defs/{shared}"},
+                                         registry=release_schema.registry())
+        assert list(validator.iter_errors(files[f"{name}.json"])) == []
+        assert "$id" not in files[f"{name}.schema.json"]
+    uuids_schema = Draft202012Validator(release_schema.shared()["dataset_uuids.schema.json"],
+                                        registry=release_schema.registry())
+    assert list(uuids_schema.iter_errors(files["Uuids.json"])) == []
+    # The registry pkmjson published before keeps its schema and its meta.
+    assert files["AllUuids.schema.json"]["$id"].endswith("/AllUuids.schema.json")
+    assert files["AllUuids.json"]["meta"] == META
+
+
+def test_a_set_or_product_whose_id_is_not_its_key_is_refused():
+    records = {"AllSets": {"international/zz1": {"id": "international/zz2"}}, "AllCards": {},
+               "AllPrintings": {"international/zz1-1~en": {"id": "zz1-1~en"}}, "AllProducts": {"zz1-box:en": {}}}
+    assert release_schema.id_errors(records) == [
+        "AllSets.json: international/zz1: id is international/zz2, not international/zz1",
+        "AllProducts.json: zz1-box:en: has no id"]
 
 
 def test_a_loss_is_more_than_a_few_and_more_than_a_share():

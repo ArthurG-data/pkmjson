@@ -33,6 +33,21 @@
       "additionalProperties": {
         "$ref": "#/$defs/uuid"
       }
+    },
+    "successors": {
+      "description": "A UUID no record holds any more -> the UUIDs of the same kind that replaced it, sorted. A UUID that nothing replaced has no entry, and one that is live again loses its entry.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/uuid"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "$ref": "#/$defs/uuid"
+        }
+      }
     }
   },
   "$defs": {

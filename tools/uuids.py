@@ -23,14 +23,31 @@ A record that replaces one that left takes that record's UUID instead. `bridges`
 last on. A known identity key keeps its UUID. A record that leaves keeps its key, so it gets its UUID back if it
 returns, and nothing else may take that UUID. `keys` only grows and never changes a value. That is the whole
 promise, and `history_errors` checks it between two versions of the registry (validate.py --since, run in CI).
+
+`successors` says what replaced a UUID no record holds any more: {retired UUID: [UUIDs of the same kind]}. A live
+record that answers, by an alias other than its identity, to a UUID that is not its own and that no live record
+holds, is that UUID's successor: an oracle whose cards joined another, a printing that took the TCGdex variants of
+another, a product family that took another's TCGplayer product. A family or release's `id:` alias is left out: a
+name passing to another product does not make it the first one's replacement.
+
+A printing whose TCGdex variants all changed id has no alias left to name it by: TCGdex re-described the variant
+(dropped its galaxy foil, gave it a rainbow foil). When a run retires such printings and gives new UUIDs to others of
+the same card and language, a retired one whose version key is nearest one new printing's, when that new one's
+nearest is it, has that one as its successor (`redescribed`).
+
+A UUID that is live again loses its successors. `--successors-since REF` applies both rules between the spine and
+registry as git REF had them and the spine now, for the UUIDs that left before successors were recorded.
 """
 from __future__ import annotations
 
 import argparse
 import collections
+import io
 import json
 import subprocess
 import sys
+import tarfile
+import tempfile
 import uuid
 from collections.abc import Iterable
 from dataclasses import dataclass, field
@@ -72,15 +89,16 @@ class Conflict(Exception):
 
 
 def empty() -> dict:
-    return {k: {"keys": {}, "bridges": {}} for k in KINDS}
+    return {k: {"keys": {}, "bridges": {}, "successors": {}} for k in KINDS}
 
 
 def _unpack(kind: str, part: dict) -> dict:
-    """A kind's registry as saved, with its keys flat again."""
-    if kind not in NESTED:
-        return {"keys": dict(part.get("keys", {})), "bridges": dict(part.get("bridges", {}))}
-    return {"keys": {f"{owner}:{rest}": u for owner, group in part.get("keys", {}).items() for rest, u in group.items()},
-            "bridges": dict(part.get("bridges", {}))}
+    """A kind's registry as saved, with its keys flat again. One saved before successors were recorded has none."""
+    keys = dict(part.get("keys", {}))
+    if kind in NESTED:
+        keys = {f"{owner}:{rest}": u for owner, group in keys.items() for rest, u in group.items()}
+    return {"keys": keys, "bridges": dict(part.get("bridges", {})),
+            "successors": {u: list(s) for u, s in part.get("successors", {}).items()}}
 
 
 def _pack(kind: str, part: dict) -> dict:
@@ -91,14 +109,15 @@ def _pack(kind: str, part: dict) -> dict:
             owner, _, rest = key.partition(":")
             grouped.setdefault(owner, {})[rest] = u
         keys = grouped
-    return {"keys": keys, "bridges": {} if kind in TRANSIENT else dict(sorted(part["bridges"].items()))}
+    return {"keys": keys, "bridges": {} if kind in TRANSIENT else dict(sorted(part["bridges"].items())),
+            "successors": {u: sorted(s) for u, s in sorted(part.get("successors", {}).items())}}
 
 
 def load_registry(path: Path = UUIDS) -> dict:
     """The registry in data/uuids/, one file per kind. A registry still in one file (data/uuids.json) is read too."""
     registry = empty()
     if path == UUIDS and LEGACY_REGISTRY.exists() and not path.exists():
-        registry.update(read_json(LEGACY_REGISTRY))
+        registry.update({k: _unpack(k, v) for k, v in read_json(LEGACY_REGISTRY).items()})
     for kind in KINDS:
         if (path / f"{kind}.json").exists():
             registry[kind] = _unpack(kind, read_json(path / f"{kind}.json"))
@@ -136,6 +155,7 @@ def assign_kind(registry: dict, kind: str, entries: dict[str, Entry],
     `registry`. `previous` holds the aliases of the records as they were before the run, for a TRANSIENT kind.
     Nothing is written into the registry unless every record gets a UUID."""
     keys, bridges = registry[kind]["keys"], {**(previous or {}), **registry[kind]["bridges"]}
+    prior = (dict(keys), bridges)
     out: dict[str, str] = {}
     held: dict[str, str] = {}   # UUID -> the live record id holding it
     order = sorted(entries, key=lambda r: (entries[r].identity, r))
@@ -154,6 +174,7 @@ def assign_kind(registry: dict, kind: str, entries: dict[str, Entry],
                  None) or first(kind, rid, used)
         out[rid], held[u] = u, rid
         used.add(u)
+    record_successors(registry[kind], successors(entries, out, *prior), set(out.values()))
     for rid, entry in entries.items():
         keys.setdefault(entry.identity, out[rid])
         if kind not in TRANSIENT:
@@ -164,6 +185,73 @@ def assign_kind(registry: dict, kind: str, entries: dict[str, Entry],
         for record, name, after in entry.targets:
             stamp_field(record, name, after, out[rid])
     return out
+
+
+def successors(entries: dict[str, Entry], out: dict[str, str], keys: dict[str, str],
+               bridges: dict[str, str]) -> dict[str, set[str]]:
+    """{UUID: the UUIDs of the live records that replaced it}. `out` is {record id: its UUID}, and `keys` and
+    `bridges` are the registry as it was before (for a TRANSIENT kind, `bridges` holds the records' aliases as they
+    were). A record replaced a UUID when one of its aliases, other than its identity, named that UUID, which is not
+    the record's own and which no live record holds. An `id:` alias of a record whose identity is not its id is left
+    out: a name passing to another product does not make that product the first one's replacement."""
+    held, found = set(out.values()), collections.defaultdict(set)
+    for rid, entry in entries.items():
+        for alias in entry.aliases:
+            if alias == entry.identity or (alias.startswith("id:") and not entry.identity.startswith("id:")):
+                continue
+            for old in {keys.get(alias), bridges.get(alias)} - {None, out[rid]}:
+                if old not in held:
+                    found[old].add(out[rid])
+    return found
+
+
+def _version_parts(key: str) -> frozenset[str]:
+    return frozenset(part for part in key.replace("|", "+").split("+") if part)
+
+
+def _printings_of(spine: Spine) -> dict[str, tuple[str, str, frozenset[str]]]:
+    """{printing UUID: (card UUID, language, the parts of its version key)} of the printings that have one."""
+    return {own["uuid"]: (c["uuid"], lang, _version_parts(version.get("key", "")))
+            for body in spine.cards.values() for c in body["cards"] if c.get("uuid")
+            for version in c["versions"] for lang, own in version["printings"].items() if own.get("uuid")}
+
+
+def redescribed(before: Spine, after: Spine) -> dict[str, set[str]]:
+    """{printing UUID: {its successor}} for the printings TCGdex re-described between `before` and `after`. A
+    printing left and another of the same card and language got a new UUID, and each is the other's only nearest by
+    version key (the fewest promo types added or removed): a variant whose foil pattern TCGdex dropped or added, which
+    changed its variant id, so no alias carried its UUID."""
+    old, new = _printings_of(before), _printings_of(after)
+    gone, born = collections.defaultdict(dict), collections.defaultdict(dict)
+    for u, (card, lang, parts) in old.items():
+        if u not in new:
+            gone[card, lang][u] = parts
+    for u, (card, lang, parts) in new.items():
+        if u not in old:
+            born[card, lang][u] = parts
+
+    def nearest(parts: frozenset[str], among: dict[str, frozenset[str]]) -> str | None:
+        ranked = sorted((len(parts ^ other), u) for u, other in among.items())
+        if not ranked or (len(ranked) > 1 and ranked[0][0] == ranked[1][0]):
+            return None
+        return ranked[0][1]
+
+    found: dict[str, set[str]] = {}
+    for group, left in gone.items():
+        arrived = born.get(group, {})
+        for u, parts in left.items():
+            if (to := nearest(parts, arrived)) is not None and nearest(arrived[to], left) == u:
+                found[u] = {to}
+    return found
+
+
+def record_successors(part: dict, found: dict[str, set[str]], held: set[str]) -> None:
+    """Merge `found` into a kind's successors, as a union, and drop those of every UUID that is live."""
+    recorded = part.setdefault("successors", {})
+    for old, new in found.items():
+        recorded[old] = sorted(set(recorded.get(old, [])) | new)
+    for u in held & set(recorded):
+        del recorded[u]
 
 
 def stamp_field(record: dict, name: str, after: str | None, value: str) -> None:
@@ -316,17 +404,23 @@ class Spine:
         before = (previous or self).aliases()
         for kind, entries in spine_entries(self.series, self.sets, self.cards):
             assign_kind(registry, kind, entries(registry), before.get(kind))
+        if previous is not None:
+            record_successors(registry["printings"], redescribed(previous, self), set(_printings_of(self)))
         assign((f.data for f in self.families), registry)
         save_registry(registry, self.registry_path)
 
     def aliases(self) -> dict[str, dict[str, str]]:
-        """{kind: {alias: the UUID its record holds}} of the TRANSIENT kinds, for records that already have one."""
+        """{kind: {alias: the UUID its record holds}} of the TRANSIENT kinds, for records that already have one. An
+        oracle's alias `card:<card UUID>` names the oracle that card holds, whichever group the card falls in now."""
         try:
             live = self.live()
         except KeyError:   # records without UUIDs yet: nothing to bridge from
             return {}
-        return {kind: {a: u for e in live[kind].values() if (u := _uuid_of(e.targets[0])) for a in e.aliases}
-                for kind in TRANSIENT}
+        out = {kind: {a: u for e in live[kind].values() if (u := _uuid_of(e.targets[0])) for a in e.aliases}
+               for kind in TRANSIENT - {"oracles"}}
+        out["oracles"] = {f"card:{c['uuid']}": c["oracleId"] for body in self.cards.values() for c in body["cards"]
+                          if c.get("uuid") and c.get("oracleId")}
+        return out
 
     def live(self) -> dict[str, dict[str, Entry]]:
         """Each kind's live entries, from the UUIDs the records hold."""
@@ -396,11 +490,33 @@ def registry_at(ref: str) -> dict:
     """The registry as it was at git ref `ref`, in either layout; an empty one if it did not exist yet."""
     registry = empty()
     if (whole := _show(ref, LEGACY_REGISTRY.relative_to(ROOT).as_posix())) is not None:
-        registry.update(whole)
+        registry.update({k: _unpack(k, v) for k, v in whole.items()})
     for kind in KINDS:
         if (part := _show(ref, (UUIDS / f"{kind}.json").relative_to(ROOT).as_posix())) is not None:
             registry[kind] = _unpack(kind, part)
     return registry
+
+
+def spine_at(ref: str, into: Path) -> Spine:
+    """The spine as git ref `ref` had it: sets/ and data/ written out under `into`, then loaded."""
+    archive = subprocess.run(["git", "archive", ref, "sets", "data"], cwd=ROOT, capture_output=True, check=True)
+    with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as tar:
+        tar.extractall(into, filter="data")
+    return Spine.load(into / "data" / "sealed", into / "sets" / "series.json", into / "sets" / "sets.json",
+                      into / "data" / "cards", into / "data" / "uuids")
+
+
+def successors_since(spine: Spine, registry: dict, before: Spine, prior: dict) -> None:
+    """Record in `registry` the successors of the UUIDs that left between an earlier commit, whose spine and registry
+    were `before` and `prior`, and `spine`, the live one, by the rules a run applies (assign_kind, redescribed)."""
+    aliases = before.aliases()
+    for kind, entries in spine.live().items():
+        out = {rid: _uuid_of(e.targets[0]) for rid, e in entries.items()}
+        found = successors(entries, out, prior[kind]["keys"], {**aliases.get(kind, {}), **prior[kind]["bridges"]})
+        if kind == "printings":
+            for u, new in redescribed(before, spine).items():
+                found.setdefault(u, set()).update(new)
+        record_successors(registry[kind], found, set(out.values()))
 
 
 # --- for the import tools -----------------------------------------------------------------------------------------
@@ -415,7 +531,9 @@ def stamp(families: Iterable[Family], path: Path = UUIDS) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.parse_args(argv)
+    parser.add_argument("--successors-since", metavar="REF", action="append", default=[],
+                        help="also record the successors of the UUIDs that left since git REF (repeatable)")
+    args = parser.parse_args(argv)
     spine = Spine.load()
     before = json.dumps([spine.series, spine.sets, spine.cards, [f.data for f in spine.families]])
     try:
@@ -433,10 +551,15 @@ def main(argv: list[str] | None = None) -> int:
     if LEGACY_REGISTRY.exists():
         LEGACY_REGISTRY.unlink()
     registry = load_registry()
+    if args.successors_since:
+        for ref in args.successors_since:
+            with tempfile.TemporaryDirectory() as tmp:
+                successors_since(spine, registry, spine_at(ref, Path(tmp)), registry_at(ref))
+        save_registry(registry)
     live = spine.live()
     print("uuids: " + ", ".join(
-        f"{len(live[k])} {k} ({len(set(registry[k]['keys'].values()) - {_uuid_of(e.targets[0]) for e in live[k].values()})} retired)"
-        for k in KINDS))
+        f"{len(live[k])} {k} ({len(set(registry[k]['keys'].values()) - {_uuid_of(e.targets[0]) for e in live[k].values()})} retired, "
+        f"{len(registry[k]['successors'])} with successors)" for k in KINDS))
     return 0
 
 

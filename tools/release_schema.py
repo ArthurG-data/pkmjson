@@ -1,21 +1,73 @@
 """The JSON schemas of the release files, dist/All*.json, built from the schemas in schema/.
 
-A release file is {"meta": {"version", "date"}, "data": {key: record}}. AllProducts' records are the families
-flattened per language (pkmjson.flatten), and AllSets' are sets/sets.json as it is. Building these from schema/ keeps
-the two from drifting apart. build.py checks each file against its schema and writes the schema beside the file, so
-a reader can check a download.
+A release file is {"meta": {"version", "date", "sources"}, "data": {key: record}}. AllProducts' records are the
+families flattened per language (pkmjson.flatten), and AllSets' are sets/sets.json as it is. Building these from
+schema/ keeps the two from drifting apart. build.py checks each file against its schema and writes the schema beside
+the file, so a reader can check a download.
+
+The four record files, AllSets, AllCards, AllPrintings and AllProducts, extend dataset_release.schema.json, the
+schema AutoMana shares with the other three datasets (docs/architecture/DATASET_UUID_CONTRACT.md in AutoMana): each
+record extends its setRecord, cardRecord, printingRecord or productRecord, and the file its wrapper. schema/release/
+holds unchanged copies of it and of dataset_uuids.schema.json, Uuids.json's schema, and a release ships both. These
+four schemas have no $id: a reader resolves their $ref by registering the two copies under their file names, as
+registry() does. AllUuids and AllTranslations keep the schemas they had.
 """
 from __future__ import annotations
 
 import copy
+import functools
+
+from referencing import Registry, Resource
 
 from pkmjson import ROOT, read_json
 
 BASE = "https://github.com/ArthurG-data/pkmjson/schema/release"
+SHARED = ROOT / "schema" / "release"
+SHARED_FILES = ("dataset_release.schema.json", "dataset_uuids.schema.json")
+RECORD_FILES = ("AllSets", "AllCards", "AllPrintings", "AllProducts")
+# Errors listed per file: a field gone wrong on every printing would otherwise list 172,000 lines.
+MAX_ERRORS = 20
+SOURCES = {"description": "The snapshot of each source the data was built from: the TCGdex cards-database commit.",
+           "type": "object", "additionalProperties": {"type": "string"}}
 
 
 def _source(name: str) -> dict:
     return read_json(ROOT / "schema" / name)
+
+
+@functools.cache
+def shared() -> dict[str, dict]:
+    """{file name: schema} of the two shared schemas, as schema/release/ copies them."""
+    return {name: read_json(SHARED / name) for name in SHARED_FILES}
+
+
+@functools.cache
+def registry() -> Registry:
+    """The two shared schemas under their file names, which the release schemas' $ref name."""
+    return Registry().with_resources((name, Resource.from_contents(schema)) for name, schema in shared().items())
+
+
+def _record(shared_record: str, record: dict) -> dict:
+    """`record` extending the shared record of that name. It is closed with unevaluatedProperties, which sees the
+    fields the $ref brings, where additionalProperties would refuse them."""
+    record = {k: v for k, v in record.items() if k != "additionalProperties"}
+    return {"$ref": f"dataset_release.schema.json#/$defs/{shared_record}", **record, "unevaluatedProperties": False}
+
+
+def _file(title: str, record: dict, defs: dict, keys: str) -> dict:
+    """A record file in the shared wrapper: its records keyed by a key matching `keys`, each `record`."""
+    return {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": title,
+        "$ref": "dataset_release.schema.json#/$defs/file",
+        "properties": {
+            "meta": {"type": "object", "properties": {"sources": SOURCES}},
+            "data": {"type": "object", "propertyNames": {"pattern": keys},
+                     "additionalProperties": {"$ref": "#/$defs/record"}},
+        },
+        "$defs": {**defs, "record": record},
+    }
+
 
 
 def _release(name: str, title: str, record: dict, defs: dict, keys: str) -> dict:
@@ -31,9 +83,7 @@ def _release(name: str, title: str, record: dict, defs: dict, keys: str) -> dict
                      "properties": {"version": {"type": "string", "minLength": 1},
                                     "date": {"description": "The day the data last changed.", "type": "string",
                                              "format": "date"},
-                                    "sources": {"description": "The snapshot of each source the data was built "
-                                                               "from: the TCGdex cards-database commit.",
-                                                "type": "object", "additionalProperties": {"type": "string"}}}},
+                                    "sources": SOURCES}},
             "data": {"type": "object", "propertyNames": {"pattern": keys}, "additionalProperties": record},
         },
         "$defs": defs,
@@ -51,9 +101,11 @@ def schemas() -> dict[str, dict]:
         "description": "One product in one language.",
         "type": "object",
         "additionalProperties": False,
-        "required": ["uuid", "familyUuid", "familyId", "language", "region", "set", "category", "name",
+        "required": ["id", "uuid", "familyUuid", "familyId", "language", "region", "set", "category", "name",
                      "releaseDate", "identifiers", "contentsStatus", "contents", "sources"],
         "properties": {
+            "id": {"description": "Its key: <family id>:<language>.", "type": "string",
+                   "pattern": r"^[a-z0-9.-]+:[a-z-]+$"},
             "uuid": {**release["uuid"], "description": "The release's UUID: this product in this language."},
             "familyUuid": {**family["uuid"], "description": "The UUID of the family, the product in every language."},
             "familyId": family["id"],
@@ -88,6 +140,9 @@ def schemas() -> dict[str, dict]:
     pool["required"] = ["set", "region", "setUuid"]
     sets = _source("sets.schema.json")
     set_record = copy.deepcopy(sets["$defs"]["set"])
+    set_record["properties"] = {"id": {"description": "Its key: <region>/<set>.", "type": "string",
+                                       "pattern": "^(international|asia)/"}, **set_record["properties"]}
+    set_record["required"] = ["id", *set_record.get("required", [])]
     set_record["properties"]["serie"] = {"type": "object", "additionalProperties": False,
                                          "required": ["id", "uuid", "name"],
                                          "properties": {"id": {"type": "string"}, "uuid": family["uuid"],
@@ -149,12 +204,28 @@ def schemas() -> dict[str, dict]:
         "AllTranslations": _release("AllTranslations", "pkmjson AllTranslations: per language, the word TCGdex shows "
                                     "for each English enum value", translations["additionalProperties"], {},
                                     translations["propertyNames"]["pattern"]),
-        "AllCards": _release("AllCards", "pkmjson AllCards: every TCGdex card, with its oracle id", card, {},
-                             keys["region"]),
-        "AllPrintings": _release("AllPrintings", "pkmjson AllPrintings: every card in every language and version",
-                                 printing, {}, keys["region"]),
-        "AllProducts": _release("AllProducts", "pkmjson AllProducts: every product in every language", entry, defs,
-                                r"^[a-z0-9.-]+:[a-z-]+$"),
-        "AllSets": _release("AllSets", "pkmjson AllSets: every set, its series, its TCGdex facts and its printed "
-                            "name and logo per language", set_record, sets["$defs"], sets["propertyNames"]["pattern"]),
+        "AllCards": _file("pkmjson AllCards: every TCGdex card, with its oracle id",
+                          _record("cardRecord", card), {}, keys["region"]),
+        "AllPrintings": _file("pkmjson AllPrintings: every card in every language and version",
+                              _record("printingRecord", printing), {}, keys["region"]),
+        "AllProducts": _file("pkmjson AllProducts: every product in every language",
+                             _record("productRecord", entry), defs, r"^[a-z0-9.-]+:[a-z-]+$"),
+        "AllSets": _file("pkmjson AllSets: every set, its series, its TCGdex facts and its printed name and logo per "
+                         "language", _record("setRecord", set_record), sets["$defs"], sets["propertyNames"]["pattern"]),
     }
+
+
+def id_errors(records: dict[str, dict]) -> list[str]:
+    """Each record of the four record files whose id is not its key. JSON Schema cannot compare the two. A card's
+    and a printing's id is still TCGdex's, without the region its key has (pkmjson issue 15), so for them it is the
+    key without the region."""
+    out = []
+    for name in RECORD_FILES:
+        found = []
+        for key, record in records[name].items():
+            want = key.split("/", 1)[1] if name in ("AllCards", "AllPrintings") else key
+            if record.get("id") != want:
+                found.append(f"{name}.json: {key}: " + (f"id is {record['id']}, not {want}" if "id" in record
+                                                        else "has no id"))
+        out += found[:MAX_ERRORS] + ([f"{name}.json: and {len(found) - MAX_ERRORS} more"] if len(found) > MAX_ERRORS else [])
+    return out

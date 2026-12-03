@@ -1,7 +1,8 @@
 """Validate the whole dataset: the products, the card spine, sets/, the mappings and the UUID registry. Exit 1 on any
 problem.
 
-    python tools/validate.py              # schemas, ids, layout, nested products, links to the spine, UUIDs
+    python tools/validate.py              # schemas, ids, layout, nested products, links to the spine, UUIDs, and
+                                          # each release record's id against its key
     python tools/validate.py --since REF  # also: no UUID data/uuids/ gave at git ref REF was dropped or changed
     python tools/validate.py --online     # also check every product's cards against the TCGdex API
 """
@@ -11,6 +12,7 @@ import argparse
 import sys
 from pathlib import Path
 
+import release_schema
 import spine
 import uuids
 from pkmjson import CARDS, SEALED, SERIES, SETS, UUIDS, file_errors, validate, validate_cards
@@ -31,6 +33,8 @@ def main(argv: list[str] | None = None) -> int:
     errors += validate(whole.families, args.data, sets=whole.sets)
     if not errors:
         errors += spine.errors(whole, uuids.load_registry(args.registry))
+    if not errors:
+        errors += release_schema.id_errors(spine.release_records(whole))
     if args.since:
         errors += uuids.history_errors(uuids.registry_at(args.since), uuids.load_registry(args.registry))
     if not errors and args.online:

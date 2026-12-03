@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The four All*.json release files of a dataset, contract version 2",
+  "description": "Published by pkmjson, opjson, ygjson and rbjson. The top level checks the wrapper only. A dataset's own record schema extends setRecord, cardRecord, printingRecord or productRecord in its copy of this file. setsFile, cardsFile, printingsFile and productsFile check a whole file against the shared rules alone. See docs/architecture/DATASET_UUID_CONTRACT.md in AutoMana.",
+  "$ref": "#/$defs/file",
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "A UUID in lower case with hyphens. maxLength stops a trailing newline, which $ matches before in some regex engines."
+    },
+    "meta": {
+      "type": "object",
+      "required": ["version", "date"],
+      "properties": {
+        "version": {"type": "string", "pattern": "^[0-9]", "description": "The release version, without a leading v."},
+        "date": {
+          "type": "string",
+          "format": "date",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "description": "The commit day, in UTC, of the latest commit that changed the data files the release is built from."
+        },
+        "contractVersion": {
+          "enum": [2, 3],
+          "description": "2 once the release meets contract version 2, 3 once it also uses the shared field names of version 3. Read by people, not by loaders."
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": ["meta", "data"],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {"$ref": "#/$defs/meta"},
+        "data": {"type": "object", "description": "The records, keyed by record id."}
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "description": "The record's key in data. Each dataset's validate command checks that they are equal."}
+      }
+    },
+    "setRecord": {
+      "$ref": "#/$defs/record",
+      "required": ["uuid"],
+      "properties": {"uuid": {"$ref": "#/$defs/uuid"}}
+    },
+    "cardRecord": {
+      "$ref": "#/$defs/record",
+      "required": ["oracleId"],
+      "properties": {
+        "uuid": {"$ref": "#/$defs/uuid", "description": "Optional. The card level is outside the contract."},
+        "oracleId": {"$ref": "#/$defs/uuid"}
+      }
+    },
+    "printingRecord": {
+      "$ref": "#/$defs/record",
+      "required": ["uuid", "oracleId"],
+      "properties": {
+        "uuid": {"$ref": "#/$defs/uuid"},
+        "oracleId": {"$ref": "#/$defs/uuid"}
+      }
+    },
+    "productRecord": {
+      "$ref": "#/$defs/record",
+      "required": ["uuid"],
+      "properties": {"uuid": {"$ref": "#/$defs/uuid"}}
+    },
+    "setsFile": {
+      "description": "AllSets.json",
+      "$ref": "#/$defs/file",
+      "properties": {"data": {"additionalProperties": {"$ref": "#/$defs/setRecord"}}}
+    },
+    "cardsFile": {
+      "description": "AllCards.json",
+      "$ref": "#/$defs/file",
+      "properties": {"data": {"additionalProperties": {"$ref": "#/$defs/cardRecord"}}}
+    },
+    "printingsFile": {
+      "description": "AllPrintings.json",
+      "$ref": "#/$defs/file",
+      "properties": {"data": {"additionalProperties": {"$ref": "#/$defs/printingRecord"}}}
+    },
+    "productsFile": {
+      "description": "AllProducts.json",
+      "$ref": "#/$defs/file",
+      "properties": {"data": {"additionalProperties": {"$ref": "#/$defs/productRecord"}}}
+    }
+  }
+}
