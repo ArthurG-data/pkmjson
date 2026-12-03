@@ -1,5 +1,6 @@
 """UUIDs: given once, kept for good, the same however often the tools run."""
 import copy
+import json
 import uuid
 
 import pytest
@@ -140,3 +141,32 @@ def test_the_registry_saved_is_sorted_and_reloads_the_same(tmp_path):
     assert uuids.load_registry(tmp_path) == registry
     uuids.save_registry(uuids.load_registry(tmp_path), tmp_path)
     assert (tmp_path / "products.json").read_text() == text
+
+
+def test_a_family_that_took_anothers_product_is_its_successor_until_it_returns():
+    registry = uuids.empty()
+    was = _run(registry, _family("zz1-a", 1), _family("zz1-b", 2))
+    _run(registry, _family("zz1-a", 1, 2))
+    assert registry["products"]["successors"] == {was["zz1-b"]: [was["zz1-a"]]}
+    release_a, = (u for k, u in registry["productReleases"]["keys"].items() if k.startswith(was["zz1-a"]))
+    release_b, = (u for k, u in registry["productReleases"]["keys"].items() if k.startswith(was["zz1-b"]))
+    assert registry["productReleases"]["successors"] == {release_b: [release_a]}
+    assert _run(registry, _family("zz1-a", 1), _family("zz1-b", 2)) == was
+    assert registry["products"]["successors"] == {} and registry["productReleases"]["successors"] == {}
+
+
+def test_a_family_that_takes_a_gone_familys_name_is_not_its_successor():
+    registry = uuids.empty()
+    _run(registry, _family("zz1-a", 1), _family("zz1-b", 2))
+    _run(registry, _family("zz1-a", 2))
+    assert registry["products"]["successors"] == {} and registry["productReleases"]["successors"] == {}
+
+
+def test_a_registry_saved_before_successors_were_recorded_loads_with_none(tmp_path):
+    registry = uuids.empty()
+    _run(registry, _family("zz1-a", 1))
+    uuids.save_registry(registry, tmp_path)
+    saved = json.loads((tmp_path / "products.json").read_text())
+    del saved["successors"]
+    (tmp_path / "products.json").write_text(json.dumps(saved))
+    assert uuids.load_registry(tmp_path) == registry

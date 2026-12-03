@@ -17,10 +17,12 @@ cd "$(dirname "$0")/.."
 TAG=$1
 TARGET=${2:-}
 uv run python tools/build.py --version "${TAG#v}"
-files=()
-for name in AllSets AllCards AllPrintings AllProducts AllUuids AllTranslations; do
-    files+=("dist/$name.json" "dist/$name.schema.json")
-done
+# Every asset the build wrote, as its SHA256SUMS lists them, and SHA256SUMS. A file an older build left in dist/ is not
+# one of them.
+files=(dist/SHA256SUMS)
+while read -r _ name; do
+    files+=("dist/$name")
+done < dist/SHA256SUMS
 if gh release view "$TAG" > /dev/null 2>&1; then
     gh release upload "$TAG" "${files[@]}" --clobber
     if [ -n "$TARGET" ] && [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true ]; then

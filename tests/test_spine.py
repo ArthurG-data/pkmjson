@@ -258,3 +258,83 @@ def test_a_products_card_must_be_a_printing_with_its_tcgplayer_product(tmp_path)
     errors = spine_module.link_errors(spine)
     assert any("no printing of international/zz1-1 has TCGdex variant v9" in e for e in errors)
     assert any("names TCGplayer product 8" in e for e in errors)
+
+
+def test_an_oracle_joined_to_another_is_retired_with_the_other_as_its_successor(tmp_path):
+    before = write_spine(tmp_path, [card("zz1-1"), card("zz1-2", attack="Thunder Jolt")])
+    one, two = before.cards["international/zz1"]["cards"]
+    assert one["oracleId"] != two["oracleId"]
+    after = copy.deepcopy(before)
+    after.cards["international/zz1"]["cards"][1]["attacks"][0]["name"] = {"en": "Thunder Shock"}
+    after.stamp(before)
+    assert {c["oracleId"] for c in after.cards["international/zz1"]["cards"]} == {one["oracleId"]}
+    assert uuids.load_registry(before.registry_path)["oracles"]["successors"] == {two["oracleId"]: [one["oracleId"]]}
+
+
+def test_a_printing_whose_variants_another_took_is_retired_with_it_as_its_successor(tmp_path):
+    versions = [{"finishes": ["nonfoil"], "identifiers": {"tcgdexVariantIds": {"nonfoil": "v1"}}, "printings": {"en": {}}},
+                {"key": "staff", "promoTypes": [{"name": "staff", "category": "stamp"}], "finishes": ["holo"],
+                 "identifiers": {"tcgdexVariantIds": {"holo": "v2"}}, "printings": {"en": {}}}]
+    before = write_spine(tmp_path, [card("zz1-1", versions=versions)])
+    plain, staff = (p["uuid"] for p in printings(before.cards["international/zz1"]["cards"][0]))
+    after = copy.deepcopy(before)
+    after.cards["international/zz1"]["cards"][0]["versions"] = [
+        {"finishes": ["nonfoil", "holo"], "identifiers": {"tcgdexVariantIds": {"nonfoil": "v1", "holo": "v2"}},
+         "printings": {"en": {}}}]
+    after.stamp(before)
+    assert [p["uuid"] for p in printings(after.cards["international/zz1"]["cards"][0])] == [plain]
+    registry = uuids.load_registry(before.registry_path)
+    assert registry["printings"]["successors"] == {staff: [plain]}
+    # The registry saved it, grouped as the keys are not: a retired UUID and its successors.
+    saved = json.loads((before.registry_path / "printings.json").read_text())
+    assert saved["successors"] == {staff: [plain]} and saved["bridges"] == {}
+
+
+def test_successors_since_finds_what_replaced_a_uuid_that_left_before_they_were_recorded(tmp_path):
+    before = write_spine(tmp_path, [card("zz1-1"), card("zz1-2", attack="Thunder Jolt")])
+    prior = uuids.load_registry(before.registry_path)
+    one, two = (c["oracleId"] for c in before.cards["international/zz1"]["cards"])
+    after = copy.deepcopy(before)
+    after.cards["international/zz1"]["cards"][1]["attacks"][0]["name"] = {"en": "Thunder Shock"}
+    after.stamp(before)
+    registry = uuids.load_registry(after.registry_path)
+    registry["oracles"]["successors"] = {}   # as a run before successors were recorded left it
+    uuids.successors_since(after, registry, before, prior)
+    assert registry["oracles"]["successors"] == {two: [one]}
+    assert all(registry[k]["successors"] == {} for k in uuids.KINDS if k != "oracles")
+
+
+def _version(key, variant):
+    promos = [{"name": name, "category": "foil" if name.endswith("foil") else "stamp"}
+              for name in key.split("+") if name]
+    return {**({"key": key, "promoTypes": promos} if key else {}), "finishes": ["nonfoil"],
+            "identifiers": {"tcgdexVariantIds": {"nonfoil": variant}}, "printings": {"en": {}}}
+
+
+def _redescribe(tmp_path, keys_before, keys_after):
+    """The printings' UUIDs by version key before, those after, and the successors recorded, when TCGdex replaces
+    every variant of a card (new variant ids) with the versions `keys_after`."""
+    before = write_spine(tmp_path, [card("zz1-1", versions=[_version(k, f"a{i}") for i, k in enumerate(keys_before)])])
+    after = copy.deepcopy(before)
+    after.cards["international/zz1"]["cards"][0]["versions"] = [_version(k, f"b{i}") for i, k in enumerate(keys_after)]
+    after.stamp(before)
+    was = {p["versionKey"]: p["uuid"] for p in printings(before.cards["international/zz1"]["cards"][0])}
+    now = {p["versionKey"]: p["uuid"] for p in printings(after.cards["international/zz1"]["cards"][0])}
+    return was, now, uuids.load_registry(before.registry_path)["printings"]["successors"]
+
+
+def test_a_variant_tcgdex_redescribed_is_succeeded_by_the_printing_nearest_its_version(tmp_path):
+    # TCGdex dropped the galaxy foil of every variant, which gave each a new variant id.
+    was, now, successors = _redescribe(tmp_path, ["galaxy-foil", "1st-edition+galaxy-foil", "staff"],
+                                       ["", "1st-edition", "staff"])
+    assert successors == {was["galaxy-foil"]: [now[""]], was["1st-edition+galaxy-foil"]: [now["1st-edition"]]}
+
+
+def test_a_variant_tcgdex_dropped_has_no_successor(tmp_path):
+    _, _, successors = _redescribe(tmp_path, ["", "staff"], [""])
+    assert successors == {}
+
+
+def test_a_variant_two_new_printings_are_as_near_to_has_no_successor(tmp_path):
+    _, _, successors = _redescribe(tmp_path, ["staff"], ["", "staff+pokemon-center"])
+    assert successors == {}

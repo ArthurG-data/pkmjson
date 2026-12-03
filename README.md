@@ -19,22 +19,64 @@ The data also holds 3189 product families in 4445 language releases. 2905 famili
 
 ## Using the data
 
-Each release attaches six files to a GitHub release, each with its JSON schema beside it
+Each release attaches seven files to a GitHub release, each with its JSON schema beside it
 (`AllSets.schema.json`, ...):
 
 | File | Keyed by | Holds |
 |---|---|---|
-| `AllSets.json` | `<region>/<set>` (`international/sv08`) | the set's UUID, its series (id, UUID, names), TCGplayer group and Cardmarket expansion ids, TCGdex's names, dates, card count and abbreviations, and per language the name printed on its packs and a logo |
+| `AllSets.json` | `<region>/<set>` (`international/sv08`) | the set's `id` (its key) and UUID, its series (id, UUID, names), TCGplayer group and Cardmarket expansion ids, TCGdex's names, dates, card count and abbreviations, and per language the name printed on its packs and a logo |
 | `AllCards.json` | `<region>/<card id>` (`international/sv08-001`) | the card's UUID, its oracle id, its set and set UUID, its number, its gameplay facts and text in every language, its legality (`legal`, and `banned`: the formats that ban it by name), and the keys of its printings |
 | `AllPrintings.json` | `<region>/<printing id>` (`international/sv08-001~fr`) | one card in one language and version: its UUID, its card's and oracle's UUIDs, its finishes, promo types, image, TCGdex variant ids, the TCGplayer and Cardmarket product and the CardTrader id of each finish |
-| `AllProducts.json` | `<family id>:<language>` (`sv08-etb:fr`) | one sealed product in one language: its UUID, its family's UUID, its contents (each card with its printing's UUID, each pool set with its UUID) and the sources that state them |
-| `AllUuids.json` | kind, then UUID | every UUID and the natural key of its record: a set's or series' `<region>/<code>`, a card's key and oracle id, a printing's card key, language and version key, an oracle's cards, a product release's key and family UUID. It is 19 MB, for a reader that only needs to match its own rows to pkmjson's UUIDs |
+| `AllProducts.json` | `<family id>:<language>` (`sv08-etb:fr`) | one sealed product in one language: its `id` (its key), its UUID, its family's UUID, its contents (each card with its printing's UUID, each pool set with its UUID) and the sources that state them |
+| `Uuids.json` | kind, then UUID | every UUID pkmjson ever gave: the key of its record, the ids it had before, and for a UUID no record holds any more, what replaced it (§ Resolving a UUID). Its schema is `dataset_uuids.schema.json` |
+| `AllUuids.json` | kind, then UUID | every UUID and the natural key of its record: a set's or series' `<region>/<code>`, a card's key and oracle id, a printing's card key, language and version key, an oracle's cards, a product release's key and family UUID. It is 19 MB, for a reader that only needs to match its own rows to pkmjson's UUIDs. It keeps this shape until its readers have moved to `Uuids.json` |
 | `AllTranslations.json` | language, then enum | the word TCGdex shows, in German, Spanish, French, Italian and Portuguese, for each English enum value. Cards and printings state their category, rarity, stage, types, finishes and so on as TCGdex's English keys; a value this file lacks is shown in English |
 
-Every file is `{"meta": {"version", "date", "sources"}, "data": {...}}`. All six come from one build, so a reader
-that downloads them separately can check that the versions agree. `date` is the day the data last changed (the last
-commit to `sets/` or `data/`), so one commit always builds the same files. `sources.tcgdex` is the TCGdex commit the
-cards come from.
+Every file is `{"meta": {"version", "date", "sources"}, "data": {...}}`, and `Uuids.json` adds `meta.uuidsVersion`.
+All seven come from one build, so a reader that downloads them separately can check that the versions agree.
+`version` has no leading `v`. `date` is the UTC day the data last changed (the last commit to `sets/` or `data/`), so
+one commit always builds the same bytes. `sources.tcgdex` is the TCGdex commit the cards come from.
+
+A release also attaches `dataset_release.schema.json` and `dataset_uuids.schema.json`, a gzip copy of every JSON file
+(`AllPrintings.json.gz`, ...) and `SHA256SUMS`, one line per other asset (`sha256sum -c SHA256SUMS` checks a
+download). AllPrintings is 95 MB and 9 MB gzipped.
+
+pkmjson, opjson, rbjson and ygjson share a release contract (`docs/architecture/DATASET_UUID_CONTRACT.md` in
+AutoMana), so one reader handles their identity and their files the same way. Every record of the four record files
+has an `id`, and a set's and a product's is its key. A card's and a printing's `id` is still TCGdex's, without the
+region its key has: it gains the region in a minor release, once AutoMana reads both forms. The two shared schemas
+are AutoMana's, copied unchanged. `AllSets.schema.json` and the other three record schemas extend
+`dataset_release.schema.json`. They have no `$id`, so a validator finds the shared schema by its file name: in Python,
+put both copies in a `referencing.Registry` under their file names and pass it to `Draft202012Validator(...,
+registry=...)`.
+
+### Resolving a UUID
+
+`Uuids.json` holds every UUID pkmjson ever gave, by kind: `printings`, `oracles`, `sets` and `products` (one product
+in one language, a record of AllProducts), which the four datasets share, and pkmjson's own `cards`, `series` and
+`productFamilies`. A UUID is in one kind only.
+
+```json
+{"printings": {
+   "<uuid>": {"id": "international/base3-17~en", "oracleId": "<uuid>"},
+   "<uuid>": {"status": "retired", "successors": ["<uuid>"], "id": "international/base3-17~en~galaxy-foil", "oracleId": "<uuid>"},
+   "<uuid>": {"id": "international/30th-009~pt", "oracleId": "<uuid>", "aliases": ["international/30th-009~pt~30th-anniversary"]}},
+ "oracles": {"<uuid>": {"id": "<sha1 of its rules text>"}},
+ "sets": {"<uuid>": {"id": "international/sv08"}},
+ "products": {"<uuid>": {"id": "sv08-etb:fr"}}}
+```
+
+- A live entry's `id` is its record's key in AllPrintings, AllSets, AllProducts, AllCards, the series' key, or the
+  family's id. An oracle has no record, so its `id` is its fingerprint, which a reader should not parse. A printing
+  also has its `oracleId`.
+- `aliases` are the ids the record had before, in the same form: a printing re-keyed when its version key changed,
+  or its card's set renamed. A reader that stored an old id finds the UUID there. An id a live record has now is
+  never another's alias.
+- A UUID no record holds is `"status": "retired"`. It keeps the id it had, and a printing its card's oracleId while
+  the card is live. `successors` are the UUIDs of the same kind that replaced it, empty when nothing did: an oracle
+  whose cards joined another, or a printing TCGdex re-described (it dropped the galaxy foil of the base sets'
+  variants, and gave some cards a rainbow or gold foil), whose new printing is its successor. A successor can be
+  retired in turn.
 
 ### Regions
 
@@ -87,7 +129,8 @@ of its own. `AllPrintings` lays them out one printing per entry.
 - `mappings/` holds the hand-kept inputs: the TCGdex commit (`sources.json`), the promo types (`promo_types.csv`), the
   ids TCGdex renamed (`tcgdex_renames.json`), and the TCGplayer and Cardmarket mappings and pack pools.
 - `review/` lists what the tools could not decide.
-- `schema/` holds a JSON Schema (draft 2020-12) for every one of these files.
+- `schema/` holds a JSON Schema (draft 2020-12) for every one of these files, and `schema/release/` the copies of
+  AutoMana's two shared release schemas.
 
 A product family lists its `contents` once and its `releases`, one per language. Each release has its own name,
 release date, TCGplayer ids and the sources that state its contents. A release can carry its own `contents` when
@@ -156,6 +199,13 @@ other record can take that UUID. Series, sets and products keep their aliases in
 printings and oracles take them from the files as they were before the run, to keep the registry small. So one of
 those re-keyed from one run to the next keeps its UUID, but one that leaves for a run and comes back under another
 key does not.
+
+The registry's `successors` records what replaced a UUID no record holds, as `Uuids.json` publishes it. A live
+record whose alias named another UUID, which no record holds any more, is its successor. A printing whose TCGdex
+variants all changed id has no alias left, so when a run retires it and gives new UUIDs to other printings of the
+same card and language, its successor is the new printing whose version key is nearest its own, if exactly one is
+and it is that one's nearest too. `tools/uuids.py --successors-since <ref>` applies the same rules between the data
+at a git ref and now, for UUIDs that left before successors were recorded.
 
 `validate.py --since <ref>` refuses a registry that dropped or changed a UUID the registry at `<ref>` gave. CI runs
 it on every pull request and push. Every import tool stamps the UUIDs before it writes. After a hand edit, run

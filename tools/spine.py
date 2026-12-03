@@ -113,10 +113,10 @@ def image(region_serie: str, set_id: str, local_id: str, lang: str) -> str:
 
 
 def all_sets(spine: uuids.Spine) -> dict[str, dict]:
-    """AllSets: each set with its UUID, its series and the series' UUID."""
+    """AllSets: each set with its id (its key), its UUID, its series and the series' UUID."""
     out = {}
     for key, s in spine.sets.items():
-        entry = dict(s)
+        entry = {"id": key, **s}
         if (serie := spine.series.get(f"{s['region']}/{s.get('serie')}")) is not None:
             entry = {**{k: v for k, v in entry.items() if k != "serie"}, "serie": {"id": s["serie"],
                                                                                  "uuid": serie["uuid"],
@@ -153,9 +153,9 @@ def all_cards_and_printings(spine: uuids.Spine) -> tuple[dict[str, dict], dict[s
 
 
 def all_products(spine: uuids.Spine) -> dict[str, dict]:
-    """AllProducts, with each card item's printing and each pool set's UUID."""
+    """AllProducts, each product with its id (its key), each card item's printing and each pool set's UUID."""
     index = printing_index(spine)
-    out = flatten(spine.families)
+    out = {key: {"id": key, **entry} for key, entry in flatten(spine.families).items()}
     for entry in out.values():
         for item in entry["contents"]["cards"]:
             if (p := printing_of(index, entry["region"], item, entry["language"])) is not None:
@@ -163,6 +163,12 @@ def all_products(spine: uuids.Spine) -> dict[str, dict]:
         for p in entry["contents"].get("pool", []):
             p["setUuid"] = spine.sets[f"{p['region']}/{p['set']}"]["uuid"]
     return out
+
+
+def release_records(spine: uuids.Spine) -> dict[str, dict]:
+    """{release file: its records} of the four record files: AllSets, AllCards, AllPrintings and AllProducts."""
+    cards, prints = all_cards_and_printings(spine)
+    return {"AllSets": all_sets(spine), "AllCards": cards, "AllPrintings": prints, "AllProducts": all_products(spine)}
 
 
 def all_uuids(sets: dict, cards: dict, prints: dict, products: dict, series: dict) -> dict[str, dict]:

@@ -40,13 +40,17 @@ def test_next_version_without_a_tag_fails(tmp_path):
 
 
 def run_release(tmp_path: Path, release: str, *args: str) -> list[str]:
-    """Run tools/release.sh v1.2.3 [args] with a uv that writes empty release files, and a gh that records its calls
-    and answers as if the release were `release`: "none", "published" or "draft". Returns gh's calls."""
+    """Run tools/release.sh v1.2.3 [args] with a uv that writes two assets, their SHA256SUMS and a file an older build
+    left in dist/, and a gh that records its calls and answers as if the release were `release`: "none",
+    "published" or "draft". Returns gh's calls."""
     repo, bin_dir = tmp_path / "repo", tmp_path / "bin"
     (repo / "tools").mkdir(parents=True)
     bin_dir.mkdir()
     shutil.copy(TOOLS / "release.sh", repo / "tools" / "release.sh")
-    (bin_dir / "uv").write_text("#!/usr/bin/env bash\nmkdir -p dist\n")
+    (bin_dir / "uv").write_text("""#!/usr/bin/env bash
+mkdir -p dist && touch dist/AllSets.json dist/AllSets.json.gz dist/Old.json
+printf '%s  AllSets.json\\n%s  AllSets.json.gz\\n' 1111 2222 > dist/SHA256SUMS
+""")
     (bin_dir / "gh").write_text(f"""#!/usr/bin/env bash
 echo "$*" >> {tmp_path}/gh.log
 if [ "$1 $2" = "release view" ]; then
@@ -61,15 +65,15 @@ fi
     return (tmp_path / "gh.log").read_text().splitlines()
 
 
-def test_a_new_version_is_created_at_its_commit(tmp_path):
+def test_a_new_version_is_created_at_its_commit_with_every_asset_sha256sums_lists(tmp_path):
     calls = run_release(tmp_path, "none", "abc123")
-    assert calls[-1].startswith("release create v1.2.3 dist/AllSets.json")
-    assert calls[-1].endswith("--generate-notes --target abc123")
+    assert calls[-1] == ("release create v1.2.3 dist/SHA256SUMS dist/AllSets.json dist/AllSets.json.gz "
+                         "--generate-notes --target abc123")
 
 
 def test_a_published_release_gets_its_files_and_stays_as_it_is(tmp_path):
     calls = run_release(tmp_path, "published", "abc123")
-    assert any(c.startswith("release upload v1.2.3 dist/AllSets.json") and c.endswith("--clobber") for c in calls)
+    assert "release upload v1.2.3 dist/SHA256SUMS dist/AllSets.json dist/AllSets.json.gz --clobber" in calls
     assert not any(c.startswith(("release edit", "release create")) for c in calls)
 
 
