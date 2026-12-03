@@ -25,14 +25,15 @@ Each release attaches seven files to a GitHub release, each with its JSON schema
 | File | Keyed by | Holds |
 |---|---|---|
 | `AllSets.json` | `<region>/<set>` (`international/sv08`) | the set's `id` (its key) and UUID, its series (id, UUID, names), TCGplayer group and Cardmarket expansion ids, TCGdex's names, dates, card count and abbreviations, and per language the name printed on its packs and a logo |
-| `AllCards.json` | `<region>/<card id>` (`international/sv08-001`) | the card's UUID, its oracle id, its set and set UUID, its number, its gameplay facts and text in every language, its legality (`legal`, and `banned`: the formats that ban it by name), and the keys of its printings |
-| `AllPrintings.json` | `<region>/<printing id>` (`international/sv08-001~fr`) | one card in one language and version: its UUID, its card's and oracle's UUIDs, its finishes, promo types, image, TCGdex variant ids, the TCGplayer and Cardmarket product and the CardTrader id of each finish |
+| `AllCards.json` | `<region>/<card id>` (`international/sv08-001`) | the card's `id` (its key) and UUID, its oracle id, its set and set UUID, its number, its gameplay facts and text in every language, its legality (`legal`, and `banned`: the formats that ban it by name), and the keys of its printings |
+| `AllPrintings.json` | `<region>/<printing id>` (`international/sv08-001~fr`) | one card in one language and version: its `id` (its key), its UUID, its card's and oracle's UUIDs, its finishes, promo types, image, TCGdex variant ids, the TCGplayer and Cardmarket product and the CardTrader id of each finish |
 | `AllProducts.json` | `<family id>:<language>` (`sv08-etb:fr`) | one sealed product in one language: its `id` (its key), its UUID, its family's UUID, its contents (each card with its printing's UUID, each pool set with its UUID) and the sources that state them |
 | `Uuids.json` | kind, then UUID | every UUID pkmjson ever gave: the key of its record, the ids it had before, and for a UUID no record holds any more, what replaced it (§ Resolving a UUID). Its schema is `dataset_uuids.schema.json` |
 | `AllUuids.json` | kind, then UUID | every UUID and the natural key of its record: a set's or series' `<region>/<code>`, a card's key and oracle id, a printing's card key, language and version key, an oracle's cards, a product release's key and family UUID. It is 19 MB, for a reader that only needs to match its own rows to pkmjson's UUIDs. It keeps this shape until its readers have moved to `Uuids.json` |
 | `AllTranslations.json` | language, then enum | the word TCGdex shows, in German, Spanish, French, Italian and Portuguese, for each English enum value. Cards and printings state their category, rarity, stage, types, finishes and so on as TCGdex's English keys; a value this file lacks is shown in English |
 
-Every file is `{"meta": {"version", "date", "sources"}, "data": {...}}`, and `Uuids.json` adds `meta.uuidsVersion`.
+Every file is `{"meta": {"version", "date", "sources"}, "data": {...}}`. The four record files add
+`meta.contractVersion` (below), and `Uuids.json` adds `meta.uuidsVersion`.
 All seven come from one build, so a reader that downloads them separately can check that the versions agree.
 `version` has no leading `v`. `date` is the UTC day the data last changed (the last commit to `sets/` or `data/`), so
 one commit always builds the same bytes. `sources.tcgdex` is the TCGdex commit the cards come from.
@@ -42,10 +43,11 @@ A release also attaches `dataset_release.schema.json` and `dataset_uuids.schema.
 download). AllPrintings is 95 MB and 9 MB gzipped.
 
 pkmjson, opjson, rbjson and ygjson share a release contract (`docs/architecture/DATASET_UUID_CONTRACT.md` in
-AutoMana), so one reader handles their identity and their files the same way. Every record of the four record files
-has an `id`, and a set's and a product's is its key. A card's and a printing's `id` is still TCGdex's, without the
-region its key has: it gains the region in a minor release, once AutoMana reads both forms. The two shared schemas
-are AutoMana's, copied unchanged. `AllSets.schema.json` and the other three record schemas extend
+AutoMana), so one reader handles their identity and their files the same way. pkmjson meets its version 2, which
+`meta.contractVersion` says in the four record files (AllSets, AllCards, AllPrintings and AllProducts). Every record
+of those files has an `id`, its key, region included. A card's TCGdex id is its `id` without the region: until
+v0.5.0 a card's and a printing's `id` was TCGdex's alone (`svp-159`, `svp-159~en`). The two shared schemas are
+AutoMana's, copied unchanged. `AllSets.schema.json` and the other three record schemas extend
 `dataset_release.schema.json`. They have no `$id`, so a validator finds the shared schema by its file name: in Python,
 put both copies in a `referencing.Registry` under their file names and pass it to `Draft202012Validator(...,
 registry=...)`.

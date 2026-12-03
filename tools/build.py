@@ -90,7 +90,8 @@ def outputs(whole: uuids.Spine, meta: dict, sets_path: Path = SETS, series_path:
     registry_file, now = uuids_file.build(whole, data, registry, meta)
     data["AllUuids"] = spine.all_uuids(whole.sets, cards, prints, data["AllProducts"], whole.series)
     data["AllTranslations"] = read_json(translations_path)
-    documents = {name: {"meta": meta, "data": records} for name, records in data.items()}
+    documents = {**release_schema.documents(data, meta),
+                 **{name: {"meta": meta, "data": data[name]} for name in ("AllUuids", "AllTranslations")}}
     schemas = release_schema.schemas()
     errors = release_schema.id_errors(data)
     for name, doc in documents.items():
