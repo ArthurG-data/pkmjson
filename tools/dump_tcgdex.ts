@@ -34,6 +34,7 @@ const assets: Record<string, any> = await (await fetch('https://assets.tcgdex.ne
 
 const series: Array<object> = []
 const sets: Array<object> = []
+const setsByDir = new Map<string, any>()
 const cards: Array<object> = []
 
 for (const folder of FOLDERS) {
@@ -52,15 +53,23 @@ for (const folder of FOLDERS) {
 			.map((lang) => [lang, `https://assets.tcgdex.net/${lang}/${set.serie.id}/${set.id}/logo`]))
 		const symbol = assets.univ?.[set.serie.id]?.[set.id]?.symbol
 			? `https://assets.tcgdex.net/univ/${set.serie.id}/${set.id}/symbol` : undefined
-		sets.push({ ...set, serie: set.serie.id, folder, file: path.basename(file, '.ts'),
-			serieFile: path.basename(path.dirname(file)), logos, symbol })
+		const setFile = path.basename(file, '.ts')
+		const serieFile = path.basename(path.dirname(file))
+		setsByDir.set(`${folder}/${serieFile}/${setFile}`, set)
+		sets.push({ ...set, serie: set.serie.id, folder, file: setFile,
+			serieFile, logos, symbol })
 	}
 	for (const file of files('*/*/*.ts', root)) {
 		const card = await load(file)
 		const localId = path.basename(file, '.ts')
+		const setFile = path.basename(path.dirname(file))
+		const serieFile = path.basename(path.dirname(path.dirname(file)))
 		const set = card.set
-		// The compiler's rule: the set and the card must both have the language.
-		const languages = Object.keys(card.name).filter((lang) => lang in set.name)
+		const dirSet = setsByDir.get(`${folder}/${serieFile}/${setFile}`)
+		// The compiler's rule (cardUtil.ts): the card's directory set and the card must both have the language.
+		// Keeps cross-set regional releases such as pl4-AR1..AR9 filed under Supreme Victors in French.
+		const publishedIn = dirSet?.name ?? set.name
+		const languages = Object.keys(card.name).filter((lang) => lang in publishedIn)
 		const images = Object.fromEntries(languages
 			.filter((lang) => assets[lang]?.[set.serie.id]?.[set.id]?.[localId])
 			.map((lang) => [lang, `https://assets.tcgdex.net/${lang}/${set.serie.id}/${set.id}/${localId}`]))
@@ -71,7 +80,7 @@ for (const folder of FOLDERS) {
 			id,
 			localId,
 			set: set.id,
-			setFile: path.basename(path.dirname(file)),
+			setFile,
 			serie: set.serie.id,
 			folder,
 			languages,

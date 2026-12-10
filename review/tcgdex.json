@@ -42,60 +42,6 @@
   "reason": "declares the id of CSV1C"
  },
  {
-  "region": "international",
-  "card": "pl4-AR1",
-  "file": "Supreme Victors",
-  "reason": "filed under a set file that declares another file's set id"
- },
- {
-  "region": "international",
-  "card": "pl4-AR2",
-  "file": "Supreme Victors",
-  "reason": "filed under a set file that declares another file's set id"
- },
- {
-  "region": "international",
-  "card": "pl4-AR3",
-  "file": "Supreme Victors",
-  "reason": "filed under a set file that declares another file's set id"
- },
- {
-  "region": "international",
-  "card": "pl4-AR4",
-  "file": "Supreme Victors",
-  "reason": "filed under a set file that declares another file's set id"
- },
- {
-  "region": "international",
-  "card": "pl4-AR5",
-  "file": "Supreme Victors",
-  "reason": "filed under a set file that declares another file's set id"
- },
- {
-  "region": "international",
-  "card": "pl4-AR6",
-  "file": "Supreme Victors",
-  "reason": "filed under a set file that declares another file's set id"
- },
- {
-  "region": "international",
-  "card": "pl4-AR7",
-  "file": "Supreme Victors",
-  "reason": "filed under a set file that declares another file's set id"
- },
- {
-  "region": "international",
-  "card": "pl4-AR8",
-  "file": "Supreme Victors",
-  "reason": "filed under a set file that declares another file's set id"
- },
- {
-  "region": "international",
-  "card": "pl4-AR9",
-  "file": "Supreme Victors",
-  "reason": "filed under a set file that declares another file's set id"
- },
- {
   "region": "asia",
   "card": "S-P-001",
   "reason": "named in no language its set is published in"

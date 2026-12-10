@@ -128,6 +128,75 @@ def test_a_placeholder_set_file_does_not_replace_the_set_it_copies():
     assert kept[("asia", "BW3a")]["file"] == "BW3a" and review[0]["file"] == "BW3b"
 
 
+def _write_dump(tmp_path, series, sets, cards):
+    dump = tmp_path / "dump"
+    dump.mkdir()
+    for name, rows in (("series", series), ("sets", sets), ("cards", cards)):
+        (dump / f"{name}.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    sets_path = tmp_path / "sets.json"
+    sets_path.write_text("{}")
+    return dump, sets_path
+
+
+def test_a_cross_set_language_supplement_merges_into_its_home_card(tmp_path, monkeypatch):
+    monkeypatch.setattr(import_tcgdex.tcgdex, 'load_set_stamps', lambda: {})
+    series = [{"id": "pl", "folder": "data", "name": {"en": "Platinum", "fr": "Platine"}}]
+    sets = [
+        {"id": "pl3", "file": "Supreme Victors", "folder": "data", "serie": "pl",
+         "name": {"en": "Supreme Victors", "fr": "Vainqueurs Suprêmes"}, "releaseDate": "2009-08-19", "cardCount": {"official": 147, "total": 153}},
+        {"id": "pl4", "file": "Arceus", "folder": "data", "serie": "pl",
+         "name": {"en": "Arceus", "de": "Arceus"}, "releaseDate": "2009-11-04", "cardCount": {"official": 99, "total": 111}},
+    ]
+    base = {"id": "pl4-AR1", "localId": "AR1", "set": "pl4", "setFile": "Arceus", "folder": "data",
+            "category": "Pokemon", "name": {"en": "Arceus", "de": "Arceus"}, "rarity": "Rare",
+            "languages": ["en", "de"], "images": {"en": True},
+            "attacks": [{"cost": ["Darkness"], "name": {"en": "Prize Count", "de": "Preiszähler"},
+                         "effect": {"en": "Do 20.", "de": "20."}, "damage": "20+"}],
+            "variants_detailed": [{"type": "holo", "size": "standard"}]}
+    supp = {"id": "pl4-AR1", "localId": "AR1", "set": "pl4", "setFile": "Supreme Victors", "folder": "data",
+            "category": "Pokemon", "name": {"fr": "Arceus"}, "rarity": "Rare",
+            "languages": ["fr"], "images": {"fr": True},
+            "attacks": [{"cost": ["Darkness"], "name": {"fr": "Compteur de Récompense"},
+                         "effect": {"fr": "Inflige 20."}, "damage": "20+"}],
+            "variants_detailed": [{"type": "holo", "size": "standard"}]}
+    dump, sets_path = _write_dump(tmp_path, series, sets, [base, supp])
+    _, _, files, review, _ = import_tcgdex.build(dump, sets_path, {})
+    assert review == []
+    merged = files[("international", "pl4")]["cards"][0]
+    assert merged["name"] == {"en": "Arceus", "de": "Arceus", "fr": "Arceus"}
+    assert merged["attacks"][0]["name"]["fr"] == "Compteur de Récompense"
+    assert merged["attacks"][0]["effect"]["fr"] == "Inflige 20."
+    assert merged["imageLanguages"] == ["en", "fr"]
+    assert list(merged["versions"][0]["printings"]) == ["en", "de", "fr"]
+
+
+def test_cross_set_overlap_or_placeholder_file_still_goes_to_review(tmp_path, monkeypatch):
+    monkeypatch.setattr(import_tcgdex.tcgdex, 'load_set_stamps', lambda: {})
+    series = [{"id": "pl", "folder": "data", "name": {"en": "Platinum", "fr": "Platine"}}]
+    sets = [
+        {"id": "pl3", "file": "Supreme Victors", "folder": "data", "serie": "pl",
+         "name": {"en": "Supreme Victors", "fr": "Vainqueurs Suprêmes"}, "releaseDate": "2009-08-19", "cardCount": {"official": 147, "total": 153}},
+        {"id": "pl4", "file": "Arceus", "folder": "data", "serie": "pl",
+         "name": {"en": "Arceus"}, "releaseDate": "2009-11-04", "cardCount": {"official": 99, "total": 111}},
+        {"id": "pl4", "file": "ArceusCopy", "folder": "data", "serie": "pl",
+         "name": {"en": "Arceus"}, "releaseDate": "2009-11-04", "cardCount": {"official": 99, "total": 111}},
+    ]
+    base = {"id": "pl4-AR1", "localId": "AR1", "set": "pl4", "setFile": "Arceus", "folder": "data",
+            "category": "Pokemon", "name": {"en": "Arceus"}, "rarity": "Rare",
+            "languages": ["en"], "images": {"en": True},
+            "variants_detailed": [{"type": "holo", "size": "standard"}]}
+    overlap = {**base, "setFile": "Supreme Victors", "languages": ["en", "fr"], "name": {"en": "Arceus", "fr": "Arceus"}}
+    placeholder = {**base, "id": "pl4-AR2", "localId": "AR2", "setFile": "ArceusCopy",
+                   "languages": ["fr"], "name": {"fr": "Arceus"}}
+    dump, sets_path = _write_dump(tmp_path, series, sets, [base, overlap, placeholder])
+    _, _, files, review, _ = import_tcgdex.build(dump, sets_path, {})
+    merged = files[("international", "pl4")]["cards"][0]
+    assert list(merged["versions"][0]["printings"]) == ["en"]
+    reasons = {(r.get("card"), r.get("file")) for r in review if "card" in r}
+    assert ("pl4-AR1", "Supreme Victors") in reasons
+    assert ("pl4-AR2", "ArceusCopy") in reasons
+
+
 def test_a_card_file_holds_one_card_per_line():
     body = {"region": "international", "set": "zz1", "cards": [card("zz1-1"), card("zz1-2")]}
     text = dumps_cards(body)

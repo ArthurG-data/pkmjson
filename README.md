@@ -11,7 +11,7 @@ are what no other source publishes: the booster packs in a booster box, the pack
 Elite Trainer Box, and so on.
 
 The data holds 564 sets in 39 series, and 42356 cards: 24012 international and 18344 Asian. They are 26328 oracles
-and 172271 printings. 30998 printings carry a TCGplayer product and 141343 a Cardmarket product.
+and 172280 printings. 30998 printings carry a TCGplayer product and 141352 a Cardmarket product.
 
 The data also holds 3189 product families in 4445 language releases. 2905 families are international and
 284 are Japanese. By language, the releases are 2905 English, 553 French, 284 Japanese, 249 German, 230 Italian and
