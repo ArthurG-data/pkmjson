@@ -157,6 +157,38 @@ def set_stamp_errors(set_stamps: dict[tuple[str, str], str], kept: dict, promo_m
     return errors
 
 
+def _merge_dict_field(base: object, extra: object) -> object:
+    if isinstance(base, dict) and isinstance(extra, dict):
+        return {**base, **extra}
+    return base if base is not None else extra
+
+
+def _merge_language_supplement(base: dict, extra: dict) -> dict:
+    """Merge a cross-set regional release (such as French pl4-AR1..AR9 filed under Supreme Victors) into its home
+    card. ``extra`` carries languages disjoint from ``base``."""
+    merged = dict(base)
+    merged["languages"] = [*base["languages"], *(lang for lang in extra["languages"] if lang not in base["languages"])]
+    merged["images"] = {**(base.get("images") or {}), **(extra.get("images") or {})}
+    for key in ("name", "effect", "description", "evolveFrom"):
+        if key in extra:
+            merged[key] = _merge_dict_field(base.get(key), extra[key])
+    if isinstance(extra.get("item"), dict):
+        item = dict(base.get("item") or {})
+        for key in ("name", "effect"):
+            if key in extra["item"]:
+                item[key] = _merge_dict_field(item.get(key), extra["item"][key])
+        merged["item"] = item
+    for list_key in ("attacks", "abilities"):
+        base_items = base.get(list_key) or []
+        extra_items = extra.get(list_key) or []
+        if extra_items and len(base_items) == len(extra_items):
+            merged[list_key] = [
+                {**b, **{k: _merge_dict_field(b.get(k), e[k]) for k in ("name", "effect") if k in e}}
+                for b, e in zip(base_items, extra_items)
+            ]
+    return merged
+
+
 def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]]):
     """(series, sets, card files {(region, set): body}, review, stats) from a dump, sets.json as it is, and the
     TCGplayer groups the mapping ties to each set."""
@@ -177,23 +209,41 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]])
         key = f"{region}/{set_id}"
         sets[key] = set_entry(previous.get(key), s, region, groups.get((region, set_id), []))
     sets = dict(sorted(sets.items()))
-    files: dict[tuple[str, str], dict] = {}
-    seen: set[tuple[str, str]] = set()
+    valid_set_files = {(region, s["file"]) for (region, _), s in kept.items()}
+    home_cards: dict[tuple[str, str], dict] = {}
+    supplements: list[tuple[str, dict]] = []
     for card in sorted(raw_cards, key=lambda c: (c["folder"], c["set"], c["setFile"], c["id"])):
         region = tcgdex.region_of(card["folder"])
         home = kept.get((region, card["set"]))
-        if home is None or card["setFile"] != home["file"]:
+        if home is None or (region, card["setFile"]) not in valid_set_files:
             review.append({"region": region, "card": card["id"], "file": card["setFile"],
                            "reason": "filed under a set file that declares another file's set id"})
+            continue
+        if card["setFile"] != home["file"]:
+            supplements.append((region, card))
             continue
         if not card["languages"]:
             review.append({"region": region, "card": card["id"],
                            "reason": "named in no language its set is published in"})
             continue
-        if (region, card["id"]) in seen:
+        if (region, card["id"]) in home_cards:
             review.append({"region": region, "card": card["id"], "reason": "card id listed twice"})
             continue
-        seen.add((region, card["id"]))
+        home_cards[region, card["id"]] = card
+    for region, card in supplements:
+        if not card["languages"]:
+            review.append({"region": region, "card": card["id"],
+                           "reason": "named in no language its set is published in"})
+            continue
+        base = home_cards.get((region, card["id"]))
+        if base is None or not set(card["languages"]).isdisjoint(base["languages"]):
+            review.append({"region": region, "card": card["id"], "file": card["setFile"],
+                           "reason": "filed under a set file that declares another file's set id"})
+            continue
+        home_cards[region, card["id"]] = _merge_language_supplement(base, card)
+    files: dict[tuple[str, str], dict] = {}
+    seen = set(home_cards)
+    for (region, _), card in sorted(home_cards.items()):
         body = files.setdefault((region, card["set"]), {"region": region, "set": card["set"], "cards": []})
         body["cards"].append(card_record(card, region, promo_map, stats, set_stamps.get((region, card["set"]))))
     for body in files.values():
