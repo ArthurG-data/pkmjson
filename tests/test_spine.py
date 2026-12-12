@@ -234,16 +234,80 @@ def test_different_cards_of_one_name_and_a_pocket_card_stay_apart():
     assert keys["international", "zz1-1"] != keys["international", "zz1-3"]
 
 
-def test_a_japanese_pokemon_joins_the_english_oracle_with_its_numbers():
-    english = card("zz1-1")
-    japanese = {**card("ZZ1-1", name="ピカチュウ", attack="でんきショック", effect="コインを1回投げる。"),
+def _japanese_card(cid="ZZ1-1", **extra):
+    japanese = {**card(cid, name="ピカチュウ", attack="でんきショック", effect="コインを1回投げる。", **extra),
                 "name": {"ja": "ピカチュウ"}}
     for attack in japanese["attacks"]:
         attack["name"], attack["effect"] = {"ja": "でんきショック"}, {"ja": "コイン"}
     japanese["versions"] = [{"finishes": ["nonfoil"], "printings": {"ja": {}}}]
+    return japanese
+
+
+def test_a_japanese_pokemon_joins_the_english_oracle_with_its_numbers():
+    english = card("zz1-1")
+    japanese = _japanese_card()
     keys, stats = tcgdex.group_cards([uuids.card_view(english, "international", "zz"),
                                       uuids.card_view(japanese, "asia", "ZZ")])
     assert keys["asia", "ZZ1-1"] == keys["international", "zz1-1"] and stats["linked"] == 1
+
+
+def test_empty_lists_and_fullwidth_signs_do_not_block_asia_linking():
+    english = card("zz1-1", resistances=[{"type": "Fighting", "value": "-30"}])
+    english["attacks"][0]["damage"] = "60+"
+    japanese = _japanese_card("ZZ1-1", weaknesses=[], resistances=[{"type": "Fighting", "value": "－30"}])
+    japanese["attacks"][0]["damage"] = "60＋"
+    keys, stats = tcgdex.group_cards([uuids.card_view(english, "international", "zz"),
+                                      uuids.card_view(japanese, "asia", "ZZ")])
+    assert keys["asia", "ZZ1-1"] == keys["international", "zz1-1"] and stats["linked"] == 1
+
+    # Empty resistances: [] matches omitted resistances (None) directly on the full neutral fingerprint.
+    en_plain = card("zz1-2")
+    ja_empty = _japanese_card("ZZ1-2", resistances=[])
+    keys, stats = tcgdex.group_cards([uuids.card_view(en_plain, "international", "zz"),
+                                      uuids.card_view(ja_empty, "asia", "ZZ")])
+    assert keys["asia", "ZZ1-2"] == keys["international", "zz1-2"] and stats["linked"] == 1
+
+
+def test_neutral_fingerprint_separates_pocket_and_paper_even_with_core():
+    paper = uuids.card_view(card("zz1-1"), "international", "zz")
+    pocket = uuids.card_view(card("A1-001"), "international", "tcgp")
+    assert tcgdex.neutral_fingerprint(paper) != tcgdex.neutral_fingerprint(pocket)
+    assert tcgdex.neutral_fingerprint(paper, core=True) != tcgdex.neutral_fingerprint(pocket, core=True)
+    # A Japanese paper card missing weaknesses must not link to a Pocket card with the same stats.
+    ja_paper = uuids.card_view(_japanese_card("ZZ1-1"), "asia", "ZZ")
+    keys, stats = tcgdex.group_cards([pocket, ja_paper])
+    assert keys["asia", "ZZ1-1"] != keys["international", "A1-001"] and stats["unmatched"] == 1
+
+
+def test_core_fallback_links_missing_optional_fields_but_rejects_conflicts():
+    english = card("zz1-1", weaknesses=[{"type": "Fighting", "value": "×2"}], retreat=2)
+    ja_missing = _japanese_card("ZZ1-1", retreat=2)
+    ja_conflict = _japanese_card("ZZ1-2", retreat=1)
+    keys, stats = tcgdex.group_cards([uuids.card_view(english, "international", "zz"),
+                                      uuids.card_view(ja_missing, "asia", "ZZ"),
+                                      uuids.card_view(ja_conflict, "asia", "ZZ")])
+    assert keys["asia", "ZZ1-1"] == keys["international", "zz1-1"] and stats["linked_core"] == 1
+    assert keys["asia", "ZZ1-2"] != keys["international", "zz1-1"] and stats["core_conflict"] == 1
+
+
+def test_held_item_distinguishes_cards():
+    plain = card("zz1-1")
+    with_item = card("zz1-2", item={"name": {"en": "Moon Stone"}, "effect": {"en": "May evolve this turn."}})
+    other_item = card("zz1-3", item={"name": {"en": "Dusk Stone"}, "effect": {"en": "May evolve this turn."}})
+    a, b, c = _oracles(plain, with_item, other_item)
+    assert len({a, b, c}) == 3
+
+
+def test_reprint_merging_does_not_transitively_bridge_conflicting_cards():
+    one, bridge, two = _oracles(card("zz1-1", retreat=1), card("zz1-2"), card("zz1-3", retreat=2))
+    assert one != two
+    # Gradual multi-era wording drift still merges when structured fields agree.
+    a, b, c = _oracles(
+        card("zz1-1", effect="Flip a coin. If heads, the opponent Active Pokémon takes twenty damage."),
+        card("zz1-2", effect="Flip a coin. If heads, the opponent Active Pokémon gets twenty damage now."),
+        card("zz1-3", effect="Flip a coin. If heads, your opponent Active Pokémon gets twenty damage right now."),
+    )
+    assert a == b == c
 
 
 # --- UUIDs --------------------------------------------------------------------------------------------------------
