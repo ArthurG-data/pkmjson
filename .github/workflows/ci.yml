@@ -106,7 +106,9 @@ jobs:
   # with the workflow's token starts no other run, so the release job above does not run a second time.
   publish:
     needs: [validate]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Paused for Epic #31 so `releases/latest` stays frozen on v0.4.3 until the coordinated AutoMana cutover.
+    # Manual `v*` tag pushes and UI releases (job `release` above) remain active for RC and cutover builds.
+    if: false # github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
