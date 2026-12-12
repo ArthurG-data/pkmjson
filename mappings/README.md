@@ -31,3 +31,8 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   stamp. Changing an entry keeps the printings' UUIDs, through their TCGdex variant ids.
 - `tcgdex_renames.json`: ids TCGdex changed, `{"sets": {"<region>/<old>": "<region>/<new>"}, "series": {...}}`. The
   renamed set keeps its UUID, and so do its cards. Empty until TCGdex renames something.
+- `species_names.csv`: Pokédex species id (`dex_id`) → official species name (`name`) in 9 languages (`de`, `en`, `es`,
+  `fr`, `it`, `ja`, `ko`, `zh-cn`, `zh-tw`) for all 1,025 PokéAPI species, exported from PokéAPI's
+  `pokemon_species_names.csv`. Used only by `tools/tcgdex.py` (`guess_dex`) to compute `neutral_fingerprint` for Pokémon
+  cards whose TCGdex entry omits `dexId`; never written onto card files.
+
