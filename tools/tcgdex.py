@@ -19,6 +19,7 @@ import csv
 import hashlib
 import json
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from pathlib import Path
@@ -98,6 +99,54 @@ def gameplay_fields(card: dict, fields: list[str]) -> dict:
     return payload
 
 
+def _clean(value):
+    """NFKC strings (fullwidth digits and signs become ASCII, U+2212 becomes "-") and empty lists become None,
+    recursively. data-asia writes ``resistances: []`` where English omits the field."""
+    if isinstance(value, str):
+        # NFKC turns a subscript minus into U+2212 and leaves U+2212 alone.
+        return unicodedata.normalize("NFKC", value).replace("\u2212", "-")
+    if isinstance(value, list):
+        return [_clean(x) for x in value] or None
+    if isinstance(value, dict):
+        return {k: _clean(x) for k, x in value.items()}
+    return value
+
+
+def _neutral_fields(card: dict, fields: list[str]) -> dict:
+    """``gameplay_fields`` of a cleaned copy of the card: empty lists become None and fullwidth signs become ASCII."""
+    return gameplay_fields({f: _clean(card.get(f)) for f in fields}, fields)
+
+
+def _optional_values(card: dict) -> dict:
+    """The optional neutral fields in the cleaned, normalised form ``neutral_fingerprint`` hashes."""
+    return _neutral_fields(card, OPTIONAL_NEUTRAL_FIELDS)
+
+
+def _conflicts(one: dict, other: dict) -> bool:
+    """True when both sides specify an optional neutral field and their values differ."""
+    return any(one[f] not in (None, "") and other[f] not in (None, "") and one[f] != other[f]
+               for f in OPTIONAL_NEUTRAL_FIELDS)
+
+
+def _item_payload(card: dict, lang: str) -> dict | None:
+    """Normalised held-item name and effect in ``lang``, falling back to the first available language when TCGdex
+    omits ``lang`` (e.g. DP3/DP5 held items populated only in fr/de)."""
+    item = card.get("item")
+    if not isinstance(item, dict):
+        return None
+
+    def pick(field: str):
+        value = item.get(field)
+        if not isinstance(value, dict):
+            return value
+        if value.get(lang) not in (None, ""):
+            return value[lang]
+        return next((value[k] for k in sorted(value) if value[k] not in (None, "")), None)
+
+    payload = norm({"name": pick("name"), "effect": pick("effect")})
+    return payload if any(v not in (None, "") for v in payload.values()) else None
+
+
 def game(card: dict) -> str:
     return "pocket" if card["serie"] == POCKET_SERIE else "tcg"
 
@@ -111,19 +160,33 @@ def fingerprint(card: dict, lang: str) -> str:
                           for a in card.get("attacks") or []]
     payload["abilities"] = [norm({"type": a.get("type"), "name": text(a.get("name"), lang),
                                   "effect": text(a.get("effect"), lang)}) for a in card.get("abilities") or []]
+    if item := _item_payload(card, lang):
+        payload["item"] = item
     payload.update(game=game(card), lang=lang)
     return sha1(payload)
 
 
+def _sorted_cost(cost):
+    cleaned = norm(_clean(cost))
+    return sorted(cleaned) if isinstance(cleaned, list) else cleaned
+
+
 def neutral_fingerprint(card: dict, core: bool = False) -> str | None:
-    """A language-free identity (numbers, types, costs) to link cards with no English text. With core, the fields
-    data-asia often leaves empty are ignored. None for anything but a Pokémon with a Pokédex number."""
+    """A language-free identity (numbers, types, costs, game) to link cards with no English text. With core, the
+    fields data-asia often leaves empty are ignored. None for anything but a Pokémon with a Pokédex number.
+
+    Computed on a cleaned copy of the card (``_clean``) with sorted attack costs so empty lists, fullwidth signs, and
+    attack-cost order differences match across trees without disturbing the exact ``fingerprint``.
+    """
     if card["category"] != "Pokemon" or not card.get("dexId"):
         return None
     fields = [f for f in GAMEPLAY_FIELDS if not (core and f in OPTIONAL_NEUTRAL_FIELDS)]
-    payload = gameplay_fields(card, fields)
-    payload["attacks"] = [norm({"cost": a.get("cost"), "damage": a.get("damage")}) for a in card.get("attacks") or []]
+    payload = _neutral_fields(card, fields)
+    payload["attacks"] = [{"cost": _sorted_cost(a.get("cost")), "damage": norm(_clean(a.get("damage")))}
+                          for a in card.get("attacks") or []]
     payload["n_abilities"] = len(card.get("abilities") or [])
+    payload["has_item"] = bool(_item_payload(card, "en"))
+    payload["game"] = game(card)
     return sha1(payload)
 
 
@@ -137,10 +200,12 @@ def _reprint_key(card: dict, lang: str) -> str:
     Pokémon its stage, HP and the names, costs and damage of its attacks and the names of its abilities. Wording,
     and the fields TCGdex often leaves empty, are left out."""
     payload = {"game": game(card), "category": card["category"], "name": norm(text(card.get("name"), lang)),
-               "trainerType": card.get("trainerType"), "energyType": card.get("energyType")}
+               "trainerType": norm(card.get("trainerType")), "energyType": norm(card.get("energyType"))}
+    if item := _item_payload(card, lang):
+        payload["item"] = item["name"]
     if card["category"] == "Pokemon":
-        payload.update(stage=card.get("stage"), hp=norm(card.get("hp")), suffix=card.get("suffix"),
-                       attacks=[norm({"cost": a.get("cost"), "damage": a.get("damage"),
+        payload.update(stage=norm(card.get("stage")), hp=norm(_clean(card.get("hp"))), suffix=norm(card.get("suffix")),
+                       attacks=[norm({"cost": _clean(a.get("cost")), "damage": _clean(a.get("damage")),
                                       "name": text(a.get("name"), lang)}) for a in card.get("attacks") or []],
                        abilities=[norm({"type": a.get("type"), "name": text(a.get("name"), lang)})
                                   for a in card.get("abilities") or []])
@@ -172,14 +237,28 @@ def _similar(a, b) -> bool:
     return a == b or difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= SIMILAR
 
 
+def _fields_compatible(one: dict, other: dict, lang: str) -> bool:
+    """Two cards agree on every non-empty structured gameplay field and held item."""
+    one_fields, other_fields = _neutral_fields(one, GAMEPLAY_FIELDS), _neutral_fields(other, GAMEPLAY_FIELDS)
+    for f in GAMEPLAY_FIELDS:
+        a, b = one_fields[f], other_fields[f]
+        if a not in (None, "") and b not in (None, "") and a != b:
+            return False
+    item_a, item_b = _item_payload(one, lang), _item_payload(other, lang)
+    if bool(item_a) != bool(item_b):
+        return False
+    return not (item_a and item_b and item_a.get("name") != item_b.get("name"))
+
+
 def _compatible(one: dict, other: dict, lang: str) -> bool:
     """Two cards with one reprint key are reprints of one card: every rules field either side leaves empty is no
     difference, and every text says the same thing."""
-    for f in GAMEPLAY_FIELDS:
-        a, b = gameplay_fields(one, [f])[f], gameplay_fields(other, [f])[f]
-        if a not in (None, [], "") and b not in (None, [], "") and a != b:
-            return False
+    if not _fields_compatible(one, other, lang):
+        return False
+    item_a, item_b = _item_payload(one, lang), _item_payload(other, lang)
     pairs = [(text(one.get(f), lang), text(other.get(f), lang)) for f in ("effect", "evolveFrom")]
+    if item_a and item_b:
+        pairs.append((item_a.get("effect"), item_b.get("effect")))
     pairs += [(text(x.get("effect"), lang), text(y.get("effect"), lang))
               for key in ("attacks", "abilities")
               for x, y in zip(one.get(key) or [], other.get(key) or [], strict=False)]
@@ -188,29 +267,47 @@ def _compatible(one: dict, other: dict, lang: str) -> bool:
 
 def _merge_reprints(cards: list[dict], keys: dict[tuple[str, str], str], lang: str) -> int:
     """Join the fingerprints of reprints of one card that differ only in wording or in a field TCGdex left empty:
-    every card of a joined group takes the group's smallest fingerprint. The number of fingerprints joined away."""
+    every card of a joined group takes the group's smallest fingerprint. Structured gameplay fields are checked
+    across all members of both components so a card with an empty field cannot transitively bridge two incompatible
+    cards, and an ambiguous bridge fitting two mutually conflicting components stays unmerged regardless of hash
+    order. Gradual multi-era wording chains still join pairwise. Returns the number of fingerprints joined away."""
     parent: dict[str, str] = {}
+    members: dict[str, dict[str, dict]] = {}
+    for c in cards:
+        fp = keys[c["region"], c["id"]]
+        members.setdefault(fp, {}).setdefault(fp, c)
 
     def find(fp: str) -> str:
         while parent.get(fp, fp) != fp:
             fp = parent[fp]
         return fp
 
+    def fields_ok(r1: str, r2: str) -> bool:
+        return all(_fields_compatible(x, y, lang) for x in members[r1].values() for y in members[r2].values())
+
+    def pair_ok(r1: str, r2: str) -> bool:
+        return fields_ok(r1, r2) and any(_compatible(x, y, lang)
+                                         for x in members[r1].values() for y in members[r2].values())
+
     buckets: dict[str, list[dict]] = defaultdict(list)
     for c in cards:
         buckets[_reprint_key(c, lang)].append(c)
     joined = 0
     for bucket in buckets.values():
-        firsts = {}
-        for c in bucket:   # one card per fingerprint is enough to compare
-            firsts.setdefault(keys[c["region"], c["id"]], c)
-        group = sorted(firsts.items())
-        for i, (fp, card) in enumerate(group):
-            for other_fp, other in group[:i]:
+        group = sorted({keys[c["region"], c["id"]] for c in bucket})
+        for i, fp in enumerate(group):
+            for other_fp in group[:i]:
                 a, b = find(fp), find(other_fp)
-                if a != b and _compatible(card, other, lang):
-                    parent[max(a, b)] = min(a, b)
-                    joined += 1
+                if a == b or not pair_ok(a, b):
+                    continue
+                bucket_roots = {find(f) for f in group} - {a, b}
+                if any((pair_ok(a, c) and not fields_ok(b, c)) or (pair_ok(b, c) and not fields_ok(a, c))
+                       for c in bucket_roots):
+                    continue
+                keep, drop = min(a, b), max(a, b)
+                parent[drop] = keep
+                members[keep].update(members.pop(drop))
+                joined += 1
     for c in cards:
         keys[c["region"], c["id"]] = find(keys[c["region"], c["id"]])
     return joined
@@ -224,8 +321,9 @@ def group_cards(cards: list[dict]) -> tuple[dict[tuple[str, str], str], Counter]
     2. Reprints of one card whose fingerprints differ only in wording (a full stop, a reworded Pokémon Power) or in a
        field TCGdex left empty on one of them are joined (_merge_reprints). Different cards of one name (two
        Pikachu with other attacks) and a TCG Pocket card and its paper namesake stay apart.
-    3. Any other card (Asia-only, French-only...): the one English oracle with the same language-free fingerprint,
-       else the fingerprint in its own canonical language, joined like 2 within that language.
+    3. Any other card (Asia-only, French-only...): the one English oracle of the same game matching its
+       language-free fingerprint (full or core without optional-field conflicts; ambiguous when multiple English
+       oracles fit), else the fingerprint in its own canonical language, joined like 2 within that language.
     """
     keys: dict[tuple[str, str], str] = {}
     stats: Counter = Counter()
@@ -234,20 +332,31 @@ def group_cards(cards: list[dict]) -> tuple[dict[tuple[str, str], str], Counter]
         keys[c["region"], c["id"]] = fingerprint(c, "en")
     stats["joined reprints"] += _merge_reprints(english, keys, "en")
     full: dict[str, set[str]] = defaultdict(set)
-    core: dict[str, set[str]] = defaultdict(set)
+    core: dict[str, dict[str, dict]] = defaultdict(dict)
     for c in english:
         if nf := neutral_fingerprint(c):
-            full[nf].add(keys[c["region"], c["id"]])
-            core[neutral_fingerprint(c, core=True)].add(keys[c["region"], c["id"]])
+            fp = keys[c["region"], c["id"]]
+            full[nf].add(fp)
+            by_fp = core[neutral_fingerprint(c, core=True)]
+            values = _optional_values(c)
+            if fp not in by_fp:
+                by_fp[fp] = values
+            else:
+                by_fp[fp] = {f: v if v is not None else values[f] for f, v in by_fp[fp].items()}
     others: dict[str, list[dict]] = defaultdict(list)
     for c in cards:
         if canonical_language(c["languages"]) == "en":
             continue
         candidates, how = set(), "unmatched"
         if nf := neutral_fingerprint(c):
-            candidates, how = full.get(nf, set()), "linked"
-            if not candidates and any(c.get(f) is None for f in OPTIONAL_NEUTRAL_FIELDS):
-                candidates, how = core.get(neutral_fingerprint(c, core=True), set()), "linked_core"
+            full_candidates = full.get(nf, set())
+            own = _optional_values(c)
+            core_map = core.get(neutral_fingerprint(c, core=True), {})
+            core_candidates = {fp for fp, values in core_map.items() if not _conflicts(own, values)}
+            if len(core_candidates) < len(core_map):
+                stats["core_conflict"] += 1
+            candidates = full_candidates | core_candidates
+            how = "linked" if candidates and candidates == full_candidates else "linked_core"
         if len(candidates) == 1:
             keys[c["region"], c["id"]] = next(iter(candidates))
             stats[how] += 1
