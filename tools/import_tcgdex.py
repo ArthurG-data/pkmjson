@@ -184,7 +184,7 @@ def _merge_language_supplement(base: dict, extra: dict) -> dict:
         if extra_items and len(base_items) == len(extra_items):
             merged[list_key] = [
                 {**b, **{k: _merge_dict_field(b.get(k), e[k]) for k in ("name", "effect") if k in e}}
-                for b, e in zip(base_items, extra_items)
+                for b, e in zip(base_items, extra_items, strict=True)
             ]
     return merged
 
