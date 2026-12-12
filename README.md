@@ -10,7 +10,7 @@ sell it. The sealed products come from TCGplayer's product text, pokemon-card.co
 are what no other source publishes: the booster packs in a booster box, the packs, promo cards and accessories in an
 Elite Trainer Box, and so on.
 
-The data holds 564 sets in 39 series, and 42356 cards: 24012 international and 18344 Asian. They are 23239 oracles
+The data holds 564 sets in 39 series, and 42356 cards: 24012 international and 18344 Asian. They are 23241 oracles
 and 172280 printings. 30998 printings carry a TCGplayer product and 141352 a Cardmarket product.
 
 The data also holds 3189 product families in 4445 language releases. 2905 families are international and
@@ -106,8 +106,10 @@ have a `neo1`), so a set or card is always named with its region. TCG Pocket is 
      rewording ("the Defending Pokémon" became "your opponent's Active Pokémon") or text that is at least 85%
      alike. So are reprints whose fingerprints differ only in a field TCGdex left empty on one of them. They must
      share their name, kind, HP, stage and the names, costs and damage of their attacks.
-  3. A card with no English text joins the one English oracle with the same language-free fingerprint (numbers,
-     types, costs), else it is grouped in its own language in the same way.
+  3. A card with no English text joins the one English oracle of the same game matching its language-free
+     fingerprint (numbers, types, costs — or the core fields without optional weaknesses/resistances/retreat when
+     those do not conflict), staying unlinked if multiple English oracles fit; else it is grouped in its own
+     language in the same way.
 
   Two Pikachu with other attacks are two oracles, and a TCG Pocket card is never its paper namesake's oracle.
   A Japanese Trainer card has no numbers to match on, so it joins the English oracle only when TCGdex gives it
