@@ -34,6 +34,8 @@ def main(argv: list[str] | None = None) -> int:
     if not errors:
         errors += spine.errors(whole, uuids.load_registry(args.registry))
     if not errors:
+        errors += spine.oracle_split_errors(whole)
+    if not errors:
         errors += release_schema.id_errors(spine.release_records(whole))
     if args.since:
         errors += uuids.history_errors(uuids.registry_at(args.since), uuids.load_registry(args.registry))

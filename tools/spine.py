@@ -97,6 +97,62 @@ def link_errors(spine: uuids.Spine) -> list[str]:
     return sorted(set(errors))
 
 
+def oracle_split_errors(spine: uuids.Spine, path=None) -> list[str]:
+    """Check mappings/oracle_splits.json against the spine: every named card exists, is an English Trainer/Energy,
+    split groups stay within one (game, category, name), and no split or trainerTypeFix is bypassed by a shared raw
+    English fingerprint."""
+    import tcgdex
+    from pkmjson import MAPPINGS
+
+    splits_path = MAPPINGS / "oracle_splits.json" if path is None else path
+    try:
+        overrides = tcgdex.load_oracle_splits(splits_path)
+    except (OSError, ValueError) as exc:
+        return [str(exc)]
+    views: dict[str, dict] = {}
+    en_fps: dict[str, list[str]] = {}
+    for body in spine.cards.values():
+        serie = (spine.sets.get(f"{body['region']}/{body['set']}") or {}).get("serie")
+        for card in body["cards"]:
+            view = uuids.card_view(card, body["region"], serie)
+            key = f"{body['region']}/{card['id']}"
+            views[key] = view
+            if tcgdex.canonical_language(view["languages"]) == "en":
+                en_fps.setdefault(tcgdex.fingerprint(view, "en"), []).append(key)
+    errors = []
+    by_group: dict[str, set[tuple[str, str, str]]] = {}
+    for card_key, group in sorted(overrides.splits.items()):
+        view = views.get(card_key)
+        if view is None:
+            errors.append(f"{splits_path}: split {group!r} names missing card {card_key}")
+            continue
+        if view["category"] not in ("Trainer", "Energy") or tcgdex.canonical_language(view["languages"]) != "en":
+            errors.append(f"{splits_path}: split {group!r} card {card_key} is not an English Trainer/Energy")
+            continue
+        identity = (tcgdex.game(view), view["category"], tcgdex.norm(tcgdex.text(view.get("name"), "en")))
+        by_group.setdefault(group, set()).add(identity)
+        fp = tcgdex.fingerprint(view, "en")
+        for peer in en_fps.get(fp, []):
+            if overrides.splits.get(peer) != group:
+                errors.append(f"{splits_path}: split {group!r} card {card_key} shares raw fingerprint with {peer}")
+    for group, identities in sorted(by_group.items()):
+        if len(identities) > 1:
+            errors.append(f"{splits_path}: split {group!r} spans multiple cards {sorted(identities)}")
+    for card_key, fixed in sorted(overrides.trainer_type_fixes.items()):
+        view = views.get(card_key)
+        if view is None:
+            errors.append(f"{splits_path}: trainerTypeFixes names missing card {card_key}")
+            continue
+        if view["category"] != "Trainer" or tcgdex.canonical_language(view["languages"]) != "en":
+            errors.append(f"{splits_path}: trainerTypeFixes card {card_key} is not an English Trainer")
+            continue
+        fp = tcgdex.fingerprint(view, "en")
+        for peer in en_fps.get(fp, []):
+            if overrides.trainer_type_fixes.get(peer) != fixed:
+                errors.append(f"{splits_path}: trainerTypeFixes card {card_key} shares raw fingerprint with {peer}")
+    return errors
+
+
 def errors(spine: uuids.Spine, registry: dict) -> list[str]:
     """Everything wrong with the spine, its links and its UUIDs."""
     found = card_errors(spine)
