@@ -28,6 +28,8 @@ import uuids
 from import_pokemon_card_jp import clean_title, key, official_products, pack_name, release_day
 from net import Fetcher
 from pkmjson import (
+    ASIA_LANGUAGES,
+    INTERNATIONAL_LANGUAGES,
     REVIEW,
     ROOT,
     SEALED,
@@ -43,7 +45,7 @@ from pkmjson import (
 )
 
 POKEMON_COM = "https://www.pokemon.com"
-TCGDEX_LANGUAGES = {"international": ("en", "de", "it", "es", "fr"), "asia": ("ja",)}
+TCGDEX_LANGUAGES = {"international": INTERNATIONAL_LANGUAGES, "asia": ASIA_LANGUAGES}
 DATE_WINDOW_DAYS = 45
 
 
@@ -112,6 +114,17 @@ def japanese_names(families: list[Family]) -> dict[str, dict]:
     return names
 
 
+def is_phantom_zh_cn_brief(set_id: str, brief: dict, zh_tw_brief: dict, previous_entry: dict | None) -> bool:
+    """True when TCGdex's zh-cn set summary is phantom (copied verbatim from zh-tw with no logo, or already stripped
+    from ``previous_entry['tcgdex']['name']``)."""
+    if not brief:
+        return False
+    if brief.get("name") and brief.get("name") == zh_tw_brief.get("name") and not brief.get("logo"):
+        return True
+    tcg_names = ((previous_entry or {}).get("tcgdex") or {}).get("name")
+    return isinstance(tcg_names, dict) and "zh-cn" not in tcg_names
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data", default=SEALED, type=Path)
@@ -141,11 +154,16 @@ def main(argv: list[str] | None = None) -> int:
     # import_tcgdex.py owns the other keys of an entry, and the sets no family is filed under: they are kept.
     sets, missing_logo = dict(previous), []
     for region, set_id in sorted(by_set):
+        key = f"{region}/{set_id}"
         entry = {}
         for lang in TCGDEX_LANGUAGES[region]:
             value = dict((official.get(set_id) or {}).get(lang) or {}) if region == "international" else {}
             brief = tcgdex[lang].get(set_id) or {}
-            if region == "asia" and set_id in japanese:
+            if region == "asia" and lang == "zh-cn" and is_phantom_zh_cn_brief(
+                set_id, brief, tcgdex.get("zh-tw", {}).get(set_id) or {}, previous.get(key),
+            ):
+                brief = {}
+            if region == "asia" and lang == "ja" and set_id in japanese:
                 value = dict(japanese[set_id])
             if not value.get("name") and brief.get("name"):
                 value = {"name": brief["name"], "source": f"{TCGDEX_API}/{lang}/sets/{set_id}"}
@@ -153,14 +171,15 @@ def main(argv: list[str] | None = None) -> int:
                 value.update(logo=brief["logo"] + ".png", logoSource="tcgdex")
             elif value.get("logo"):
                 value["logoSource"] = "pokemon.com"
-            elif region == "asia" and set_id in images:
+            elif region == "asia" and lang == "ja" and set_id in images:
                 value.update(logo=images[set_id], logoSource="pokemon-card.com", logoKind="product image")
             if value:
                 entry[lang] = value
-        # A language without a logo of its own shows another language's (English first), then the set symbol, so
+        # A language without a logo of its own shows another language's (home language first), then the set symbol, so
         # every set has one to display.
+        home_lang = "en" if region == "international" else "ja"
         donors = sorted((v for v in entry.values() if v.get("logo") and "logoLanguage" not in v),
-                        key=lambda v: v is not entry.get("en"))
+                        key=lambda v: v is not entry.get(home_lang))
         symbol = (fetcher.get(f"{TCGDEX_API}/en/sets/{set_id}") or {}).get("symbol") if region == "international" else None
         for lang, value in entry.items():
             if value.get("logo"):
@@ -174,7 +193,6 @@ def main(argv: list[str] | None = None) -> int:
                 missing_logo.append(f"{region}/{set_id}:{lang}")
         # A set no source names (one TCGplayer files products under that TCGdex does not list) is still listed, so
         # every family's set is in this file.
-        key = f"{region}/{set_id}"
         sets[key] = {**(previous.get(key) or {"region": region, "set": set_id}), "languages": entry}
     sets = dict(sorted(sets.items()))
 

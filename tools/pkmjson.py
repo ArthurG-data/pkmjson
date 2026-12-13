@@ -14,11 +14,31 @@ import net
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "schema" / "product.schema.json").read_text(encoding="utf-8"))
-# TCGdex keeps Japanese, Korean, Chinese, Thai and Indonesian cards in its Asian tree.
-ASIA_LANGUAGES = {"ja", "ko", "zh-tw", "zh-cn", "th", "id"}
+# Canonical BCP-47 language codes across all schemas and tools. Paper Pokémon TCG splits international and Asian
+# releases into separate trees; Pokémon TCG Pocket publishes globally in the international tree.
+INTERNATIONAL_LANGUAGES = ("en", "fr", "es", "es-mx", "it", "pt", "de", "nl", "pl", "ru")
+ASIA_LANGUAGES = ("ja", "ko", "zh-tw", "zh-cn", "id", "th")
+LANGUAGES = INTERNATIONAL_LANGUAGES + ASIA_LANGUAGES
+# Non-canonical tags normalised on import (TCGdex uses pt-br for TCG Pocket and pt for paper TCG).
+LANGUAGE_ALIASES = {"pt-br": "pt", "pt-pt": "pt"}
+POCKET_SERIE = "tcgp"
 TCGDEX_API = "https://api.tcgdex.net/v2"
 # Random cards: the only products that may carry contents.pool.
 PACK_CATEGORIES = ("booster_pack", "sleeved_booster_pack")
+
+
+def normalize_language(lang: str) -> str:
+    """Map non-canonical regional tags (such as TCG Pocket's pt-br) to pkmjson's canonical BCP-47 tag."""
+    return LANGUAGE_ALIASES.get(lang, lang)
+
+
+def allowed_languages(region: str, game: str = "tcg") -> frozenset[str]:
+    """Languages valid for cards and products of ``(region, game)``."""
+    if region == "asia":
+        return frozenset(ASIA_LANGUAGES)
+    if game == "pocket":
+        return frozenset(LANGUAGES)
+    return frozenset(INTERNATIONAL_LANGUAGES)
 
 
 SETS = ROOT / "sets" / "sets.json"
@@ -209,13 +229,16 @@ def _family_errors(by_id: dict[str, Family], dups: list[str], data_dir: Path, se
     return errors
 
 
-def _release_errors(f: Family, where: Path) -> list[str]:
+def _release_errors(f: Family, where: Path, sets: dict | None = None) -> list[str]:
     errors = []
     seen = [r["language"] for r in f.data["releases"]]
     if len(seen) != len(set(seen)):
         errors.append(f"{where}: a language is released twice")
+    set_meta = (sets or {}).get(f"{f.data['region']}/{f.data['set']}") or {}
+    game = "pocket" if set_meta.get("serie") == POCKET_SERIE else "tcg"
+    allowed = allowed_languages(f.data["region"], game)
     for release in f.data["releases"]:
-        if (release["language"] in ASIA_LANGUAGES) != (f.data["region"] == "asia"):
+        if release["language"] not in allowed:
             errors.append(f"{where}: language {release['language']} does not belong to region {f.data['region']}")
     return errors
 
@@ -269,7 +292,7 @@ def validate(families: Iterable[Family], data_dir: Path, sets: dict | None = Non
     languages = {fid: {r["language"] for r in f.data["releases"]} for fid, f in by_id.items()}
     for f in by_id.values():
         where = _where(f, data_dir)
-        errors += _release_errors(f, where)
+        errors += _release_errors(f, where, sets)
         errors += _content_errors(f, where, by_id, languages)
         errors += _pool_errors(f.data, where)
     errors += _owner_errors(by_id, data_dir)
@@ -388,7 +411,8 @@ def file_errors(sets_path: Path = SETS, mappings: Path = MAPPINGS, registry: Pat
     against their schemas."""
     errors = []
     checks = [(sets_path, _schema("sets.schema.json")), (series_path, _schema("series.schema.json")),
-              (translations_path, _schema("translations.schema.json"))]
+              (translations_path, _schema("translations.schema.json")),
+              (mappings / "translations.json", _schema("translations.schema.json"))]
     defs = _schema("mappings.schema.json")
     for name in ("tcgplayer_groups", "cardmarket_sealed", "pack_pools", "tcgdex_renames", "sources"):
         checks.append((mappings / f"{name}.json", {**defs, "$ref": f"#/$defs/{name}"}))

@@ -86,8 +86,6 @@
                   "es-mx",
                   "it",
                   "pt",
-                  "pt-br",
-                  "pt-pt",
                   "de",
                   "nl",
                   "pl",
@@ -120,8 +118,6 @@
                       "es-mx",
                       "it",
                       "pt",
-                      "pt-br",
-                      "pt-pt",
                       "de",
                       "nl",
                       "pl",
@@ -161,6 +157,26 @@
             "logos": {
               "description": "TCGdex's logo of the set per language, without an extension (add .png or .webp).",
               "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "en",
+                  "fr",
+                  "es",
+                  "es-mx",
+                  "it",
+                  "pt",
+                  "de",
+                  "nl",
+                  "pl",
+                  "ru",
+                  "ja",
+                  "ko",
+                  "zh-tw",
+                  "zh-cn",
+                  "id",
+                  "th"
+                ]
+              },
               "additionalProperties": {
                 "type": "string",
                 "format": "uri"
@@ -180,18 +196,20 @@
             "enum": [
               "en",
               "fr",
-              "de",
-              "it",
               "es",
+              "es-mx",
+              "it",
               "pt",
+              "de",
               "nl",
               "pl",
+              "ru",
               "ja",
               "ko",
               "zh-tw",
               "zh-cn",
-              "th",
-              "id"
+              "id",
+              "th"
             ]
           },
           "additionalProperties": {
@@ -256,7 +274,24 @@
         },
         "logoLanguage": {
           "description": "The language whose logo this is, when the set has none of its own.",
-          "type": "string"
+          "enum": [
+            "en",
+            "fr",
+            "es",
+            "es-mx",
+            "it",
+            "pt",
+            "de",
+            "nl",
+            "pl",
+            "ru",
+            "ja",
+            "ko",
+            "zh-tw",
+            "zh-cn",
+            "id",
+            "th"
+          ]
         },
         "logoKind": {
           "description": "What stands in for a logo the set does not have.",

@@ -1298,3 +1298,137 @@ def test_empty_language_home_cards_recover_and_non_parallel_sets_quarantine_unre
     assert tcgdex.set_colliding_languages(inverted_set)["S-P-900"] == ["ja"]
 
 
+def test_canonical_language_enums_match_across_all_schemas_and_tools():
+    import pkmjson
+    import release_schema
+
+    expected = list(pkmjson.LANGUAGES)
+    cards = json.loads((pkmjson.ROOT / "schema" / "cards.schema.json").read_text(encoding="utf-8"))
+    sets = json.loads((pkmjson.ROOT / "schema" / "sets.schema.json").read_text(encoding="utf-8"))
+    series = json.loads((pkmjson.ROOT / "schema" / "series.schema.json").read_text(encoding="utf-8"))
+    product = json.loads((pkmjson.ROOT / "schema" / "product.schema.json").read_text(encoding="utf-8"))
+    translations = json.loads((pkmjson.ROOT / "schema" / "translations.schema.json").read_text(encoding="utf-8"))
+    release = release_schema.schemas()
+
+    assert cards["$defs"]["card"]["properties"]["name"]["propertyNames"]["enum"] == expected
+    assert cards["$defs"]["card"]["properties"]["imageLanguages"]["items"]["enum"] == expected
+    assert cards["$defs"]["version"]["properties"]["printings"]["propertyNames"]["enum"] == expected
+    assert sets["$defs"]["set"]["properties"]["tcgdex"]["properties"]["name"]["propertyNames"]["enum"] == expected
+    assert sets["$defs"]["set"]["properties"]["tcgdex"]["properties"]["releaseDate"]["anyOf"][1]["propertyNames"]["enum"] == expected
+    assert sets["$defs"]["set"]["properties"]["tcgdex"]["properties"]["logos"]["propertyNames"]["enum"] == expected
+    assert sets["$defs"]["set"]["properties"]["languages"]["propertyNames"]["enum"] == expected
+    assert sets["$defs"]["language"]["properties"]["logoLanguage"]["enum"] == expected
+    assert series["additionalProperties"]["properties"]["name"]["propertyNames"]["enum"] == expected
+    assert product["$defs"]["release"]["properties"]["language"]["enum"] == expected
+    assert translations["propertyNames"]["enum"] == expected
+    assert release["AllPrintings"]["$defs"]["record"]["properties"]["language"]["enum"] == expected
+    assert release["AllTranslations"]["properties"]["data"]["propertyNames"]["enum"] == expected
+    assert "pt-br" not in expected and "pt-pt" not in expected
+
+
+def test_pt_br_normalizes_to_pt_preserves_uuids_recovers_b2a_and_keeps_pocket_image_urls(tmp_path, monkeypatch):
+    monkeypatch.setattr(import_tcgdex.tcgdex, "load_set_stamps", lambda: {})
+    series = [{"id": "tcgp", "folder": "data", "name": {"en": "Pokémon TCG Pocket", "pt-br": "Pokémon Estampas Ilustradas Pocket", "ko": "포켓몬 카드 게임 Pocket"}}]
+    sets = [{"id": "B2a", "file": "B2a", "folder": "data", "serie": "tcgp",
+             "name": {"en": "Paldean Wonders", "pt-br": "Maravilhas de Paldea", "ko": "팔데아 원더"},
+             "releaseDate": "2026-02-26", "cardCount": {"official": 2}}]
+    raw_cards = [
+        {"id": "B2a-001", "localId": "001", "set": "B2a", "setFile": "B2a", "folder": "data", "serie": "tcgp",
+         "category": "Pokemon", "dexId": [25], "languages": ["en", "pt-br", "ko"],
+         "images": {"en": "https://assets.tcgdex.net/en/tcgp/B2a/001", "pt-br": "https://assets.tcgdex.net/pt-br/tcgp/B2a/001"},
+         "name": {"en": "Pikachu", "pt-br": "Pikachu", "ko": "피카츄"},
+         "attacks": [{"name": {"en": "Spark", "pt-br": "Faísca"}, "damage": 20}],
+         "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v1"}]},
+        # Card whose set declared pt-br while the card itself used pt: normalizing unlocks pt printing.
+        {"id": "B2a-002", "localId": "002", "set": "B2a", "setFile": "B2a", "folder": "data", "serie": "tcgp",
+         "category": "Trainer", "languages": ["en"], "images": {},
+         "name": {"en": "Iono", "pt": "Kissera"},
+         "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v2"}]},
+    ]
+    dump, sets_path = _write_dump(tmp_path, series, sets, raw_cards)
+    out_series, out_sets, files, _, _ = import_tcgdex.build(dump, sets_path, {})
+
+    assert "pt-br" not in out_series["international/tcgp"]["name"]
+    assert out_series["international/tcgp"]["name"]["pt"] == "Pokémon Estampas Ilustradas Pocket"
+    assert "pt-br" not in out_sets["international/B2a"]["tcgdex"]["name"]
+    assert out_sets["international/B2a"]["tcgdex"]["name"]["pt"] == "Maravilhas de Paldea"
+    by_id = {c["id"]: c for c in files[("international", "B2a")]["cards"]}
+    assert list(by_id["B2a-001"]["versions"][0]["printings"]) == ["en", "pt", "ko"]
+    assert by_id["B2a-001"]["imageLanguages"] == ["en", "pt"]
+    assert by_id["B2a-001"]["attacks"][0]["name"] == {"en": "Spark", "pt": "Faísca"}
+    assert list(by_id["B2a-002"]["versions"][0]["printings"]) == ["en", "pt"]
+
+    # UUID preservation: a printing previously stamped under pt-br keeps its exact UUID when normalized to pt.
+    old_card = {
+        "id": "B2a-001", "localId": "001", "category": "Pokemon", "name": {"en": "Pikachu", "pt-br": "Pikachu"},
+        "imageLanguages": ["en", "pt-br"],
+        "versions": [{"finishes": ["nonfoil"], "identifiers": {"tcgdexVariantIds": {"nonfoil": "v1"}},
+                      "printings": {"en": {}, "pt-br": {}}}],
+    }
+    before = uuids.Spine(
+        families=[],
+        series={"international/tcgp": {"region": "international", "serie": "tcgp", "name": {"en": "Pocket"}}},
+        sets={"international/B2a": {"region": "international", "set": "B2a", "serie": "tcgp", "languages": {}}},
+        cards={"international/B2a": {"region": "international", "set": "B2a", "cards": [old_card]}},
+        registry_path=tmp_path / "before" / "data" / "uuids",
+        sealed_path=tmp_path / "before" / "data" / "sealed",
+    )
+    before.stamp()
+    prior_reg = uuids.load_registry(before.registry_path)
+    old_pt_br_uuid = before.cards["international/B2a"]["cards"][0]["versions"][0]["printings"]["pt-br"]["uuid"]
+
+    after = copy.deepcopy(before)
+    after.cards["international/B2a"]["cards"] = [by_id["B2a-001"], by_id["B2a-002"]]
+    after.stamp(before)
+    after_reg = uuids.load_registry(after.registry_path)
+    new_pt_uuid = after.cards["international/B2a"]["cards"][0]["versions"][0]["printings"]["pt"]["uuid"]
+    assert new_pt_uuid == old_pt_br_uuid
+    assert uuids.history_errors(prior_reg, after_reg) == []
+    assert after_reg["printings"]["successors"] == {}
+
+    # Release image URLs keep assets.tcgdex.net's pt-br path for Pocket Portuguese, and pt for paper TCG.
+    _, all_printings = spine_module.all_cards_and_printings(after)
+    assert all_printings["international/B2a-001~pt"]["image"] == "https://assets.tcgdex.net/pt-br/tcgp/B2a/001"
+    assert spine_module.image("sv", "sv01", "001", "pt") == "https://assets.tcgdex.net/pt/sv/sv01/001"
+    assert spine_module.language_integrity_errors(after) == []
+
+
+def test_language_integrity_checks_aliases_and_game_scoped_regions(tmp_path):
+    bad_card = {
+        "id": "zz1-1", "localId": "1", "category": "Pokemon",
+        "name": {"en": "Pikachu", "pt-br": "Pikachu", "ko": "피카츄"},
+        "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}, "pt-br": {}, "ko": {}}}],
+    }
+    sp = write_spine(tmp_path, [bad_card])
+    errs = spine_module.language_integrity_errors(sp)
+    assert "data/cards/international/zz1.json: zz1-1: non-canonical language pt-br" in errs
+    assert "data/cards/international/zz1.json: zz1-1: language ko not allowed for international/tcg" in errs
+
+    # Under Pocket (serie == tcgp), Korean is valid in international once pt-br is normalised away.
+    sp.sets["international/zz1"]["serie"] = "tcgp"
+    bad_card["name"].pop("pt-br")
+    bad_card["versions"][0]["printings"].pop("pt-br")
+    assert spine_module.language_integrity_errors(sp) == []
+
+
+def test_load_translations_merges_curated_languages_and_prefers_upstream(tmp_path):
+    dump = tmp_path / "dump"
+    dump.mkdir()
+    (dump / "translations.json").write_text(json.dumps({
+        "fr": {"category": {"Trainer": "Dresseur"}},
+        "ja": {"category": {"Trainer": "Upstream Trainer"}},
+    }), encoding="utf-8")
+    extra = tmp_path / "extra.json"
+    extra.write_text(json.dumps({
+        "ja": {"category": {"Trainer": "トレーナーズ", "Energy": "エネルギー"}},
+        "ko": {"category": {"Trainer": "트레이너스"}},
+    }), encoding="utf-8")
+    merged = tcgdex.load_translations(dump, extra)
+    assert merged["fr"]["category"]["Trainer"] == "Dresseur"
+    assert merged["ja"]["category"]["Trainer"] == "Upstream Trainer"
+    assert merged["ja"]["category"]["Energy"] == "エネルギー"
+    assert merged["ko"]["category"]["Trainer"] == "트레이너스"
+
+    # Committed data/translations.json covers all 12 active card languages.
+    committed = json.loads((tcgdex.ROOT / "data" / "translations.json").read_text(encoding="utf-8"))
+    assert {"de", "es", "es-mx", "fr", "id", "it", "ja", "ko", "pt", "th", "zh-cn", "zh-tw"} <= set(committed)

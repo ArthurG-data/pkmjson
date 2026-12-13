@@ -260,18 +260,20 @@
           "enum": [
             "en",
             "fr",
-            "de",
-            "it",
             "es",
+            "es-mx",
+            "it",
             "pt",
+            "de",
             "nl",
             "pl",
+            "ru",
             "ja",
             "ko",
             "zh-tw",
             "zh-cn",
-            "th",
-            "id"
+            "id",
+            "th"
           ]
         },
         "uuid": {

@@ -28,14 +28,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from types import MappingProxyType
 
-from pkmjson import MAPPINGS, ROOT
+from pkmjson import MAPPINGS, POCKET_SERIE, ROOT, normalize_language
 
 DUMP = ROOT / ".cache" / "tcgdex"
 FOLDERS = {"data": "international", "data-asia": "asia"}
 # TCGplayer sells English singles for the international tree and Japanese ones for the Asian tree. A TCGplayer id
 # goes only on the printing in that language.
 HOME_LANGUAGE = {"international": "en", "asia": "ja"}
-POCKET_SERIE = "tcgp"
 # Three finishes, Scryfall style. Metal and lenticular cards take the closest finish, plus a card-stock promo type.
 FINISH = {"normal": "nonfoil", "holo": "holo", "reverse": "reverse-holo", "metal": "holo", "lenticular": "nonfoil"}
 FINISHES = ("nonfoil", "holo", "reverse-holo")
@@ -61,9 +60,18 @@ def load_dump(path: Path = DUMP) -> tuple[list[dict], list[dict], list[dict]]:
     return rows("series"), rows("sets"), rows("cards")
 
 
-def load_translations(path: Path = DUMP) -> dict:
-    """TCGdex's meta/translations as dump_tcgdex.ts copied them: {language: {enum: {English key: translation}}}."""
-    return json.loads((path / "translations.json").read_text(encoding="utf-8"))
+def load_translations(path: Path = DUMP, extra_path: Path | None = MAPPINGS / "translations.json") -> dict:
+    """TCGdex's meta/translations supplemented with ``extra_path``: ``{language: {enum: {English key: translation}}}``.
+    TCGdex's own entries win whenever both define the same ``(language, enum, key)``."""
+    raw = json.loads((path / "translations.json").read_text(encoding="utf-8"))
+    extra = json.loads(extra_path.read_text(encoding="utf-8")) if extra_path and extra_path.exists() else {}
+    merged: dict[str, dict[str, dict[str, str]]] = {}
+    for source in (extra, raw):
+        for lang, sections in source.items():
+            target = merged.setdefault(normalize_language(lang), {})
+            for section, entries in sections.items():
+                target.setdefault(section, {}).update(entries)
+    return {lang: merged[lang] for lang in sorted(merged)}
 
 
 def dump_commit(path: Path = DUMP) -> str | None:
@@ -1224,4 +1232,77 @@ def strip_language(card: dict, lang: str) -> dict:
                 new_variants.append(v)
         out["variants"] = new_variants
     return out
+
+
+def _normalize_lang_dict(value: dict) -> dict:
+    """Return a copy of a ``{lang: text}`` dict with non-canonical tags normalised (e.g. ``pt-br -> pt``).
+    If both a canonical key and an alias are present, a non-empty canonical value wins."""
+    out: dict = {}
+    for k, v in value.items():
+        nk = normalize_language(k)
+        if nk not in out or (k == nk and v) or not out[nk]:
+            out[nk] = v
+    return out
+
+
+def _normalize_lang_list(langs: Iterable[str]) -> list[str]:
+    return list(dict.fromkeys(normalize_language(code) for code in langs))
+
+
+def normalize_serie_languages(serie: dict) -> dict:
+    """Return a copy of a TCGdex serie record with language keys normalised."""
+    out = dict(serie)
+    if isinstance(out.get("name"), dict):
+        out["name"] = _normalize_lang_dict(out["name"])
+    return out
+
+
+def normalize_set_languages(s: dict) -> dict:
+    """Return a copy of a TCGdex set record with language keys normalised."""
+    out = dict(s)
+    for field in ("name", "releaseDate", "logos"):
+        if isinstance(out.get(field), dict):
+            out[field] = _normalize_lang_dict(out[field])
+    return out
+
+
+def normalize_card_languages(card: dict) -> dict:
+    """Return a copy of a TCGdex card record with language keys normalised across languages, images, localised
+    fields, and language-scoped variants."""
+    out = dict(card)
+    if "languages" in out:
+        out["languages"] = _normalize_lang_list(out["languages"])
+    if isinstance(out.get("images"), dict):
+        out["images"] = _normalize_lang_dict(out["images"])
+    if "imageLanguages" in out:
+        out["imageLanguages"] = _normalize_lang_list(out["imageLanguages"])
+    for field in _LOCALIZED_CARD_FIELDS:
+        if isinstance(out.get(field), dict):
+            out[field] = _normalize_lang_dict(out[field])
+    if isinstance(out.get("item"), dict):
+        item = dict(out["item"])
+        for field in ("name", "effect"):
+            if isinstance(item.get(field), dict):
+                item[field] = _normalize_lang_dict(item[field])
+        out["item"] = item
+    for list_key in ("attacks", "abilities"):
+        if isinstance(out.get(list_key), list):
+            new_list = []
+            for entry in out[list_key]:
+                if isinstance(entry, dict):
+                    copied = dict(entry)
+                    for field in ("name", "effect"):
+                        if isinstance(copied.get(field), dict):
+                            copied[field] = _normalize_lang_dict(copied[field])
+                    new_list.append(copied)
+                else:
+                    new_list.append(entry)
+            out[list_key] = new_list
+    if not out.get("legacyVariants") and isinstance(out.get("variants"), list):
+        out["variants"] = [
+            ({**v, "languages": _normalize_lang_list(v["languages"])} if v.get("languages") else v)
+            for v in out["variants"]
+        ]
+    return out
+
 

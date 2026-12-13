@@ -167,7 +167,7 @@ def schemas() -> dict[str, dict]:
             "uuid": uuid, "id": {"description": "<card id>~<language>[~<promo types>]", "type": "string"},
             "cardUuid": uuid, "oracleId": uuid, "card": {"description": "The AllCards key of the card.", "type": "string"},
             "region": family["region"], "set": family["set"], "setUuid": uuid, "localId": {"type": "string"},
-            "language": {"type": "string"}, "versionKey": {"type": "string"},
+            "language": copy.deepcopy(version["printings"]["propertyNames"]), "versionKey": {"type": "string"},
             "promoTypes": version["promoTypes"], "oversized": version["oversized"], "finishes": version["finishes"],
             "identifiers": version["identifiers"], "image": {"type": "string", "format": "uri"},
         },
@@ -199,11 +199,13 @@ def schemas() -> dict[str, dict]:
         },
     }
     translations = _source("translations.schema.json")
+    all_translations = _release("AllTranslations", "pkmjson AllTranslations: per language, the localized word "
+                                "for each English enum value", translations["additionalProperties"], {},
+                                translations["propertyNames"]["pattern"])
+    all_translations["properties"]["data"]["propertyNames"] = copy.deepcopy(translations["propertyNames"])
     return {
         "AllUuids": uuids_doc,
-        "AllTranslations": _release("AllTranslations", "pkmjson AllTranslations: per language, the word TCGdex shows "
-                                    "for each English enum value", translations["additionalProperties"], {},
-                                    translations["propertyNames"]["pattern"]),
+        "AllTranslations": all_translations,
         "AllCards": _file("pkmjson AllCards: every TCGdex card, with its oracle id",
                           _record("cardRecord", card), {}, keys["region"]),
         "AllPrintings": _file("pkmjson AllPrintings: every card in every language and version",
