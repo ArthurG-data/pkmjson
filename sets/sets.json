@@ -6041,7 +6041,6 @@
   "tcgdex": {
    "name": {
     "ja": "ロケット団の栄光",
-    "zh-cn": "火箭隊的榮耀",
     "zh-tw": "火箭隊的榮耀"
    },
    "releaseDate": {
@@ -6840,8 +6839,7 @@
   "tcgdex": {
    "name": {
     "ja": "ステラミラクル",
-    "zh-tw": "星晶奇跡",
-    "zh-cn": "星晶奇跡"
+    "zh-tw": "星晶奇跡"
    },
    "releaseDate": {
     "ja": "2024-07-19",
@@ -6878,8 +6876,7 @@
   "tcgdex": {
    "name": {
     "ja": "楽園ドラゴーナ",
-    "zh-tw": "樂園騰龍",
-    "zh-cn": "樂園騰龍"
+    "zh-tw": "樂園騰龍"
    },
    "releaseDate": {
     "ja": "2024-09-13",
@@ -6936,7 +6933,6 @@
   "tcgdex": {
    "name": {
     "ja": "超電ブレイカー",
-    "zh-cn": "超電突圍",
     "zh-tw": "超電突圍"
    },
    "releaseDate": {
@@ -6973,8 +6969,7 @@
     "ja": "テラスタルフェスex",
     "id": "Festival Terastal ex",
     "th": "เทศกาลเทรัสตัลex",
-    "zh-tw": "太晶慶典ex",
-    "zh-cn": "太晶慶典ex"
+    "zh-tw": "太晶慶典ex"
    },
    "releaseDate": {
     "ja": "2024-12-06",
@@ -7033,7 +7028,6 @@
   "tcgdex": {
    "name": {
     "ja": "バトルパートナーズ",
-    "zh-cn": "對戰搭檔",
     "zh-tw": "對戰搭檔"
    },
    "releaseDate": {
@@ -7071,7 +7065,6 @@
   "tcgdex": {
    "name": {
     "ja": "熱風のアリーナ",
-    "zh-cn": "熱風競技場",
     "zh-tw": "熱風競技場"
    },
    "releaseDate": {

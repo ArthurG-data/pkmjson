@@ -245,6 +245,38 @@ def trainer_energy_name_errors(spine: uuids.Spine, path=None) -> list[str]:
     return errors
 
 
+def language_integrity_errors(
+    spine: uuids.Spine,
+    species_names=None,
+    te_names=None,
+) -> list[str]:
+    """Check that no Asian set carries phantom ``zh-cn`` copied verbatim from ``zh-tw`` and no Asian card fuses
+    colliding languages naming different cards."""
+    import tcgdex
+
+    species = tcgdex.load_species_names() if species_names is None else species_names
+    te = tcgdex.load_trainer_energy_names() if te_names is None else te_names
+    views_by_set: dict[str, list[dict]] = {}
+    for key, body in sorted(spine.cards.items()):
+        serie = (spine.sets.get(key) or {}).get("serie")
+        views_by_set[key] = [uuids.card_view(c, body["region"], serie) for c in body["cards"]]
+    extra_species = tcgdex.build_extra_species_names(v for vs in views_by_set.values() for v in vs)
+    errors = []
+    for key, views in sorted(views_by_set.items()):
+        if spine.cards[key]["region"] != "asia":
+            continue
+        if tcgdex.is_phantom_zh_cn_set(views):
+            errors.append(f"data/cards/{key}.json: phantom zh-cn copied verbatim from zh-tw with no zh-cn images")
+        set_names = ((spine.sets.get(key) or {}).get("tcgdex") or {}).get("name") or {}
+        if ("zh-cn" in set_names and set_names.get("zh-cn") == set_names.get("zh-tw")
+                and not any(tcgdex._has_lang(v, "zh-cn") for v in views)):
+            errors.append(f"sets/sets.json: {key}: phantom zh-cn set name copied verbatim from zh-tw")
+        for view in views:
+            if bad := tcgdex.colliding_languages(view, species, te, extra_species):
+                errors.append(f"data/cards/{key}.json: {view['id']}: colliding language(s) {', '.join(bad)}")
+    return errors
+
+
 def errors(spine: uuids.Spine, registry: dict) -> list[str]:
     """Everything wrong with the spine, its links and its UUIDs."""
     found = card_errors(spine)

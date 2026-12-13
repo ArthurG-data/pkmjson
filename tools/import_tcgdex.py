@@ -241,6 +241,40 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]])
                            "reason": "filed under a set file that declares another file's set id"})
             continue
         home_cards[region, card["id"]] = _merge_language_supplement(base, card)
+    asia_by_set: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for region, card_id in sorted(home_cards):
+        if region == "asia":
+            asia_by_set[home_cards[region, card_id]["set"]].append((region, card_id))
+    for set_id, card_keys in sorted(asia_by_set.items()):
+        if tcgdex.is_phantom_zh_cn_set(home_cards[k] for k in card_keys):
+            stripped = 0
+            for k in card_keys:
+                if tcgdex._has_lang(home_cards[k], "zh-cn"):
+                    home_cards[k] = tcgdex.strip_language(home_cards[k], "zh-cn")
+                    stripped += 1
+            if (tcg := (sets.get(f"asia/{set_id}") or {}).get("tcgdex")) is not None:
+                if isinstance(tcg.get("name"), dict) and tcg["name"].get("zh-cn") == tcg["name"].get("zh-tw"):
+                    tcg["name"] = {k: v for k, v in tcg["name"].items() if k != "zh-cn"}
+                if isinstance(tcg.get("logos"), dict) and "zh-cn" in tcg["logos"]:
+                    if rem_logos := {k: v for k, v in tcg["logos"].items() if k != "zh-cn"}:
+                        tcg["logos"] = rem_logos
+                    else:
+                        tcg.pop("logos")
+            review.append({"region": "asia", "set": set_id, "language": "zh-cn", "cards": stripped,
+                           "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"})
+    species_names = tcgdex.load_species_names()
+    te_names = tcgdex.load_trainer_energy_names()
+    extra_species = tcgdex.build_extra_species_names(home_cards.values())
+    for region, card_id in sorted(home_cards):
+        if region != "asia":
+            continue
+        card = home_cards[region, card_id]
+        if bad_langs := tcgdex.colliding_languages(card, species_names, te_names, extra_species):
+            for lang in bad_langs:
+                card = tcgdex.strip_language(card, lang)
+            home_cards[region, card_id] = card
+            review.append({"region": region, "card": card_id, "languages": bad_langs,
+                           "reason": "quarantined colliding language(s) naming a different card"})
     files: dict[tuple[str, str], dict] = {}
     seen = set(home_cards)
     for (region, _), card in sorted(home_cards.items()):
