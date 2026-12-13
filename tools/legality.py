@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 
 import uuids
@@ -32,6 +33,33 @@ LEGALITY_VALUES = ("legal", "banned", "not_legal")
 RULE_BOX_SUFFIXES = frozenset({"EX", "GX", "TAG TEAM-GX", "V", "ex"})
 RULE_BOX_STAGES = frozenset({"MEGA", "BREAK", "VMAX", "VSTAR", "V-UNION"})
 _RULE_BOX_NAME_RE = re.compile(r"(?:\s|-)(?:EX|GX|ex|V|VMAX|VSTAR|V-UNION|BREAK)$")
+
+
+@dataclass(frozen=True)
+class NtlRules:
+    """Pre-compiled lookup sets for ``nonTournamentLegal`` evaluation."""
+
+    oversized: bool
+    set_types: frozenset[str]
+    sets: frozenset[str]
+    cards: frozenset[str]
+    rarities: frozenset[str]
+    promo_categories: frozenset[str]
+    promo_types: frozenset[str]
+
+
+def compile_ntl(rules: dict) -> NtlRules:
+    """Compile ``rules['nonTournamentLegal']`` into frozensets for fast repeated checks."""
+    ntl = rules["nonTournamentLegal"]
+    return NtlRules(
+        oversized=bool(ntl.get("oversized")),
+        set_types=frozenset(ntl.get("setTypes") or ()),
+        sets=frozenset(ntl.get("sets") or ()),
+        cards=frozenset(ntl.get("cards") or ()),
+        rarities=frozenset(ntl.get("rarities") or ()),
+        promo_categories=frozenset(ntl.get("promoCategories") or ()),
+        promo_types=frozenset(ntl.get("promoTypes") or ()),
+    )
 
 
 def load_formats(path: Path = FORMATS_PATH) -> dict:
@@ -48,24 +76,22 @@ def _normalized_reg_mark(card: dict) -> str | None:
     return stripped if len(stripped) == 1 and "A" <= stripped <= "Z" else None
 
 
-def is_tournament_legal(card: dict, set_entry: dict, printing: dict, rules: dict) -> bool:
+def is_tournament_legal(card: dict, set_entry: dict, printing: dict, rules: dict | NtlRules) -> bool:
     """Whether ``printing`` of ``card`` in ``set_entry`` is legal for sanctioned tournament play."""
-    ntl = rules["nonTournamentLegal"]
-    if ntl.get("oversized") and printing.get("oversized"):
+    ntl = rules if isinstance(rules, NtlRules) else compile_ntl(rules)
+    if ntl.oversized and printing.get("oversized"):
         return False
-    if set_entry.get("setType") in set(ntl.get("setTypes") or ()):
+    if set_entry.get("setType") in ntl.set_types:
         return False
     region, set_id = set_entry["region"], set_entry["set"]
-    if f"{region}/{set_id}" in set(ntl.get("sets") or ()):
+    if f"{region}/{set_id}" in ntl.sets:
         return False
-    if f"{region}/{card['id']}" in set(ntl.get("cards") or ()):
+    if f"{region}/{card['id']}" in ntl.cards:
         return False
-    if card.get("rarity") in set(ntl.get("rarities") or ()):
+    if card.get("rarity") in ntl.rarities:
         return False
-    bad_cats = set(ntl.get("promoCategories") or ())
-    bad_types = set(ntl.get("promoTypes") or ())
     for pt in printing.get("promoTypes") or ():
-        if pt.get("category") in bad_cats or pt.get("name") in bad_types:
+        if pt.get("category") in ntl.promo_categories or pt.get("name") in ntl.promo_types:
             return False
     return True
 
@@ -108,8 +134,18 @@ def _card_key_to_oracle(spine: uuids.Spine) -> dict[str, str]:
     }
 
 
-def _card_matches_format(card: dict, set_entry: dict, fmt: dict) -> bool:
-    """Whether a card with at least one tournament-legal printing satisfies ``fmt``'s region/market/set/mark rules."""
+def _card_matches_format(
+    card: dict,
+    set_entry: dict,
+    fmt: dict,
+    oracle_reg_marks: set[str] | None = None,
+) -> bool:
+    """Whether a card with at least one tournament-legal printing satisfies ``fmt``'s region/market/set/mark rules.
+
+    When ``fmt`` filters by ``regulationMarks`` and the in-scope card omits ``regulationMark`` upstream (e.g. JP
+    ``asia/M-P`` or ``asia/SVLS`` cards), falls back to ``oracle_reg_marks`` carried by other tournament-legal prints
+    of the same oracle. An explicit regulation mark on the in-scope card is never overridden.
+    """
     if set_entry.get("game") != fmt["game"]:
         return False
     if set_entry["region"] != fmt["region"]:
@@ -121,13 +157,19 @@ def _card_matches_format(card: dict, set_entry: dict, fmt: dict) -> bool:
     if not in_scope:
         return False
     if reg_marks := fmt.get("regulationMarks"):
-        return _normalized_reg_mark(card) in reg_marks
+        mark = _normalized_reg_mark(card)
+        if mark is not None:
+            return mark in reg_marks
+        if oracle_reg_marks:
+            return bool(oracle_reg_marks.intersection(reg_marks))
+        return False
     return True
 
 
 def oracle_legalities(spine: uuids.Spine, rules: dict | None = None) -> dict[str, dict[str, str]]:
     """Compute ``{oracleId: {format: "legal" | "banned" | "not_legal"}}`` for every oracle in ``spine``."""
     cfg = load_formats() if rules is None else rules
+    ntl = compile_ntl(cfg)
     key_to_oracle = _card_key_to_oracle(spine)
     ace_spec_oracles = {key_to_oracle[k] for k in cfg.get("aceSpecCards") or () if k in key_to_oracle}
 
@@ -147,7 +189,7 @@ def oracle_legalities(spine: uuids.Spine, rules: dict | None = None) -> dict[str
     for key, body in spine.cards.items():
         set_entry = spine.sets[key]
         for card in body["cards"]:
-            has_tl = any(is_tournament_legal(card, set_entry, p, cfg) for p in printings(card))
+            has_tl = any(is_tournament_legal(card, set_entry, p, ntl) for p in printings(card))
             by_oracle[card["oracleId"]].append((card, set_entry, has_tl))
 
     out: dict[str, dict[str, str]] = {}
@@ -156,6 +198,9 @@ def oracle_legalities(spine: uuids.Spine, rules: dict | None = None) -> dict[str
         fmt_names = POCKET_FORMATS if game == "pocket" else TCG_FORMATS
         oracle_rule_box = any(has_rule_box(card) for card, _, _ in entries)
         oracle_ace_spec = any(is_ace_spec(card, ace_spec_oracles) for card, _, _ in entries)
+        oracle_reg_marks = {
+            m for card, _, has_tl in entries if has_tl and (m := _normalized_reg_mark(card)) is not None
+        }
         legalities: dict[str, str] = {}
         for fname in fmt_names:
             fcfg = formats[fname]
@@ -171,7 +216,10 @@ def oracle_legalities(spine: uuids.Spine, rules: dict | None = None) -> dict[str
             if oid in evergreen_by_fmt[fname]:
                 legalities[fname] = "legal"
                 continue
-            if any(has_tl and _card_matches_format(card, set_entry, fcfg) for card, set_entry, has_tl in entries):
+            if any(
+                has_tl and _card_matches_format(card, set_entry, fcfg, oracle_reg_marks)
+                for card, set_entry, has_tl in entries
+            ):
                 legalities[fname] = "legal"
             else:
                 legalities[fname] = "not_legal"
@@ -186,13 +234,40 @@ def format_errors(spine: uuids.Spine, path: Path | None = None) -> list[str]:
     key_to_oracle = _card_key_to_oracle(spine)
     errors: list[str] = []
 
+    known_set_types = {s.get("setType") for s in spine.sets.values() if s.get("setType")}
+    known_rarities: set[str] = set()
+    known_promo_cats: set[str] = set()
+    known_promo_types: set[str] = set()
+    for body in spine.cards.values():
+        for card in body["cards"]:
+            if r := card.get("rarity"):
+                known_rarities.add(r)
+            for p in printings(card):
+                for pt in p.get("promoTypes") or ():
+                    if cat := pt.get("category"):
+                        known_promo_cats.add(cat)
+                    if name := pt.get("name"):
+                        known_promo_types.add(name)
+
     ntl = cfg["nonTournamentLegal"]
+    for st in sorted(ntl.get("setTypes") or ()):
+        if st not in known_set_types:
+            errors.append(f"{formats_path}: nonTournamentLegal.setTypes names unknown setType {st!r}")
     for skey in sorted(ntl.get("sets") or ()):
         if skey not in spine.sets:
             errors.append(f"{formats_path}: nonTournamentLegal.sets names missing set {skey}")
     for ckey in sorted(ntl.get("cards") or ()):
         if ckey not in key_to_oracle:
             errors.append(f"{formats_path}: nonTournamentLegal.cards names missing card {ckey}")
+    for rarity in sorted(ntl.get("rarities") or ()):
+        if rarity not in known_rarities:
+            errors.append(f"{formats_path}: nonTournamentLegal.rarities names unknown rarity {rarity!r}")
+    for cat in sorted(ntl.get("promoCategories") or ()):
+        if cat not in known_promo_cats:
+            errors.append(f"{formats_path}: nonTournamentLegal.promoCategories names unknown category {cat!r}")
+    for pt_name in sorted(ntl.get("promoTypes") or ()):
+        if pt_name not in known_promo_types:
+            errors.append(f"{formats_path}: nonTournamentLegal.promoTypes names unknown promoType {pt_name!r}")
     for ckey in sorted(cfg.get("aceSpecCards") or ()):
         if ckey not in key_to_oracle:
             errors.append(f"{formats_path}: aceSpecCards names missing card {ckey}")
@@ -222,13 +297,17 @@ def format_errors(spine: uuids.Spine, path: Path | None = None) -> list[str]:
 
     # Global legality invariants across all computed oracles.
     by_oracle = oracle_legalities(spine, cfg)
-    oracle_game: dict[str, str] = {}
+    oracle_games: dict[str, set[str]] = defaultdict(set)
     for key, body in spine.cards.items():
         game = spine.sets[key].get("game", "tcg")
         for card in body["cards"]:
-            oracle_game[card["oracleId"]] = game
+            oracle_games[card["oracleId"]].add(game)
     for oid, leg in sorted(by_oracle.items()):
-        game = oracle_game[oid]
+        games = oracle_games[oid]
+        if len(games) > 1:
+            errors.append(f"oracle {oid}: spans multiple games {sorted(games)}")
+            continue
+        game = next(iter(games))
         if game == "pocket":
             if set(leg) != set(POCKET_FORMATS):
                 errors.append(f"oracle {oid}: Pocket oracle has unexpected format keys {sorted(leg)}")

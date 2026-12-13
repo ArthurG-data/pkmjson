@@ -39,6 +39,12 @@ All eight come from one build, so a reader that downloads them separately can ch
 `mappings/formats.json`), so one commit always builds the same bytes. `sources.tcgdex` is the TCGdex commit the cards
 come from.
 
+Format `legalities` on `AllOracles.json` and `AllCards.json` are computed at the oracle level from
+`mappings/formats.json` (no future tournament-legal-date gating; JP Standard's print-level restriction on unmarked
+older Pokémon reprints vs Trainers/Energy is modeled at the oracle level). `standardJp` and `extraJp` reflect whether
+a qualifying Japanese-market print exists in this dataset: because TCGdex currently has sparse Japanese BW/XY card
+coverage, unimported older JP cards report `not_legal`, whereas oracle-wide bans still report `banned`.
+
 A release also attaches `dataset_release.schema.json` and `dataset_uuids.schema.json`, a gzip copy of every JSON file
 (`AllPrintings.json.gz`, ...) and `SHA256SUMS`, one line per other asset (`sha256sum -c SHA256SUMS` checks a
 download). AllPrintings is 95 MB and 9 MB gzipped.

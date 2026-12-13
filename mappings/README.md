@@ -117,3 +117,10 @@ Lookup tables the import tools read. Each row is a fact another source states; n
     (Pokémon TCG Pocket, emitted as the sole format key on Pocket oracles/cards). Every banlist and evergreen entry is
     a natural `<region>/<card id>` key resolved to `oracleId` so reprints, alternate arts, and cross-region prints stay
     in lockstep.
+  - Scope and coverage notes: `standardJp` and `extraJp` evaluate whether a qualifying `market: "jp"` print exists in
+    this dataset; because TCGdex currently has sparse Japanese BW/XY card coverage, older JP-legal cards absent from
+    `data/cards/asia/` report `not_legal`, whereas oracle-wide bans still report `banned`. When an in-scope card omits
+    `regulationMark` upstream (e.g. `asia/M-P` or `asia/SVLS` promos), `tools/legality.py` falls back to a regulation
+    mark carried by another tournament-legal print of the same oracle without overriding explicit marks. Legality is
+    modeled at the oracle level without future tournament-legal-date gating, and JP Standard's print-level restriction
+    on unmarked older Pokémon reprints (vs Trainers/Energy) is not tracked per print.

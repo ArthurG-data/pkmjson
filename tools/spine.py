@@ -10,6 +10,7 @@ from collections import Counter
 
 from jsonschema import Draft202012Validator, FormatChecker
 
+import legality
 import uuids
 from pkmjson import POCKET_SERIE, ROOT, flatten, pool_of, printings, read_json
 
@@ -527,6 +528,26 @@ def _merge_localized(items: list[dict], field: str) -> dict[str, str]:
     return merged
 
 
+_NON_EVOLVING_STAGES = frozenset({"Basic", "Baby", "V-UNION", "RESTORED"})
+
+
+def _fallback_field_allowed(field: str, category: str, stage: str | None, energy_type: str | None) -> bool:
+    """Whether an oracle field missing from ``canonicalCard`` may safely fall back to a ranked sibling print."""
+    if field == "trainerType":
+        return category == "Trainer"
+    if field == "energyType":
+        return category == "Energy"
+    if field == "effect":
+        return category == "Trainer" or (category == "Energy" and energy_type != "Normal")
+    if field == "attacks":
+        return category in ("Pokemon", "Trainer")
+    if field in ("abilities", "item"):
+        return category == "Pokemon"
+    if field == "evolveFrom":
+        return category == "Pokemon" and stage is not None and stage not in _NON_EVOLVING_STAGES
+    return False
+
+
 def all_oracles(
     spine: uuids.Spine,
     legalities_by_oracle: dict[str, dict[str, str]] | None = None,
@@ -534,16 +555,15 @@ def all_oracles(
 ) -> dict[str, dict]:
     """AllOracles: one record per oracleId (Scryfall oracle_cards equivalent) with canonical gameplay fields,
     oracle-level legalities, the canonical representative card key, and the sorted AllCards keys of its prints."""
-    import legality
-
     cfg = legality.load_formats() if rules is None else rules
+    ntl = legality.compile_ntl(cfg)
     by_legality = legality.oracle_legalities(spine, cfg) if legalities_by_oracle is None else legalities_by_oracle
     grouped: dict[str, list[tuple[str, dict, dict, bool]]] = {}
     for key, body in spine.cards.items():
         set_entry = spine.sets[key]
         for card in body["cards"]:
             card_key = f"{body['region']}/{card['id']}"
-            has_tl = any(legality.is_tournament_legal(card, set_entry, p, cfg) for p in printings(card))
+            has_tl = any(legality.is_tournament_legal(card, set_entry, p, ntl) for p in printings(card))
             grouped.setdefault(card["oracleId"], []).append((card_key, set_entry, card, has_tl))
 
     out: dict[str, dict] = {}
@@ -567,19 +587,26 @@ def all_oracles(
         )
         ordered_cards = [e[2] for e in ordered]
         name = _merge_localized(ordered_cards, "name") or dict(canon_card.get("name") or {})
+        category = canon_card["category"]
+        stage = canon_card.get("stage")
         record: dict = {
             "oracleId": oid,
             "game": canon_set.get("game", "tcg"),
-            "category": canon_card["category"],
+            "category": category,
             "name": name,
-            "legalities": by_legality[oid],
+            "legalities": dict(by_legality[oid]),
             "canonicalCard": canon_key,
             "cards": sorted(e[0] for e in entries),
         }
         for field in ORACLE_GAMEPLAY_FIELDS:
-            if field not in canon_card:
+            if field in canon_card:
+                val = canon_card[field]
+            elif _fallback_field_allowed(field, category, stage, record.get("energyType")):
+                val = next((c[field] for c in reversed(ordered_cards) if c.get(field)), None)
+                if val is None:
+                    continue
+            else:
                 continue
-            val = canon_card[field]
             if field in ("effect", "evolveFrom") and isinstance(val, dict):
                 merged = _merge_localized(ordered_cards, field)
                 record[field] = merged or dict(val)
@@ -630,9 +657,8 @@ def all_cards_and_printings(
     """AllCards, keyed `<region>/<card id>`, and AllPrintings, keyed `<region>/<printing id>`. A card lists its
     printings by key and carries oracle-level `legalities`; a printing names its card, set and oracle by UUID and
     carries `tournamentLegal` and its image link."""
-    import legality
-
     cfg = legality.load_formats() if rules is None else rules
+    ntl = legality.compile_ntl(cfg)
     by_legality = legality.oracle_legalities(spine, cfg) if legalities_by_oracle is None else legalities_by_oracle
     cards, prints = {}, {}
     for body in spine.cards.values():
@@ -645,7 +671,7 @@ def all_cards_and_printings(
             record = {k: v for k, v in card.items() if k not in ("versions", "imageLanguages")}
             record = {"uuid": card["uuid"], "id": card["id"], "region": region, "set": set_id, "setUuid": s["uuid"],
                       **{k: v for k, v in record.items() if k not in ("uuid", "id")},
-                      "legalities": by_legality[card["oracleId"]],
+                      "legalities": dict(by_legality[card["oracleId"]]),
                       "printings": [f"{region}/{p['id']}" for p in flat]}
             cards[card_key] = record
             images = set(card.get("imageLanguages", []))
@@ -653,7 +679,7 @@ def all_cards_and_printings(
                 printing = {"uuid": p["uuid"], "id": p["id"], "cardUuid": card["uuid"], "oracleId": card["oracleId"],
                             "card": card_key, "region": region, "set": set_id, "setUuid": s["uuid"],
                             "localId": card["localId"], **{k: v for k, v in p.items() if k not in ("uuid", "id")},
-                            "tournamentLegal": legality.is_tournament_legal(card, s, p, cfg)}
+                            "tournamentLegal": legality.is_tournament_legal(card, s, p, ntl)}
                 if p["language"] in images and serie:
                     printing["image"] = image(serie, set_id, card["localId"], p["language"])
                 prints[f"{region}/{p['id']}"] = printing
@@ -675,8 +701,6 @@ def all_products(spine: uuids.Spine) -> dict[str, dict]:
 
 def release_records(spine: uuids.Spine) -> dict[str, dict]:
     """{release file: its records} of the release record files: AllSets, AllOracles, AllCards, AllPrintings and AllProducts."""
-    import legality
-
     cfg = legality.load_formats()
     by_legality = legality.oracle_legalities(spine, cfg)
     cards, prints = all_cards_and_printings(spine, by_legality, cfg)

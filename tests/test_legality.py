@@ -317,6 +317,60 @@ def test_committed_all_oracles_canonical_switch_and_pocket(committed_spine, comm
     assert "international/A1-001" in pocket["cards"]
 
 
+def test_committed_standard_jp_missing_reg_mark_fallback(committed_legality):
+    _, by_oracle, key_to_card = committed_legality
+
+    # JP M-P / SVLS cards missing upstream regulationMark inherit their sibling's H/I/J mark for standardJp.
+    for key in ("asia/M-P-101", "asia/SVLS-014"):
+        assert by_oracle[key_to_card[key][1]["oracleId"]]["standardJp"] == "legal", key
+
+    # An explicit G-mark JP card with no H/I/J print stays not_legal in standardJp.
+    assert by_oracle[key_to_card["asia/SV1S-001"][1]["oracleId"]]["standardJp"] == "not_legal"
+
+
+def test_committed_all_oracles_sibling_field_fallback(committed_spine, committed_legality):
+    rules, by_oracle, key_to_card = committed_legality
+    oracles = spine.all_oracles(committed_spine, by_oracle, rules)
+
+    # Incomplete newest canonical print falls back to sibling for valid text/type fields.
+    lantern = oracles[key_to_card["international/me06-126"][1]["oracleId"]]
+    assert lantern["canonicalCard"] == "international/me06-126"
+    assert lantern.get("effect")
+
+    nitro = oracles[key_to_card["international/me06-134"][1]["oracleId"]]
+    assert nitro["canonicalCard"] == "international/me06-134"
+    assert nitro.get("energyType") == "Special"
+    assert nitro.get("effect")
+
+    scroll = oracles[key_to_card["international/swsh7-158"][1]["oracleId"]]
+    assert scroll["canonicalCard"] == "international/swsh7-158"
+    assert scroll.get("attacks")
+
+    # Category/stage guards prevent inheriting upstream junk from siblings.
+    water = oracles[key_to_card["international/mee-011"][1]["oracleId"]]
+    assert "effect" not in water
+    ogres_mask = oracles[key_to_card["international/sv08.5-118"][1]["oracleId"]]
+    assert "energyType" not in ogres_mask
+    hitmonchan = oracles[key_to_card["international/bog-9"][1]["oracleId"]]
+    assert "evolveFrom" not in hitmonchan
+
+
+def test_format_errors_catches_unknown_ntl_vocabulary(tmp_path, committed_spine):
+    bad = copy.deepcopy(legality.load_formats())
+    bad["nonTournamentLegal"]["promoCategories"].append("player-names-typo")
+    bad["nonTournamentLegal"]["promoTypes"].append("unknown-promo-type")
+    bad["nonTournamentLegal"]["rarities"].append("Nonexistent Rarity")
+    bad["nonTournamentLegal"]["setTypes"].append("nonexistent_set_type")
+    path = tmp_path / "formats.json"
+    path.write_text(json.dumps(bad), encoding="utf-8")
+    errors = legality.format_errors(committed_spine, path)
+    joined = "\n".join(errors)
+    assert "player-names-typo" in joined
+    assert "unknown-promo-type" in joined
+    assert "Nonexistent Rarity" in joined
+    assert "nonexistent_set_type" in joined
+
+
 def test_legality_does_not_mutate_rules(committed_spine):
     rules = legality.load_formats()
     before = copy.deepcopy(rules)

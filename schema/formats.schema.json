@@ -14,7 +14,7 @@
   ],
   "properties": {
     "asOf": {
-      "description": "ISO date of the latest format rotation or banlist update reflected in this file.",
+      "description": "ISO date when these format rules and banlists were last verified against the listed official sources.",
       "type": "string",
       "format": "date"
     },
