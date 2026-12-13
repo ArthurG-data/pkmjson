@@ -1226,3 +1226,63 @@ def test_language_integrity_errors_catches_phantom_zh_cn_and_collisions(tmp_path
     sp.sets["asia/SV7"]["tcgdex"]["releaseDate"].pop("zh-cn")
     assert spine_module.language_integrity_errors(sp) == []
 
+
+def test_empty_language_home_cards_recover_and_non_parallel_sets_quarantine_unresolved(tmp_path, monkeypatch):
+    monkeypatch.setattr(import_tcgdex.tcgdex, "load_set_stamps", lambda: {})
+    series = [{"id": "S", "folder": "data-asia", "name": {"ja": "S"}}]
+    sets = [{"id": "S-P", "file": "S-P", "folder": "data-asia", "serie": "S",
+             "name": {"id": "Kartu Promo", "th": "การ์ดโปรโม"},
+             "releaseDate": {"id": "2022-07-14", "th": "2022-05-11"}, "cardCount": {"official": 0}}]
+    # 10 colliding ja+zh-tw cards trigger non-parallel detection on ("ja", "zh-tw"), plus:
+    # - 1 unresolved ja+zh-tw card (quarantined by the set-level non-parallel rule)
+    # - 1 agreeing ja+zh-tw Pikachu (preserved because both languages positively agree)
+    # - 1 zh-tw-only card (preserved because it has no ja)
+    # - 1 truly nameless card (stays in review)
+    raw_cards = [
+        {"id": f"S-P-{i:03d}", "localId": f"{i:03d}", "set": "S-P", "setFile": "S-P", "folder": "data-asia",
+         "serie": "S", "category": "Pokemon", "dexId": [25], "rarity": "Promo", "languages": [], "images": {},
+         "name": {"ja": "ピカチュウ", "zh-tw": "新葉喵"},
+         "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v1"}]}
+        for i in range(1, 11)
+    ] + [
+        {"id": "S-P-085", "localId": "085", "set": "S-P", "setFile": "S-P", "folder": "data-asia", "serie": "S",
+         "category": "Trainer", "rarity": "Promo", "languages": [], "images": {},
+         "name": {"ja": "エール団のしたっぱ", "zh-tw": "萊希拉姆&噴火龍GX"},
+         "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v1"}]},
+        {"id": "S-P-099", "localId": "099", "set": "S-P", "setFile": "S-P", "folder": "data-asia", "serie": "S",
+         "category": "Pokemon", "dexId": [25], "rarity": "Promo", "languages": [], "images": {},
+         "name": {"ja": "ピカチュウ", "zh-tw": "皮卡丘"},
+         "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v1"}]},
+        {"id": "S-P-064", "localId": "064", "set": "S-P", "setFile": "S-P", "folder": "data-asia", "serie": "S",
+         "category": "Pokemon", "rarity": "Promo", "languages": [], "images": {},
+         "name": {"zh-tw": "破破舵輪VMAX"},
+         "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v1"}]},
+        {"id": "S-P-999", "localId": "999", "set": "S-P", "setFile": "S-P", "folder": "data-asia", "serie": "S",
+         "category": "Trainer", "rarity": "Promo", "languages": [], "images": {}, "name": {},
+         "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v1"}]},
+    ]
+    dump, sets_path = _write_dump(tmp_path, series, sets, raw_cards)
+    _, _, files, review, _ = import_tcgdex.build(dump, sets_path, {})
+    by_id = {c["id"]: c for c in files[("asia", "S-P")]["cards"]}
+    assert "S-P-999" not in by_id
+    assert any(r.get("card") == "S-P-999" and r.get("reason") == "named in no language its set is published in"
+               for r in review)
+    # Unresolved S-P-085 had zh-tw quarantined by the non-parallel set rule; agreeing S-P-099 kept both; S-P-064 kept zh-tw.
+    assert list(by_id["S-P-085"]["versions"][0]["printings"]) == ["ja"]
+    assert "zh-tw" not in by_id["S-P-085"]["name"]
+    assert list(by_id["S-P-099"]["versions"][0]["printings"]) == ["ja", "zh-tw"]
+    assert list(by_id["S-P-064"]["versions"][0]["printings"]) == ["zh-tw"]
+
+    # Parallel set (e.g. 10 colliding + 20 agreeing -> 33% < 90%) does NOT trigger non-parallel quarantine.
+    parallel_cards = [
+        {"id": f"SV4K-{i:03d}", "category": "Pokemon", "dexId": [25], "languages": ["ja", "ko"],
+         "name": {"ja": "ピカチュウ", "ko": "나오하" if i <= 10 else "피카츄"}}
+        for i in range(1, 31)
+    ] + [
+        {"id": "SV4K-099", "category": "Trainer", "languages": ["ja", "ko"],
+         "name": {"ja": "未登録トレーナー", "ko": "미등록트레이너"}},
+    ]
+    assert tcgdex.non_parallel_lang_pairs(parallel_cards) == set()
+    assert "SV4K-099" not in tcgdex.set_colliding_languages(parallel_cards)
+
+

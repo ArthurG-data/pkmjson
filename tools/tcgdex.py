@@ -1083,6 +1083,75 @@ def colliding_languages(
     return sorted(lang for lang, ident in ids.items() if ident != anchor)
 
 
+def non_parallel_lang_pairs(
+    cards: Iterable[dict],
+    species_names: Mapping[str, Mapping[str, int]] | None = None,
+    te_names: Mapping[str, Mapping[tuple[str, str], str]] | None = None,
+    extra_species: Mapping[str, Mapping[str, int]] | None = None,
+    min_collisions: int = 10,
+    min_ratio: float = 0.9,
+) -> set[tuple[str, str]]:
+    """Return ``(anchor_lang, other_lang)`` pairs whose collector numbering in this set is non-parallel (such as
+    ``ja`` vs ``zh-tw`` in Asian promo sets ``S-P`` and ``SV-P``): at least ``min_collisions`` proven collisions and
+    at least ``min_ratio`` of resolved cards carrying both languages collide."""
+    species = load_species_names() if species_names is None else species_names
+    te = load_trainer_energy_names() if te_names is None else te_names
+    collided: Counter[tuple[str, str]] = Counter()
+    agreed: Counter[tuple[str, str]] = Counter()
+    for card in cards:
+        published = set(card.get("languages") or ())
+        if len(published) < 2:
+            continue
+        ids = card_lang_identities(card, species, te, extra_species)
+        bad = set(colliding_languages(card, species, te, extra_species))
+        for anchor in published:
+            if anchor in bad:
+                continue
+            for other in published:
+                if other == anchor:
+                    continue
+                if other in bad:
+                    collided[anchor, other] += 1
+                elif anchor in ids and other in ids and ids[anchor] == ids[other]:
+                    agreed[anchor, other] += 1
+    return {
+        pair for pair, n in collided.items()
+        if n >= min_collisions and n / (n + agreed[pair]) >= min_ratio
+    }
+
+
+def set_colliding_languages(
+    cards: Iterable[dict],
+    species_names: Mapping[str, Mapping[str, int]] | None = None,
+    te_names: Mapping[str, Mapping[tuple[str, str], str]] | None = None,
+    extra_species: Mapping[str, Mapping[str, int]] | None = None,
+) -> dict[str, list[str]]:
+    """Return ``{card_id: sorted colliding languages}`` across one set.
+
+    Combines per-card ``colliding_languages`` with ``non_parallel_lang_pairs``: in a non-parallel set (like ``S-P``
+    or ``SV-P``), any card carrying both ``anchor`` and ``other`` quarantines ``other`` unless both languages
+    positively resolve to the same identity (preserving agreeing cards such as ``SV-P-001`` Pikachu).
+    """
+    card_list = list(cards)
+    species = load_species_names() if species_names is None else species_names
+    te = load_trainer_energy_names() if te_names is None else te_names
+    non_parallel = non_parallel_lang_pairs(card_list, species, te, extra_species)
+    out: dict[str, list[str]] = {}
+    for card in card_list:
+        bad = set(colliding_languages(card, species, te, extra_species))
+        if non_parallel:
+            published = set(card.get("languages") or ())
+            names = card.get("name") if isinstance(card.get("name"), dict) else {}
+            ids = card_lang_identities(card, species, te, extra_species)
+            for anchor, other in non_parallel:
+                if anchor in published and (other in published or other in names):
+                    if not (anchor in ids and other in ids and ids[anchor] == ids[other]):
+                        bad.add(other)
+        if bad:
+            out[card["id"]] = sorted(bad)
+    return out
+
+
 def _strip_lang_dict(value: dict, lang: str) -> dict | None:
     if lang not in value:
         return value
