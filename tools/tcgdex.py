@@ -167,11 +167,11 @@ SPECIES_LOOKUP_LANGS: dict[str, tuple[str, ...]] = {
 _OWNER_TAG = re.compile(r"<[^>]+>")
 _SPECIES_SUFFIX = re.compile(r"(v-union|vmax|vstar|lv\.x|break|ex|gx|v|☆|◇|δ|★)$", re.IGNORECASE)
 _SPECIES_PREFIX = re.compile(
-    r"^(メガ|超級|超级|ガラル|アローラ|ヒスイ|パルデア|かがやく|ひかる|ブラック|ホワイト|"
-    r"伽勒爾|阿羅拉|洗翠|帕底亞|光輝|閃亮|一擊|連擊|白馬|黑馬|衝浪|飛翔|闇黑|純白|加熱|清洗|結冰|旋轉|切割|"
-    r"伽勒尔|阿罗拉|洗翠|帕底亚|光辉|闪亮|一击|连击|白马|黑马|冲浪|飞翔|暗黑|纯白|"
+    r"^(メガ|超級|超级|ガラル|アローラ|ヒスイ|パルデア|かがやく|ひかる|ブラック|ホワイト|名探偵|"
+    r"伽勒爾|阿羅拉|洗翠|帕底亞|光輝|閃亮|一擊|連擊|白馬|黑馬|衝浪|飛翔|闇黑|純白|加熱|清洗|結冰|旋轉|切割|名偵探|"
+    r"伽勒尔|阿罗拉|洗翠|帕底亚|光辉|闪亮|一击|连击|白马|黑马|冲浪|飞翔|暗黑|纯白|名侦探|"
     r"메가|가라르|알로라|히스이|팔데아|찬란한|"
-    r"mega|alolan|galarian|hisuian|paldean|radiant|shining|dark|light|surfing|flying|"
+    r"mega|alolan|galarian|hisuian|paldean|radiant|shining|dark|light|surfing|flying|detective|"
     r"bloodmoon|black|white|heat|wash|frost|fan|mow|singlestrike|rapidstrike|icerider|shadowrider|"
     r".{1,6}の|.{1,6}的|.{1,20}'s)",
     re.IGNORECASE,
@@ -204,6 +204,34 @@ def load_species_names(path: Path = MAPPINGS / "species_names.csv") -> Mapping[s
     return MappingProxyType({lang: MappingProxyType(names) for lang, names in index.items()})
 
 
+def _lookup_species_name(
+    lang: str,
+    raw: str,
+    lookup: Mapping[str, Mapping[str, int]],
+    extra_species: Mapping[str, Mapping[str, int]] | None = None,
+) -> int | None:
+    """Resolve one localised card name to a Pokédex number via PokéAPI names or ``extra_species``."""
+    if not raw:
+        return None
+    n = normalize_species_name(raw)
+    s0 = _OWNER_TAG.sub("", n)
+    p0 = _SPECIES_PREFIX.sub("", s0)
+    s1 = _SPECIES_SUFFIX.sub("", s0)
+    s2 = _FORM_SUFFIX.sub("", s1)
+    s3 = _SPECIES_PREFIX.sub("", s2)
+    for cand in (n, s0, p0, s1, s2, s3):
+        if not cand:
+            continue
+        if lang in SPECIES_LOOKUP_LANGS:
+            hit = next((lookup[lk][cand] for lk in SPECIES_LOOKUP_LANGS[lang]
+                        if lk in lookup and cand in lookup[lk]), None)
+            if hit is not None:
+                return hit
+        elif extra_species and lang in extra_species and cand in extra_species[lang]:
+            return extra_species[lang][cand]
+    return None
+
+
 def guess_dex(card: dict, species_names: Mapping[str, Mapping[str, int]] | None = None) -> list[int] | None:
     """Infer a single Pokédex number from a Pokémon card's localised name(s) when TCGdex omits ``dexId``.
 
@@ -218,22 +246,10 @@ def guess_dex(card: dict, species_names: Mapping[str, Mapping[str, int]] | None 
     lookup = load_species_names() if species_names is None else species_names
     found: set[int] = set()
     for lang, raw in names.items():
-        if not raw or lang not in SPECIES_LOOKUP_LANGS:
+        if lang not in SPECIES_LOOKUP_LANGS:
             continue
-        n = normalize_species_name(raw)
-        s0 = _OWNER_TAG.sub("", n)
-        p0 = _SPECIES_PREFIX.sub("", s0)
-        s1 = _SPECIES_SUFFIX.sub("", s0)
-        s2 = _FORM_SUFFIX.sub("", s1)
-        s3 = _SPECIES_PREFIX.sub("", s2)
-        for cand in (n, s0, p0, s1, s2, s3):
-            if not cand:
-                continue
-            hit = next((lookup[lk][cand] for lk in SPECIES_LOOKUP_LANGS[lang]
-                        if lk in lookup and cand in lookup[lk]), None)
-            if hit is not None:
-                found.add(hit)
-                break
+        if (hit := _lookup_species_name(lang, raw, lookup)) is not None:
+            found.add(hit)
     return [next(iter(found))] if len(found) == 1 else None
 
 
@@ -878,3 +894,259 @@ def marketplace_ids(card: dict, region: str, lang: str, version: dict) -> dict[s
         if per_finish := {f: i for f, i in sorted(per_finish.items()) if i}:
             out[key] = per_finish
     return out
+
+
+# --- language integrity -------------------------------------------------------------------------------------------
+
+
+_LOCALIZED_CARD_FIELDS = ("name", "effect", "description", "evolveFrom")
+
+
+def _localized_dicts(card: dict) -> Iterable[dict]:
+    """Yield every ``{lang: text}`` dict on a card (raw dump or spine card)."""
+    for field in _LOCALIZED_CARD_FIELDS:
+        if isinstance(value := card.get(field), dict):
+            yield value
+    if isinstance(item := card.get("item"), dict):
+        for field in ("name", "effect"):
+            if isinstance(value := item.get(field), dict):
+                yield value
+    for list_key in ("attacks", "abilities"):
+        for entry in card.get(list_key) or []:
+            if isinstance(entry, dict):
+                for field in ("name", "effect"):
+                    if isinstance(value := entry.get(field), dict):
+                        yield value
+
+
+def _card_image_langs(card: dict) -> set[str]:
+    if "images" in card:
+        return set(card.get("images") or ())
+    return set(card.get("imageLanguages") or ())
+
+
+def _has_lang(card: dict, lang: str) -> bool:
+    return lang in (card.get("languages") or ()) or any(lang in d for d in _localized_dicts(card))
+
+
+def is_phantom_zh_cn_card(card: dict) -> bool:
+    """True when a card's ``zh-cn`` data is a verbatim copy of ``zh-tw`` with no ``zh-cn`` image or exclusive variant."""
+    if not _has_lang(card, "zh-cn"):
+        return False
+    if "zh-cn" in _card_image_langs(card):
+        return False
+    langs = card.get("languages") or ()
+    if "zh-cn" in langs and "zh-tw" not in langs:
+        return False
+    for d in _localized_dicts(card):
+        if "zh-cn" in d and ("zh-tw" not in d or d["zh-cn"] != d["zh-tw"]):
+            return False
+    if not card.get("legacyVariants") and isinstance(card.get("variants"), list):
+        for v in card["variants"]:
+            vlangs = v.get("languages") or ()
+            if "zh-cn" in vlangs and "zh-tw" not in vlangs:
+                return False
+    for version in card.get("versions") or []:
+        plangs = version.get("printings") or {}
+        if "zh-cn" in plangs and "zh-tw" not in plangs:
+            return False
+    return True
+
+
+def is_phantom_zh_cn_set(cards: Iterable[dict]) -> bool:
+    """True when a set has ``zh-cn`` cards and every one of them is a verbatim copy of ``zh-tw`` with no ``zh-cn``
+    images. Checked at set level so a genuine Mainland China set is never touched even if a single card's name is
+    identical in Simplified and Traditional Chinese."""
+    zh_cn_cards = [c for c in cards if _has_lang(c, "zh-cn")]
+    return bool(zh_cn_cards) and all(is_phantom_zh_cn_card(c) for c in zh_cn_cards)
+
+
+def phantom_zh_cn_set_fields(tcgdex_meta: dict) -> list[str]:
+    """Localised fields in a set's ``tcgdex`` metadata whose ``zh-cn`` entry is a verbatim copy of ``zh-tw``."""
+    return [
+        field for field in ("name", "releaseDate", "logos")
+        if isinstance(value := tcgdex_meta.get(field), dict)
+        and "zh-cn" in value and value.get("zh-cn") == value.get("zh-tw")
+    ]
+
+
+def build_extra_species_names(cards: Iterable[dict]) -> dict[str, dict[str, int]]:
+    """Build ``{lang: {normalised name: dex_id}}`` for languages not covered by PokéAPI ``species_names.csv`` (such
+    as Thai), using unambiguous majority votes across single-``dexId`` Pokémon cards."""
+    votes: dict[str, dict[str, Counter[int]]] = defaultdict(lambda: defaultdict(Counter))
+    for card in cards:
+        if card.get("category") != "Pokemon":
+            continue
+        dex = card.get("dexId") or []
+        if len(dex) != 1 or not isinstance(card.get("name"), dict):
+            continue
+        dex_id = dex[0]
+        for lang, raw in card["name"].items():
+            if not raw or lang in SPECIES_LOOKUP_LANGS:
+                continue
+            key = _SPECIES_SUFFIX.sub("", _OWNER_TAG.sub("", normalize_species_name(raw)))
+            if key:
+                votes[lang][key][dex_id] += 1
+    out: dict[str, dict[str, int]] = {}
+    for lang, by_name in votes.items():
+        resolved: dict[str, int] = {}
+        for key, counts in by_name.items():
+            top = counts.most_common(2)
+            if top[0][1] >= 2 and (len(top) == 1 or top[0][1] >= 2 * top[1][1]):
+                resolved[key] = top[0][0]
+        if resolved:
+            out[lang] = resolved
+    return out
+
+
+def _lookup_te_identity(
+    cat: str,
+    lang: str,
+    raw: str,
+    te_names: Mapping[str, Mapping[tuple[str, str], str]],
+) -> str | None:
+    hit = te_names.get(cat, {}).get((lang, norm(_clean(raw))))
+    if hit is None:
+        return None
+    forced = "basic" if (cat == "Energy" and hit.startswith("basic ") and hit[6:] in BASIC_ENERGY_NAMES) else None
+    return _canonical_te_name(cat, hit, forced)
+
+
+def card_lang_identities(
+    card: dict,
+    species_names: Mapping[str, Mapping[str, int]] | None = None,
+    te_names: Mapping[str, Mapping[tuple[str, str], str]] | None = None,
+    extra_species: Mapping[str, Mapping[str, int]] | None = None,
+) -> dict[str, tuple[str, int | str]]:
+    """Resolve each non-empty language on ``card['name']`` to a ``(category, species_or_canonical_en_name)`` identity."""
+    names = card.get("name")
+    cat = card.get("category")
+    if not isinstance(names, dict) or cat not in ("Pokemon", "Trainer", "Energy"):
+        return {}
+    species = load_species_names() if species_names is None else species_names
+    te = load_trainer_energy_names() if te_names is None else te_names
+    out: dict[str, tuple[str, int | str]] = {}
+    for lang, raw in names.items():
+        if not raw:
+            continue
+        if cat == "Pokemon":
+            if (dex_id := _lookup_species_name(lang, raw, species, extra_species)) is not None:
+                out[lang] = ("Pokemon", dex_id)
+            elif (t := _lookup_te_identity("Trainer", lang, raw, te)) is not None:
+                out[lang] = ("Trainer", t)
+            elif (e := _lookup_te_identity("Energy", lang, raw, te)) is not None:
+                out[lang] = ("Energy", e)
+        else:
+            other = "Energy" if cat == "Trainer" else "Trainer"
+            if (t := _lookup_te_identity(cat, lang, raw, te)) is not None:
+                out[lang] = (cat, t)
+            elif (dex_id := _lookup_species_name(lang, raw, species, extra_species)) is not None:
+                out[lang] = ("Pokemon", dex_id)
+            elif (o := _lookup_te_identity(other, lang, raw, te)) is not None:
+                out[lang] = (other, o)
+    return out
+
+
+def colliding_languages(
+    card: dict,
+    species_names: Mapping[str, Mapping[str, int]] | None = None,
+    te_names: Mapping[str, Mapping[tuple[str, str], str]] | None = None,
+    extra_species: Mapping[str, Mapping[str, int]] | None = None,
+) -> list[str]:
+    """Return sorted language codes on ``card`` whose name resolves to a different card than the card's anchor
+    language(s). Never flags a card whose resolved languages all agree with each other (even if upstream ``dexId`` is
+    wrong), and never strips every published language of a card."""
+    ids = card_lang_identities(card, species_names, te_names, extra_species)
+    if len(set(ids.values())) <= 1:
+        return []
+    dex = set(card.get("dexId") or [])
+    if len(dex) > 1 and all(kind == "Pokemon" and val in dex for kind, val in ids.values()):
+        return []
+    published = set(card.get("languages") or ())
+    cand = {lang: ident for lang, ident in ids.items() if lang in published} or ids
+    cat = card.get("category")
+    anchor: tuple[str, int | str] | None = None
+    if cat == "Pokemon" and len(dex) == 1:
+        expected = ("Pokemon", next(iter(dex)))
+        if expected in cand.values():
+            anchor = expected
+    if anchor is None and "ja" in cand and cand["ja"][0] == cat:
+        anchor = cand["ja"]
+    if anchor is None:
+        pool = {lang: ident for lang, ident in cand.items() if ident[0] == cat} or cand
+        counts = Counter(pool.values())
+        anchor = min(
+            counts,
+            key=lambda ident: (-counts[ident], 0 if pool.get("ja") == ident else 1,
+                               min(lang for lang, i in pool.items() if i == ident)),
+        )
+    return sorted(lang for lang, ident in ids.items() if ident != anchor)
+
+
+def _strip_lang_dict(value: dict, lang: str) -> dict | None:
+    if lang not in value:
+        return value
+    cleaned = {k: v for k, v in value.items() if k != lang}
+    return cleaned or None
+
+
+def strip_language(card: dict, lang: str) -> dict:
+    """Return a copy of ``card`` with ``lang`` removed from languages, images, localised text dicts (omitting any
+    emptied dict), and language-scoped variants (dropping variants whose ``languages`` list becomes empty)."""
+    out = dict(card)
+    if "languages" in out:
+        out["languages"] = [code for code in out["languages"] if code != lang]
+    if isinstance(out.get("images"), dict) and lang in out["images"]:
+        out["images"] = {k: v for k, v in out["images"].items() if k != lang}
+    if "imageLanguages" in out:
+        if rem_imgs := [code for code in out["imageLanguages"] if code != lang]:
+            out["imageLanguages"] = rem_imgs
+        else:
+            out.pop("imageLanguages")
+    for field in _LOCALIZED_CARD_FIELDS:
+        if isinstance(out.get(field), dict):
+            if (cleaned := _strip_lang_dict(out[field], lang)) is None:
+                out.pop(field)
+            else:
+                out[field] = cleaned
+    if isinstance(out.get("item"), dict):
+        item = dict(out["item"])
+        for field in ("name", "effect"):
+            if isinstance(item.get(field), dict):
+                if (cleaned := _strip_lang_dict(item[field], lang)) is None:
+                    item.pop(field)
+                else:
+                    item[field] = cleaned
+        if item:
+            out["item"] = item
+        else:
+            out.pop("item")
+    for list_key in ("attacks", "abilities"):
+        if isinstance(out.get(list_key), list):
+            new_list = []
+            for entry in out[list_key]:
+                if isinstance(entry, dict):
+                    copied = dict(entry)
+                    for field in ("name", "effect"):
+                        if isinstance(copied.get(field), dict):
+                            if (cleaned := _strip_lang_dict(copied[field], lang)) is None:
+                                copied.pop(field)
+                            else:
+                                copied[field] = cleaned
+                    new_list.append(copied)
+                else:
+                    new_list.append(entry)
+            out[list_key] = new_list
+    if not out.get("legacyVariants") and isinstance(out.get("variants"), list):
+        new_variants = []
+        for v in out["variants"]:
+            if v.get("languages"):
+                rem = [code for code in v["languages"] if code != lang]
+                if not rem:
+                    continue
+                new_variants.append({**v, "languages": rem})
+            else:
+                new_variants.append(v)
+        out["variants"] = new_variants
+    return out
+

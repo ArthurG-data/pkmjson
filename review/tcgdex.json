@@ -1620,5 +1620,862 @@
   "region": "asia",
   "card": "miscp-001",
   "reason": "named in no language its set is published in"
+ },
+ {
+  "region": "asia",
+  "set": "SV10",
+  "language": "zh-cn",
+  "cards": 98,
+  "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"
+ },
+ {
+  "region": "asia",
+  "set": "SV7",
+  "language": "zh-cn",
+  "cards": 132,
+  "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"
+ },
+ {
+  "region": "asia",
+  "set": "SV7a",
+  "language": "zh-cn",
+  "cards": 64,
+  "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"
+ },
+ {
+  "region": "asia",
+  "set": "SV8",
+  "language": "zh-cn",
+  "cards": 106,
+  "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"
+ },
+ {
+  "region": "asia",
+  "set": "SV8a",
+  "language": "zh-cn",
+  "cards": 237,
+  "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"
+ },
+ {
+  "region": "asia",
+  "set": "SV9",
+  "language": "zh-cn",
+  "cards": 100,
+  "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"
+ },
+ {
+  "region": "asia",
+  "set": "SV9a",
+  "language": "zh-cn",
+  "cards": 92,
+  "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"
+ },
+ {
+  "region": "asia",
+  "card": "SK-029",
+  "languages": [
+   "ja"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SK-030",
+  "languages": [
+   "ja"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-001",
+  "languages": [
+   "th"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-002",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-003",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-004",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-005",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-006",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-007",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-008",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-009",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-010",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-011",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-012",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-013",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-014",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-015",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-016",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-017",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-018",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-019",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-020",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-021",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-022",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-023",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-024",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-025",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-026",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-027",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-028",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-029",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-030",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-031",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-032",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-033",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-034",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-035",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-036",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-037",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-038",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-039",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-040",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-041",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-042",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-043",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-044",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-045",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-046",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-047",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-048",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-049",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-050",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-051",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-052",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-053",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-054",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-055",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-057",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-059",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-060",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-061",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-062",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-063",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-064",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-065",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-066",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-078",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-079",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-080",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-081",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-082",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-083",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-084",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-085",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-086",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-087",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-088",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-089",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-090",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-091",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-092",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-093",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV-P-098",
+  "languages": [
+   "zh-tw"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4K-059",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4K-060",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4K-061",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4K-062",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4K-063",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4K-064",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4K-065",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4K-066",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4K-085",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4K-086",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4K-087",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4M-061",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4M-063",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4M-065",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4M-066",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4M-086",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV4M-087",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "SV5K-063",
+  "languages": [
+   "ko"
+  ],
+  "reason": "quarantined colliding language(s) naming a different card"
  }
 ]
