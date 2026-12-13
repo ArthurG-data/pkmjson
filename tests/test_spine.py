@@ -1285,4 +1285,16 @@ def test_empty_language_home_cards_recover_and_non_parallel_sets_quarantine_unre
     assert tcgdex.non_parallel_lang_pairs(parallel_cards) == set()
     assert "SV4K-099" not in tcgdex.set_colliding_languages(parallel_cards)
 
+    # Even in a non-parallel ("ja", "zh-tw") set, a card whose per-card anchor is zh-tw (ja already flagged) must
+    # keep zh-tw rather than stripping every published language.
+    inverted_set = [
+        {"id": f"S-P-{i:03d}", "category": "Pokemon", "dexId": [25], "languages": ["ja", "zh-tw"],
+         "name": {"ja": "ピカチュウ", "zh-tw": "新葉喵"}}
+        for i in range(1, 11)
+    ] + [
+        {"id": "S-P-900", "category": "Pokemon", "dexId": [25], "languages": ["ja", "zh-tw"],
+         "name": {"ja": "ニャオハ", "zh-tw": "皮卡丘"}},
+    ]
+    assert tcgdex.set_colliding_languages(inverted_set)["S-P-900"] == ["ja"]
+
 

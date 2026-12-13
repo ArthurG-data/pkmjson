@@ -1143,10 +1143,16 @@ def set_colliding_languages(
             published = set(card.get("languages") or ())
             names = card.get("name") if isinstance(card.get("name"), dict) else {}
             ids = card_lang_identities(card, species, te, extra_species)
-            for anchor, other in non_parallel:
-                if anchor in published and (other in published or other in names):
-                    if not (anchor in ids and other in ids and ids[anchor] == ids[other]):
-                        bad.add(other)
+            for anchor, other in sorted(non_parallel):
+                if anchor in bad or anchor not in published:
+                    continue
+                if not (other in published or names.get(other)):
+                    continue
+                if anchor in ids and other in ids and ids[anchor] == ids[other]:
+                    continue
+                if other in published and len(published - bad) <= 1:
+                    continue
+                bad.add(other)
         if bad:
             out[card["id"]] = sorted(bad)
     return out
