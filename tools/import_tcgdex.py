@@ -246,20 +246,23 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]])
         if region == "asia":
             asia_by_set[home_cards[region, card_id]["set"]].append((region, card_id))
     for set_id, card_keys in sorted(asia_by_set.items()):
-        if tcgdex.is_phantom_zh_cn_set(home_cards[k] for k in card_keys):
+        tcg = (sets.get(f"asia/{set_id}") or {}).get("tcgdex") or {}
+        phantom_cards = tcgdex.is_phantom_zh_cn_set(home_cards[k] for k in card_keys)
+        has_any_zh_cn = any(tcgdex._has_lang(home_cards[k], "zh-cn") for k in card_keys)
+        phantom_meta = tcgdex.phantom_zh_cn_set_fields(tcg) if (phantom_cards or not has_any_zh_cn) else []
+        if phantom_cards or phantom_meta:
             stripped = 0
-            for k in card_keys:
-                if tcgdex._has_lang(home_cards[k], "zh-cn"):
-                    home_cards[k] = tcgdex.strip_language(home_cards[k], "zh-cn")
-                    stripped += 1
-            if (tcg := (sets.get(f"asia/{set_id}") or {}).get("tcgdex")) is not None:
-                if isinstance(tcg.get("name"), dict) and tcg["name"].get("zh-cn") == tcg["name"].get("zh-tw"):
-                    tcg["name"] = {k: v for k, v in tcg["name"].items() if k != "zh-cn"}
-                if isinstance(tcg.get("logos"), dict) and "zh-cn" in tcg["logos"]:
-                    if rem_logos := {k: v for k, v in tcg["logos"].items() if k != "zh-cn"}:
-                        tcg["logos"] = rem_logos
+            if phantom_cards:
+                for k in card_keys:
+                    if tcgdex._has_lang(home_cards[k], "zh-cn"):
+                        home_cards[k] = tcgdex.strip_language(home_cards[k], "zh-cn")
+                        stripped += 1
+            for field in ("name", "releaseDate", "logos"):
+                if field in phantom_meta or (phantom_cards and isinstance(tcg.get(field), dict) and "zh-cn" in tcg[field]):
+                    if rem := {k: v for k, v in tcg[field].items() if k != "zh-cn"}:
+                        tcg[field] = rem
                     else:
-                        tcg.pop("logos")
+                        tcg.pop(field)
             review.append({"region": "asia", "set": set_id, "language": "zh-cn", "cards": stripped,
                            "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"})
     species_names = tcgdex.load_species_names()

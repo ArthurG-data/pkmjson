@@ -961,6 +961,15 @@ def is_phantom_zh_cn_set(cards: Iterable[dict]) -> bool:
     return bool(zh_cn_cards) and all(is_phantom_zh_cn_card(c) for c in zh_cn_cards)
 
 
+def phantom_zh_cn_set_fields(tcgdex_meta: dict) -> list[str]:
+    """Localised fields in a set's ``tcgdex`` metadata whose ``zh-cn`` entry is a verbatim copy of ``zh-tw``."""
+    return [
+        field for field in ("name", "releaseDate", "logos")
+        if isinstance(value := tcgdex_meta.get(field), dict)
+        and "zh-cn" in value and value.get("zh-cn") == value.get("zh-tw")
+    ]
+
+
 def build_extra_species_names(cards: Iterable[dict]) -> dict[str, dict[str, int]]:
     """Build ``{lang: {normalised name: dex_id}}`` for languages not covered by PokéAPI ``species_names.csv`` (such
     as Thai), using unambiguous majority votes across single-``dexId`` Pokémon cards."""

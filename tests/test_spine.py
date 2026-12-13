@@ -1067,7 +1067,13 @@ def test_phantom_zh_cn_detection_and_build_stripping(tmp_path, monkeypatch):
     sets = [
         {"id": "SV7", "file": "SV7", "folder": "data-asia", "serie": "SV",
          "name": {"ja": "ステラミラクル", "zh-tw": "星晶奇跡", "zh-cn": "星晶奇跡"},
-         "releaseDate": "2024-07-19", "cardCount": {"official": 102, "total": 132}},
+         "releaseDate": {"ja": "2024-07-19", "zh-tw": "2024-08-02", "zh-cn": "2024-08-02"},
+         "logos": {"ja": "https://img/ja", "zh-tw": "https://img/tw", "zh-cn": "https://img/tw"},
+         "cardCount": {"official": 102, "total": 132}},
+        {"id": "SV7b", "file": "SV7b", "folder": "data-asia", "serie": "SV",
+         "name": {"ja": "テスト", "zh-tw": "測試", "zh-cn": "測試"},
+         "releaseDate": {"ja": "2024-07-19", "zh-tw": "2024-08-02", "zh-cn": "2024-08-02"},
+         "cardCount": {"official": 1, "total": 1}},
         {"id": "CSMPiC", "file": "CSMPiC", "folder": "data-asia", "serie": "SV",
          "name": {"zh-cn": "对战派对组合 奖励包"},
          "releaseDate": "2024-01-01", "cardCount": {"official": 48, "total": 48}},
@@ -1081,20 +1087,34 @@ def test_phantom_zh_cn_detection_and_build_stripping(tmp_path, monkeypatch):
         "images": {"ja": "https://img/ja", "zh-tw": "https://img/tw"},
         "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v1"}],
     }
+    sv7b_card = {
+        "id": "SV7b-001", "localId": "001", "set": "SV7b", "setFile": "SV7b", "folder": "data-asia", "serie": "SV",
+        "category": "Pokemon", "dexId": [165], "rarity": "Common",
+        "name": {"ja": "レディバ", "zh-tw": "芭瓢蟲"},
+        "languages": ["ja", "zh-tw"], "images": {},
+        "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v1"}],
+    }
     real_cn = {
         "id": "CSMPiC-001", "localId": "001", "set": "CSMPiC", "setFile": "CSMPiC", "folder": "data-asia", "serie": "SV",
         "category": "Pokemon", "dexId": [25], "rarity": "Common",
         "name": {"zh-cn": "皮卡丘"}, "languages": ["zh-cn"], "images": {},
         "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v1"}],
     }
-    dump, sets_path = _write_dump(tmp_path, series, sets, [sv7_card, real_cn])
+    dump, sets_path = _write_dump(tmp_path, series, sets, [sv7_card, sv7b_card, real_cn])
     _, built_sets, files, review, _ = import_tcgdex.build(dump, sets_path, {})
 
     sv7_out = files[("asia", "SV7")]["cards"][0]
     assert list(sv7_out["versions"][0]["printings"]) == ["ja", "zh-tw"]
     assert "zh-cn" not in sv7_out["name"] and "zh-cn" not in sv7_out["description"]
     assert built_sets["asia/SV7"]["tcgdex"]["name"] == {"ja": "ステラミラクル", "zh-tw": "星晶奇跡"}
-    assert any(r.get("set") == "SV7" and r.get("language") == "zh-cn" for r in review)
+    assert built_sets["asia/SV7"]["tcgdex"]["releaseDate"] == {"ja": "2024-07-19", "zh-tw": "2024-08-02"}
+    assert built_sets["asia/SV7"]["tcgdex"]["logos"] == {"ja": "https://img/ja", "zh-tw": "https://img/tw"}
+    assert any(r.get("set") == "SV7" and r.get("language") == "zh-cn" and r.get("cards") == 1 for r in review)
+
+    # Residual phantom zh-cn set metadata (cards already lack zh-cn) is stripped too so importer and validator agree.
+    assert built_sets["asia/SV7b"]["tcgdex"]["name"] == {"ja": "テスト", "zh-tw": "測試"}
+    assert built_sets["asia/SV7b"]["tcgdex"]["releaseDate"] == {"ja": "2024-07-19", "zh-tw": "2024-08-02"}
+    assert any(r.get("set") == "SV7b" and r.get("language") == "zh-cn" and r.get("cards") == 0 for r in review)
 
     cn_out = files[("asia", "CSMPiC")]["cards"][0]
     assert list(cn_out["versions"][0]["printings"]) == ["zh-cn"]
@@ -1127,6 +1147,10 @@ def test_cross_language_collision_detection_and_quarantine(tmp_path, monkeypatch
     s6k_017 = {"id": "S6K-017", "category": "Pokemon", "dexId": [882],
                "languages": ["ja", "zh-tw"],
                "name": {"ja": "ウオチルドンV", "zh-tw": "鰓魚海獸V"}}
+    # Multi-dexId card whose resolved species all belong to card["dexId"] -> NOT colliding.
+    multi_dex = {"id": "SM9-031", "category": "Pokemon", "dexId": [25, 644],
+                 "languages": ["ja", "zh-tw"],
+                 "name": {"ja": "ピカチュウ", "zh-tw": "捷克羅姆"}}
 
     extra = tcgdex.build_extra_species_names([thai_spidops_1, thai_spidops_2, svp_001])
     assert extra["th"]["วาไนเดอร์"] == 918
@@ -1137,6 +1161,7 @@ def test_cross_language_collision_detection_and_quarantine(tmp_path, monkeypatch
     assert tcgdex.colliding_languages(sv4k_059, extra_species=extra) == ["ko"]
     assert tcgdex.colliding_languages(sk_029, extra_species=extra) == ["ja"]
     assert tcgdex.colliding_languages(s6k_017, extra_species=extra) == []
+    assert tcgdex.colliding_languages(multi_dex, extra_species=extra) == []
 
     # End-to-end build() quarantines colliding Asian languages and records them in review.
     monkeypatch.setattr(import_tcgdex.tcgdex, "load_set_stamps", lambda: {})
@@ -1167,7 +1192,8 @@ def test_cross_language_collision_detection_and_quarantine(tmp_path, monkeypatch
 def test_language_integrity_errors_catches_phantom_zh_cn_and_collisions(tmp_path):
     sp = write_spine(tmp_path / "sp", [card("zz1-1")])
     sp.sets["asia/SV7"] = {"region": "asia", "set": "SV7", "serie": "SV", "languages": {},
-                           "tcgdex": {"name": {"ja": "ステラミラクル", "zh-tw": "星晶奇跡", "zh-cn": "星晶奇跡"}}}
+                           "tcgdex": {"name": {"ja": "ステラミラクル", "zh-tw": "星晶奇跡", "zh-cn": "星晶奇跡"},
+                                      "releaseDate": {"ja": "2024-07-19", "zh-tw": "2024-08-02", "zh-cn": "2024-08-02"}}}
     sp.cards["asia/SV7"] = {"region": "asia", "set": "SV7", "cards": [
         {"id": "SV7-001", "localId": "001", "category": "Pokemon", "dexId": [165],
          "name": {"ja": "レディバ", "zh-tw": "芭瓢蟲", "zh-cn": "芭瓢蟲"},
@@ -1184,15 +1210,19 @@ def test_language_integrity_errors_catches_phantom_zh_cn_and_collisions(tmp_path
     assert any("data/cards/asia/SV7.json: phantom zh-cn" in e for e in errs)
     assert any("data/cards/asia/SV-P.json: SV-P-002: colliding language(s) zh-tw" in e for e in errs)
 
-    # Stripping the card's zh-cn but leaving the set's phantom zh-cn name still fails validation.
+    # Stripping the card's zh-cn but leaving the set's phantom zh-cn metadata still fails validation.
     sp.cards["asia/SV7"]["cards"][0]["name"].pop("zh-cn")
     sp.cards["asia/SV7"]["cards"][0]["versions"][0]["printings"].pop("zh-cn")
     sp.cards["asia/SV-P"]["cards"][0]["name"].pop("zh-tw")
     sp.cards["asia/SV-P"]["cards"][0]["versions"][0]["printings"].pop("zh-tw")
     errs2 = spine_module.language_integrity_errors(sp)
-    assert errs2 == ["sets/sets.json: asia/SV7: phantom zh-cn set name copied verbatim from zh-tw"]
+    assert errs2 == [
+        "sets/sets.json: asia/SV7: phantom zh-cn tcgdex.name copied verbatim from zh-tw",
+        "sets/sets.json: asia/SV7: phantom zh-cn tcgdex.releaseDate copied verbatim from zh-tw",
+    ]
 
-    # Fixing the set name too makes validation clean.
+    # Fixing the set metadata too makes validation clean.
     sp.sets["asia/SV7"]["tcgdex"]["name"].pop("zh-cn")
+    sp.sets["asia/SV7"]["tcgdex"]["releaseDate"].pop("zh-cn")
     assert spine_module.language_integrity_errors(sp) == []
 
