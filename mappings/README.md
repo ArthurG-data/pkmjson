@@ -37,4 +37,14 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   `local_language_id` `3=ko, 4=zh-tw, 5=fr, 6=de, 7=es, 8=it, 9=en, 11=ja, 12=zh-cn`; Thai `th` is not covered by
   PokéAPI). Used only by `tools/tcgdex.py` (`guess_dex`) to compute `neutral_fingerprint` for Pokémon cards whose
   TCGdex entry omits `dexId`; never written onto card files.
+- `oracle_splits.json`: curated oracle grouping overrides for English Trainer and Energy cards, read only by
+  `tools/tcgdex.py` (`load_oracle_splits`) and checked by `tools/validate.py`. `splits` isolates historical or
+  multi-card prints that share an English name with a materially different card and have no official international
+  erratum in the Play! Pokémon TCG Errata
+  (`https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/tcg_errata.pdf`, checked
+  against the 2026-08-17 revision; e.g. *Alph Lithograph* ONE–FOUR, classic *Master Ball* vs ACE SPEC, Base Set
+  *Super Potion*, *Pokémon Fan Club* Bench vs hand), so all other same-name English reprints and officially errata'd
+  prints group into one oracle per `(game, category, name)` (with Basic vs Special Energy separated automatically by
+  rules text). `trainerTypeFixes` overrides upstream TCGdex `trainerType` typos (`international/ecard1-139` *Dual
+  Ball*, mislabeled `Stadium`) for oracle grouping only without mutating card files.
 

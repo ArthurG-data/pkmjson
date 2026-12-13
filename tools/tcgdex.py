@@ -24,6 +24,7 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
 from pathlib import Path
 from types import MappingProxyType
 
@@ -309,12 +310,103 @@ def canonical_language(languages: Iterable[str]) -> str:
     return "en" if "en" in languages else sorted(languages)[0]
 
 
-def _reprint_key(card: dict, lang: str) -> str:
+VALID_TRAINER_TYPES = frozenset({
+    "Item", "Rocket's Secret Machine", "Stadium", "Supporter", "Technical Machine", "Tool",
+})
+BASIC_ENERGY_NAMES = frozenset({
+    "grass energy", "fire energy", "water energy", "lightning energy", "psychic energy",
+    "fighting energy", "darkness energy", "metal energy", "fairy energy",
+})
+_MISSING_EFFECT_TOKENS = frozenset({"$$$card.rules.missing.token$$$"})
+
+
+@dataclass(frozen=True)
+class OracleOverrides:
+    """Read-only curated oracle overrides for English Trainer/Energy grouping (mappings/oracle_splits.json)."""
+    splits: Mapping[str, str]
+    trainer_type_fixes: Mapping[str, str]
+
+
+EMPTY_ORACLE_OVERRIDES = OracleOverrides(MappingProxyType({}), MappingProxyType({}))
+
+
+@functools.lru_cache(maxsize=4)
+def load_oracle_splits(path: Path = MAPPINGS / "oracle_splits.json") -> OracleOverrides:
+    """Load and validate ``mappings/oracle_splits.json`` as a read-only ``OracleOverrides``."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError(f"{path}: expected a JSON object")
+    unknown = set(raw) - {"splits", "trainerTypeFixes"}
+    if unknown:
+        raise ValueError(f"{path}: unexpected top-level keys {sorted(unknown)}")
+    raw_splits = raw.get("splits", {})
+    if not isinstance(raw_splits, dict):
+        raise ValueError(f"{path}: 'splits' must be a JSON object")
+    splits: dict[str, str] = {}
+    for group, entry in raw_splits.items():
+        cards = entry.get("cards") if isinstance(entry, dict) else None
+        if not isinstance(cards, list) or not cards or not all(isinstance(c, str) and "/" in c for c in cards):
+            raise ValueError(f"{path}: split {group!r} must have a non-empty list of '<region>/<card id>' strings")
+        for card_key in cards:
+            if card_key in splits:
+                raise ValueError(f"{path}: card {card_key!r} listed in both {splits[card_key]!r} and {group!r}")
+            splits[card_key] = group
+    raw_fixes = raw.get("trainerTypeFixes", {})
+    if not isinstance(raw_fixes, dict):
+        raise ValueError(f"{path}: 'trainerTypeFixes' must be a JSON object")
+    fixes: dict[str, str] = {}
+    for card_key, trainer_type in raw_fixes.items():
+        if not isinstance(card_key, str) or "/" not in card_key:
+            raise ValueError(f"{path}: invalid trainerTypeFixes key {card_key!r}")
+        if trainer_type not in VALID_TRAINER_TYPES:
+            raise ValueError(f"{path}: invalid trainerType {trainer_type!r} for {card_key!r}")
+        fixes[card_key] = trainer_type
+    return OracleOverrides(MappingProxyType(splits), MappingProxyType(fixes))
+
+
+def _card_key(card: dict) -> str:
+    return f"{card['region']}/{card['id']}"
+
+
+def _energy_kind(card: dict, lang: str) -> str | None:
+    """Distinguish Basic vs Special Energy for oracle grouping.
+
+    TCGdex leaves ``energyType`` missing on Trainer Kits and recent gold reprints and occasionally tags Special
+    Energies as ``Normal`` (e.g. Reversal Energy, Prism Energy). Any non-empty rules effect (excluding upstream
+    missing-text tokens) marks a Special Energy; empty text with ``Normal`` marks a Basic Energy; empty text with
+    missing ``energyType`` stays ``None`` so it can join whichever single kind exists without bridging both.
+    """
+    eff = norm(text(card.get("effect"), lang))
+    if isinstance(eff, str) and eff and eff not in _MISSING_EFFECT_TOKENS:
+        return "special"
+    et = norm(card.get("energyType"))
+    if et == "special":
+        return "special"
+    if et == "normal":
+        return "basic"
+    return None
+
+
+def _trainer_type(card: dict, overrides: OracleOverrides) -> str | None:
+    fixed = overrides.trainer_type_fixes.get(_card_key(card))
+    return norm(fixed if fixed is not None else card.get("trainerType"))
+
+
+def _reprint_key(card: dict, lang: str, overrides: OracleOverrides | None = None) -> str:
     """What two reprints of one card always share, in one language: the game, the kind of card, its name, and for a
     Pokémon its stage, HP and the names, costs and damage of its attacks and the names of its abilities. Wording,
-    and the fields TCGdex often leaves empty, are left out."""
-    payload = {"game": game(card), "category": card["category"], "name": norm(text(card.get("name"), lang)),
-               "trainerType": norm(card.get("trainerType")), "energyType": norm(card.get("energyType"))}
+    and the fields TCGdex often leaves empty, are left out.
+
+    English Trainers and Energies omit ``trainerType`` and ``energyType`` from the bucket key (checked instead in
+    ``_fields_compatible``) and separate non-errata'd distinct cards via ``overrides.splits``.
+    """
+    payload = {"game": game(card), "category": card["category"], "name": norm(text(card.get("name"), lang))}
+    if lang == "en" and card["category"] in ("Trainer", "Energy"):
+        if overrides and (split := overrides.splits.get(_card_key(card))):
+            payload["split"] = split
+    else:
+        payload["trainerType"] = norm(card.get("trainerType"))
+        payload["energyType"] = norm(card.get("energyType"))
     if item := _item_payload(card, lang):
         payload["item"] = item["name"]
     if card["category"] == "Pokemon":
@@ -355,11 +447,18 @@ def _similar(a, b) -> bool:
                difflib.SequenceMatcher(None, b, a, autojunk=False).ratio()) >= SIMILAR
 
 
-def _fields_compatible(one: dict, other: dict, lang: str) -> bool:
+def _fields_compatible(one: dict, other: dict, lang: str, overrides: OracleOverrides | None = None) -> bool:
     """Two cards agree on every non-empty structured gameplay field and held item."""
     one_fields, other_fields = _neutral_fields(one, GAMEPLAY_FIELDS), _neutral_fields(other, GAMEPLAY_FIELDS)
+    eff_overrides = overrides or EMPTY_ORACLE_OVERRIDES
+    en_te = lang == "en" and one.get("category") == other.get("category")
     for f in GAMEPLAY_FIELDS:
-        a, b = one_fields[f], other_fields[f]
+        if en_te and f == "energyType" and one.get("category") == "Energy":
+            a, b = _energy_kind(one, lang), _energy_kind(other, lang)
+        elif en_te and f == "trainerType" and one.get("category") == "Trainer":
+            a, b = _trainer_type(one, eff_overrides), _trainer_type(other, eff_overrides)
+        else:
+            a, b = one_fields[f], other_fields[f]
         if a not in (None, "") and b not in (None, "") and a != b:
             return False
     item_a, item_b = _item_payload(one, lang), _item_payload(other, lang)
@@ -368,11 +467,18 @@ def _fields_compatible(one: dict, other: dict, lang: str) -> bool:
     return not (item_a and item_b and item_a.get("name") != item_b.get("name"))
 
 
-def _compatible(one: dict, other: dict, lang: str) -> bool:
+def _compatible(one: dict, other: dict, lang: str, overrides: OracleOverrides | None = None) -> bool:
     """Two cards with one reprint key are reprints of one card: every rules field either side leaves empty is no
-    difference, and every text says the same thing."""
-    if not _fields_compatible(one, other, lang):
+    difference, and (for Pokémon and non-English cards) every text says the same thing.
+
+    English Trainers and Energies in the same ``_reprint_key`` bucket (same game, category, name, and
+    ``oracle_splits`` group) with compatible structured fields (``trainerType``, Basic vs Special ``_energy_kind``,
+    ``hp``) merge across era wording updates and official Play! Pokémon errata.
+    """
+    if not _fields_compatible(one, other, lang, overrides):
         return False
+    if lang == "en" and one.get("category") in ("Trainer", "Energy"):
+        return True
     item_a, item_b = _item_payload(one, lang), _item_payload(other, lang)
     pairs = [(text(one.get(f), lang), text(other.get(f), lang)) for f in ("effect", "evolveFrom")]
     if item_a and item_b:
@@ -383,7 +489,8 @@ def _compatible(one: dict, other: dict, lang: str) -> bool:
     return all(a in (None, "") or b in (None, "") or _similar(a, b) for a, b in pairs)
 
 
-def _merge_reprints(cards: list[dict], keys: dict[tuple[str, str], str], lang: str) -> int:
+def _merge_reprints(cards: list[dict], keys: dict[tuple[str, str], str], lang: str,
+                    overrides: OracleOverrides | None = None) -> int:
     """Join the fingerprints of reprints of one card that differ only in wording or in a field TCGdex left empty:
     every card of a joined group takes the group's smallest fingerprint. Structured gameplay fields are checked
     across all members of both components so a card with an empty field cannot transitively bridge two incompatible
@@ -401,15 +508,16 @@ def _merge_reprints(cards: list[dict], keys: dict[tuple[str, str], str], lang: s
         return fp
 
     def fields_ok(r1: str, r2: str) -> bool:
-        return all(_fields_compatible(x, y, lang) for x in members[r1].values() for y in members[r2].values())
+        return all(_fields_compatible(x, y, lang, overrides)
+                   for x in members[r1].values() for y in members[r2].values())
 
     def pair_ok(r1: str, r2: str) -> bool:
-        return fields_ok(r1, r2) and any(_compatible(x, y, lang)
+        return fields_ok(r1, r2) and any(_compatible(x, y, lang, overrides)
                                          for x in members[r1].values() for y in members[r2].values())
 
     buckets: dict[str, list[dict]] = defaultdict(list)
     for c in cards:
-        buckets[_reprint_key(c, lang)].append(c)
+        buckets[_reprint_key(c, lang, overrides)].append(c)
     joined = 0
     for bucket in buckets.values():
         group = sorted({keys[c["region"], c["id"]] for c in bucket})
@@ -432,14 +540,17 @@ def _merge_reprints(cards: list[dict], keys: dict[tuple[str, str], str], lang: s
 
 
 def group_cards(cards: list[dict],
-                species_names: Mapping[str, Mapping[str, int]] | None = None) -> tuple[dict[tuple[str, str], str], Counter]:
+                species_names: Mapping[str, Mapping[str, int]] | None = None,
+                oracle_splits: OracleOverrides | None = None) -> tuple[dict[tuple[str, str], str], Counter]:
     """{(region, card id): oracle fingerprint} for every card, and how each was grouped. An oracle is one gameplay
     card, whatever its reprints: MTG's oracle id.
 
     1. A card with English text: the fingerprint of its English rules text.
     2. Reprints of one card whose fingerprints differ only in wording (a full stop, a reworded Pokémon Power) or in a
-       field TCGdex left empty on one of them are joined (_merge_reprints). Different cards of one name (two
-       Pikachu with other attacks) and a TCG Pocket card and its paper namesake stay apart.
+       field TCGdex left empty on one of them are joined (_merge_reprints). English Trainers and Energies join by
+       canonical name, Basic/Special energy kind, structured gameplay fields, and curated non-errata exceptions in
+       ``mappings/oracle_splits.json``. Different cards of one name (two Pikachu with other attacks, Alph Lithograph
+       ONE–FOUR) and a TCG Pocket card and its paper namesake stay apart.
     3. Any other card (Asia-only, French-only...): the one English oracle of the same game matching its
        language-free fingerprint (using ``guess_dex`` from mappings/species_names.csv when TCGdex omits ``dexId``,
        full or core without optional-field conflicts; when multiple English oracles fit and every candidate has a
@@ -449,10 +560,11 @@ def group_cards(cards: list[dict],
     keys: dict[tuple[str, str], str] = {}
     stats: Counter = Counter()
     species = load_species_names() if species_names is None else species_names
+    overrides = load_oracle_splits() if oracle_splits is None else oracle_splits
     english = [c for c in cards if canonical_language(c["languages"]) == "en"]
     for c in english:
         keys[c["region"], c["id"]] = fingerprint(c, "en")
-    stats["joined reprints"] += _merge_reprints(english, keys, "en")
+    stats["joined reprints"] += _merge_reprints(english, keys, "en", overrides)
     full: dict[str, set[str]] = defaultdict(set)
     core: dict[str, dict[str, dict]] = defaultdict(dict)
     illustrators: dict[str, set[str]] = defaultdict(set)

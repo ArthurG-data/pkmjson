@@ -520,6 +520,180 @@ def test_illustrator_breaks_ambiguous_neutral_ties_conservatively():
     assert stats["ambiguous"] == 1
 
 
+def _trainer(cid, name, *, trainer_type=None, effect=None, hp=None, serie="zz", lang="en", region="international"):
+    c = {"id": cid, "localId": cid.split("-")[-1], "category": "Trainer", "name": {lang: name},
+         "versions": [{"finishes": ["nonfoil"], "printings": {lang: {}}}]}
+    if trainer_type is not None:
+        c["trainerType"] = trainer_type
+    if effect is not None:
+        c["effect"] = {lang: effect}
+    if hp is not None:
+        c["hp"] = hp
+    return uuids.card_view(c, region, serie)
+
+
+def _energy(cid, name, *, energy_type=None, effect=None, serie="zz", lang="en", region="international"):
+    c = {"id": cid, "localId": cid.split("-")[-1], "category": "Energy", "name": {lang: name},
+         "versions": [{"finishes": ["nonfoil"], "printings": {lang: {}}}]}
+    if energy_type is not None:
+        c["energyType"] = energy_type
+    if effect is not None:
+        c["effect"] = {lang: effect}
+    return uuids.card_view(c, region, serie)
+
+
+def test_english_trainers_merge_across_rewordings_errata_and_missing_types():
+    # Missing WOTC trainerType, era wording changes, official errata, and upstream missing-text tokens all merge.
+    views = [
+        _trainer("base1-94", "Potion", effect="Remove up to 2 damage counters from 1 of your Pokémon."),
+        _trainer("bw1-100", "Potion", trainer_type="Item", effect="Heal 30 damage from 1 of your Pokémon."),
+        _trainer("swsh5-132", "Rapid Strike Style Mustard", trainer_type="Supporter",
+                 effect="Put a Rapid Strike Pokémon from your discard pile onto your Bench."),
+        _trainer("swsh9tg-TG27", "Rapid Strike Style Mustard", trainer_type="Supporter",
+                 effect="$$$CARD.RULES.MISSING.TOKEN$$$"),
+        # Conflicting non-empty trainerType stays separate unless fixed by trainerTypeFixes.
+        _trainer("col1-78", "Dual Ball", trainer_type="Item", effect="Flip 2 coins."),
+        _trainer("ecard1-139", "Dual Ball", trainer_type="Stadium", effect="Flip 2 coins."),
+        _trainer("sv1-1", "Mystery Card", trainer_type="Item", effect="Draw a card."),
+        _trainer("sv2-1", "Mystery Card", trainer_type="Supporter", effect="Draw a card."),
+        # Different HP (e.g. 10 HP vs 50 HP Mysterious Fossil) stays separate automatically.
+        _trainer("base3-62", "Mysterious Fossil", hp=10, effect="Play as a Basic Pokémon."),
+        _trainer("ex2-91", "Mysterious Fossil", trainer_type="Item", hp=10, effect="Play as a Basic Pokémon."),
+        _trainer("ex12-79", "Mysterious Fossil", trainer_type="Item", hp=50, effect="Play as a Basic Pokémon."),
+        # Pocket card stays separate from paper TCG namesake.
+        _trainer("A1-1", "Potion", trainer_type="Item", effect="Heal 20 damage.", serie="tcgp"),
+    ]
+    overrides = tcgdex.OracleOverrides(splits={}, trainer_type_fixes={"international/ecard1-139": "Item"})
+    keys, _ = tcgdex.group_cards(views, oracle_splits=overrides)
+    assert keys["international", "base1-94"] == keys["international", "bw1-100"]
+    assert keys["international", "A1-1"] != keys["international", "bw1-100"]
+    assert keys["international", "swsh5-132"] == keys["international", "swsh9tg-TG27"]
+    assert keys["international", "col1-78"] == keys["international", "ecard1-139"]
+    assert keys["international", "sv1-1"] != keys["international", "sv2-1"]
+    assert keys["international", "base3-62"] == keys["international", "ex2-91"] != keys["international", "ex12-79"]
+
+
+def test_english_energies_separate_basic_from_special_despite_mislabeled_energy_type():
+    views = [
+        # Basic Lightning Energy with missing energyType (Trainer Kit) merges with Normal Basic Lightning Energy.
+        _energy("base1-100", "Lightning Energy", energy_type="Normal"),
+        _energy("tk-1", "Lightning Energy"),
+        # Special Energy mislabeled Normal by TCGdex merges with Special Energy.
+        _energy("sv02-192", "Reversal Energy", energy_type="Special", effect="Provides {C} Energy."),
+        _energy("sv04-266", "Reversal Energy", energy_type="Normal", effect="Provides {C} Energy."),
+        # Special Energy missing both energyType and effect (gold reprint) merges when only Special exists.
+        _energy("me04-084", "Bubbly Water Energy", energy_type="Normal", effect="Provides {W} Energy."),
+        _energy("me06-132", "Bubbly Water Energy"),
+        # Basic Darkness Energy stays separate from Special Darkness Energy, and an unknown card cannot bridge them.
+        _energy("bw1-111", "Darkness Energy", energy_type="Normal"),
+        _energy("col1-86", "Darkness Energy", energy_type="Special", effect="Attack does 10 more damage."),
+        _energy("zz-unknown", "Darkness Energy"),
+    ]
+    keys, _ = tcgdex.group_cards(views, oracle_splits=tcgdex.EMPTY_ORACLE_OVERRIDES)
+    assert keys["international", "base1-100"] == keys["international", "tk-1"]
+    assert keys["international", "sv02-192"] == keys["international", "sv04-266"]
+    assert keys["international", "me04-084"] == keys["international", "me06-132"]
+    assert keys["international", "bw1-111"] != keys["international", "col1-86"]
+    assert keys["international", "zz-unknown"] not in {keys["international", "bw1-111"],
+                                                       keys["international", "col1-86"]}
+
+
+def test_oracle_splits_isolate_distinct_same_name_cards_and_leave_non_english_untouched():
+    views = [
+        _trainer("gym2-116", "Master Ball", effect="Look at top 7."),
+        _trainer("ex8-88", "Master Ball", trainer_type="Item", effect="Look at top 7 cards."),
+        _trainer("bw10-94", "Master Ball", trainer_type="Item", effect="Search for any Pokémon."),
+        _trainer("sv05-153", "Master Ball", trainer_type="Item", effect="Search your deck for a Pokémon."),
+        # Non-English cards keep existing trainerType + text matching (empty-text WOTC JA does not merge into ACE SPEC).
+        _trainer("PMCG1-090", "パソコン通信", lang="ja", region="asia"),
+        _trainer("SV-P-224", "パソコン通信", trainer_type="Item", effect="山札から好きなカードを1枚選ぶ。",
+                 lang="ja", region="asia"),
+    ]
+    overrides = tcgdex.OracleOverrides(
+        splits={"international/gym2-116": "master-ball/classic", "international/ex8-88": "master-ball/classic"},
+        trainer_type_fixes={},
+    )
+    keys, _ = tcgdex.group_cards(views, oracle_splits=overrides)
+    assert keys["international", "gym2-116"] == keys["international", "ex8-88"]
+    assert keys["international", "bw10-94"] == keys["international", "sv05-153"]
+    assert keys["international", "gym2-116"] != keys["international", "bw10-94"]
+    assert keys["asia", "PMCG1-090"] != keys["asia", "SV-P-224"]
+
+
+def test_load_oracle_splits_and_spine_validation(tmp_path):
+    loaded = tcgdex.load_oracle_splits()
+    with pytest.raises(TypeError):
+        loaded.splits["international/zz1-1"] = "x"  # type: ignore[index]
+
+    bad_dup = tmp_path / "dup.json"
+    bad_dup.write_text(json.dumps({
+        "splits": {"a": {"cards": ["international/zz1-1"]}, "b": {"cards": ["international/zz1-1"]}},
+        "trainerTypeFixes": {},
+    }))
+    with pytest.raises(ValueError, match="listed in both"):
+        tcgdex.load_oracle_splits(bad_dup)
+
+    bad_fix = tmp_path / "fix.json"
+    bad_fix.write_text(json.dumps({"splits": {}, "trainerTypeFixes": {"international/zz1-1": "Bogus"}}))
+    with pytest.raises(ValueError, match="invalid trainerType"):
+        tcgdex.load_oracle_splits(bad_fix)
+
+    bad_shape = tmp_path / "shape.json"
+    bad_shape.write_text(json.dumps({"splits": [], "trainerTypeFixes": {}}))
+    with pytest.raises(ValueError, match="must be a JSON object"):
+        tcgdex.load_oracle_splits(bad_shape)
+
+    # Spine check catches missing cards, cross-name split groups, raw-fingerprint collisions, and unexplained splits.
+    t1 = {"id": "zz1-1", "localId": "1", "category": "Trainer", "name": {"en": "Bill"},
+          "effect": {"en": "Draw 2 cards."}, "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    t2 = {"id": "zz1-2", "localId": "2", "category": "Trainer", "name": {"en": "Bill"},
+          "effect": {"en": "Draw 2 cards."}, "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    t3 = {"id": "zz1-3", "localId": "3", "category": "Trainer", "name": {"en": "Erika"},
+          "effect": {"en": "Draw 3 cards."}, "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    spine = write_spine(tmp_path / "sp", [t1, t2, t3])
+
+    good = tmp_path / "good.json"
+    good.write_text(json.dumps({"splits": {"bill/wotc": {"cards": ["international/zz1-1", "international/zz1-2"]}},
+                                "trainerTypeFixes": {}}))
+    assert spine_module.oracle_split_errors(spine, good) == []
+    assert any("must be a JSON object" in e for e in spine_module.oracle_split_errors(spine, bad_shape))
+
+    bad_fp = tmp_path / "bad_fp.json"
+    bad_fp.write_text(json.dumps({"splits": {"bill/wotc": {"cards": ["international/zz1-1"]}}, "trainerTypeFixes": {}}))
+    assert any("shares raw fingerprint" in e for e in spine_module.oracle_split_errors(spine, bad_fp))
+
+    bad_span = tmp_path / "bad_span.json"
+    bad_span.write_text(json.dumps({"splits": {"mixed": {"cards": ["international/zz1-1", "international/zz1-2",
+                                                                   "international/zz1-3"]}}, "trainerTypeFixes": {}}))
+    assert any("spans multiple cards" in e for e in spine_module.oracle_split_errors(spine, bad_span))
+
+    # Unexplained split guard catches a Trainer type typo, a textless Special Energy tagged Normal, and a typeless
+    # Basic/Special-ambiguous Darkness Energy.
+    d1 = {"id": "zz1-4", "localId": "4", "category": "Trainer", "trainerType": "Item", "name": {"en": "Dual Ball"},
+          "effect": {"en": "Flip 2 coins."}, "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    d2 = {"id": "zz1-5", "localId": "5", "category": "Trainer", "trainerType": "Stadium", "name": {"en": "Dual Ball"},
+          "effect": {"en": "Flip 2 coins."}, "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    e1 = {"id": "zz1-6", "localId": "6", "category": "Energy", "energyType": "Special",
+          "name": {"en": "Bubbly Water Energy"}, "effect": {"en": "Provides {W} Energy."},
+          "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    e2 = {"id": "zz1-7", "localId": "7", "category": "Energy", "energyType": "Normal",
+          "name": {"en": "Bubbly Water Energy"}, "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    k1 = {"id": "zz1-8", "localId": "8", "category": "Energy", "energyType": "Normal",
+          "name": {"en": "Darkness Energy"}, "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    k2 = {"id": "zz1-9", "localId": "9", "category": "Energy", "energyType": "Special",
+          "name": {"en": "Darkness Energy"}, "effect": {"en": "+10 damage."},
+          "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    k3 = {"id": "zz1-10", "localId": "10", "category": "Energy", "name": {"en": "Darkness Energy"},
+          "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    sp2 = write_spine(tmp_path / "sp2", [d1, d2, e1, e2, k1, k2, k3])
+    empty = tmp_path / "empty.json"
+    empty.write_text(json.dumps({"splits": {}, "trainerTypeFixes": {}}))
+    errs = spine_module.oracle_split_errors(sp2, empty)
+    assert any("unexplained split on tcg/Trainer 'dual ball'" in e for e in errs)
+    assert any("unexplained split on tcg/Energy 'bubbly water energy'" in e for e in errs)
+    assert any("unknown basic/special kind" in e for e in errs)
+
+
 # --- UUIDs --------------------------------------------------------------------------------------------------------
 
 
