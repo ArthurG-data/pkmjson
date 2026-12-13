@@ -64,9 +64,23 @@ def card_errors(spine: uuids.Spine) -> list[str]:
             for dup in sorted({i for i in ids if ids.count(i) > 1}):
                 errors.append(f"{where}: printing {dup} twice")
     errors += [f"card {r}/{c} is in data/cards/ {n} times" for (r, c), n in sorted(seen.items()) if n > 1]
+    import tcgdex
+
+    for key, s in sorted(spine.series.items()):
+        if not s.get("name"):
+            errors.append(f"sets/series.json: {key}: empty name")
     for key, s in sorted(spine.sets.items()):
         if s.get("serie") and f"{s['region']}/{s['serie']}" not in spine.series:
             errors.append(f"sets/sets.json: {key}: serie {s['serie']} is not in sets/series.json")
+        if tcg := s.get("tcgdex"):
+            want_rd = tcgdex.canonical_release_date(tcg.get("releaseDate"), s["region"])
+            if want_rd and s.get("releaseDate") != want_rd:
+                errors.append(f"sets/sets.json: {key}: releaseDate is {s.get('releaseDate')!r}, not {want_rd!r}")
+            n_cards = len((spine.cards.get(key) or {}).get("cards") or ())
+            want_status = tcgdex.card_data_status(n_cards, (tcg.get("cardCount") or {}).get("official"))
+            if s.get("cardDataStatus") != want_status:
+                errors.append(f"sets/sets.json: {key}: cardDataStatus is {s.get('cardDataStatus')!r}, "
+                              f"not {want_status!r}")
     return errors
 
 

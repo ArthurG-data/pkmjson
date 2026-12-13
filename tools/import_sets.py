@@ -30,6 +30,8 @@ from net import Fetcher
 from pkmjson import (
     ASIA_LANGUAGES,
     INTERNATIONAL_LANGUAGES,
+    LANGUAGES,
+    POCKET_SERIE,
     REVIEW,
     ROOT,
     SEALED,
@@ -43,6 +45,7 @@ from pkmjson import (
     write_family,
     write_json,
 )
+from tcgdex import load_set_metadata
 
 POKEMON_COM = "https://www.pokemon.com"
 TCGDEX_LANGUAGES = {"international": INTERNATIONAL_LANGUAGES, "asia": ASIA_LANGUAGES}
@@ -151,28 +154,49 @@ def main(argv: list[str] | None = None) -> int:
         detail = fetcher.get(f"{TCGDEX_API}/ja/sets/{set_id}") or {}
         ja_sets[set_id] = {"name": brief["name"], "releaseDate": detail.get("releaseDate")}
     images = japanese_images(Fetcher(args.cache, pause=1.0, refresh=args.refresh), families, ja_sets)
-    # import_tcgdex.py owns the other keys of an entry, and the sets no family is filed under: they are kept.
+    set_metadata = load_set_metadata()
+    curated_set_names = set_metadata.get("setNames") or {}
+    # import_tcgdex.py owns the other keys of an entry (`serie`, `releaseDate`, `cardDataStatus`, `identifiers`,
+    # `tcgdex`); this tool populates `languages` for every set in sets.json and every set a product family names.
     sets, missing_logo = dict(previous), []
-    for region, set_id in sorted(by_set):
+    all_sets = sorted(set(by_set) | {(s["region"], s["set"]) for s in previous.values()})
+    for region, set_id in all_sets:
         key = f"{region}/{set_id}"
+        prev = previous.get(key) or {}
+        tcg = prev.get("tcgdex") or {}
+        tcg_names = tcg.get("name") or {}
+        tcg_logos = tcg.get("logos") or {}
+        tcg_rd = tcg.get("releaseDate")
+        curated = curated_set_names.get(key) or {}
+        langs = LANGUAGES if prev.get("serie") == POCKET_SERIE else TCGDEX_LANGUAGES[region]
         entry = {}
-        for lang in TCGDEX_LANGUAGES[region]:
+        for lang in langs:
             value = dict((official.get(set_id) or {}).get(lang) or {}) if region == "international" else {}
             brief = tcgdex[lang].get(set_id) or {}
             if region == "asia" and lang == "zh-cn" and is_phantom_zh_cn_brief(
-                brief, tcgdex.get("zh-tw", {}).get(set_id) or {}, previous.get(key),
+                brief, tcgdex.get("zh-tw", {}).get(set_id) or {}, prev,
             ):
                 brief = {}
             if region == "asia" and lang == "ja" and set_id in japanese:
                 value = dict(japanese[set_id])
             if not value.get("name") and brief.get("name"):
                 value = {"name": brief["name"], "source": f"{TCGDEX_API}/{lang}/sets/{set_id}"}
+            if not value.get("name") and tcg_names.get(lang):
+                value = {"name": tcg_names[lang], "source": f"{TCGDEX_API}/{lang}/sets/{set_id}"}
+            if not value.get("name") and (override := curated.get(lang)):
+                value = {"name": override["name"], "source": override["source"]}
             if brief.get("logo"):
                 value.update(logo=brief["logo"] + ".png", logoSource="tcgdex")
+            elif tcg_logos.get(lang):
+                value.update(logo=tcg_logos[lang] + ".png", logoSource="tcgdex")
             elif value.get("logo"):
                 value["logoSource"] = "pokemon.com"
             elif region == "asia" and lang == "ja" and set_id in images:
                 value.update(logo=images[set_id], logoSource="pokemon-card.com", logoKind="product image")
+            if value and "releaseDate" not in value:
+                lang_rd = tcg_rd.get(lang) if isinstance(tcg_rd, dict) else tcg_rd
+                if isinstance(lang_rd, str) and lang_rd:
+                    value["releaseDate"] = lang_rd
             if value:
                 entry[lang] = value
         # A language without a logo of its own shows another language's (home language first), then the set symbol, so
@@ -180,7 +204,9 @@ def main(argv: list[str] | None = None) -> int:
         home_lang = "en" if region == "international" else "ja"
         donors = sorted((v for v in entry.values() if v.get("logo") and "logoLanguage" not in v),
                         key=lambda v: v is not entry.get(home_lang))
-        symbol = (fetcher.get(f"{TCGDEX_API}/en/sets/{set_id}") or {}).get("symbol") if region == "international" else None
+        symbol = tcg.get("symbol")
+        if not donors and not symbol and region == "international":
+            symbol = (fetcher.get(f"{TCGDEX_API}/en/sets/{set_id}") or {}).get("symbol")
         for lang, value in entry.items():
             if value.get("logo"):
                 continue

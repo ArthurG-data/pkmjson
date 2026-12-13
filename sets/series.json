@@ -281,13 +281,17 @@
   "region": "asia",
   "serie": "DP",
   "uuid": "fca5e8e4-7321-5164-abe2-69c74bfb5b86",
-  "name": {}
+  "name": {
+   "ja": "ダイヤモンド&パール"
+  }
  },
  "asia/DPt": {
   "region": "asia",
   "serie": "DPt",
   "uuid": "a527c76d-006f-5a5c-84e5-327e10b20d15",
-  "name": {}
+  "name": {
+   "ja": "DPt"
+  }
  },
  "asia/L": {
   "region": "asia",

@@ -1306,3 +1306,33 @@ def normalize_card_languages(card: dict) -> dict:
     return out
 
 
+# --- set metadata helpers -----------------------------------------------------------------------------------------
+
+
+def load_set_metadata(path: Path = MAPPINGS / "set_metadata.json") -> dict:
+    """Curated set metadata overrides (seriesNames, setNames, duplicateSetIdOverrides)."""
+    if not path.exists():
+        return {"seriesNames": {}, "setNames": {}, "duplicateSetIdOverrides": {}}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def canonical_release_date(raw: str | dict | None, region: str) -> str | None:
+    """Single ISO release date from TCGdex's string-or-dict releaseDate: home language when present, else earliest."""
+    if isinstance(raw, str):
+        return raw
+    if isinstance(raw, dict) and raw:
+        home = "en" if region == "international" else "ja"
+        return raw.get(home) or min(raw.values())
+    return None
+
+
+def card_data_status(card_count: int, official_count: int | None) -> str:
+    """'empty' when no cards are imported, 'partial' when fewer than official_count, else 'complete'."""
+    if card_count == 0:
+        return "empty"
+    if official_count and card_count < official_count:
+        return "partial"
+    return "complete"
+
+
+

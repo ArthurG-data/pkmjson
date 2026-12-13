@@ -40,12 +40,17 @@ def serie_key(serie: dict) -> str:
     return serie["file"] if serie["id"] == "null" else serie["id"]
 
 
-def kept_sets(sets: list[dict]) -> tuple[dict[tuple[str, str], dict], list[dict]]:
+def kept_sets(sets: list[dict], id_overrides: dict[str, str] | None = None) -> tuple[dict[tuple[str, str], dict], list[dict]]:
     """{(region, set id): set} with each id once, and the placeholders left out. Of several files declaring one id,
-    the file named like the id is the set's; else the first by file name."""
+    the file named like the id is the set's; else the first by file name. ``id_overrides`` maps ``<region>/<file>`` to
+    an erroneously declared sibling id so distinct set files are kept under their true file name."""
+    overrides = id_overrides or {}
     by_id: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for s in sets:
-        by_id[tcgdex.region_of(s["folder"]), s["id"]].append(s)
+        region = tcgdex.region_of(s["folder"])
+        if overrides.get(f"{region}/{s['file']}") == s["id"]:
+            s = {**s, "id": s["file"]}
+        by_id[region, s["id"]].append(s)
     kept, review = {}, []
     for key, found in sorted(by_id.items()):
         found = sorted(found, key=lambda s: (s["file"] != s["id"], s["file"]))
@@ -189,18 +194,24 @@ def _merge_language_supplement(base: dict, extra: dict) -> dict:
     return merged
 
 
-def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]]):
+def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
+          set_metadata: dict | None = None):
     """(series, sets, card files {(region, set): body}, review, stats) from a dump, sets.json as it is, and the
     TCGplayer groups the mapping ties to each set."""
     raw_series, raw_sets, raw_cards = tcgdex.load_dump(dump)
     promo_map = tcgdex.load_promo_map()
     set_stamps = tcgdex.load_set_stamps()
+    metadata = tcgdex.load_set_metadata() if set_metadata is None else set_metadata
+    series_overrides = metadata.get("seriesNames") or {}
+    id_overrides = metadata.get("duplicateSetIdOverrides") or {}
     stats: Counter = Counter()
     series = {}
     for s in sorted((tcgdex.normalize_serie_languages(r) for r in raw_series), key=lambda s: (s["folder"], serie_key(s))):
         region = tcgdex.region_of(s["folder"])
-        series[f"{region}/{serie_key(s)}"] = {"region": region, "serie": serie_key(s), "name": s["name"]}
-    kept_raw, review = kept_sets(raw_sets)
+        key = f"{region}/{serie_key(s)}"
+        name = {**(series_overrides.get(key) or {}), **(s.get("name") or {})}
+        series[key] = {"region": region, "serie": serie_key(s), "name": name}
+    kept_raw, review = kept_sets(raw_sets, id_overrides)
     # Track canonical languages a set gained from an alias (e.g. Pocket's pt-br -> pt) so cards in that set whose
     # name already used the canonical code (such as B2a's 103 pt cards) are published consistently with dump_tcgdex.ts.
     aliased_set_langs: dict[tuple[str, str], set[str]] = {}
@@ -225,6 +236,8 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]])
     for raw_card in sorted(raw_cards, key=lambda c: (c["folder"], c["set"], c["setFile"], c["id"])):
         card = tcgdex.normalize_card_languages(raw_card)
         region = tcgdex.region_of(card["folder"])
+        if id_overrides.get(f"{region}/{card['setFile']}") == card["set"]:
+            card = {**card, "set": card["setFile"], "id": f"{card['setFile']}-{card['localId']}"}
         home = kept.get((region, card["set"]))
         if home is None or (region, card["setFile"]) not in valid_set_files:
             review.append({"region": region, "card": card["id"], "file": card["setFile"],
@@ -306,6 +319,28 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]])
         body["cards"].append(card_record(card, region, promo_map, stats, set_stamps.get((region, card["set"]))))
     for body in files.values():
         body["cards"].sort(key=lambda c: natural(c["localId"]))
+    # Stamp canonical releaseDate and cardDataStatus on every set after phantom-language cleanup and card counting.
+    for key, entry in sets.items():
+        region, set_id = entry["region"], entry["set"]
+        tcg = entry.get("tcgdex") or {}
+        rd = tcgdex.canonical_release_date(tcg.get("releaseDate"), region)
+        n_cards = len((files.get((region, set_id)) or {}).get("cards") or ())
+        official_count = (tcg.get("cardCount") or {}).get("official")
+        status = tcgdex.card_data_status(n_cards, official_count)
+        reordered = {}
+        for k, v in entry.items():
+            if k in ("releaseDate", "cardDataStatus"):
+                continue
+            reordered[k] = v
+            if k == "serie":
+                if rd:
+                    reordered["releaseDate"] = rd
+                reordered["cardDataStatus"] = status
+        if "cardDataStatus" not in reordered:
+            if rd:
+                reordered["releaseDate"] = rd
+            reordered["cardDataStatus"] = status
+        sets[key] = reordered
     stats["cards"] = len(seen)
     stats["printings"] = sum(len(v["printings"]) for b in files.values() for c in b["cards"] for v in c["versions"])
     return series, sets, files, review, stats

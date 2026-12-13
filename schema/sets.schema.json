@@ -41,6 +41,19 @@
           "type": "string",
           "minLength": 1
         },
+        "releaseDate": {
+          "description": "Canonical ISO release date of the set (home language when tcgdex.releaseDate varies by language, else the earliest date).",
+          "type": "string",
+          "format": "date"
+        },
+        "cardDataStatus": {
+          "description": "Whether data/cards/ holds all official cards of the set ('complete'), some ('partial'), or none yet ('empty').",
+          "enum": [
+            "complete",
+            "partial",
+            "empty"
+          ]
+        },
         "identifiers": {
           "type": "object",
           "additionalProperties": false,
