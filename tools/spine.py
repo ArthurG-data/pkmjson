@@ -97,17 +97,22 @@ def link_errors(spine: uuids.Spine) -> list[str]:
     return sorted(set(errors))
 
 
-def oracle_split_errors(spine: uuids.Spine, path=None) -> list[str]:
-    """Check mappings/oracle_splits.json against the spine: every named card exists, is an English Trainer/Energy,
-    split groups stay within one (game, category, name), no split or trainerTypeFix is bypassed by a shared raw
-    English fingerprint, and every multi-oracle English Trainer/Energy name is explained by ``splits`` or Basic vs
-    Special Energy."""
+def oracle_split_errors(spine: uuids.Spine, path=None, te_names_path=None) -> list[str]:
+    """Check mappings/oracle_splits.json against the spine: every named card exists, split groups stay within one
+    (game, category, canonical English name), no English split or trainerTypeFix is bypassed by a shared raw English
+    fingerprint, every enNameOverride names a valid English card of the same game/category, and every multi-oracle
+    English Trainer/Energy canonical name is explained by ``splits`` or Basic vs Special Energy."""
     import tcgdex
     from pkmjson import MAPPINGS
 
     splits_path = MAPPINGS / "oracle_splits.json" if path is None else path
     try:
         overrides = tcgdex.load_oracle_splits(splits_path)
+    except (OSError, ValueError) as exc:
+        return [str(exc)]
+    names_path = MAPPINGS / "trainer_energy_names.csv" if te_names_path is None else te_names_path
+    try:
+        te_names = tcgdex.load_trainer_energy_names(names_path)
     except (OSError, ValueError) as exc:
         return [str(exc)]
     views: dict[str, dict] = {}
@@ -122,7 +127,8 @@ def oracle_split_errors(spine: uuids.Spine, path=None) -> list[str]:
             if tcgdex.canonical_language(view["languages"]) == "en":
                 en_fps.setdefault(tcgdex.fingerprint(view, "en"), []).append(key)
                 if view["category"] in ("Trainer", "Energy"):
-                    name = tcgdex.norm(tcgdex.text(view.get("name"), "en") or "")
+                    ek = tcgdex._energy_kind(view, "en") if view["category"] == "Energy" else None
+                    name = tcgdex._canonical_te_name(view["category"], tcgdex.text(view.get("name"), "en") or "", ek)
                     if name:
                         by_te_name.setdefault((tcgdex.game(view), view["category"], name), []).append((key, view))
     errors = []
@@ -132,15 +138,23 @@ def oracle_split_errors(spine: uuids.Spine, path=None) -> list[str]:
         if view is None:
             errors.append(f"{splits_path}: split {group!r} names missing card {card_key}")
             continue
-        if view["category"] not in ("Trainer", "Energy") or tcgdex.canonical_language(view["languages"]) != "en":
-            errors.append(f"{splits_path}: split {group!r} card {card_key} is not an English Trainer/Energy")
+        if view["category"] not in ("Trainer", "Energy"):
+            errors.append(f"{splits_path}: split {group!r} card {card_key} is not a Trainer/Energy")
             continue
-        identity = (tcgdex.game(view), view["category"], tcgdex.norm(tcgdex.text(view.get("name"), "en")))
-        by_group.setdefault(group, set()).add(identity)
-        fp = tcgdex.fingerprint(view, "en")
-        for peer in en_fps.get(fp, []):
-            if overrides.splits.get(peer) != group:
-                errors.append(f"{splits_path}: split {group!r} card {card_key} shares raw fingerprint with {peer}")
+        if tcgdex.canonical_language(view["languages"]) == "en":
+            ek = tcgdex._energy_kind(view, "en") if view["category"] == "Energy" else None
+            cname = tcgdex._canonical_te_name(view["category"], tcgdex.text(view.get("name"), "en") or "", ek)
+            by_group.setdefault(group, set()).add((tcgdex.game(view), view["category"], cname))
+            fp = tcgdex.fingerprint(view, "en")
+            for peer in en_fps.get(fp, []):
+                if overrides.splits.get(peer) != group:
+                    errors.append(f"{splits_path}: split {group!r} card {card_key} shares raw fingerprint with {peer}")
+        else:
+            guessed = tcgdex.guess_en_te_name(view, te_names, overrides)
+            if guessed is None:
+                errors.append(f"{splits_path}: split {group!r} non-English card {card_key} has no resolved English name")
+                continue
+            by_group.setdefault(group, set()).add((tcgdex.game(view), view["category"], guessed[0]))
     for group, identities in sorted(by_group.items()):
         if len(identities) > 1:
             errors.append(f"{splits_path}: split {group!r} spans multiple cards {sorted(identities)}")
@@ -149,13 +163,26 @@ def oracle_split_errors(spine: uuids.Spine, path=None) -> list[str]:
         if view is None:
             errors.append(f"{splits_path}: trainerTypeFixes names missing card {card_key}")
             continue
-        if view["category"] != "Trainer" or tcgdex.canonical_language(view["languages"]) != "en":
-            errors.append(f"{splits_path}: trainerTypeFixes card {card_key} is not an English Trainer")
+        if view["category"] != "Trainer":
+            errors.append(f"{splits_path}: trainerTypeFixes card {card_key} is not a Trainer")
             continue
-        fp = tcgdex.fingerprint(view, "en")
-        for peer in en_fps.get(fp, []):
-            if overrides.trainer_type_fixes.get(peer) != fixed:
-                errors.append(f"{splits_path}: trainerTypeFixes card {card_key} shares raw fingerprint with {peer}")
+        if tcgdex.canonical_language(view["languages"]) == "en":
+            fp = tcgdex.fingerprint(view, "en")
+            for peer in en_fps.get(fp, []):
+                if overrides.trainer_type_fixes.get(peer) != fixed:
+                    errors.append(f"{splits_path}: trainerTypeFixes card {card_key} shares raw fingerprint with {peer}")
+    for card_key in sorted(overrides.en_name_overrides):
+        view = views.get(card_key)
+        if view is None:
+            errors.append(f"{splits_path}: enNameOverrides names missing card {card_key}")
+            continue
+        if view["category"] not in ("Trainer", "Energy") or tcgdex.canonical_language(view["languages"]) == "en":
+            errors.append(f"{splits_path}: enNameOverrides card {card_key} is not a non-English Trainer/Energy")
+            continue
+        guessed = tcgdex.guess_en_te_name(view, te_names, overrides)
+        if guessed is None or (tcgdex.game(view), view["category"], guessed[0]) not in by_te_name:
+            errors.append(f"{splits_path}: enNameOverrides card {card_key} targets unknown English card "
+                          f"{overrides.en_name_overrides[card_key]!r}")
     for (g, cat, name), items in sorted(by_te_name.items()):
         oracle_ids = {view.get("oracleId") for _, view in items}
         if len(oracle_ids) <= 1:
@@ -172,6 +199,44 @@ def oracle_split_errors(spine: uuids.Spine, path=None) -> list[str]:
             if len(bucket_oracles) > 1:
                 errors.append(f"{splits_path}: unexplained split on {g}/{cat} {name!r} "
                               f"(bucket {bucket} has {len(bucket_oracles)} oracles)")
+    return errors
+
+
+def trainer_energy_name_errors(spine: uuids.Spine, path=None) -> list[str]:
+    """Check mappings/trainer_energy_names.csv against the spine: file loads cleanly without collisions, only maps
+    non-English names, and every mapped English name matches at least one English card of that category."""
+    import tcgdex
+    from pkmjson import MAPPINGS
+
+    names_path = MAPPINGS / "trainer_energy_names.csv" if path is None else path
+    try:
+        te_names = tcgdex.load_trainer_energy_names(names_path)
+    except (OSError, ValueError) as exc:
+        return [str(exc)]
+    en_te: set[tuple[str, str]] = set()
+    for body in spine.cards.values():
+        serie = (spine.sets.get(f"{body['region']}/{body['set']}") or {}).get("serie")
+        for card in body["cards"]:
+            view = uuids.card_view(card, body["region"], serie)
+            if tcgdex.canonical_language(view["languages"]) == "en" and view["category"] in ("Trainer", "Energy"):
+                ek = tcgdex._energy_kind(view, "en") if view["category"] == "Energy" else None
+                cname = tcgdex._canonical_te_name(view["category"], tcgdex.text(view.get("name"), "en") or "", ek)
+                if cname:
+                    en_te.add((view["category"], cname))
+    errors = []
+    for cat, entries in sorted(te_names.items()):
+        for (lang, name_key), en_name in sorted(entries.items()):
+            if lang == "en":
+                errors.append(f"{names_path}: {cat} row ({lang!r}, {name_key!r}) must not map English")
+                continue
+            forced = ("basic" if (cat == "Energy" and en_name.startswith("basic ")
+                                  and en_name[6:] in tcgdex.BASIC_ENERGY_NAMES) else None)
+            if cat == "Energy" and en_name.startswith("basic ") and forced is None:
+                errors.append(f"{names_path}: {cat} row ({lang!r}, {name_key!r}) has invalid Basic Energy {en_name!r}")
+                continue
+            cname = tcgdex._canonical_te_name(cat, en_name, forced)
+            if (cat, cname) not in en_te:
+                errors.append(f"{names_path}: {cat} row ({lang!r}, {name_key!r}) targets unknown English card {en_name!r}")
     return errors
 
 

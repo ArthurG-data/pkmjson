@@ -1,0 +1,2351 @@
+category,lang,name,en_name
+Energy,id,Energi Bumerang,Boomerang Energy
+Energy,id,Energi Dasar Air,Basic Water Energy
+Energy,id,Energi Dasar Api,Basic Fire Energy
+Energy,id,Energi Dasar Daun,Basic Grass Energy
+Energy,id,Energi Dasar Kegelapan,Basic Darkness Energy
+Energy,id,Energi Dasar Listrik,Basic Lightning Energy
+Energy,id,Energi Dasar Logam,Basic Metal Energy
+Energy,id,Energi Dasar Petarung,Basic Fighting Energy
+Energy,id,Energi Dasar Psychic,Basic Psychic Energy
+Energy,id,Energi Duri,Spiky Energy
+Energy,id,Energi Jet,Jet Energy
+Energy,id,Energi Kabut,Mist Energy
+Energy,id,Energi Kaya,Enriching Energy
+Energy,id,Energi Legasi,Legacy Energy
+Energy,id,Energi Luminans,Luminous Energy
+Energy,id,Energi Luminans[Energi Spesial],Luminous Energy
+Energy,id,Energi Medis,Medical Energy
+Energy,id,Energi Reversal,Reversal Energy
+Energy,id,Energi Reversal[Energi Spesial],Reversal Energy
+Energy,id,Energi Terapi,Therapeutic Energy
+Energy,id,Energi Terapi[Energi Spesial],Therapeutic Energy
+Energy,id,Energi Teratas Neo,Neo Upper Energy
+Energy,ja,Vガードエネルギー,V Guard Energy
+Energy,ja,いちげきエネルギー,Single Strike Energy
+Energy,ja,きずぐすり配合エネルギー,Potion Energy
+Energy,ja,なんでもなおし配合エネルギー,Full Heal Energy
+Energy,ja,れんげきエネルギー,Rapid Strike Energy
+Energy,ja,アロマ草エネルギー,Aromatic Grass Energy
+Energy,ja,イグニッションエネルギー,Ignition Energy
+Energy,ja,インパクトエネルギー,Impact Energy
+Energy,ja,ウィークガードエネルギー,Weakness Guard Energy
+Energy,ja,ウォッシュ水エネルギー,Wash Water Energy
+Energy,ja,エネルギーをリサイクルします,Recycle Energy
+Energy,ja,オーロラエネルギー,Aurora Energy
+Energy,ja,カウンターエネルギー,Counter Energy
+Energy,ja,キャプチャーエネルギー,Capture Energy
+Energy,ja,ギフトエネルギー,Gift Energy
+Energy,ja,グロウ草エネルギー,Growing Grass Energy
+Energy,ja,コーティング鋼エネルギー,Coating Metal Energy
+Energy,ja,ジェットエネルギー,Jet Energy
+Energy,ja,ストーン闘エネルギー,Stone Fighting Energy
+Energy,ja,スパイクエネルギー,Spiky Energy
+Energy,ja,スパイラルエネルギー,Spiral Energy
+Energy,ja,スピード雷エネルギー,Speed Lightning Energy
+Energy,ja,セラピーエネルギー,Therapeutic Energy
+Energy,ja,ダブルアクアエネルギー,Double Aqua Energy
+Energy,ja,ダブルターボエネルギー,Double Turbo Energy
+Energy,ja,ダブルドラゴンエネルギー,Double Dragon Energy
+Energy,ja,ダブルマグマエネルギー,Double Magma Energy
+Energy,ja,ダブル無色エネルギー,Double Colorless Energy
+Energy,ja,ツインエネルギー,Twin Energy
+Energy,ja,テレパス超エネルギー,Telepathic Psychic Energy
+Energy,ja,トリプル加速エネルギー,Triple Acceleration Energy
+Energy,ja,ドローエネルギー,Draw Energy
+Energy,ja,ニトロ炎エネルギー,Nitro Fire Energy
+Energy,ja,ネオアッパーエネルギー,Neo Upper Energy
+Energy,ja,ハイド悪エネルギー,Hiding Darkness Energy
+Energy,ja,バブル水エネルギー,Bubbly Water Energy
+Energy,ja,パワフル無色エネルギー,Powerful Colorless Energy
+Energy,ja,ヒート炎エネルギー,Heat Fire Energy
+Energy,ja,ビーストエネルギー,Beast Energy ◇
+Energy,ja,フュージョンエネルギー,Fusion Strike Energy
+Energy,ja,ブーメランエネルギー,Boomerang Energy
+Energy,ja,プラズマエネルギー,Plasma Energy
+Energy,ja,プリズムエネルギー,Prism Energy
+Energy,ja,ホラー超エネルギー,Horror Psychic Energy
+Energy,ja,マグネット鋼エネルギー,Magnetic Metal Energy
+Energy,ja,ミストエネルギー,Mist Energy
+Energy,ja,メディカルエネルギー,Medical Energy
+Energy,ja,メモリーエネルギー,Memory Energy
+Energy,ja,ユニットエネルギー草炎水,Unit Energy GrassFireWater
+Energy,ja,ユニットエネルギー闘悪妖,Unit Energy FightingDarknessFairy
+Energy,ja,ユニットエネルギー雷超鋼,Unit Energy LightningPsychicMetal
+Energy,ja,ラッキーエネルギー,Lucky Energy
+Energy,ja,リゲインエネルギー,Regenerative Energy
+Energy,ja,リサイクルエネルギー,Recycle Energy
+Energy,ja,リッチエネルギー,Enriching Energy
+Energy,ja,リバーサルエネルギー,Reversal Energy
+Energy,ja,ルミナスエネルギー,Luminous Energy
+Energy,ja,レインボーエネルギー,Rainbow Energy
+Energy,ja,レガシーエネルギー,Legacy Energy
+Energy,ja,ロケット団エネルギー,Team Rocket's Energy
+Energy,ja,ロック闘エネルギー,Rocky Fighting Energy
+Energy,ja,ワープエネルギー,Warp Energy
+Energy,ja,基本フェアリーエネルギー,Basic Fairy Energy
+Energy,ja,基本悪エネルギー,Basic Darkness Energy
+Energy,ja,基本水エネルギー,Basic Water Energy
+Energy,ja,基本炎エネルギー,Basic Fire Energy
+Energy,ja,基本草エネルギー,Basic Grass Energy
+Energy,ja,基本超エネルギー,Basic Psychic Energy
+Energy,ja,基本鋼エネルギー,Basic Metal Energy
+Energy,ja,基本闘エネルギー,Basic Fighting Energy
+Energy,ja,基本雷エネルギー,Basic Lightning Energy
+Energy,ja,奇跡のエネルギー,Miracle Energy
+Energy,ja,超ブーストエネルギー,Super Boost Energy ◇
+Energy,ja,金属エネルギー,Metal Energy
+Energy,ja,闇のエネルギー,Darkness Energy
+Energy,ko,기본 강철 에너지,Basic Metal Energy
+Energy,ko,기본 악 에너지,Basic Darkness Energy
+Energy,th,ดับเบิลเทอร์โบเอนเนอร์จี้,Double Turbo Energy
+Energy,th,บูมเมอแรงเอนเนอร์จี้,Boomerang Energy
+Energy,th,พลังงานจู่โจมครั้งเดียว,Single Strike Energy
+Energy,th,พลังงานจู่โจมแบบฟิวชัน,Fusion Strike Energy
+Energy,th,พลังงานพื้นฐาน[ความมืด],Basic Darkness Energy
+Energy,th,พลังงานพื้นฐาน[ต่อสู้],Basic Fighting Energy
+Energy,th,พลังงานพื้นฐาน[น้ำ],Basic Water Energy
+Energy,th,พลังงานพื้นฐาน[พลังจิต],Basic Psychic Energy
+Energy,th,พลังงานพื้นฐาน[สายฟ้า],Basic Lightning Energy
+Energy,th,พลังงานพื้นฐาน[หญ้า],Basic Grass Energy
+Energy,th,พลังงานพื้นฐาน[โลหะ],Basic Metal Energy
+Energy,th,พลังงานพื้นฐาน[ไฟ],Basic Fire Energy
+Energy,th,พลังงานฟื้นคืน,Regenerative Energy
+Energy,th,พลังงานสืบทอด,Legacy Energy
+Energy,th,มิสต์เอนเนอร์จี้,Mist Energy
+Energy,th,ริชเอนเนอร์จี้,Enriching Energy
+Energy,th,รีเวอร์ซัลเอนเนอร์จี้,Reversal Energy
+Energy,th,รีเวอร์ซัลเอนเนอร์จี้ [พลังงานพิเศษ],Reversal Energy
+Energy,th,ลูมินัสเอนเนอร์จี้,Luminous Energy
+Energy,th,สไปก์เอนเนอร์จี้,Spiky Energy
+Energy,th,เจ็ตเอนเนอร์จี้,Jet Energy
+Energy,th,เทอราปีเอนเนอร์จี้,Therapeutic Energy
+Energy,th,เมดิคัลเอนเนอร์จี้,Medical Energy
+Energy,zh-cn,古舊能量,Legacy Energy
+Energy,zh-cn,噴射能量,Jet Energy
+Energy,zh-cn,基本妖精能量,Basic Fairy Energy
+Energy,zh-cn,基本恶能量,Basic Darkness Energy
+Energy,zh-cn,基本斗能量,Basic Fighting Energy
+Energy,zh-cn,基本水能量,Basic Water Energy
+Energy,zh-cn,基本火能量,Basic Fire Energy
+Energy,zh-cn,基本草能量,Basic Grass Energy
+Energy,zh-cn,基本超能量,Basic Psychic Energy
+Energy,zh-cn,基本金属能量,Basic Metal Energy
+Energy,zh-cn,基本雷能量,Basic Lightning Energy
+Energy,zh-cn,富裕能量,Enriching Energy
+Energy,zh-cn,扣殺能量,Spiky Energy
+Energy,zh-cn,火箭隊能量,Team Rocket's Energy
+Energy,zh-cn,薄霧能量,Mist Energy
+Energy,zh-tw,V防守能量,V Guard Energy
+Energy,zh-tw,一擊能量,Single Strike Energy
+Energy,zh-tw,匯流能量,Fusion Strike Energy
+Energy,zh-tw,反轉能量,Reversal Energy
+Energy,zh-tw,古舊能量,Legacy Energy
+Energy,zh-tw,噴射能量,Jet Energy
+Energy,zh-tw,回力鏢能量,Boomerang Energy
+Energy,zh-tw,回血能量,Regenerative Energy
+Energy,zh-tw,基本【惡】能量,Basic Darkness Energy
+Energy,zh-tw,基本【水】能量,Basic Water Energy
+Energy,zh-tw,基本【火】能量,Basic Fire Energy
+Energy,zh-tw,基本【炎】能量,Basic Fire Energy
+Energy,zh-tw,基本【草】能量,Basic Grass Energy
+Energy,zh-tw,基本【超】能量,Basic Psychic Energy
+Energy,zh-tw,基本【鋼】能量,Basic Metal Energy
+Energy,zh-tw,基本【雷】能量,Basic Lightning Energy
+Energy,zh-tw,基本【鬥】能量,Basic Fighting Energy
+Energy,zh-tw,基本惡能量,Basic Darkness Energy
+Energy,zh-tw,基本水能量,Basic Water Energy
+Energy,zh-tw,基本火能量,Basic Fire Energy
+Energy,zh-tw,基本草能量,Basic Grass Energy
+Energy,zh-tw,基本超能量,Basic Psychic Energy
+Energy,zh-tw,基本鋼能量,Basic Metal Energy
+Energy,zh-tw,基本雷能量,Basic Lightning Energy
+Energy,zh-tw,基本鬥能量,Basic Fighting Energy
+Energy,zh-tw,塗層鋼能量,Coating Metal Energy
+Energy,zh-tw,夜光能量,Luminous Energy
+Energy,zh-tw,富裕能量,Enriching Energy
+Energy,zh-tw,寶藏能量,Treasure Energy
+Energy,zh-tw,岩石鬥能量,Stone Fighting Energy
+Energy,zh-tw,幸運能量,Lucky Energy
+Energy,zh-tw,強力無能量,Powerful Colorless Energy
+Energy,zh-tw,恐怖超能量,Horror Psychic Energy
+Energy,zh-tw,扣殺能量,Spiky Energy
+Energy,zh-tw,捕獲能量,Capture Energy
+Energy,zh-tw,極光能量,Aurora Energy
+Energy,zh-tw,治療能量,Therapeutic Energy
+Energy,zh-tw,清洗水能量,Wash Water Energy
+Energy,zh-tw,潛行惡能量,Hiding Darkness Energy
+Energy,zh-tw,火箭隊能量,Team Rocket's Energy
+Energy,zh-tw,禮品能量,Gift Energy
+Energy,zh-tw,芳香草能量,Aromatic Grass Energy
+Energy,zh-tw,薄霧能量,Mist Energy
+Energy,zh-tw,螺旋能量,Spiral Energy
+Energy,zh-tw,衝擊能量,Impact Energy
+Energy,zh-tw,連擊能量,Rapid Strike Energy
+Energy,zh-tw,醫療能量,Medical Energy
+Energy,zh-tw,雙子能量,Twin Energy
+Energy,zh-tw,雙重渦輪能量,Double Turbo Energy
+Energy,zh-tw,高溫火能量,Heat Fire Energy
+Energy,zh-tw,高速雷能量,Speed Lightning Energy
+Trainer,id,Akademi Saat Malam,Academy at Night
+Trainer,id,Akamatsu,Crispin
+Trainer,id,Akamatsu‌,Crispin
+Trainer,id,Algo‌,Kofu
+Trainer,id,Ambar Rahasia Usang,Antique Old Amber
+Trainer,id,Amulet Harapan,Amulet of Hope
+Trainer,id,Amura,Dendra
+Trainer,id,Anak Buah Tim Bintang,Team Star Grunt
+Trainer,id,Arasia,Raifort
+Trainer,id,Aroma Hiper,Hyper Aroma
+Trainer,id,Arvin,Arven
+Trainer,id,Aspirasi Cynthia,Cynthia's Ambition
+Trainer,id,Balai Kota,Community Center
+Trainer,id,Balon Besar,Big Air Balloon
+Trainer,id,Bantuan Daisy,Daisy's Help
+Trainer,id,Bantuan Daisy[Supporter],Daisy's Help
+Trainer,id,Baton Berat,Heavy Baton
+Trainer,id,Bel Penyelamat,Call Bell
+Trainer,id,Beri Babiri,Babiri Berry
+Trainer,id,Beri Colbur,Colbur Berry
+Trainer,id,Beri Haban,Haban Berry
+Trainer,id,Beri Occa‌,Occa Berry
+Trainer,id,Beri Passho,Passho Berry
+Trainer,id,Beri Payapa‌,Payapa Berry
+Trainer,id,Bimbingan Penjelajah,Explorer's Guidance
+Trainer,id,Bocah Bercelana Pendek,Youngster
+Trainer,id,Bola Dusk,Dusk Ball
+Trainer,id,Bola Great,Great Ball
+Trainer,id,Bola Love,Love Ball
+Trainer,id,Bola Master,Master Ball
+Trainer,id,Bola Nest,Nest Ball
+Trainer,id,Bola Nest [Item],Nest Ball
+Trainer,id,Bola Pokémon,Poké Ball
+Trainer,id,Bola Ultra,Ultra Ball
+Trainer,id,Bola Ultra [Item],Ultra Ball
+Trainer,id,Boneka Snorlax,Snorlax Doll
+Trainer,id,Brassio,Brassius
+Trainer,id,Briar,Briar
+Trainer,id,Briar‌,Briar
+Trainer,id,Bukit Cahaya Bulan,Moonlit Hill
+Trainer,id,Cassiopeia‌,Cassiopeia
+Trainer,id,Catatan Teman,Pal Pad
+Trainer,id,Counter Catcher,Counter Catcher
+Trainer,id,Counter Gain,Counter Gain
+Trainer,id,Crush Hammer,Crushing Hammer
+Trainer,id,Cyano,Cyrano
+Trainer,id,Dafin,Larry
+Trainer,id,Daya Tarik Lisia,Lisia's Appeal
+Trainer,id,Deluxe Bomb‌,Deluxe Bomb
+Trainer,id,Dion,Clavell
+Trainer,id,Don,Clive
+Trainer,id,Drasna,Drasna
+Trainer,id,Drone Pengiriman,Delivery Drone
+Trainer,id,Drum Kebangkitan,Awakening Drum
+Trainer,id,Electric Generator,Electric Generator
+Trainer,id,Emergency Board,Rescue Board
+Trainer,id,Energi Recycle,Energy Recycler
+Trainer,id,Eria,Eri
+Trainer,id,Falkner,Falkner
+Trainer,id,Fight Au Lait,Fighting Au Lait
+Trainer,id,Fosil Akar Usang‌,Antique Root Fossil
+Trainer,id,Fosil Cangkang Usang,Antique Dome Fossil
+Trainer,id,Fosil Kerang Usang,Antique Helix Fossil
+Trainer,id,Fosil Penutup Usang‌,Antique Cover Fossil
+Trainer,id,Gadis Parasol,Parasol Lady
+Trainer,id,Gelang Kaku,Rigid Band
+Trainer,id,Gorgeous Mantle,Luxurious Cape
+Trainer,id,Gravel,Perrin
+Trainer,id,Grusha,Grusha
+Trainer,id,Gua Besar Zero,Area Zero Underdepths
+Trainer,id,Gua Granit,Granite Cave
+Trainer,id,Gunung Bersalju Malapetaka,Calamitous Snowy Mountain
+Trainer,id,Gunung Gravitasi,Gravity Mountain
+Trainer,id,Gurun Malapetaka,Calamitous Wasteland
+Trainer,id,Gym Kota Spikemuth,Spikemuth Gym
+Trainer,id,Hand Trimmer,Hand Trimmer
+Trainer,id,Handy Circulator,Handheld Fan
+Trainer,id,Haskev,Hassel
+Trainer,id,Helm Berbatu,Rocky Helmet
+Trainer,id,Helm Keberuntungan,Lucky Helmet
+Trainer,id,Hero Mantle,Hero's Cape
+Trainer,id,Ikat Kepala Pilihan Hop,Hop's Choice Band
+Trainer,id,Ikat Kepala Semangat,Vitality Band
+Trainer,id,Ikat Kepala Tidak Mau Kalah,Defiance Band
+Trainer,id,Ikat Kepala Tidak Mau Kalah[Pokémon Tool],Defiance Band
+Trainer,id,Istana N,N's Castle
+Trainer,id,Jalan Sepeda,Cycling Road
+Trainer,id,Jam Pasir Kekuatan‌,Powerglass
+Trainer,id,Jejaka Garang,Ruffian
+Trainer,id,Jim,Jacq
+Trainer,id,Jimat Keberanian,Bravery Charm
+Trainer,id,Jimat Keberanian[Pokémon Tool],Bravery Charm
+Trainer,id,Judge,Judge
+Trainer,id,Kacamata Keselamatan,Protective Goggles
+Trainer,id,Kail Hiper,Super Rod
+Trainer,id,Kail MAX,Max Rod
+Trainer,id,Karisma Giovanni,Giovanni's Charisma
+Trainer,id,Karisma Giovanni[Supporter],Giovanni's Charisma
+Trainer,id,Kecekatan Dafin,Larry's Skill
+Trainer,id,Kecerdikan Clemont,Clemont's Quick Wit
+Trainer,id,Keintensan Profesor Olim,Professor Sada's Vitality
+Trainer,id,Kemoceng Terkutuk,Cursed Duster
+Trainer,id,Kemurnian Hati Bianca,Bianca's Devotion
+Trainer,id,Kepastian Morty,Morty's Conviction
+Trainer,id,Keranjang Piknik,Picnic Basket
+Trainer,id,Konspirasi Xerosic‌,Xerosic's Machinations
+Trainer,id,Kota Fermentasi,Levincia
+Trainer,id,Kota Mesa,Mesagoza
+Trainer,id,Kota Mukun,Artazon
+Trainer,id,Kota Mukun[Stadium],Artazon
+Trainer,id,Kota Postwick,Postwick
+Trainer,id,Kotak Pesan Dulu,Boxed Order
+Trainer,id,Kotak Rahasia,Secret Box
+Trainer,id,Kristal Gemerlap‌,Sparkling Crystal
+Trainer,id,Laboratorium Logam,Full Metal Lab
+Trainer,id,Lapangan Pinggir Pantai,Beach Court
+Trainer,id,Lapangan Pinggir Pantai[Stadium],Beach Court
+Trainer,id,Levigato,Drayton
+Trainer,id,Lokasi Festival,Festival Grounds
+Trainer,id,Lucian,Lucian
+Trainer,id,MC Pemeriah Acara,Emcee's Hype
+Trainer,id,MJ Devolution,Technical Machine: Devolution
+Trainer,id,MJ Energy Turbo,Technical Machine: Turbo Energize
+Trainer,id,MJ Evolution,Technical Machine: Evolution
+Trainer,id,MJ Fluorite,Technical Machine: Fluorite
+Trainer,id,MJ Satu Serangan Saat Darurat,Technical Machine: Crisis Punch
+Trainer,id,MJ Serangan Mendadak,Technical Machine: Blindside
+Trainer,id,Mainan Santai,Chill Teaser Toy
+Trainer,id,Manik Gravitasi‌,Gravity Gemstone
+Trainer,id,Markas Utama Liga Pokémon,Pokémon League Headquarters
+Trainer,id,Megaton Blower,Megaton Blower
+Trainer,id,Mela,Mela
+Trainer,id,Menara Pengacak,Jamming Tower
+Trainer,id,Mimi,Miriam
+Trainer,id,Miracle Intercom,Miracle Headset
+Trainer,id,Mistika,Iono
+Trainer,id,Moci Rantai‌,Binding Mochi
+Trainer,id,Muna,Rika
+Trainer,id,Mutiara Lillie,Lillie's Pearl
+Trainer,id,Nanio,Giacomo
+Trainer,id,Nemola,Nemona
+Trainer,id,Nerine,Amarys
+Trainer,id,Neutral Center‌,Neutralization Zone
+Trainer,id,Norman,Norman
+Trainer,id,Obat Luka,Potion
+Trainer,id,Obat Luka Super,Super Potion
+Trainer,id,Obat Rahasia Naga,Dragon Elixir
+Trainer,id,Obsesi Colress‌,Colress's Tenacity
+Trainer,id,Orto,Ortega
+Trainer,id,PP Up N,N's PP Up
+Trainer,id,Palu Luar Biasa,Enhanced Hammer
+Trainer,id,Pania,Penny
+Trainer,id,Pelajar Paldea,Paldean Student
+Trainer,id,Pelayanan Lana,Lana's Aid
+Trainer,id,Pelindung Dada Bebatuan,Rock Chestplate
+Trainer,id,Pemacu Energi Futur,Future Booster Energy Capsule
+Trainer,id,Pemacu Energi Purba,Ancient Booster Energy Capsule
+Trainer,id,Pembagi Pengalaman,Exp. Share
+Trainer,id,Pemulihan Energi,Energy Retrieval
+Trainer,id,Pemulihan Energi Super,Superior Energy Retrieval
+Trainer,id,Penelaahan Maniak Sandi,Ciphermaniac's Codebreaking
+Trainer,id,Penelitian Profesor (Profesor Futu),Professor's Research
+Trainer,id,Penelitian Profesor (Profesor Futu)[Supporter],Professor's Research
+Trainer,id,Penelitian Profesor (Profesor Olim),Professor's Research
+Trainer,id,Penelitian Profesor (Profesor Olim)[Supporter],Professor's Research
+Trainer,id,Pengalih Energi,Energy Switch
+Trainer,id,Pengurus,Caretaker
+Trainer,id,Penyokong Bertahan Hidup,Survival Brace
+Trainer,id,Perekrutan Brock,Brock's Scouting
+Trainer,id,Perintah Bos (Ghetsis),Boss's Orders
+Trainer,id,Perintah Bos (Ghetsis)[Supporter],Boss's Orders
+Trainer,id,Permen Langka,Rare Candy
+Trainer,id,Peselancar,Surfer
+Trainer,id,Poffin Bersahabat,Buddy-Buddy Poffin
+Trainer,id,Pohon Besar Agung‌,Grand Tree
+Trainer,id,Poké Vital A,Poké Vital A
+Trainer,id,Pokégear 3.0,Pokégear 3.0
+Trainer,id,Pokémon Catcher,Pokémon Catcher
+Trainer,id,Poppy,Poppy
+Trainer,id,Prime Catcher,Prime Catcher
+Trainer,id,Pukulan Balas Dendam,Vengeful Punch
+Trainer,id,Pusat Perbelanjaan Kota,Town Store
+Trainer,id,Reboot Pod,Reboot Pod
+Trainer,id,Rimba Berbahaya,Perilous Jungle
+Trainer,id,Rio,Atticus
+Trainer,id,Roark,Roark
+Trainer,id,Rompi Tidak Mau Kalah,Defiance Vest
+Trainer,id,Sabuk Maksimum,Maximum Belt
+Trainer,id,Sagitta,Geeta
+Trainer,id,Saguro,Saguaro
+Trainer,id,Salvio,Salvatore
+Trainer,id,Saura,Ryme
+Trainer,id,Scramble Switch,Scramble Switch
+Trainer,id,Seile,Carmine
+Trainer,id,Semangat Tarung Iris,Iris's Fighting Spirit
+Trainer,id,Sera,Katy
+Trainer,id,Seruling Musik Tradisional,Accompanying Flute
+Trainer,id,Set Deduksi,Deduction Kit
+Trainer,id,Set Penangkap Serangga,Bug Catching Set
+Trainer,id,Shauntal,Shauntal
+Trainer,id,Siklon Pengangkat Pokémon,Scoop Up Cyclone
+Trainer,id,Sinar Berbahaya,Dangerous Laser
+Trainer,id,Sisa Makanan,Leftovers
+Trainer,id,Skenario Profesor Futu,Professor Turo's Scenario
+Trainer,id,Snatch Arm,Grabber
+Trainer,id,Stadium Gempar,Lively Stadium
+Trainer,id,Stiker Energi,Energy Sticker
+Trainer,id,Studio Berlatih,Practice Studio
+Trainer,id,Studio Berlatih[Stadium],Practice Studio
+Trainer,id,Suguri,Kieran
+Trainer,id,Surat Pemotivasi,Letter of Encouragement
+Trainer,id,Surat Penghambat,Meddling Memo
+Trainer,id,Tandu Malam‌,Night Stretcher
+Trainer,id,Tara,Lacey
+Trainer,id,Tara‌,Lacey
+Trainer,id,Tas Hop,Hop's Bag
+Trainer,id,Tatapan Jasmine,Jasmine's Gaze
+Trainer,id,Techno Radar,Techno Radar
+Trainer,id,Teknik Rahasia Janine‌,Janine's Secret Art
+Trainer,id,Teman-teman Paldea,Friends in Paldea
+Trainer,id,Terastal Orb,Tera Orb
+Trainer,id,Terompet Kaca,Glass Trumpet
+Trainer,id,Tiket Penggantian,Redeemable Ticket
+Trainer,id,Tima,Tyme
+Trainer,id,Topeng Oni,Ogre's Mask
+Trainer,id,Topi Patroli,Patrol Cap
+Trainer,id,Transfer Bill,Bill's Transfer
+Trainer,id,Transfer Bill[Supporter],Bill's Transfer
+Trainer,id,Transfer Energi,Energy Search
+Trainer,id,Transfer Energi PRO,Energy Search Pro
+Trainer,id,Treasure Gadget,Treasure Tracker
+Trainer,id,Tukar Pokémon,Switch
+Trainer,id,Tukar Pokémon [Item],Switch
+Trainer,id,Tulip,Tulip
+Trainer,id,Undangan Erika,Erika's Invitation
+Trainer,id,Undangan Erika[Supporter],Erika's Invitation
+Trainer,id,Unfair Stamp,Unfair Stamp
+Trainer,id,Wadah Daratan,Earthen Vessel
+Trainer,ja,AZの安らぎ,AZ's Tranquility
+Trainer,ja,MCの盛り上げ,Emcee's Hype
+Trainer,ja,Max Revive,Max Revive
+Trainer,ja,Moomooミルク,Moomoo Milk
+Trainer,ja,N,N
+Trainer,ja,Nのポイントアップ,N's PP Up
+Trainer,ja,Nの城,N's Castle
+Trainer,ja,Nの筋書き,N's Plan
+Trainer,ja,Nの覚悟,N’s Resolve
+Trainer,ja,TVレポーター,TV Reporter
+Trainer,ja,Uターンボード,U-Turn Board
+Trainer,ja,VSシーカー,VS Seeker
+Trainer,ja,ecogym,Ecogym
+Trainer,ja,exp。共有,Exp. Share
+Trainer,ja,pokedex Handy909,PokéDex (HANDY909)
+Trainer,ja,あくの塔,Tower of Darkness
+Trainer,ja,あとだしターボ,Wait and See Turbo
+Trainer,ja,あとだしハンマー,Wait and See Hammer
+Trainer,ja,あなあけスコップ,Hole-Digging Shovel
+Trainer,ja,あなぬけのヒモ,Escape Rope
+Trainer,ja,あまいミツ,Sweet Honey
+Trainer,ja,あやしい時計,Strange Timepiece
+Trainer,ja,いいきずぐすり,Super Potion
+Trainer,ja,いかついメット,Rugged Helmet
+Trainer,ja,いちげきの巻物 怒りの巻,Single Strike Scroll of Scorn
+Trainer,ja,いちげきの巻物 牙竜の巻,Single Strike Scroll of the Fanged Dragon
+Trainer,ja,いちげきの巻物 貫通の巻,Single Strike Scroll of Piercing
+Trainer,ja,いちゃもんスプレー,Tormenting Spray
+Trainer,ja,いにしえの墓地,Old Cemetery
+Trainer,ja,いれかえカート,Switch Cart
+Trainer,ja,いれかえフロート,Switch Raft
+Trainer,ja,うねりの扇,Fan of Waves
+Trainer,ja,おいしいおむすび,Tasty Rice Ball
+Trainer,ja,おいしいみずセット,Fresh Water Set
+Trainer,ja,おいわいファンファーレ,Celebratory Fanfare
+Trainer,ja,おおきいマラサダ,Big Malasada
+Trainer,ja,おじょうさま,Lady
+Trainer,ja,おじょうさまのお散歩,Lady Outing
+Trainer,ja,おたすけベル,Call Bell
+Trainer,ja,おとどけドローン,Delivery Drone
+Trainer,ja,おとりよせパッド,Order Pad
+Trainer,ja,おとりよせボックス,Boxed Order
+Trainer,ja,おはやし笛,Accompanying Flute
+Trainer,ja,おはらいグローブ,Cleansing Gloves
+Trainer,ja,おむかえちょうちん,Welcoming Lantern
+Trainer,ja,お上品攻撃,Charity
+Trainer,ja,お祭り会場,Festival Grounds
+Trainer,ja,かいじゅうマニア,Poké Maniac
+Trainer,ja,からくりアーム,Windup Arm
+Trainer,ja,からておうの稽古,Black Belt's Training
+Trainer,ja,かるいし,Float Stone
+Trainer,ja,かんこうきゃく,Sightseer
+Trainer,ja,きずぐすり,Potion
+Trainer,ja,きとうし,Channeler
+Trainer,ja,きらめく結晶,Sparkling Crystal
+Trainer,ja,きんきゅうゼリー,Emergency Jelly
+Trainer,ja,くさりもち,Binding Mochi
+Trainer,ja,くすぐりマシーン,Tickling Machine
+Trainer,ja,くろおび,Karate Belt
+Trainer,ja,げんきのかけら,Revive
+Trainer,ja,げんきのハチマキ,Vitality Band
+Trainer,ja,こだわりハチマキ,Choice Band
+Trainer,ja,こだわりベルト,Choice Belt
+Trainer,ja,こだわりメット,Choice Helmet
+Trainer,ja,これがチームロケットが来ます！,Here Comes Team Rocket!
+Trainer,ja,ごうかいボム,Tremendous Bomb
+Trainer,ja,さぎょういん,Worker
+Trainer,ja,しまめぐりのあかし,Island Challenge Amulet
+Trainer,ja,しんかのおこう,Evolution Incense
+Trainer,ja,じゃくてんほけん,Weakness Policy
+Trainer,ja,すごいつりざお,Super Rod
+Trainer,ja,すりかえカップ,Switching Cups
+Trainer,ja,せいなるおまもり,Sacred Charm
+Trainer,ja,せいなるはい,Sacred Ash
+Trainer,ja,せせらぎの丘,Brooklet Hill
+Trainer,ja,せまいジム,Narrow Gym
+Trainer,ja,そらのはしら,Sky Pillar
+Trainer,ja,たたきつけろ!挑戦状,Challenge!
+Trainer,ja,たっぷりバケツ,Capacious Bucket
+Trainer,ja,たべのこし,Leftovers
+Trainer,ja,ちからのハチマキ,Muscle Band
+Trainer,ja,つりざおMAX,Max Rod
+Trainer,ja,でんきだま,Light Ball
+Trainer,ja,とくちゅうチョッキ,Custom Vest
+Trainer,ja,ともだちてちょう,Pal Pad
+Trainer,ja,とりかえチケット,Redeemable Ticket
+Trainer,ja,とりつかい,Bird Keeper
+Trainer,ja,どくバリ,Poison Barb
+Trainer,ja,なかよしポフィン,Buddy-Buddy Poffin
+Trainer,ja,なごりの大鈴,Farewell Bell
+Trainer,ja,なぞの化石,Unidentified Fossil
+Trainer,ja,なにかの化石,Mysterious Fossil
+Trainer,ja,なべメット,Pot Helmet
+Trainer,ja,なみのりビーチ,Surfing Beach
+Trainer,ja,なんでもなおし,Full Heal
+Trainer,ja,にせオーキドの逆襲,Imposter Oak's Revenge
+Trainer,ja,ねがいのバトン,Wishful Baton
+Trainer,ja,ねむれ!ねむれ!,Sleep!
+Trainer,ja,のぞきみレッドカード,Peeking Red Card
+Trainer,ja,のろいのおふだ,Spell Tag
+Trainer,ja,のろいのはたき,Cursed Duster
+Trainer,ja,のんびりじゃらし,Chill Teaser Toy
+Trainer,ja,はげましのてがみ,Letter of Encouragement
+Trainer,ja,ばつぐんグラス,Supereffective Glasses
+Trainer,ja,ひふきやろう,Firebreather
+Trainer,ja,びっくりボックス,Surprise Box
+Trainer,ja,ふうせん,Air Balloon
+Trainer,ja,ふしぎなアメ,Rare Candy
+Trainer,ja,ふっかつそう,Life Herb
+Trainer,ja,ふつうのつりざお,Ordinary Rod
+Trainer,ja,ふりそで,Furisode Girl
+Trainer,ja,ふわふわベリー,Fluffy Berry
+Trainer,ja,ぶあついうろこ,Thick Scale
+Trainer,ja,ぼうがいレター,Meddling Memo
+Trainer,ja,ぼうけんのカバン,Adventure Bag
+Trainer,ja,ぼうけんのランタン,Adventure Lantern
+Trainer,ja,ぼんぐり職人,Apricorn Maker
+Trainer,ja,まきちらせ!ベトベトガス,Goop Gas Attack
+Trainer,ja,まけんきチョッキ,Defiance Vest
+Trainer,ja,まけんきハチマキ,Defiance Band
+Trainer,ja,まどろみの森,Slumbering Forest
+Trainer,ja,まんたんのくすり,Max Potion
+Trainer,ja,みずの塔,Tower of Waters
+Trainer,ja,むしとりセット,Bug Catching Set
+Trainer,ja,むしよけスプレー,Repel
+Trainer,ja,めまいの谷,Dizzying Valley
+Trainer,ja,やまおとこ,Hiker
+Trainer,ja,やまびこホーン,Echoing Horn
+Trainer,ja,やみのいし,Dusk Stone
+Trainer,ja,れんげきの巻物 天の巻,Rapid Strike Scroll of the Skies
+Trainer,ja,れんげきの巻物 渦の巻,Rapid Strike Scroll of Swirls
+Trainer,ja,わざマシンマシン,TM Machine
+Trainer,ja,アイアンディフェンダー,Iron Defender
+Trainer,ja,アイリスの闘志,Iris's Fighting Spirit
+Trainer,ja,アオキ,Larry
+Trainer,ja,アオキの手際,Larry's Skill
+Trainer,ja,アカギ,Cyrus ◇
+Trainer,ja,アカネ,Whitney
+Trainer,ja,アカマツ,Crispin
+Trainer,ja,アクアディフューザー,Aqua Diffuser
+Trainer,ja,アクアパッチ,Aqua Patch
+Trainer,ja,アクア団のしたっぱ,Team Aqua Grunt
+Trainer,ja,アクア団のスーパーボール,Team Aqua's Great Ball
+Trainer,ja,アクア団の幹部,Team Aqua Admin
+Trainer,ja,アクア団の秘密基地,Team Aqua's Secret Base
+Trainer,ja,アクロマの執念,Colress's Tenacity
+Trainer,ja,アクロマの実験,Colress's Experiment
+Trainer,ja,アスナ,Flannery
+Trainer,ja,アセロラ,Acerola
+Trainer,ja,アセロラのいたずら,Acerola's Mischief
+Trainer,ja,アセロラの予感,Acerola's Premonition
+Trainer,ja,アプリコーンの森,Apricorn Forest
+Trainer,ja,アプリコーンメーカー,Apricorn Maker
+Trainer,ja,アルセウスフォン,Arc Phone
+Trainer,ja,アンジュフラエッテ,Ange Floette
+Trainer,ja,アンズ,Janine
+Trainer,ja,アンズの秘技,Janine's Secret Art
+Trainer,ja,アンフェアスタンプ,Unfair Stamp
+Trainer,ja,アーケードゲーム,Arcade Game
+Trainer,ja,イツキ,Will
+Trainer,ja,イトケのみ,Passho Berry
+Trainer,ja,イリマ,Ilima
+Trainer,ja,ウエートレス,Waitress
+Trainer,ja,ウォロ,Volo
+Trainer,ja,ウォーターキューブ01,Water Cube 01
+Trainer,ja,ウォーターメモリ,Water Memory
+Trainer,ja,ウタンのみ,Payapa Berry
+Trainer,ja,ウツギ博士のレクチャー,Professor Elm’s Lecture
+Trainer,ja,ウルトラスペース,Ultra Space
+Trainer,ja,ウルトラフォレストのかみつかい,Ultra Forest Kartenvoy
+Trainer,ja,ウルトラ調査隊,Ultra Recon Squad
+Trainer,ja,エイチ湖,Lake Acuity
+Trainer,ja,エキサイトスタジアム,Lively Stadium
+Trainer,ja,エスケープボード,Escape Board
+Trainer,ja,エネくじ,Energy Loto
+Trainer,ja,エネはたき,Energy Swatter
+Trainer,ja,エネポーター,Eneporter
+Trainer,ja,エネルギーつけかえ,Energy Switch
+Trainer,ja,エネルギーの流れ,Energy Flow
+Trainer,ja,エネルギーアーク,Energy Ark
+Trainer,ja,エネルギーコイン,Energy Coin
+Trainer,ja,エネルギーサーキュレート,Energy Flow
+Trainer,ja,エネルギーシール,Energy Sticker
+Trainer,ja,エネルギースイッチ,Energy Switch
+Trainer,ja,エネルギースタジアム,Energy Stadium
+Trainer,ja,エネルギーリサイクル,Energy Recycler
+Trainer,ja,エネルギー・リムーブ,Energy Removal
+Trainer,ja,エネルギー回収,Energy Retrieval
+Trainer,ja,エネルギー回復,Energy Restore
+Trainer,ja,エネルギー増幅器,Energy Amplifier
+Trainer,ja,エネルギー循環装置,Energy Recycle System
+Trainer,ja,エネルギー根,Energy Root
+Trainer,ja,エネルギー転送,Energy Search
+Trainer,ja,エネルギー転送PRO,Energy Search Pro
+Trainer,ja,エネルギー除去2,Energy Removal 2
+Trainer,ja,エネルギー電荷,Energy Charge
+Trainer,ja,エリカ,Erika
+Trainer,ja,エリカのおもてなし,Erika’s Hospitality
+Trainer,ja,エリカのお付き,Erika's Maids
+Trainer,ja,エリカの招待,Erika's Invitation
+Trainer,ja,エリカの親切,Erika's Kindness
+Trainer,ja,エリカの香水,Erika's Perfume
+Trainer,ja,エルム教授,Professor Elm
+Trainer,ja,エルム教授のトレーニング方法,Professor Elm's Training Method
+Trainer,ja,エレキジェネレーター,Electric Generator
+Trainer,ja,エレキチャージャー,Electrocharger
+Trainer,ja,エレキパワー,Electropower
+Trainer,ja,エレクトロメモリ,Electric Memory
+Trainer,ja,エーテルパラダイス保護区,Aether Paradise Conservation Area
+Trainer,ja,エーテル財団職員,Aether Foundation Employee
+Trainer,ja,オダマキはかせ,Professor Birch
+Trainer,ja,オッカのみ,Occa Berry
+Trainer,ja,オニオン,Allister
+Trainer,ja,オモダカ,Geeta
+Trainer,ja,オラクル,Oracle
+Trainer,ja,オルティガ,Ortega
+Trainer,ja,オレンのみ,Oran Berry
+Trainer,ja,オーキドはかせ,Professor Oak
+Trainer,ja,オーキド博士のセッティング,Professor Oak’s Setup
+Trainer,ja,オーク教授の研究,Professor Oak's Research
+Trainer,ja,オーリム博士の気迫,Professor Sada's Vitality
+Trainer,ja,カイ,Irida
+Trainer,ja,カウンターキャッチャー,Counter Catcher
+Trainer,ja,カウンターゲイン,Counter Gain
+Trainer,ja,カエデ,Katy
+Trainer,ja,カキ,Kiawe
+Trainer,ja,カキツバタ,Drayton
+Trainer,ja,カゲツ,Sidney
+Trainer,ja,カシオペア,Cassiopeia
+Trainer,ja,カスタムキャッチャー,Custom Catcher
+Trainer,ja,カスミ,Misty
+Trainer,ja,カスミ&カンナ,Misty & Lorelei
+Trainer,ja,カスミのいかり,Misty's Wrath
+Trainer,ja,カスミのおねがい,Misty’s Favor
+Trainer,ja,カスミのなみだ,Misty's Tears
+Trainer,ja,カスミのわがまま,Misty's Wish
+Trainer,ja,カスミの元気,Misty's Vitality
+Trainer,ja,カスミの勝負,Misty's Duel
+Trainer,ja,カツラ,Blaine
+Trainer,ja,カツラのギャンブル,Blaine's Gamble
+Trainer,ja,カツラのクイズ その3,Blaine's Quiz #3
+Trainer,ja,カツラの一発勝負,Blaine’s Last Stand
+Trainer,ja,カツラの奥の手,Blaine's Last Resort
+Trainer,ja,カトレア,Caitlin
+Trainer,ja,カナリィ,Canari
+Trainer,ja,カヒリ,Kahili
+Trainer,ja,カビゴンドール,Snorlax Doll
+Trainer,ja,カブ,Kabu
+Trainer,ja,カミツレのきらめき,Elesa's Sparkle
+Trainer,ja,カルネ,Diantha
+Trainer,ja,カードフリップゲーム,Card-Flip Game
+Trainer,ja,ガイ,Urbain
+Trainer,ja,ガチガチバンド,Rigid Band
+Trainer,ja,ガッツのつるはし,Gutsy Pickaxe
+Trainer,ja,ガラスのラッパ,Glass Trumpet
+Trainer,ja,ガラルの仲間たち,Friends in Galar
+Trainer,ja,キクコ,Agatha
+Trainer,ja,キハダ,Dendra
+Trainer,ja,キバナ,Raihan
+Trainer,ja,キャスト・アウェイ,Castaway
+Trainer,ja,キャプチャーアロマ,Capturing Aroma
+Trainer,ja,キャンセルコロン,Canceling Cologne
+Trainer,ja,キャンプセット,Camping Gear
+Trainer,ja,キャンプファイヤー,Kindler
+Trainer,ja,キョウ,Koga
+Trainer,ja,キョウの罠,Koga’s Trap
+Trainer,ja,"キョウ秘伝, 変わり身の術",Koga's Ninja Trick
+Trainer,ja,ギャンブラー,Gambler
+Trainer,ja,ギリギリポーション,Last Chance Potion
+Trainer,ja,ギリー,Aarune
+Trainer,ja,ギーマ,Grimsley
+Trainer,ja,ギーマの一手,Grimsley's Move
+Trainer,ja,クイックボール,Quick Ball
+Trainer,ja,ククイ博士,Professor Kukui
+Trainer,ja,クセロシキのたくらみ,Xerosic's Machinations
+Trainer,ja,クチナシ,Nanu
+Trainer,ja,クチバシティジム,Vermilion City Gym
+Trainer,ja,クラウン,Harlequin
+Trainer,ja,クラッシュハンマー,Crushing Hammer
+Trainer,ja,クラベル,Clavell
+Trainer,ja,クララ,Klara
+Trainer,ja,クリスタルシャード,Crystal Shard
+Trainer,ja,クリスタルビーチ,Crystal Beach
+Trainer,ja,クロスシーバー,Crossceiver
+Trainer,ja,クロススイッチャー,Cross Switcher
+Trainer,ja,クワッドストーン,Quad Stone
+Trainer,ja,グズマ,Guzma
+Trainer,ja,グズマ&ハラ,Guzma & Hala
+Trainer,ja,グラジオ,Gladion
+Trainer,ja,グラジオの決戦,Gladion's Final Battle
+Trainer,ja,グラスキューブ01,Grass Cube 01
+Trainer,ja,グラスメモリ,Grass Memory
+Trainer,ja,グラビティーマウンテン,Gravity Mountain
+Trainer,ja,グリ,Grisham
+Trainer,ja,グリーンの戦略,Blue’s Tactics
+Trainer,ja,グルーシャ,Grusha
+Trainer,ja,グレンタウンジム,Cinnabar City Gym
+Trainer,ja,グレートキャッチャー,Great Catcher
+Trainer,ja,グレートポーション,Great Potion
+Trainer,ja,ゲーチス,Ghetsis
+Trainer,ja,コアメモリ,Core Memory
+Trainer,ja,コズモ教授の発見,Professor Cozmo's Discovery
+Trainer,ja,コック,Cook
+Trainer,ja,コトブキムラ,Jubilife Village
+Trainer,ja,コルサ,Brassius
+Trainer,ja,コルニの気合い,Korrina's Focus
+Trainer,ja,コーチトレーナー,Coach Trainer
+Trainer,ja,ゴツゴツメット,Rocky Helmet
+Trainer,ja,ゴヨウ,Lucian
+Trainer,ja,ゴージャスマント,Luxurious Cape
+Trainer,ja,ゴールドベリー,Gold Berry
+Trainer,ja,サイキックキューブ01,Psychic Cube 01
+Trainer,ja,サイキックメモリ,Psychic Memory
+Trainer,ja,サイクリングロード,Cycling Road
+Trainer,ja,サイトウ,Bea
+Trainer,ja,サイレントラボ,Silent Lab
+Trainer,ja,サカキ,Giovanni
+Trainer,ja,サカキのカリスマ,Giovanni's Charisma
+Trainer,ja,サカキの切り札,Giovanni's Last Resort
+Trainer,ja,サカキの追放,Giovanni’s Exile
+Trainer,ja,サザレ,Perrin
+Trainer,ja,サナ,Shauna
+Trainer,ja,サバイバルセット,Expedition Uniform
+Trainer,ja,サバイブギプス,Survival Brace
+Trainer,ja,サビ組のしたっぱ,Rust Syndicate Grunt
+Trainer,ja,サワロ,Saguaro
+Trainer,ja,サンダーマウンテン,Thunder Mountain ◇
+Trainer,ja,サーファー,Surfer
+Trainer,ja,ザオボー,Faba
+Trainer,ja,ザクザクピッケル,Chip-Chip Ice Axe
+Trainer,ja,ザクロ,Grant
+Trainer,ja,シアノ,Cyrano
+Trainer,ja,シオンタウン,Lavender Town
+Trainer,ja,シキミ,Shauntal
+Trainer,ja,シトラスベリー,Sitrus Berry
+Trainer,ja,シトロンの機転,Clemont's Quick Wit
+Trainer,ja,シバ,Bruno
+Trainer,ja,シマボシ,Cyllene
+Trainer,ja,シャクヤ,Peonia
+Trainer,ja,シュウメイ,Atticus
+Trainer,ja,シロナ,Cynthia
+Trainer,ja,シロナ&カトレア,Cynthia & Caitlin
+Trainer,ja,シロナのパワーウエイト,Cynthia's Power Weight
+Trainer,ja,シロナの覇気,Cynthia's Ambition
+Trainer,ja,シンオウの仲間たち,Friends in Sinnoh
+Trainer,ja,シンオウ神殿,Temple of Sinnoh
+Trainer,ja,シークレットボックス,Secret Box
+Trainer,ja,ジェット,Jett
+Trainer,ja,ジニア,Jacq
+Trainer,ja,ジプソ,Philippe
+Trainer,ja,ジャイアントボム,Giant Bomb
+Trainer,ja,ジャグラー,Juggler
+Trainer,ja,ジャッジマン,Judge
+Trainer,ja,ジャッジマンホイッスル,Judge Whistle
+Trainer,ja,ジャミングタワー,Jamming Tower
+Trainer,ja,ジャンボアイス,Jumbo Ice Cream
+Trainer,ja,ジュジュベ&ハチクマン,Bellelba & Brycen-Man
+Trainer,ja,ジュン,Barry
+Trainer,ja,ジンダイ,Brandon
+Trainer,ja,スイッチ,Switch
+Trainer,ja,スイレン,Lana
+Trainer,ja,スイレンのお世話,Lana's Aid
+Trainer,ja,スイレンのつりざお,Lana’s Fishing Rod
+Trainer,ja,スカイフィールド,Sky Field
+Trainer,ja,スカル団のしたっぱ,Team Skull Grunt
+Trainer,ja,スクランブルスイッチ,Scramble Switch
+Trainer,ja,スクールガール,Schoolgirl
+Trainer,ja,スグリ,Kieran
+Trainer,ja,スケーターズパーク,Skaters' Park
+Trainer,ja,ススキ,Iscan
+Trainer,ja,スズナ,Candice
+Trainer,ja,スタジアムナビ,Stadium Nav
+Trainer,ja,スターピース,Star Piece
+Trainer,ja,スター団のしたっぱ,Team Star Grunt
+Trainer,ja,スナッチアーム,Grabber
+Trainer,ja,スパイ作戦,Secret Mission
+Trainer,ja,スプラウトタワー,Sprout Tower
+Trainer,ja,スペシャルチャージ,Special Charge
+Trainer,ja,スペシャルレッドカード,Special Red Card
+Trainer,ja,スポンジグローブ,Spongy Gloves
+Trainer,ja,スーパーエネルギー回収,Superior Energy Retrieval
+Trainer,ja,スーパーエネルギー検索,Super Energy Retrieval
+Trainer,ja,スーパーエネルギー除去2,Super Energy Removal 2
+Trainer,ja,スーパースクープアップ,Super Scoop Up
+Trainer,ja,スーパーボール,Great Ball
+Trainer,ja,スーパーポケモン回収,Super Scoop Up
+Trainer,ja,スーパーロッド,Super Rod
+Trainer,ja,ズミ,Siebold
+Trainer,ja,セイジ,Salvatore
+Trainer,ja,セキ,Adaman
+Trainer,ja,セキチクシティジム,Fuchsia City Gym
+Trainer,ja,セリオのネットワーク,Celio's Network
+Trainer,ja,セレナ,Serena
+Trainer,ja,センリ,Norman
+Trainer,ja,ゼイユ,Carmine
+Trainer,ja,ゼロの大空洞,Area Zero Underdepths
+Trainer,ja,ソッドとシルディ,Sordward & Shielbert
+Trainer,ja,タイサイ,Choy
+Trainer,ja,タイマーボール,Timer Ball
+Trainer,ja,タイム,Tyme
+Trainer,ja,タイムカプセル,Time Capsule
+Trainer,ja,タイムシャード,Time Shard
+Trainer,ja,タウンデパート,Town Store
+Trainer,ja,タケシ,Brock
+Trainer,ja,タケシのガッツ,Brock’s Grit
+Trainer,ja,タケシのスカウト,Brock's Scouting
+Trainer,ja,タケシの保護,Brock's Protection
+Trainer,ja,タケシの育て方,Brock's Training Method
+Trainer,ja,タッグコール,Tag Call
+Trainer,ja,タッグスイッチ,Tag Switch
+Trainer,ja,タフネスマント,Cape of Toughness
+Trainer,ja,タマムシシティジム,Celadon City Gym
+Trainer,ja,タラゴン,Tarragon
+Trainer,ja,タロ,Lacey
+Trainer,ja,ターフスタジアム,Turffield Stadium
+Trainer,ja,ターボパッチ,Turbo Patch
+Trainer,ja,ダイゴの決断,Steven’s Resolve
+Trainer,ja,ダウジングマシーン,Item Finder
+Trainer,ja,ダストアイランド,Dust Island
+Trainer,ja,ダッシュポーチ,Dashing Pouch
+Trainer,ja,ダメージポンプ,Damage Pump
+Trainer,ja,ダメージムーバー,Damage Mover
+Trainer,ja,ダンサー,Dancer
+Trainer,ja,ダンデ,Leon
+Trainer,ja,ダークパッチ,Dark Patch
+Trainer,ja,ダークベル,Dark Bell
+Trainer,ja,ダークボール,Dusk Ball
+Trainer,ja,ダートじてんしゃ,Acro Bike
+Trainer,ja,チェレン,Cheren
+Trainer,ja,チェレンの気くばり,Cheren's Care
+Trainer,ja,チリ,Rika
+Trainer,ja,チームロケットの邪悪な行為,Team Rocket's Evil Deeds
+Trainer,ja,ツツジ,Roxanne
+Trainer,ja,ツールジャマー,Tool Jammer
+Trainer,ja,ツールスクラッパー,Tool Scrapper
+Trainer,ja,ツールボックス,Tool Box
+Trainer,ja,テクノレーダー,Techno Radar
+Trainer,ja,テラスタルオーブ,Tera Orb
+Trainer,ja,テンガン山,Mt. Coronet
+Trainer,ja,テーブルシティ,Mesagoza
+Trainer,ja,ディフェンダー,Defender
+Trainer,ja,デュアルボール,Dual Ball
+Trainer,ja,デラックスボム,Deluxe Bomb
+Trainer,ja,デンジ,Volkner
+Trainer,ja,デンジャラスドリル,Dangerous Drill
+Trainer,ja,デンジャラス光線,Dangerous Laser
+Trainer,ja,デンボク,Kamado
+Trainer,ja,トウコ,Hilda
+Trainer,ja,トキワの森,Viridian Forest
+Trainer,ja,トキワシティジム,Viridian City Gym
+Trainer,ja,トラッシュ交換,Trash Exchange
+Trainer,ja,トレジャーガジェット,Treasure Tracker
+Trainer,ja,トレッキングシューズ,Trekking Shoes
+Trainer,ja,トレーナーズポスト,Trainers' Mail
+Trainer,ja,トレーニングコート,Training Court
+Trainer,ja,ドクター,Doctor
+Trainer,ja,ドラセナ,Drasna
+Trainer,ja,ナタネ,Gardenia
+Trainer,ja,ナタネの活気,Gardenia's Vigor
+Trainer,ja,ナツメ,Sabrina
+Trainer,ja,ナツメのESP,Sabrina's ESP
+Trainer,ja,ナツメのサイキックコントロール,Sabrina's Psychic Control
+Trainer,ja,ナツメの暗示,Sabrina’s Suggestion
+Trainer,ja,ナツメの眼,Sabrina's Gaze
+Trainer,ja,ナナミの手助け,Daisy's Help
+Trainer,ja,ナモのみ,Colbur Berry
+Trainer,ja,ナンジャモ,Iono
+Trainer,ja,ニビシティジム,Pewter City Gym
+Trainer,ja,ニュートラルセンター,Neutralization Zone
+Trainer,ja,ネジキ,Thorton
+Trainer,ja,ネストボール,Nest Ball
+Trainer,ja,ネズ,Piers
+Trainer,ja,ネットボール,Net Ball
+Trainer,ja,ネモ,Nemona
+Trainer,ja,ネモのリュック,Nemona's Backpack
+Trainer,ja,ネリネ,Amarys
+Trainer,ja,ネルケ,Clive
+Trainer,ja,ノボリとクダリ,Ingo & Emmet
+Trainer,ja,ノーマルZたいあたり,Normalium Z: Tackle
+Trainer,ja,ハイダイ,Kofu
+Trainer,ja,ハイパーアロマ,Hyper Aroma
+Trainer,ja,ハイパーデボルブスプレー,Hyper Devolution Spray
+Trainer,ja,ハイパーボール,Ultra Ball
+Trainer,ja,ハイパーポーション,Hyper Potion
+Trainer,ja,ハウ,Hau
+Trainer,ja,ハッコウシティ,Levincia
+Trainer,ja,ハッサク,Hassel
+Trainer,ja,ハッスルベルト,Hustle Belt
+Trainer,ja,ハナダシティジム,Cerulean City Gym
+Trainer,ja,ハバンのみ,Haban Berry
+Trainer,ja,ハプウ,Hapu
+Trainer,ja,ハマナのバックアップ,Roseanne's Backup
+Trainer,ja,ハヤト,Falkner
+Trainer,ja,ハラ,Hala
+Trainer,ja,ハロンタウン,Postwick
+Trainer,ja,ハンサム,Looker
+Trainer,ja,ハンサムホイッスル,Looker Whistle
+Trainer,ja,ハンターグローブ,Hunting Gloves
+Trainer,ja,ハンディサーキュレーター,Handheld Fan
+Trainer,ja,ハンドトリマー,Hand Trimmer
+Trainer,ja,バトルVIPパス,Battle VIP Pass
+Trainer,ja,バトルコロシアム,Battle Cage
+Trainer,ja,バトルコンプレッサー,Battle Compressor Team Flare Gear
+Trainer,ja,バトルサーチャー,VS Seeker
+Trainer,ja,バトル場は穴だらけ!,Digger
+Trainer,ja,バルーンベリー,Balloon Berry
+Trainer,ja,バーネット博士,Professor Burnet
+Trainer,ja,バーベナとヘレナ,Anthea & Concordia
+Trainer,ja,パソコン通信,Computer Search
+Trainer,ja,パトロールキャップ,Patrol Cap
+Trainer,ja,パニックマスク,Panic Mask
+Trainer,ja,パラソルおねえさん,Parasol Lady
+Trainer,ja,パラレルシティ,Parallel City
+Trainer,ja,パルデアの仲間たち,Friends in Paldea
+Trainer,ja,パルデアの学生,Paldean Student
+Trainer,ja,パワータブレット,Power Tablet
+Trainer,ja,パワーツリー,Power Tree
+Trainer,ja,パワープロテイン,Premium Power Pro
+Trainer,ja,パンクメット,Punk Helmet
+Trainer,ja,パーフェクトミキサー,Brilliant Blender
+Trainer,ja,ヒカリ,Dawn
+Trainer,ja,ヒガナ,Zinnia
+Trainer,ja,ヒガナの信頼,Zinnia's Trust
+Trainer,ja,ヒコウZエアスラッシュ,Flyinium Z: Air Slash
+Trainer,ja,ヒスイのヘビーボール,Hisuian Heavy Ball
+Trainer,ja,ヒスイの仲間たち,Friends in Hisui
+Trainer,ja,ヒナツ,Arezu
+Trainer,ja,ヒビキの冒険,Ethan's Adventure
+Trainer,ja,ヒョウタ,Roark
+Trainer,ja,ヒートバーナー,Blowtorch
+Trainer,ja,ヒートファクトリー,Heat Factory ◇
+Trainer,ja,ヒーリングフィールド,Healing Field
+Trainer,ja,ヒーローマント,Hero's Cape
+Trainer,ja,ビッケ,Wicke
+Trainer,ja,ビリオとネア,Billy & O'Nare
+Trainer,ja,ビルからのメール,Mail from Bill
+Trainer,ja,ビルのテレポーター,Bill's Teleporter
+Trainer,ja,ビルのメンテナンス,Bill's Maintenance
+Trainer,ja,ビワ,Eri
+Trainer,ja,ビーストナイト,Beastite
+Trainer,ja,ビーストブリンガー,Beast Bringer
+Trainer,ja,ビーストリング,Beast Ring
+Trainer,ja,ビーチコート,Beach Court
+Trainer,ja,ピオニー,Peony
+Trainer,ja,ピクニックバスケット,Picnic Basket
+Trainer,ja,ピッピ人形,Clefairy Doll
+Trainer,ja,ピュール,Naveen
+Trainer,ja,ピーニャ,Giacomo
+Trainer,ja,ファイアキューブ01,Fire Cube 01
+Trainer,ja,ファイトオレ,Fighting Au Lait
+Trainer,ja,ファイトゴング,Fighting Gong
+Trainer,ja,ファイトメモリ,Fighting Memory
+Trainer,ja,ファイヤーメモリ,Fire Memory
+Trainer,ja,フィールドブロアー,Field Blower
+Trainer,ja,フィールドワーカー,Fieldworker
+Trainer,ja,フウとラン,Tate & Liza
+Trainer,ja,フウとランの修行,Tate & Liza's Training
+Trainer,ja,フェアリーチャーム UB,Fairy Charm UB
+Trainer,ja,フェアリーチャーム 特性,Fairy Charm Ability
+Trainer,ja,フェアリーチャーム 雷,Fairy Charm Lightning
+Trainer,ja,フェアリーチャームドラゴン,Fairy Charm Dragon
+Trainer,ja,フェアリーチャーム草,Fairy Charm Grass
+Trainer,ja,フェアリーチャーム超,Fairy Charm Psychic
+Trainer,ja,フェアリーチャーム闘,Fairy Charm Fighting
+Trainer,ja,フェザーボール,Feather Ball
+Trainer,ja,フォーカスバンド,Focus Band
+Trainer,ja,フジろうじん,Mr. Fuji
+Trainer,ja,フトゥー博士のシナリオ,Professor Turo's Scenario
+Trainer,ja,フヨウ,Phoebe
+Trainer,ja,フラダリ,Lysandre ◇
+Trainer,ja,フラダリラボ,Lysandre Labs
+Trainer,ja,フルヒール,Full Heal
+Trainer,ja,フルフェイスガード,Full Face Guard
+Trainer,ja,フルフレーム,Full Flame
+Trainer,ja,フルメタルラボ,Full Metal Lab
+Trainer,ja,フレンドボール,Friend Ball
+Trainer,ja,ブライア,Briar
+Trainer,ja,ブラックマーケット,Black Market ◇
+Trainer,ja,ブリザードタウン,Blizzard Town
+Trainer,ja,ブルーの探索,Green’s Exploration
+Trainer,ja,ブレイクグローブ,Crushing Gloves
+Trainer,ja,ブレイブバングル,Brave Bangle
+Trainer,ja,ブーストエナジー 古代,Ancient Booster Energy Capsule
+Trainer,ja,ブーストエナジー 未来,Future Booster Energy Capsule
+Trainer,ja,プライムキャッチャー,Prime Catcher
+Trainer,ja,プラスパワー,PlusPower
+Trainer,ja,プリズムタワー,Prism Tower
+Trainer,ja,プルメリ,Plumeria
+Trainer,ja,プレシャスキャリー,Precious Trolley
+Trainer,ja,プレシャスボール,Cherish Ball
+Trainer,ja,ヘビーバトン,Heavy Baton
+Trainer,ja,ベリー,Berry
+Trainer,ja,ベルのまごころ,Bianca's Devotion
+Trainer,ja,ベンチャー爆弾,Venture Bomb
+Trainer,ja,ペパー,Arven
+Trainer,ja,ペパーのサンドウィッチ,Arven's Sandwich
+Trainer,ja,ペリーラ,Zisu
+Trainer,ja,ホップのこだわりハチマキ,Hop's Choice Band
+Trainer,ja,ホップのバッグ,Hop's Bag
+Trainer,ja,ホミカ,Roxie
+Trainer,ja,ホミカの演奏,Roxie's Performance
+Trainer,ja,ホロンの遺産,Holon Legacy
+Trainer,ja,ホロンアドベンチャー,Holon Adventurer
+Trainer,ja,ホロンサークル,Holon Circle
+Trainer,ja,ホロントランシーバー,Holon Transceiver
+Trainer,ja,ホロンメンター,Holon Mentor
+Trainer,ja,ホロン・ラス,Holon Lass
+Trainer,ja,ホロン化石,Holon Fossil
+Trainer,ja,ホロン湖,Holon Lake
+Trainer,ja,ホロン研究塔,Holon Research Tower
+Trainer,ja,ホロン研究者,Holon Researcher
+Trainer,ja,ホロン科学者,Holon Scientist
+Trainer,ja,ホロン農家,Holon Farmer
+Trainer,ja,ホロン遺跡,Holon Ruins
+Trainer,ja,ボウルタウン,Artazon
+Trainer,ja,ボスのやりかた,The Boss's Way
+Trainer,ja,ボスの指令,Boss's Orders
+Trainer,ja,ボスの指令（アカギ）,Boss's Orders
+Trainer,ja,ボスの指令（ゲーチス）,Boss's Orders
+Trainer,ja,ボタン,Penny
+Trainer,ja,ポクギア,PokéGear
+Trainer,ja,ポケギア3.0,Pokégear 3.0
+Trainer,ja,ポケナビ,PokéNav
+Trainer,ja,ポケバイタルA,Poké Vital A
+Trainer,ja,ポケパッド,Poké Pad
+Trainer,ja,ポケモンいれかえ,Switch
+Trainer,ja,ポケモンけんきゅうじょ,Pokémon Research Lab
+Trainer,ja,ポケモンだいすきクラブ,Pokémon Fan Club
+Trainer,ja,ポケモンの笛,Pokémon Flute
+Trainer,ja,ポケモンキャッチャー,Pokémon Catcher
+Trainer,ja,ポケモンセンター,Pokémon Center
+Trainer,ja,ポケモンセンターのお姉さん,Pokémon Center Lady
+Trainer,ja,ポケモンナース,Pokémon Nurse
+Trainer,ja,ポケモンパーク,Pokémon Park
+Trainer,ja,ポケモンパーソナリティテスト,Pokémon Personality Test
+Trainer,ja,ポケモンファンクラブ,Pokémon Fan Club
+Trainer,ja,ポケモンブリーダー,Pokémon Breeder
+Trainer,ja,ポケモンブリーダーフィールド,Pokémon Breeder Fields
+Trainer,ja,ポケモンマーチ,Pokémon March
+Trainer,ja,ポケモンリーグ本部,Pokémon League Headquarters
+Trainer,ja,ポケモンレトリバー,Pokémon Retriever
+Trainer,ja,ポケモンレンジャー,Pokémon Ranger
+Trainer,ja,ポケモン交換おじさん,Pokémon Trader
+Trainer,ja,ポケモン再送信,Pokémon Retriever
+Trainer,ja,ポケモン反転,Pokémon Reversal
+Trainer,ja,ポケモン回収,Scoop Up
+Trainer,ja,ポケモン回収サイクロン,Scoop Up Cyclone
+Trainer,ja,ポケモン図鑑,Pokédex
+Trainer,ja,ポケモン育て屋さん,Pokémon Breeder
+Trainer,ja,ポケモン通信,Pokémon Communication
+Trainer,ja,ポッドとデントとコーン,Chili & Cilan & Cress
+Trainer,ja,ポピー,Poppy
+Trainer,ja,ポプラ,Opal
+Trainer,ja,ポーション,Potion
+Trainer,ja,ポータウン,Po Town
+Trainer,ja,マオ,Mallow
+Trainer,ja,マオ&スイレン,Mallow & Lana
+Trainer,ja,マキシ,Crasher Wake
+Trainer,ja,マキシマムベルト,Maximum Belt
+Trainer,ja,マクワ,Gordie
+Trainer,ja,マグマの滝壺,Magma Basin
+Trainer,ja,マグマポインター,Magma Pointer
+Trainer,ja,マグマ団のしたっぱ,Team Magma Grunt
+Trainer,ja,マグマ団のスーパーボール,Team Magma's Great Ball
+Trainer,ja,マグマ団の幹部,Team Magma Admin
+Trainer,ja,マグマ団の秘密基地,Team Magma's Secret Base
+Trainer,ja,マコモ,Fennel
+Trainer,ja,マサキ,Bill
+Trainer,ja,マサキのメンテナンス,Bill's Maintenance
+Trainer,ja,マサキの解析,Bill’s Analysis
+Trainer,ja,マサキの転送,Bill's Transfer
+Trainer,ja,マスター,Café Master
+Trainer,ja,マスタード いちげきのかた,Single Strike Style Mustard
+Trainer,ja,マスタード れんげきのかた,Rapid Strike Style Mustard
+Trainer,ja,マスターボール,Master Ball
+Trainer,ja,マチエール,Emma
+Trainer,ja,マチス,Lt. Surge
+Trainer,ja,マチスの交渉,Lt. Surge's Treaty
+Trainer,ja,マチスの作戦,Lt. Surge’s Strategy
+Trainer,ja,マチスの取引,Lt. Surge's Bargain
+Trainer,ja,マチスの秘策,Lt. Surge's Secret Plan
+Trainer,ja,マツバ,Morty
+Trainer,ja,マツバの確信,Morty's Conviction
+Trainer,ja,マツリカ,Mina
+Trainer,ja,マリィ,Marnie
+Trainer,ja,マルチつけかえ,Multi Switch
+Trainer,ja,マルチテクニカルマシン01,Multi Technical Machine 01
+Trainer,ja,マーズ,Mars
+Trainer,ja,マーマネ,Sophocles
+Trainer,ja,マーレイン,Molayne
+Trainer,ja,ミアレガレット,Lumiose Galette
+Trainer,ja,ミアレシティ,Lumiose City
+Trainer,ja,ミカン,Jasmine
+Trainer,ja,ミカンのまなざし,Jasmine's Gaze
+Trainer,ja,ミクリ,Wallace
+Trainer,ja,ミステリーガーデン,Mystery Garden
+Trainer,ja,ミステリーゾーン,Mystery Zone
+Trainer,ja,ミステリートレジャー,Mysterious Treasure
+Trainer,ja,ミステリープレートY,Mystery Plate γ
+Trainer,ja,ミステリープレートa,Mystery Plate α
+Trainer,ja,ミステリープレートb,Mystery Plate β
+Trainer,ja,ミステリープレートo,Mystery Plate δ
+Trainer,ja,ミックスハーブ,Mixed Herbs
+Trainer,ja,ミッシングクローバー,Missing Clover
+Trainer,ja,ミツル,Wally
+Trainer,ja,ミツルの思いやり,Wally's Compassion
+Trainer,ja,ミニスカート,Lass
+Trainer,ja,ミモザ,Miriam
+Trainer,ja,ミラクルインカム,Miracle Headset
+Trainer,ja,ミラクルベリー,Miracle Berry
+Trainer,ja,ミラージュゲート,Mirage Gate
+Trainer,ja,ミラージュスタジアム,Mirage Stadium
+Trainer,ja,ムキムキダンベル,Bodybuilding Dumbbells
+Trainer,ja,ムキムキパッド,Buff Padding
+Trainer,ja,ムク,Gwynn
+Trainer,ja,ムサシとコジロウ,Jessie & James
+Trainer,ja,メアリー,Mary
+Trainer,ja,メアリーの衝動,Mary's Impulse
+Trainer,ja,メアリーの要求,Mary's Request
+Trainer,ja,メイ,Rosa
+Trainer,ja,メイのはげまし,Rosa's Encouragement
+Trainer,ja,メガシグナル,Mega Signal
+Trainer,ja,メガトンブロアー,Megaton Blower
+Trainer,ja,メガレックウザキャップ,Mega Rayquaza Cap
+Trainer,ja,メタルコアバリア,Metal Core Barrier
+Trainer,ja,メタルゴーグル,Metal Goggles
+Trainer,ja,メモリベリー,Memory Berry
+Trainer,ja,メモリーカプセル,Memory Capsule
+Trainer,ja,メリッサ,Fantina
+Trainer,ja,メロコ,Mela
+Trainer,ja,メロン,Melony
+Trainer,ja,メンテナンス,Maintenance
+Trainer,ja,モノマネむすめ,Copycat
+Trainer,ja,モミ,Cheryl
+Trainer,ja,モンスターボール,Poké Ball
+Trainer,ja,モーモーミルク,Moomoo Milk
+Trainer,ja,ヤマブキシティジム,Saffron City Gym
+Trainer,ja,ヤロー,Milo
+Trainer,ja,ヤーコン,Clay
+Trainer,ja,ユウリ,Gloria
+Trainer,ja,ユカリ,Jacinthe
+Trainer,ja,ユリーカ,Bonnie
+Trainer,ja,ライチ,Olivia
+Trainer,ja,ライトニングキューブ01,Lightning Cube 01
+Trainer,ja,ライフフォレスト,Life Forest ◇
+Trainer,ja,ライム,Ryme
+Trainer,ja,ラジオタワー,Radio Tower
+Trainer,ja,ラジュルネ,Dana
+Trainer,ja,ラッキースタジアム,Lucky Stadium
+Trainer,ja,ラッキーメット,Lucky Helmet
+Trainer,ja,ラナキラマウンテン,Mount Lanakila
+Trainer,ja,ラニュイ,Nita
+Trainer,ja,ラブラブボール,Love Ball
+Trainer,ja,リサイクル,Recycle
+Trainer,ja,リセットスタンプ,Reset Stamp
+Trainer,ja,リップ,Tulip
+Trainer,ja,リトライバッジ,Backtrack Badge
+Trainer,ja,リブートポッド,Reboot Pod
+Trainer,ja,リベンジパンチ,Vengeful Punch
+Trainer,ja,リムーブ禁止ジム,No Removal Gym
+Trainer,ja,リリバのみ,Babiri Berry
+Trainer,ja,リーリエ,Lillie
+Trainer,ja,リーリエのしんじゅ,Lillie's Pearl
+Trainer,ja,リーリエのピッピ人形,Lillie’s Poké Doll
+Trainer,ja,リーリエの全力,Lillie’s Full Force
+Trainer,ja,リーリエの決心,Lillie's Determination
+Trainer,ja,ルアーボール,Lure Ball
+Trainer,ja,ルザミーネ,Lusamine
+Trainer,ja,ルスワール,Evelyn
+Trainer,ja,ルチア,Lisia
+Trainer,ja,ルチアのアピール,Lisia's Appeal
+Trainer,ja,ルミタン,Morgan
+Trainer,ja,ルリナ,Nessa
+Trainer,ja,レインボーブラシ,Rainbow Brush
+Trainer,ja,レスキューキャリー,Rescue Carrier
+Trainer,ja,レスキュータンカ,Rescue Stretcher
+Trainer,ja,レッスンスタジオ,Practice Studio
+Trainer,ja,レッド&グリーン,Red & Blue
+Trainer,ja,レッドの挑戦,Red’s Challenge
+Trainer,ja,レベルボール,Level Ball
+Trainer,ja,レホール,Raifort
+Trainer,ja,ロケットのスニーク攻撃,Rocket's Sneak Attack
+Trainer,ja,ロケットのトリッキーなジム,Rocket's Tricky Gym
+Trainer,ja,ロケットの使命,Rocket's Mission
+Trainer,ja,ロケットの管理者。,Rocket's Admin.
+Trainer,ja,ロケットの隠れ家,Rocket's Hideout
+Trainer,ja,ロケット団のおじゃまロボ,Team Rocket's Bother-Bot
+Trainer,ja,ロケット団のおねーさん,Rocket's Sneak Attack
+Trainer,ja,ロケット団のさいみん装置,Team Rocket's Hypnotizer
+Trainer,ja,ロケット団のびっくりボム,Team Rocket's Venture Bomb
+Trainer,ja,ロケット団のアテナ,Team Rocket's Ariana
+Trainer,ja,ロケット団のアポロ,Team Rocket's Archer
+Trainer,ja,ロケット団のサカキ,Team Rocket's Giovanni
+Trainer,ja,ロケット団のスーパーボール,Team Rocket's Great Ball
+Trainer,ja,ロケット団のファクトリー,Team Rocket's Factory
+Trainer,ja,ロケット団のラムダ,Team Rocket's Petrel
+Trainer,ja,ロケット団のランス,Team Rocket's Proton
+Trainer,ja,ロケット団のレシーバー,Team Rocket's Transceiver
+Trainer,ja,ロケット団のワナ,The Rocket's Trap
+Trainer,ja,ロケット団の実験,Rocket's Secret Experiment
+Trainer,ja,ロケット団の爆発ジム,Rocket's Minefield Gym
+Trainer,ja,ロケット団の特訓ジム,The Rocket's Training Gym
+Trainer,ja,ロケット団の監視塔,Team Rocket's Watchtower
+Trainer,ja,ロケット団参上!,Here Comes Team Rocket!
+Trainer,ja,ロケット団員,Minion of Team Rocket
+Trainer,ja,ロストシティ,Lost City
+Trainer,ja,ロストスイーパー,Lost Vacuum
+Trainer,ja,ロストミキサー,Lost Blender
+Trainer,ja,ロックガード,Rock Guard
+Trainer,ja,ロトりぼう,Roto-Stick
+Trainer,ja,ロトム図鑑,Rotom Dex
+Trainer,ja,ロトム図鑑 ポケファインダーモード,Rotom Dex—Poké Finder Mode
+Trainer,ja,ローズ,Rose
+Trainer,ja,ローラースケーター,Roller Skater
+Trainer,ja,ワザマシン かじばのいっぱつ,Technical Machine: Crisis Punch
+Trainer,ja,ワザマシン やみうち,Technical Machine: Blindside
+Trainer,ja,ワザマシン エナジーターボ,Technical Machine: Turbo Energize
+Trainer,ja,ワザマシン エヴォリューション,Technical Machine: Evolution
+Trainer,ja,ワザマシン デヴォリューション,Technical Machine: Devolution
+Trainer,ja,ワザマシン フローライト,Technical Machine: Fluorite
+Trainer,ja,ワタル,Lance
+Trainer,ja,ワタル♢,Lance ◇
+Trainer,ja,ワンダーパッチ,Wondrous Patch
+Trainer,ja,ワンダーラビリンス,Wondrous Labyrinth ◇
+Trainer,ja,ワープポイント,Warp Point
+Trainer,ja,ヴェラ火山公園,Wela Volcano Park
+Trainer,ja,二重突風,Double Gust
+Trainer,ja,伝説の山頂,Legendary Summit
+Trainer,ja,伝説の海溝,Legendary Trench
+Trainer,ja,伝説の溶岩洞,Legendary Pyroduct
+Trainer,ja,保護オーブ,Protective Orb
+Trainer,ja,偉大な大樹,Grand Tree
+Trainer,ja,停止クリスタル,Cessation Crystal
+Trainer,ja,先見者,Seer
+Trainer,ja,公民館,Community Center
+Trainer,ja,冒険家の発見,Adventurer's Discovery
+Trainer,ja,凍てついた街,Frozen City
+Trainer,ja,力の砂時計,Powerglass
+Trainer,ja,勇気のおまもり,Bravery Charm
+Trainer,ja,化石卵,Fossil Egg
+Trainer,ja,化石採掘場,Fossil Quarry
+Trainer,ja,化石発掘マップ,Fossil Excavation Map
+Trainer,ja,博士の研究,Professor's Research
+Trainer,ja,博士の研究（オーリム博士）,Professor's Research
+Trainer,ja,博士の研究（ナナカマド博士）,Professor's Research
+Trainer,ja,博士の研究（フトゥー博士）,Professor's Research
+Trainer,ja,危ない廃墟,Risky Ruins
+Trainer,ja,危険な密林,Perilous Jungle
+Trainer,ja,友達のボール,Friend Ball
+Trainer,ja,反撃の爪,Counterattack Claws
+Trainer,ja,古い棒,Old Rod
+Trainer,ja,古びたかいの化石,Antique Helix Fossil
+Trainer,ja,古びたこうらの化石,Antique Dome Fossil
+Trainer,ja,古びたずがいの化石,Antique Skull Fossil
+Trainer,ja,古びたたての化石,Antique Armor Fossil
+Trainer,ja,古びたねっこの化石,Antique Root Fossil
+Trainer,ja,古びたはねの化石,Antique Plume Fossil
+Trainer,ja,古びたひみつのコハク,Antique Old Amber
+Trainer,ja,古びたふたの化石,Antique Cover Fossil
+Trainer,ja,古びたアゴの化石,Antique Jaw Fossil
+Trainer,ja,古びたヒレの化石,Antique Sail Fossil
+Trainer,ja,古代のクリスタル,Ancient Crystal
+Trainer,ja,古代の遺跡,Ancient Ruins
+Trainer,ja,呪いパウダー,Curse Powder
+Trainer,ja,呪われた石,Cursed Stone
+Trainer,ja,喰いつくされた原野,Devoured Field
+Trainer,ja,回収ネット,Scoop Up Net
+Trainer,ja,地下湖,Underground Lake
+Trainer,ja,地下遠征,Underground Expedition
+Trainer,ja,地底探険隊,Underground Expedition
+Trainer,ja,堅実な怒り,Solid Rage
+Trainer,ja,壁を台無しにする[aerodactyl],Ruin Wall
+Trainer,ja,壁を台無しにする[カブト],Ruin Wall
+Trainer,ja,壊れた地上ジム,Broken Ground Gym
+Trainer,ja,変化の書,Transformation Tome
+Trainer,ja,夜のアカデミー,Academy at Night
+Trainer,ja,夜のタンカ,Night Stretcher
+Trainer,ja,夜の廃品回収,Nightly Garbage Run
+Trainer,ja,夜の鉱山,Nighttime Mine
+Trainer,ja,大きなおまもり,Big Charm
+Trainer,ja,大きなふうせん,Big Air Balloon
+Trainer,ja,大口の沼,Gapejaw Bog
+Trainer,ja,大地の器,Earthen Vessel
+Trainer,ja,大地の封印石,Earthen Seal Stone
+Trainer,ja,大漁ネット,Great Haul Net
+Trainer,ja,奇妙な洞窟,Strange Cave
+Trainer,ja,奇跡の球体a,Miracle Sphere α
+Trainer,ja,奇跡の球体b,Miracle Sphere β
+Trainer,ja,奇跡の球体y,Miracle Sphere γ
+Trainer,ja,学習装置,Exp. Share
+Trainer,ja,宇宙センター,Space Center
+Trainer,ja,安全ゴーグル,Protective Goggles
+Trainer,ja,山ムーン,Mt. Moon
+Trainer,ja,岩のむねあて,Rock Chestplate
+Trainer,ja,島の隠者,Island Hermit
+Trainer,ja,崩れたスタジアム,Collapsed Stadium
+Trainer,ja,嵐の山脈,Stormy Mountains
+Trainer,ja,巨大なカマド,Giant Hearth
+Trainer,ja,巨大な切り株,Giant Stump
+Trainer,ja,希望のアミュレット,Amulet of Hope
+Trainer,ja,強さの魅力,Strength Charm
+Trainer,ja,怖いお兄さん,Ruffian
+Trainer,ja,思い出させる,Recall
+Trainer,ja,思考ウェーブマシン,Thought Wave Machine (Rocket's Secret Machine)
+Trainer,ja,急降下！テレポーター,Swoop! Teleporter
+Trainer,ja,戒めの祠,Shrine of Punishment
+Trainer,ja,戦いキューブ01,Fighting Cube 01
+Trainer,ja,抵抗力低下ジム,Resistance Gym
+Trainer,ja,拡大鏡,Magnifier
+Trainer,ja,捕虜！ハンドエクステンション,Pow! Hand Extension
+Trainer,ja,探検家の先導,Explorer's Guidance
+Trainer,ja,推理セット,Deduction Kit
+Trainer,ja,改造ハンマー,Enhanced Hammer
+Trainer,ja,新しいpokedex,New Pokédex
+Trainer,ja,旅行セールスマン,Traveling Salesman
+Trainer,ja,日輪の祭壇,Altar of the Sunne
+Trainer,ja,暗号マニアの解読,Ciphermaniac's Codebreaking
+Trainer,ja,暴風,Windstorm
+Trainer,ja,月明かりの丘,Moonlit Hill
+Trainer,ja,月輪の祭壇,Altar of the Moone
+Trainer,ja,望遠スコープ,Telescopic Sight
+Trainer,ja,未開の祭壇,Primordial Altar
+Trainer,ja,根の化石,Root Fossil
+Trainer,ja,格闘道場,Martial Arts Dojo
+Trainer,ja,森の封印石,Forest Seal Stone
+Trainer,ja,森林保護者,Forest Guardian
+Trainer,ja,模倣,Copycat
+Trainer,ja,正義のグローブ,Justified Gloves
+Trainer,ja,活力の壺,Urn of Vitality
+Trainer,ja,活力の森,Forest of Vitality
+Trainer,ja,流星滝,Meteor Falls
+Trainer,ja,海底遺跡,Undersea Ruins
+Trainer,ja,混沌のうねり,Chaotic Swell
+Trainer,ja,溶接工,Welder
+Trainer,ja,漁師,Fisherman
+Trainer,ja,火打石,Fiery Flint
+Trainer,ja,災いの箱,Box of Disaster
+Trainer,ja,災いの荒野,Calamitous Wasteland
+Trainer,ja,災いの雪山,Calamitous Snowy Mountain
+Trainer,ja,炎の結晶,Fire Crystal
+Trainer,ja,無人発電所,Power Plant
+Trainer,ja,爪の化石,Claw Fossil
+Trainer,ja,珍しいキャンディー,Rare Candy
+Trainer,ja,町のボランティア,Town Volunteers
+Trainer,ja,癒しベリー,Healing Berry
+Trainer,ja,発電所,Power Plant
+Trainer,ja,砂漠のシャーマン,Desert Shaman
+Trainer,ja,礼儀作法,Good Manners
+Trainer,ja,神秘的なシャード,Mysterious Shard
+Trainer,ja,神秘的な化石,Mysterious Fossil
+Trainer,ja,穴掘りグローブ,Digging Gloves
+Trainer,ja,空の封印石,Sky Seal Stone
+Trainer,ja,突風,Gust of Wind
+Trainer,ja,竜の秘薬,Dragon Elixir
+Trainer,ja,竜の鉤爪,Dragon Talon
+Trainer,ja,管理人,Caretaker
+Trainer,ja,粉末を癒します,Heal Powder
+Trainer,ja,素晴らしいボール,Great Ball
+Trainer,ja,結晶の洞窟,Crystal Cave
+Trainer,ja,緊急ボード,Rescue Board
+Trainer,ja,耐火グローブ,Fire-Resistant Gloves
+Trainer,ja,脱力感ガード,Weakness Guard
+Trainer,ja,草取りグローブ,Weeding Gloves
+Trainer,ja,葉隠れポンチョ,Leafy Camo Poncho
+Trainer,ja,虚ろの海,Sea of Nothingness
+Trainer,ja,見えない壁,Transparent Walls
+Trainer,ja,覚醒のドラム,Awakening Drum
+Trainer,ja,詐欺師オーク教授,Impostor Professor Oak
+Trainer,ja,詐欺師オーク教授の発明,Impostor Professor Oak's Invention
+Trainer,ja,超エネルギーリムーブ,Super Energy Removal
+Trainer,ja,退化スプレー,Devolution Spray
+Trainer,ja,退化スプレーZ,Devolution Spray Z
+Trainer,ja,逆境ほけん,Adversity Policy
+Trainer,ja,遺物ハンター,Relic Hunter
+Trainer,ja,重力玉,Gravity Gemstone
+Trainer,ja,野盗三姉妹,Miss Fortune Sisters
+Trainer,ja,金属キューブ01,Metal Cube 01
+Trainer,ja,釣り人,Fisherman
+Trainer,ja,鋼鉄のフライパン,Metal Frying Pan
+Trainer,ja,錯乱ジム,Chaos Gym
+Trainer,ja,闇キューブ01,Darkness Cube 01
+Trainer,ja,隠密フード,Stealthy Hood
+Trainer,ja,電磁レーダー,Electromagnetic Radar
+Trainer,ja,霧の水晶,Fog Crystal
+Trainer,ja,頂への雪道,Path to the Peak
+Trainer,ja,驚き！  タイムマシン,Surprise! Time Machine
+Trainer,ja,高速ボール,Fast Ball
+Trainer,ja,鬼の仮面,Ogre's Mask
+Trainer,ko,강석,Roark
+Trainer,ko,기술머신 데볼루션,Technical Machine: Devolution
+Trainer,ko,기술머신 에볼루션,Technical Machine: Evolution
+Trainer,ko,대지의 그릇,Earthen Vessel
+Trainer,ko,럭셔리망토,Luxurious Cape
+Trainer,ko,리파,Tulip
+Trainer,ko,멜로코,Mela
+Trainer,ko,부스트에너지 고대,Ancient Booster Energy Capsule
+Trainer,ko,부스트에너지 미래,Future Booster Energy Capsule
+Trainer,ko,비파,Eri
+Trainer,ko,오기조끼,Defiance Vest
+Trainer,ko,올림박사의 기백,Professor Sada's Vitality
+Trainer,ko,유빈의 확신,Morty's Conviction
+Trainer,ko,잠만보인형,Snorlax Doll
+Trainer,ko,저주의 먼지떨이,Cursed Duster
+Trainer,ko,종길,Norman
+Trainer,ko,주문박스,Boxed Order
+Trainer,ko,카운터 캐처,Counter Catcher
+Trainer,ko,탐험가의 선도,Explorer's Guidance
+Trainer,ko,테크노레이더,Techno Radar
+Trainer,ko,투로박사의 시나리오,Professor Turo's Scenario
+Trainer,th,กระดิ่งช่วยเหลือ,Call Bell
+Trainer,th,กระเป๋าของฮ็อป,Hop's Bag
+Trainer,th,กราวิตีเมาน์เทน,Gravity Mountain
+Trainer,th,กรูชา,Grusha
+Trainer,th,กลาเบล,Clavell
+Trainer,th,กล่องลับ,Secret Box
+Trainer,th,การช่วยเหลือของนานามิ,Daisy's Help
+Trainer,th,การช่วยเหลือของนานามิ[ซัพพอร์ต],Daisy's Help
+Trainer,th,การถอดรหัสของผู้คลั่งไคล้รหัสลับ,Ciphermaniac's Codebreaking
+Trainer,th,การทดลองของอโครมา,Colress's Experiment
+Trainer,th,การนำทางของนักสำรวจ,Explorer's Guidance
+Trainer,th,การปรนนิบัติของซุยเรน,Lana's Aid
+Trainer,th,การสรรหาของทาเคชิ,Brock's Scouting
+Trainer,th,การส่งต่อของมาซากิ,Bill's Transfer
+Trainer,th,การส่งต่อของมาซากิ[ซัพพอร์ต],Bill's Transfer
+Trainer,th,การเลือกสรรของทาเคชิ,Brock's Scouting
+Trainer,th,กู้คืนพลังงาน,Energy Retrieval
+Trainer,th,กู้คืนพลังงาน[ไอเท็ม],Energy Retrieval
+Trainer,th,กู้คืนพลังงานแบบพิเศษ,Superior Energy Retrieval
+Trainer,th,ก้อนแรงดึงดูด,Gravity Gemstone
+Trainer,th,ขลุ่ยบรรเลง,Accompanying Flute
+Trainer,th,คทาหนักอึ้ง,Heavy Baton
+Trainer,th,คนงาน,Worker
+Trainer,th,คริสตัลหมอก,Fog Crystal
+Trainer,th,ความครื้นเครงของ MC,Emcee's Hype
+Trainer,th,ความจริงใจของเบล,Bianca's Devotion
+Trainer,th,ความทะเยอทะยานของชิโรนะ,Cynthia's Ambition
+Trainer,th,ความมั่นใจของมัตสึบะ,Morty's Conviction
+Trainer,th,ความสดใสของนาทาเนะ,Gardenia's Vigor
+Trainer,th,ความเชื่อมั่นของคาริน,Karen's Conviction
+Trainer,th,ความใส่ใจของเชเรน,Cheren's Care
+Trainer,th,คันเบ็ด MAX,Max Rod
+Trainer,th,คันเบ็ดชั้นยอด,Super Rod
+Trainer,th,คาคิสึบาตะ,Drayton
+Trainer,th,คาเอเดะ,Katy
+Trainer,th,คำสั่งของบอส,Boss's Orders
+Trainer,th,คำสั่งของบอส (อาคากิ),Boss's Orders
+Trainer,th,คำสั่งของบอส (เกซิส),Boss's Orders
+Trainer,th,คำเชิญของเอริกะ,Erika's Invitation
+Trainer,th,คำเชิญของเอริกะ[ซัพพอร์ต],Erika's Invitation
+Trainer,th,คิบานะ,Raihan
+Trainer,th,คิฮาดะ,Dendra
+Trainer,th,คุราระ,Klara
+Trainer,th,ค้อนสลายพลังงาน,Enhanced Hammer
+Trainer,th,งานวิจัยของศาสตราจารย์,Professor's Research
+Trainer,th,งานวิจัยของศาสตราจารย์ (ศาสตราจารย์นานาคามาโดะ),Professor's Research
+Trainer,th,งานวิจัยของศาสตราจารย์ (ศาสตราจารย์ฟูทูร์),Professor's Research
+Trainer,th,งานวิจัยของศาสตราจารย์ (ศาสตราจารย์โอลิม),Professor's Research
+Trainer,th,จดหมายรบกวน,Meddling Memo
+Trainer,th,จดหมายให้กำลังใจ,Letter of Encouragement
+Trainer,th,จิตนักสู้ของไอริส,Iris's Fighting Spirit
+Trainer,th,จิตมุ่งมั่นของศาสตราจารย์โอลิม,Professor Sada's Vitality
+Trainer,th,จิตยึดติดของอโครมา,Colress's Tenacity
+Trainer,th,จินได,Brandon
+Trainer,th,ชิกิมิ,Shauntal
+Trainer,th,ชิบะ,Bruno
+Trainer,th,ชิลลี,Rika
+Trainer,th,ชุดจับแมลง,Bug Catching Set
+Trainer,th,ชุดสืบสวน,Deduction Kit
+Trainer,th,ซากัวโร,Saguaro
+Trainer,th,ซาคุโระ,Grant
+Trainer,th,ซาซาเระ,Perrin
+Trainer,th,ซินเนีย,Jacq
+Trainer,th,ซุกุริ,Kieran
+Trainer,th,ซุซุนะ,Candice
+Trainer,th,ซูเปอร์บอล,Great Ball
+Trainer,th,ดราซีนา,Drasna
+Trainer,th,ดาร์กบอล,Dusk Ball
+Trainer,th,ดาร์กแพตช์,Dark Patch
+Trainer,th,ดีลักซ์บอมบ์,Deluxe Bomb
+Trainer,th,ตะกร้าปิกนิก,Picnic Basket
+Trainer,th,ตั๋วแลกเปลี่ยน,Redeemable Ticket
+Trainer,th,ตุ๊กตาคาบิกอน,Snorlax Doll
+Trainer,th,ต้นไม้ยักษ์วิเศษ,Grand Tree
+Trainer,th,ถ้ำศิลา,Granite Cave
+Trainer,th,ทรัมเป็ตแก้ว,Glass Trumpet
+Trainer,th,ทางจักรยาน,Cycling Road
+Trainer,th,ทางหิมะสู่ยอดเขา,Path to the Peak
+Trainer,th,ทาโร่,Lacey
+Trainer,th,ที่ปัดคำสาป,Cursed Duster
+Trainer,th,ทุ่งร้างหายนะ,Calamitous Wasteland
+Trainer,th,นมชูกำลัง,Fighting Au Lait
+Trainer,th,นักเรียนในพัลเดีย,Paldean Student
+Trainer,th,นักโต้คลื่น,Surfer
+Trainer,th,นันจาโม,Iono
+Trainer,th,นาฬิกาทรายแห่งพลัง,Powerglass
+Trainer,th,นิวทรัลเซ็นเตอร์,Neutralization Zone
+Trainer,th,บอร์ดฉุกเฉิน,Rescue Board
+Trainer,th,บิวะ,Eri
+Trainer,th,บีชคอร์ท,Beach Court
+Trainer,th,บูสต์เอนเนอร์จี้ อนาคต,Future Booster Energy Capsule
+Trainer,th,บูสต์เอนเนอร์จี้ โบราณ,Ancient Booster Energy Capsule
+Trainer,th,ปฏิภาณของซีตรอง,Clemont's Quick Wit
+Trainer,th,ประกายแสงของคามิสึเระ,Elesa's Sparkle
+Trainer,th,ปราสาทของ N,N's Castle
+Trainer,th,ปิญญา,Giacomo
+Trainer,th,ป๊อปปี้,Poppy
+Trainer,th,ป๊อปปี้ [ซัพพอร์ต],Poppy
+Trainer,th,ผลนาโมะ,Colbur Berry
+Trainer,th,ผลริริบะ,Babiri Berry
+Trainer,th,ผลอิโตเกะ,Passho Berry
+Trainer,th,ผลอูตัน,Payapa Berry
+Trainer,th,ผลอ็อกคา,Occa Berry
+Trainer,th,ผลฮาบัน,Haban Berry
+Trainer,th,ผลึกระยิบระยับ,Sparkling Crystal
+Trainer,th,ผู้ดูแล,Caretaker
+Trainer,th,ผู้ตัดสิน,Judge
+Trainer,th,ผู้ตัดสิน[ซัพพอร์ต],Judge
+Trainer,th,ผ้าคลุมหรูหรา,Luxurious Cape
+Trainer,th,ผ้าคลุมฮีโร่,Hero's Cape
+Trainer,th,ผ้าคาดหัวสู้ตาย,Defiance Band
+Trainer,th,ผ้าคาดหัวแห่งความแข็งแกร่ง [ไอเท็มติดโปเกมอน],Vitality Band
+Trainer,th,ผ้าคาดหัวแห่งความแน่วแน่ของฮ็อป,Hop's Choice Band
+Trainer,th,ฝีมือช่ำชองของอาโอกิ,Larry's Skill
+Trainer,th,พวกพ้องในชินโอ,Friends in Sinnoh
+Trainer,th,พวกพ้องในพัลเดีย,Friends in Paldea
+Trainer,th,พวกพ้องในฮิซุย,Friends in Hisui
+Trainer,th,พัดหมุนวน,Fan of Waves
+Trainer,th,พี่สาวร่มกันแดด,Parasol Lady
+Trainer,th,ฟอสซิลกระดองเก่าแก่,Antique Dome Fossil
+Trainer,th,ฟอสซิลรากเก่าแก่,Antique Root Fossil
+Trainer,th,ฟอสซิลลึกลับ,Unidentified Fossil
+Trainer,th,ฟอสซิลหอยเก่าแก่,Antique Helix Fossil
+Trainer,th,ฟอสซิลเปลือกเก่าแก่,Antique Cover Fossil
+Trainer,th,ฟุโย,Phoebe
+Trainer,th,ฟูลเมทัลแล็บ,Full Metal Lab
+Trainer,th,ภาชนะแห่งผืนปฐพี,Earthen Vessel
+Trainer,th,ภูเขาหิมะหายนะ,Calamitous Snowy Mountain
+Trainer,th,มอนสเตอร์บอล,Poké Ball
+Trainer,th,มัสตาร์ดรูปแบบจู่โจมครั้งเดียว,Single Strike Style Mustard
+Trainer,th,มาสเตอร์บอล,Master Ball
+Trainer,th,มิราจเกต,Mirage Gate
+Trainer,th,มิราเคิลอินเตอร์คอม,Miracle Headset
+Trainer,th,มิโมซา,Miriam
+Trainer,th,ม้วนคัมภีร์จู่โจมครั้งเดียว ม้วนแห่งความโกรธเกรี้ยว,Single Strike Scroll of Scorn
+Trainer,th,ยารักษาแผล,Potion
+Trainer,th,ยารักษาแผล[ไอเท็ม],Potion
+Trainer,th,ยารักษาแผลอย่างดี,Super Potion
+Trainer,th,ยาลับของมังกร,Dragon Elixir
+Trainer,th,ยาเพิ่มพลังงานของ N,N's PP Up
+Trainer,th,ยิมสไปก์ทาวน์,Spikemuth Gym
+Trainer,th,รองเท้าเดินป่า,Trekking Shoes
+Trainer,th,รีบูตพอด,Reboot Pod
+Trainer,th,รีเวนจ์พันช์,Vengeful Punch
+Trainer,th,ลอสต์สวีปเปอร์,Lost Vacuum
+Trainer,th,ลำแสงมหาภัย,Dangerous Laser
+Trainer,th,ลิป,Tulip
+Trainer,th,ลูกสมุนแก๊งสตาร์,Team Star Grunt
+Trainer,th,ลูกสมุนแก๊งสตาร์[ซัพพอร์ต],Team Star Grunt
+Trainer,th,ลูกอมประหลาด,Rare Candy
+Trainer,th,ลูกอมประหลาด [ไอเท็ม],Rare Candy
+Trainer,th,ลูกอมอัดเม็ดเพิ่มพลัง,Power Tablet
+Trainer,th,ลูกแก้วเทรัสตัล,Tera Orb
+Trainer,th,ลูกโป่งยักษ์,Big Air Balloon
+Trainer,th,วาตารุ,Lance
+Trainer,th,วิหารชินโอ,Temple of Sinnoh
+Trainer,th,ศาลาประชาคม,Community Center
+Trainer,th,สติกเกอร์พลังงาน,Energy Sticker
+Trainer,th,สติกเกอร์พลังงาน[ไอเท็ม],Energy Sticker
+Trainer,th,สตูดิโอฝึกซ้อม,Practice Studio
+Trainer,th,สถานที่จัดเทศกาล,Festival Grounds
+Trainer,th,สมุดบันทึกเพื่อน,Pal Pad
+Trainer,th,สลับการ์ดพลังงาน,Energy Switch
+Trainer,th,สลับการ์ดพลังงาน[ไอเท็ม],Energy Switch
+Trainer,th,สับเปลี่ยนโปเกมอน,Switch
+Trainer,th,สับเปลี่ยนโปเกมอน[ไอเท็ม],Switch
+Trainer,th,สายตาของมิคัง,Jasmine's Gaze
+Trainer,th,สายรัดแข็งเป๊ก,Rigid Band
+Trainer,th,สำนักงานใหญ่โปเกมอนลีก,Pokémon League Headquarters
+Trainer,th,สึสึจิ,Roxanne
+Trainer,th,สเตเดียมที่พังทลาย,Collapsed Stadium
+Trainer,th,สแครมเบิลสวิตช์,Scramble Switch
+Trainer,th,สแนชอาร์ม,Grabber
+Trainer,th,สแนชอาร์ม[ไอเท็ม],Grabber
+Trainer,th,ส่งต่อพลังงาน,Energy Search
+Trainer,th,ส่งต่อพลังงาน PRO,Energy Search Pro
+Trainer,th,ส่งต่อพลังงาน[ไอเท็ม],Energy Search
+Trainer,th,หนองน้ำปากกว้าง,Gapejaw Bog
+Trainer,th,หนุ่มแยงกี้,Ruffian
+Trainer,th,หน้ากากยักษ์,Ogre's Mask
+Trainer,th,หมวกนิรภัยติดหิน,Rocky Helmet
+Trainer,th,หมวกนิรภัยติดหิน [ไอเท็มติดโปเกมอน],Rocky Helmet
+Trainer,th,หมวกนิรภัยนำโชค,Lucky Helmet
+Trainer,th,หมวกแก๊ปสายตรวจ,Patrol Cap
+Trainer,th,หมู่บ้านโคโตบุกิ,Jubilife Village
+Trainer,th,หอคอยแห่งความมืด,Tower of Darkness
+Trainer,th,หินปิดผนึกนภา,Sky Seal Stone
+Trainer,th,หินปิดผนึกปฐพี,Earthen Seal Stone
+Trainer,th,หินปิดผนึกพงไพร,Forest Seal Stone
+Trainer,th,หินสี่แฉก,Quad Stone
+Trainer,th,ห้างในเมือง,Town Store
+Trainer,th,ออร์ติกา,Ortega
+Trainer,th,ออร์ติกา [ซัพพอร์ต],Ortega
+Trainer,th,อะคาเดมียามราตรี,Academy at Night
+Trainer,th,อันแฟร์สแตมป์,Unfair Stamp
+Trainer,th,อาคามัตสึ,Crispin
+Trainer,th,อาหารเหลือ,Leftovers
+Trainer,th,อาโอกิ,Larry
+Trainer,th,อำพันลึกลับเก่าแก่,Antique Old Amber
+Trainer,th,อิเล็กทริกเจนเนอเรเตอร์,Electric Generator
+Trainer,th,อิเล็กทริกเจนเนอเรเตอร์ [ไอเท็ม],Electric Generator
+Trainer,th,อีเต้อกล้าหาญ,Gutsy Pickaxe
+Trainer,th,อุบายของซีโรซิก,Xerosic's Machinations
+Trainer,th,อุปกรณ์ช่วยเรียนรู้,Exp. Share
+Trainer,th,อุปกรณ์ช่วยเรียนรู้ [ไอเท็มติดโปเกมอน],Exp. Share
+Trainer,th,อุปกรณ์เพาะกายช่วยชีวิต,Survival Brace
+Trainer,th,ฮักโคซิตี้,Levincia
+Trainer,th,ฮัซซาคุ,Hassel
+Trainer,th,ฮายาโตะ,Falkner
+Trainer,th,เกราะหุ้มหน้าอกหิน,Rock Chestplate
+Trainer,th,เข็มขัดแมกซิมัม,Maximum Belt
+Trainer,th,เข็มขัดแห่งความแน่วแน่,Choice Belt
+Trainer,th,เครื่องรางแห่งความกล้า,Bravery Charm
+Trainer,th,เครื่องรางแห่งความปรารถนา,Amulet of Hope
+Trainer,th,เคาน์เตอร์ แคชเชอร์,Counter Catcher
+Trainer,th,เคาน์เตอร์เกน,Counter Gain
+Trainer,th,เจ้าหนูกางเกงขาสั้น,Youngster
+Trainer,th,เจ้าหนูกางเกงขาสั้น[ซัพพอร์ต],Youngster
+Trainer,th,เชือกหลบหนี,Escape Rope
+Trainer,th,เซกิ,Adaman
+Trainer,th,เซจ,Salvatore
+Trainer,th,เซย์ยุ,Carmine
+Trainer,th,เซเวอรี,Avery
+Trainer,th,เซ็นริ,Norman
+Trainer,th,เทคนิคลับของอันสุ,Janine's Secret Art
+Trainer,th,เทคโนเรดาร์,Techno Radar
+Trainer,th,เทรเชอร์แกดเจ็ต,Treasure Tracker
+Trainer,th,เทือกเขาแห่งพายุ,Stormy Mountains
+Trainer,th,เทเบิลซิตี้,Mesagoza
+Trainer,th,เนริเนะ,Amarys
+Trainer,th,เนสต์บอล,Nest Ball
+Trainer,th,เนสต์บอล[ไอเท็ม],Nest Ball
+Trainer,th,เนินแสงจันทร์,Moonlit Hill
+Trainer,th,เนโม,Nemona
+Trainer,th,เนโม[ซัพพอร์ต],Nemona
+Trainer,th,เน็ลเคอ,Clive
+Trainer,th,เปปเปอร์,Arven
+Trainer,th,เปลหามยามราตรี,Night Stretcher
+Trainer,th,เฟอร์ลองทาวน์,Postwick
+Trainer,th,เมกะตันโบลเวอร์,Megaton Blower
+Trainer,th,เมลอน,Melony
+Trainer,th,เมโลโก,Mela
+Trainer,th,เรสคิวแครี่,Rescue Carrier
+Trainer,th,เลิฟเลิฟบอล,Love Ball
+Trainer,th,เลเวลบอล,Level Ball
+Trainer,th,เสน่ห์ของซากากิ,Giovanni's Charisma
+Trainer,th,เสน่ห์ของซากากิ[ซัพพอร์ต],Giovanni's Charisma
+Trainer,th,เสน่ห์ดึงดูดของลูเทีย,Lisia's Appeal
+Trainer,th,เสื้อคลุมใบไม้กันฝน,Leafy Camo Poncho
+Trainer,th,เสื้อเกราะไม่ยอมแพ้,Defiance Vest
+Trainer,th,เอนเนอร์จี้รีไซเคิล,Energy Recycler
+Trainer,th,เอ็กไซต์สเตเดียม,Lively Stadium
+Trainer,th,เฮฟวีบอลแห่งฮิซุย,Hisuian Heavy Ball
+Trainer,th,เฮียวตะ,Roark
+Trainer,th,แคมป์เซ็ต,Camping Gear
+Trainer,th,แครชแฮมเมอร์,Crushing Hammer
+Trainer,th,แครชแฮมเมอร์[ไอเท็ม],Crushing Hammer
+Trainer,th,แคสซิโอเปีย,Cassiopeia
+Trainer,th,แจมมิงทาวเวอร์,Jamming Tower
+Trainer,th,แดเมจปั๊มพ์,Damage Pump
+Trainer,th,แตรเสียงสะท้อน,Echoing Horn
+Trainer,th,แท่นบูชาอนารยะ,Primordial Altar
+Trainer,th,แผนการของศาสตราจารย์ฟูทูร์,Professor Turo's Scenario
+Trainer,th,แมชชีนท่าต่อสู้ ซุ่มโจมตีจากความมืด,Technical Machine: Blindside
+Trainer,th,แมชชีนท่าต่อสู้ ดีโวลูชัน,Technical Machine: Devolution
+Trainer,th,แมชชีนท่าต่อสู้ พลังแฝงรวดเดียว,Technical Machine: Crisis Punch
+Trainer,th,แมชชีนท่าต่อสู้ ฟลูออไรต์,Technical Machine: Fluorite
+Trainer,th,แมชชีนท่าต่อสู้ อีโวลูชัน,Technical Machine: Evolution
+Trainer,th,แมชชีนท่าต่อสู้ เอนเนอร์จี้เทอร์โบ,Technical Machine: Turbo Energize
+Trainer,th,แว่นนิรภัย,Protective Goggles
+Trainer,th,แอ่งน้ำตกแม็กมา,Magma Basin
+Trainer,th,แฮนดี้เซอร์คูเลเตอร์,Handheld Fan
+Trainer,th,แฮนด์ทริมเมอร์,Hand Trimmer
+Trainer,th,โกโย,Lucian
+Trainer,th,โคมไฟต้อนรับ,Welcoming Lantern
+Trainer,th,โดรนนำส่ง,Delivery Drone
+Trainer,th,โทกิ,Brawly
+Trainer,th,โบตั๋น,Penny
+Trainer,th,โบวล์ทาวน์,Artazon
+Trainer,th,โปฟฟินมิตรภาพ,Buddy-Buddy Poffin
+Trainer,th,โปเกมอนแคชเชอร์,Pokémon Catcher
+Trainer,th,โปเกมอนแคชเชอร์[ไอเท็ม],Pokémon Catcher
+Trainer,th,โปเกเกีย 3.0,Pokégear 3.0
+Trainer,th,โปเกไวทัล A,Poké Vital A
+Trainer,th,โพรงถ้ำใหญ่ซีโร่,Area Zero Underdepths
+Trainer,th,โมจิอันทุ,Binding Mochi
+Trainer,th,โมมิ,Cheryl
+Trainer,th,โอโมดากะ,Geeta
+Trainer,th,โอโมดากะ [ซัพพอร์ต],Geeta
+Trainer,th,ไข่มุกของลิเลีย,Lillie's Pearl
+Trainer,th,ไค,Irida
+Trainer,th,ไซยาโน,Cyrano
+Trainer,th,ไซโคลนเก็บคืนโปเกมอน,Scoop Up Cyclone
+Trainer,th,ไดทรีฮิลล์,Dyna Tree Hill
+Trainer,th,ไบรอาร์,Briar
+Trainer,th,ไพรม์แคชเชอร์,Prime Catcher
+Trainer,th,ไม้หยอกเรื่อยเฉื่อย,Chill Teaser Toy
+Trainer,th,ไลม์,Ryme
+Trainer,th,ไลม์ [ซัพพอร์ต],Ryme
+Trainer,th,ไหเปี่ยมพลัง,Urn of Vitality
+Trainer,th,ไห่ไต้,Kofu
+Trainer,th,ไฮเปอร์บอล,Ultra Ball
+Trainer,th,ไฮเปอร์บอล[ไอเท็ม],Ultra Ball
+Trainer,th,ไฮเปอร์อโรมา,Hyper Aroma
+Trainer,zh-cn,N的城堡,N's Castle
+Trainer,zh-cn,N的ＰＰ提升劑,N's PP Up
+Trainer,zh-cn,中立中心,Neutralization Zone
+Trainer,zh-cn,丹瑜,Carmine
+Trainer,zh-cn,主持人的帶動,Emcee's Hype
+Trainer,zh-cn,刺耳果,Colbur Berry
+Trainer,zh-cn,化朗鎮,Postwick
+Trainer,zh-cn,千香果,Passho Berry
+Trainer,zh-cn,反擊增幅器,Counter Gain
+Trainer,zh-cn,反擊捕捉器,Counter Catcher
+Trainer,zh-cn,古兹马,Guzma
+Trainer,zh-cn,可怕的哥哥,Ruffian
+Trainer,zh-cn,壯偉碩木,Grand Tree
+Trainer,zh-cn,夜間擔架,Night Stretcher
+Trainer,zh-cn,大地之容器,Earthen Vessel
+Trainer,zh-cn,太晶珠,Tera Orb
+Trainer,zh-cn,奇跡耳麥,Miracle Headset
+Trainer,zh-cn,奢華炸彈,Deluxe Bomb
+Trainer,zh-cn,奧爾迪加,Ortega
+Trainer,zh-cn,奧琳博士的氣魄,Professor Sada's Vitality
+Trainer,zh-cn,好傷藥,Super Potion
+Trainer,zh-cn,好友寶芬,Buddy-Buddy Poffin
+Trainer,zh-cn,妨害信函,Meddling Memo
+Trainer,zh-cn,寇沙,Brassius
+Trainer,zh-cn,寶可夢交替,Switch
+Trainer,zh-cn,寶可夢捕捉器,Pokémon Catcher
+Trainer,zh-cn,寶可夢旋風回收機,Scoop Up Cyclone
+Trainer,zh-cn,小剛的發掘,Brock's Scouting
+Trainer,zh-cn,巧可果,Occa Berry
+Trainer,zh-cn,希嘉娜,Zinnia
+Trainer,zh-cn,希望護身符,Amulet of Hope
+Trainer,zh-cn,希特隆的機智,Clemont's Quick Wit
+Trainer,zh-cn,帕底亞的夥伴,Friends in Paldea
+Trainer,zh-cn,席藍,Cyrano
+Trainer,zh-cn,幫忙鈴,Call Bell
+Trainer,zh-cn,引力山岳,Gravity Mountain
+Trainer,zh-cn,弗圖博士的劇本,Professor Turo's Scenario
+Trainer,zh-cn,急進開關,Scramble Switch
+Trainer,zh-cn,悠哉尾草棒,Chill Teaser Toy
+Trainer,zh-cn,招式學習器 ‌衰退,Technical Machine: Devolution
+Trainer,zh-cn,招式學習器 演進,Technical Machine: Evolution
+Trainer,zh-cn,招式學習器 螢石,Technical Machine: Fluorite
+Trainer,zh-cn,捕蟲組合,Bug Catching Set
+Trainer,zh-cn,探險家的嚮導,Explorer's Guidance
+Trainer,zh-cn,推理組合,Deduction Kit
+Trainer,zh-cn,改造之錘,Enhanced Hammer
+Trainer,zh-cn,暗碼迷的解讀,Ciphermaniac's Codebreaking
+Trainer,zh-cn,月光丘陵,Moonlit Hill
+Trainer,zh-cn,朵拉塞娜,Drasna
+Trainer,zh-cn,杜若,Drayton
+Trainer,zh-cn,松葉的信心,Morty's Conviction
+Trainer,zh-cn,枇琶,Eri
+Trainer,zh-cn,梅洛可,Mela
+Trainer,zh-cn,極限腰帶,Maximum Belt
+Trainer,zh-cn,正辉的维修,Bill's Maintenance
+Trainer,zh-cn,水蓮的照顧,Lana's Aid
+Trainer,zh-cn,泰姆,Tyme
+Trainer,zh-cn,派帕的三明治,Arven's Sandwich
+Trainer,zh-cn,海岱,Kofu
+Trainer,zh-cn,激動競技場,Lively Stadium
+Trainer,zh-cn,火箭隊的坂木,Team Rocket's Giovanni
+Trainer,zh-cn,火箭隊的妨礙機器人,Team Rocket's Bother-Bot
+Trainer,zh-cn,火箭隊的工廠,Team Rocket's Factory
+Trainer,zh-cn,火箭隊的拉姆達,Team Rocket's Petrel
+Trainer,zh-cn,火箭隊的接收器,Team Rocket's Transceiver
+Trainer,zh-cn,火箭隊的監視塔,Team Rocket's Watchtower
+Trainer,zh-cn,火箭隊的蘭斯,Team Rocket's Proton
+Trainer,zh-cn,火箭隊的超級球,Team Rocket's Great Ball
+Trainer,zh-cn,火箭隊的阿波羅,Team Rocket's Archer
+Trainer,zh-cn,火箭隊的雅典娜,Team Rocket's Ariana
+Trainer,zh-cn,火箭隊的驚嚇炸彈,Team Rocket's Venture Bomb
+Trainer,zh-cn,烏栗,Kieran
+Trainer,zh-cn,玻璃喇叭,Glass Trumpet
+Trainer,zh-cn,珍寶配件,Treasure Tracker
+Trainer,zh-cn,琉琪亞的展示,Lisia's Appeal
+Trainer,zh-cn,璀璨結晶,Sparkling Crystal
+Trainer,zh-cn,白蕾雅,Briar
+Trainer,zh-cn,白露的真心,Bianca's Devotion
+Trainer,zh-cn,百萬噸吹風機,Megaton Blower
+Trainer,zh-cn,皮拿,Giacomo
+Trainer,zh-cn,碧蓝的探索,Green’s Exploration
+Trainer,zh-cn,祭典會場,Festival Grounds
+Trainer,zh-cn,福祿果,Payapa Berry
+Trainer,zh-cn,秋明,Atticus
+Trainer,zh-cn,空木博士的指导,Professor Elm’s Lecture
+Trainer,zh-cn,竹兰,Cynthia
+Trainer,zh-cn,竹蘭的力量負重,Cynthia's Power Weight
+Trainer,zh-cn,納莉,Amarys
+Trainer,zh-cn,紫竽,Lacey
+Trainer,zh-cn,緊急滑板,Rescue Board
+Trainer,zh-cn,聖灰,Sacred Ash
+Trainer,zh-cn,能量輸送PRO,Energy Search Pro
+Trainer,zh-cn,艾莉絲的鬥志,Iris's Fighting Spirit
+Trainer,zh-cn,莉莉艾的珍珠,Lillie's Pearl
+Trainer,zh-cn,莓榴果,Haban Berry
+Trainer,zh-cn,蕾荷,Raifort
+Trainer,zh-cn,衝浪手,Surfer
+Trainer,zh-cn,裁判,Judge
+Trainer,zh-cn,調換票,Redeemable Ticket
+Trainer,zh-cn,豪華斗篷,Luxurious Cape
+Trainer,zh-cn,赤松,Crispin
+Trainer,zh-cn,赤红的挑战,Red’s Challenge
+Trainer,zh-cn,赫普的包包,Hop's Bag
+Trainer,zh-cn,赫普的講究頭帶,Hop's Choice Band
+Trainer,zh-cn,超級能量回收,Superior Energy Retrieval
+Trainer,zh-cn,釀光市,Levincia
+Trainer,zh-cn,重力之玉,Gravity Gemstone
+Trainer,zh-cn,釣竿MAX,Max Rod
+Trainer,zh-cn,鎖鏈糬,Binding Mochi
+Trainer,zh-cn,阻礙之塔,Jamming Tower
+Trainer,zh-cn,阿克羅瑪的執著,Colress's Tenacity
+Trainer,zh-cn,阿杏的秘招,Janine's Secret Art
+Trainer,zh-cn,阿蜜的目光,Jasmine's Gaze
+Trainer,zh-cn,阿響的冒險,Ethan's Adventure
+Trainer,zh-cn,陳舊的根狀化石,Antique Root Fossil
+Trainer,zh-cn,陳舊的背蓋化石,Antique Cover Fossil
+Trainer,zh-cn,零之大空洞,Area Zero Underdepths
+Trainer,zh-cn,露莎米奈,Lusamine
+Trainer,zh-cn,霹霹果,Babiri Berry
+Trainer,zh-cn,青木的手法,Larry's Skill
+Trainer,zh-cn,青绿的策略,Blue’s Tactics
+Trainer,zh-cn,頂尖捕捉器,Prime Catcher
+Trainer,zh-cn,驅勁能量 古代,Ancient Booster Energy Capsule
+Trainer,zh-cn,驅勁能量 未來,Future Booster Energy Capsule
+Trainer,zh-cn,高科技雷達,Techno Radar
+Trainer,zh-cn,鬼之假面,Ogre's Mask
+Trainer,zh-cn,黑暗球,Dusk Ball
+Trainer,zh-cn,龍之秘藥,Dragon Elixir
+Trainer,zh-tw,N的城堡,N's Castle
+Trainer,zh-tw,N的ＰＰ提升劑,N's PP Up
+Trainer,zh-tw,一擊的卷軸 憤怒之卷,Single Strike Scroll of Scorn
+Trainer,zh-tw,一擊的卷軸 牙龍之卷,Single Strike Scroll of the Fanged Dragon
+Trainer,zh-tw,一擊的卷軸 貫通之卷,Single Strike Scroll of Piercing
+Trainer,zh-tw,不公印章,Unfair Stamp
+Trainer,zh-tw,不服輸背心,Defiance Vest
+Trainer,zh-tw,不服輸頭帶,Defiance Band
+Trainer,zh-tw,中立中心,Neutralization Zone
+Trainer,zh-tw,丹帝,Leon
+Trainer,zh-tw,丹瑜,Carmine
+Trainer,zh-tw,主持人的帶動,Emcee's Hype
+Trainer,zh-tw,也慈,Geeta
+Trainer,zh-tw,亞洛,Milo
+Trainer,zh-tw,亞莎,Flannery
+Trainer,zh-tw,交替推車,Switch Cart
+Trainer,zh-tw,交錯切換機,Cross Switcher
+Trainer,zh-tw,交錯收發機,Crossceiver
+Trainer,zh-tw,仙后,Cassiopeia
+Trainer,zh-tw,伯特與天桐與寇恩,Chili & Cilan & Cress
+Trainer,zh-tw,伽勒爾的夥伴,Friends in Galar
+Trainer,zh-tw,伽勒爾的胸甲,Galarian Chestplate
+Trainer,zh-tw,伽勒爾礦山,Galar Mine
+Trainer,zh-tw,倖存鍛鍊器,Survival Brace
+Trainer,zh-tw,健行鞋,Trekking Shoes
+Trainer,zh-tw,傷害水泵,Damage Pump
+Trainer,zh-tw,傷藥,Potion
+Trainer,zh-tw,元素徽章,Elemental Badge
+Trainer,zh-tw,先機球,Quick Ball
+Trainer,zh-tw,克拉拉,Klara
+Trainer,zh-tw,克拉韋爾,Clavell
+Trainer,zh-tw,全罩防守,Full Face Guard
+Trainer,zh-tw,全金屬實驗室,Full Metal Lab
+Trainer,zh-tw,八朔,Hassel
+Trainer,zh-tw,冒險家的發現,Adventurer's Discovery
+Trainer,zh-tw,凰檗,Dendra
+Trainer,zh-tw,凸凸頭盔,Rocky Helmet
+Trainer,zh-tw,刺耳果,Colbur Berry
+Trainer,zh-tw,剛石,Adaman
+Trainer,zh-tw,力之沙漏,Powerglass
+Trainer,zh-tw,加油Y型喇叭,Yell Horn
+Trainer,zh-tw,勇氣護符,Bravery Charm
+Trainer,zh-tw,勉勵的信,Letter of Encouragement
+Trainer,zh-tw,化朗鎮,Postwick
+Trainer,zh-tw,千里,Norman
+Trainer,zh-tw,千金小姐,Lady
+Trainer,zh-tw,千香果,Passho Berry
+Trainer,zh-tw,博士的研究,Professor's Research
+Trainer,zh-tw,博士的研究(大木博士),Professor's Research
+Trainer,zh-tw,博士的研究(奧琳博士),Professor's Research
+Trainer,zh-tw,博士的研究(木蘭博士),Professor's Research
+Trainer,zh-tw,博士的研究（山梨博士）,Professor's Research
+Trainer,zh-tw,博士的研究（弗圖博士）,Professor's Research
+Trainer,zh-tw,卡比獸娃娃,Snorlax Doll
+Trainer,zh-tw,卡蕪,Kabu
+Trainer,zh-tw,危險光線,Dangerous Laser
+Trainer,zh-tw,原始祭壇,Primordial Altar
+Trainer,zh-tw,厲害傷藥,Hyper Potion
+Trainer,zh-tw,厲害釣竿,Super Rod
+Trainer,zh-tw,反擊增幅器,Counter Gain
+Trainer,zh-tw,反擊捕捉器,Counter Catcher
+Trainer,zh-tw,古魯夏,Grusha
+Trainer,zh-tw,可怕的哥哥,Ruffian
+Trainer,zh-tw,可抽獎的冰棒,Lucky Ice Pop
+Trainer,zh-tw,可爾妮的氣勢,Korrina's Focus
+Trainer,zh-tw,史帕克,Spark
+Trainer,zh-tw,吃剩的東西,Leftovers
+Trainer,zh-tw,吉尼亞,Jacq
+Trainer,zh-tw,呐喊隊加油毛巾,Team Yell Towel
+Trainer,zh-tw,呐喊隊手下,Team Yell Grunt
+Trainer,zh-tw,呐喊隊的加油,Team Yell's Cheer
+Trainer,zh-tw,哞哞乳酪,Moomoo Cheese
+Trainer,zh-tw,嘉德麗雅,Caitlin
+Trainer,zh-tw,四尖石,Quad Stone
+Trainer,zh-tw,回憶膠囊,Memory Capsule
+Trainer,zh-tw,回收網,Scoop Up Net
+Trainer,zh-tw,坂木的領導力,Giovanni's Charisma
+Trainer,zh-tw,坂木的領導力[支援者],Giovanni's Charisma
+Trainer,zh-tw,坎迪拉,Candela
+Trainer,zh-tw,城鎮百貨公司,Town Store
+Trainer,zh-tw,堅毅十字鎬,Gutsy Pickaxe
+Trainer,zh-tw,堅韌斗篷,Cape of Toughness
+Trainer,zh-tw,壯偉碩木,Grand Tree
+Trainer,zh-tw,夏科婭,Peonia
+Trainer,zh-tw,夜間學院,Academy at Night
+Trainer,zh-tw,夜間擔架,Night Stretcher
+Trainer,zh-tw,夢境球,Dream Ball
+Trainer,zh-tw,大嘴沼澤,Gapejaw Bog
+Trainer,zh-tw,大地之容器,Earthen Vessel
+Trainer,zh-tw,大地封印石,Earthen Seal Stone
+Trainer,zh-tw,大姐姐,Beauty
+Trainer,zh-tw,大師球,Master Ball
+Trainer,zh-tw,大氣球,Big Air Balloon
+Trainer,zh-tw,大護符,Big Charm
+Trainer,zh-tw,大陽傘,Big Parasol
+Trainer,zh-tw,天星隊手下,Team Star Grunt
+Trainer,zh-tw,天空封印石,Sky Seal Stone
+Trainer,zh-tw,太晶珠,Tera Orb
+Trainer,zh-tw,奇巴納,Raihan
+Trainer,zh-tw,奇樹,Iono
+Trainer,zh-tw,奇異罐頭,Suspicious Food Tin
+Trainer,zh-tw,奇跡耳麥,Miracle Headset
+Trainer,zh-tw,奈奈美的幫助,Daisy's Help
+Trainer,zh-tw,奈奈美的幫助[支援者],Daisy's Help
+Trainer,zh-tw,奢華炸彈,Deluxe Bomb
+Trainer,zh-tw,奧利薇,Oleana
+Trainer,zh-tw,奧爾迪加,Ortega
+Trainer,zh-tw,奧琳博士的氣魄,Professor Sada's Vitality
+Trainer,zh-tw,女學生,Schoolgirl
+Trainer,zh-tw,好傷藥,Super Potion
+Trainer,zh-tw,好友寶芬,Buddy-Buddy Poffin
+Trainer,zh-tw,妨害信函,Meddling Memo
+Trainer,zh-tw,妮莫,Nemona
+Trainer,zh-tw,妮莫（未來）,Nemona
+Trainer,zh-tw,妮莫（過去）,Nemona
+Trainer,zh-tw,婉龍,Shauntal
+Trainer,zh-tw,孵化器,Egg Incubator
+Trainer,zh-tw,學習裝置,Exp. Share
+Trainer,zh-tw,安全護目鏡,Protective Goggles
+Trainer,zh-tw,宮門競技場,Wyndon Stadium
+Trainer,zh-tw,寇沙,Brassius
+Trainer,zh-tw,寶可夢中心的姐姐,Pokémon Center Lady
+Trainer,zh-tw,寶可夢交替,Switch
+Trainer,zh-tw,寶可夢培育家的育成,Pokémon Breeder's Nurturing
+Trainer,zh-tw,寶可夢小朋友,Poké Kid
+Trainer,zh-tw,寶可夢捕捉器,Pokémon Catcher
+Trainer,zh-tw,寶可夢旋風回收機,Scoop Up Cyclone
+Trainer,zh-tw,寶可夢聯盟總部,Pokémon League Headquarters
+Trainer,zh-tw,寶可生機劑A,Poké Vital A
+Trainer,zh-tw,寶可補給站,PokéStop
+Trainer,zh-tw,寶可裝置3.0,Pokégear 3.0
+Trainer,zh-tw,寶可齒輪3.0,Pokégear 3.0
+Trainer,zh-tw,對戰VIP參加證,Battle VIP Pass
+Trainer,zh-tw,小優,Gloria
+Trainer,zh-tw,小剛的發掘,Brock's Scouting
+Trainer,zh-tw,小菊兒的璀璨,Elesa's Sparkle
+Trainer,zh-tw,小菘,Candice
+Trainer,zh-tw,尖釘鎮,Spikemuth
+Trainer,zh-tw,居民會館,Community Center
+Trainer,zh-tw,山谷回音喇叭,Echoing Horn
+Trainer,zh-tw,岩石胸甲,Rock Chestplate
+Trainer,zh-tw,崩塌的競技場,Collapsed Stadium
+Trainer,zh-tw,巡邏帽子,Patrol Cap
+Trainer,zh-tw,巢穴球,Nest Ball
+Trainer,zh-tw,工人,Worker
+Trainer,zh-tw,巧可果,Occa Berry
+Trainer,zh-tw,巨樹丘陵,Dyna Tree Hill
+Trainer,zh-tw,布蘭雪,Blanche
+Trainer,zh-tw,希嘉娜的決心,Zinnia's Resolve
+Trainer,zh-tw,希巴,Bruno
+Trainer,zh-tw,希望護身符,Amulet of Hope
+Trainer,zh-tw,希特隆的機智,Clemont's Quick Wit
+Trainer,zh-tw,帕底亞的夥伴,Friends in Paldea
+Trainer,zh-tw,帕底亞的學生,Paldean Student
+Trainer,zh-tw,席藍,Cyrano
+Trainer,zh-tw,幫忙鈴,Call Bell
+Trainer,zh-tw,幸運蛋,Lucky Egg
+Trainer,zh-tw,幸運頭盔,Lucky Helmet
+Trainer,zh-tw,幻想門,Mirage Gate
+Trainer,zh-tw,庫瑟洛斯奇的企圖,Xerosic's Machinations
+Trainer,zh-tw,引力山岳,Gravity Mountain
+Trainer,zh-tw,弗圖博士的劇本,Professor Turo's Scenario
+Trainer,zh-tw,強力糖錠,Power Tablet
+Trainer,zh-tw,彩豆,Bea
+Trainer,zh-tw,彼特,Bede
+Trainer,zh-tw,復仇拳箱,Vengeful Punch
+Trainer,zh-tw,志米,Siebold
+Trainer,zh-tw,急進開關,Scramble Switch
+Trainer,zh-tw,恐慌面具,Panic Mask
+Trainer,zh-tw,悟松,Lucian
+Trainer,zh-tw,悠哉尾草棒,Chill Teaser Toy
+Trainer,zh-tw,惡之塔,Tower of Darkness
+Trainer,zh-tw,慢出渦輪,Wait and See Turbo
+Trainer,zh-tw,戰競溫泉,Circhester Bath
+Trainer,zh-tw,戰鬥牛奶,Fighting Au Lait
+Trainer,zh-tw,手持循環扇,Handheld Fan
+Trainer,zh-tw,手機洛托姆,Rotom Phone
+Trainer,zh-tw,手部修剪器,Hand Trimmer
+Trainer,zh-tw,抓換臂,Grabber
+Trainer,zh-tw,招式學習器 ‌衰退,Technical Machine: Devolution
+Trainer,zh-tw,招式學習器 暗中奇襲,Technical Machine: Blindside
+Trainer,zh-tw,招式學習器 演進,Technical Machine: Evolution
+Trainer,zh-tw,招式學習器 火場一爆,Technical Machine: Crisis Punch
+Trainer,zh-tw,招式學習器 能量渦輪,Technical Machine: Turbo Energize
+Trainer,zh-tw,招式學習器 螢石,Technical Machine: Fluorite
+Trainer,zh-tw,招式學習器 衰退,Technical Machine: Devolution
+Trainer,zh-tw,挖洞手套,Digging Gloves
+Trainer,zh-tw,捕獲香氛,Capturing Aroma
+Trainer,zh-tw,捕蟲少年,Bug Catcher
+Trainer,zh-tw,捕蟲組合,Bug Catching Set
+Trainer,zh-tw,捩木,Thorton
+Trainer,zh-tw,掉包杯,Switching Cups
+Trainer,zh-tw,探險家的嚮導,Explorer's Guidance
+Trainer,zh-tw,推理組合,Deduction Kit
+Trainer,zh-tw,搖搖奶昔,Boost Shake
+Trainer,zh-tw,改造之錘,Enhanced Hammer
+Trainer,zh-tw,放逐吸塵器,Lost Vacuum
+Trainer,zh-tw,放逐市,Lost City
+Trainer,zh-tw,救援行李箱,Rescue Carrier
+Trainer,zh-tw,文柚果,Sitrus Berry
+Trainer,zh-tw,星月,Cyllene
+Trainer,zh-tw,時尚廣場,Shopping Center
+Trainer,zh-tw,普通釣竿,Ordinary Rod
+Trainer,zh-tw,暗碼迷的解讀,Ciphermaniac's Codebreaking
+Trainer,zh-tw,暗黑修正檔,Dark Patch
+Trainer,zh-tw,暴風雨山脈,Stormy Mountains
+Trainer,zh-tw,曉白,Choy
+Trainer,zh-tw,月亮與太陽徽章,Moon & Sun Badge
+Trainer,zh-tw,月光丘陵,Moonlit Hill
+Trainer,zh-tw,朋友手冊,Pal Pad
+Trainer,zh-tw,望羅,Volo
+Trainer,zh-tw,望遠鏡,Telescopic Sight
+Trainer,zh-tw,木子果,Lum Berry
+Trainer,zh-tw,朵拉塞娜,Drasna
+Trainer,zh-tw,杜娟,Roxanne
+Trainer,zh-tw,杜若,Drayton
+Trainer,zh-tw,松葉的信心,Morty's Conviction
+Trainer,zh-tw,枇琶,Eri
+Trainer,zh-tw,查克洛,Grant
+Trainer,zh-tw,桌台市,Mesagoza
+Trainer,zh-tw,梅洛可,Mela
+Trainer,zh-tw,梅麗莎,Fantina
+Trainer,zh-tw,梨花的信念,Karen's Conviction
+Trainer,zh-tw,森林封印石,Forest Seal Stone
+Trainer,zh-tw,極限腰帶,Maximum Belt
+Trainer,zh-tw,樂園度假地,Paradise Resort
+Trainer,zh-tw,模仿少女,Copycat
+Trainer,zh-tw,機關臂,Windup Arm
+Trainer,zh-tw,橡膠手套,Rubber Gloves
+Trainer,zh-tw,歐尼奧,Allister
+Trainer,zh-tw,正義手套,Justified Gloves
+Trainer,zh-tw,正輝的輸送,Bill's Transfer
+Trainer,zh-tw,正輝的輸送[支援者],Bill's Transfer
+Trainer,zh-tw,氣球,Air Balloon
+Trainer,zh-tw,水之塔,Tower of Waters
+Trainer,zh-tw,水蓮的照顧,Lana's Aid
+Trainer,zh-tw,沉重接力棒,Heavy Baton
+Trainer,zh-tw,沙儷,Perrin
+Trainer,zh-tw,波普菈,Opal
+Trainer,zh-tw,波琵,Poppy
+Trainer,zh-tw,泰姆,Tyme
+Trainer,zh-tw,洗翠的夥伴,Friends in Hisui
+Trainer,zh-tw,洗翠的沉重球,Hisuian Heavy Ball
+Trainer,zh-tw,洛托姆自行車,Rotom Bike
+Trainer,zh-tw,洛茲,Rose
+Trainer,zh-tw,洛茲大廈,Rose Tower
+Trainer,zh-tw,活力之壺,Urn of Vitality
+Trainer,zh-tw,活力頭帶,Vitality Band
+Trainer,zh-tw,派帕,Arven
+Trainer,zh-tw,派帕的三明治,Arven's Sandwich
+Trainer,zh-tw,海岱,Kofu
+Trainer,zh-tw,海灘場地,Beach Court
+Trainer,zh-tw,海綿手套,Spongy Gloves
+Trainer,zh-tw,消災手套,Cleansing Gloves
+Trainer,zh-tw,消除香水,Canceling Cologne
+Trainer,zh-tw,深缽鎮,Artazon
+Trainer,zh-tw,渡魂燈籠,Welcoming Lantern
+Trainer,zh-tw,渦輪修正檔,Turbo Patch
+Trainer,zh-tw,滑板選手的公園,Skaters' Park
+Trainer,zh-tw,滾滾濃煙,Billowing Smoke
+Trainer,zh-tw,潮漩之扇,Fan of Waves
+Trainer,zh-tw,激動競技場,Lively Stadium
+Trainer,zh-tw,濱名的後援,Roseanne's Backup
+Trainer,zh-tw,火夏,Arezu
+Trainer,zh-tw,火箭隊的坂木,Team Rocket's Giovanni
+Trainer,zh-tw,火箭隊的妨礙機器人,Team Rocket's Bother-Bot
+Trainer,zh-tw,火箭隊的工廠,Team Rocket's Factory
+Trainer,zh-tw,火箭隊的拉姆達,Team Rocket's Petrel
+Trainer,zh-tw,火箭隊的接收器,Team Rocket's Transceiver
+Trainer,zh-tw,火箭隊的監視塔,Team Rocket's Watchtower
+Trainer,zh-tw,火箭隊的蘭斯,Team Rocket's Proton
+Trainer,zh-tw,火箭隊的超級球,Team Rocket's Great Ball
+Trainer,zh-tw,火箭隊的阿波羅,Team Rocket's Archer
+Trainer,zh-tw,火箭隊的雅典娜,Team Rocket's Ariana
+Trainer,zh-tw,火箭隊的驚嚇炸彈,Team Rocket's Venture Bomb
+Trainer,zh-tw,災禍箱,Box of Disaster
+Trainer,zh-tw,災禍荒野,Calamitous Wasteland
+Trainer,zh-tw,災禍雪山,Calamitous Snowy Mountain
+Trainer,zh-tw,烏栗,Kieran
+Trainer,zh-tw,熔岩的瀑布深潭,Magma Basin
+Trainer,zh-tw,燃燒圍巾,Burning Scarf
+Trainer,zh-tw,營火專家,Kindler
+Trainer,zh-tw,牡丹,Penny
+Trainer,zh-tw,獵人手套,Hunting Gloves
+Trainer,zh-tw,玩具捕捉器,Toy Catcher
+Trainer,zh-tw,玻璃喇叭,Glass Trumpet
+Trainer,zh-tw,珍寶配件,Treasure Tracker
+Trainer,zh-tw,珠貝,Irida
+Trainer,zh-tw,琉琪亞的展示,Lisia's Appeal
+Trainer,zh-tw,瑪俐,Marnie
+Trainer,zh-tw,瑪俐的驕傲,Marnie's Pride
+Trainer,zh-tw,瑪瓜,Gordie
+Trainer,zh-tw,璀璨結晶,Sparkling Crystal
+Trainer,zh-tw,瓢太,Roark
+Trainer,zh-tw,甜甜蜜,Sweet Honey
+Trainer,zh-tw,甜蜜球,Love Ball
+Trainer,zh-tw,生存組合,Expedition Uniform
+Trainer,zh-tw,男學生,Schoolboy
+Trainer,zh-tw,白蕾雅,Briar
+Trainer,zh-tw,白露的真心,Bianca's Devotion
+Trainer,zh-tw,百萬噸吹風機,Megaton Blower
+Trainer,zh-tw,皮拿,Giacomo
+Trainer,zh-tw,皮歐尼,Peony
+Trainer,zh-tw,相仿鈴鐺,Familiar Bell
+Trainer,zh-tw,睿智湖,Lake Acuity
+Trainer,zh-tw,短褲小子,Youngster
+Trainer,zh-tw,破壞手套,Crushing Gloves
+Trainer,zh-tw,破舊電腦,Old PC
+Trainer,zh-tw,硬硬束帶,Rigid Band
+Trainer,zh-tw,祝慶村,Jubilife Village
+Trainer,zh-tw,神代,Brandon
+Trainer,zh-tw,神奇糖果,Rare Candy
+Trainer,zh-tw,神奧的夥伴,Friends in Sinnoh
+Trainer,zh-tw,神奧神殿,Temple of Sinnoh
+Trainer,zh-tw,祭典會場,Festival Grounds
+Trainer,zh-tw,福祿果,Payapa Berry
+Trainer,zh-tw,秋明,Atticus
+Trainer,zh-tw,秘密箱,Secret Box
+Trainer,zh-tw,稀有化石,Rare Fossil
+Trainer,zh-tw,空拍洛托姆,Drone Rotom
+Trainer,zh-tw,竹蘭的力量負重,Cynthia's Power Weight
+Trainer,zh-tw,竹蘭的霸氣,Cynthia's Ambition
+Trainer,zh-tw,等級球,Level Ball
+Trainer,zh-tw,管理員,Caretaker
+Trainer,zh-tw,米可利,Wallace
+Trainer,zh-tw,米莫莎,Miriam
+Trainer,zh-tw,粉碎之錘,Crushing Hammer
+Trainer,zh-tw,粗硬頭盔,Rugged Helmet
+Trainer,zh-tw,精靈球,Poké Ball
+Trainer,zh-tw,納莉,Amarys
+Trainer,zh-tw,索妮亞,Sonia
+Trainer,zh-tw,紫竽,Lacey
+Trainer,zh-tw,結晶洞窟,Crystal Cave
+Trainer,zh-tw,緊急果凍,Emergency Jelly
+Trainer,zh-tw,緊急滑板,Rescue Board
+Trainer,zh-tw,練習工房,Practice Studio
+Trainer,zh-tw,美味之水組合,Fresh Water Set
+Trainer,zh-tw,美蓉,Melony
+Trainer,zh-tw,老大的指令,Boss's Orders
+Trainer,zh-tw,老大的指令（坂木）,Boss's Orders
+Trainer,zh-tw,老大的指令（弗拉達利）,Boss's Orders
+Trainer,zh-tw,老大的指令（赤日）,Boss's Orders
+Trainer,zh-tw,老大的指令（魁奇思）,Boss's Orders
+Trainer,zh-tw,老闆,Café Master
+Trainer,zh-tw,聖灰,Sacred Ash
+Trainer,zh-tw,聯盟職員,League Staff
+Trainer,zh-tw,聶凱,Clive
+Trainer,zh-tw,聶梓,Piers
+Trainer,zh-tw,能量回收,Energy Retrieval
+Trainer,zh-tw,能量回收器,Energy Recycler
+Trainer,zh-tw,能量籤,Energy Loto
+Trainer,zh-tw,能量貼紙,Energy Sticker
+Trainer,zh-tw,能量輸送,Energy Search
+Trainer,zh-tw,能量輸送PRO,Energy Search Pro
+Trainer,zh-tw,能量轉移,Energy Switch
+Trainer,zh-tw,腐朽的劍,Rusted Sword
+Trainer,zh-tw,腐朽的盾,Rusted Shield
+Trainer,zh-tw,自行車道,Cycling Road
+Trainer,zh-tw,舞者,Dancer
+Trainer,zh-tw,艾莉絲的鬥志,Iris's Fighting Spirit
+Trainer,zh-tw,芙蓉,Phoebe
+Trainer,zh-tw,芭內特博士,Professor Burnet
+Trainer,zh-tw,花月,Sidney
+Trainer,zh-tw,芽米,Cheryl
+Trainer,zh-tw,英雄斗篷,Hero's Cape
+Trainer,zh-tw,英雄獎牌,Hero's Medal
+Trainer,zh-tw,草路競技場,Turffield Stadium
+Trainer,zh-tw,莉佳的招待,Erika's Invitation
+Trainer,zh-tw,莉佳的招待[支援者],Erika's Invitation
+Trainer,zh-tw,莉普,Tulip
+Trainer,zh-tw,莉莉艾的珍珠,Lillie's Pearl
+Trainer,zh-tw,莎娜,Shauna
+Trainer,zh-tw,莎莉娜,Serena
+Trainer,zh-tw,莓榴果,Haban Berry
+Trainer,zh-tw,菊子,Agatha
+Trainer,zh-tw,菜種的活力,Gardenia's Vigor
+Trainer,zh-tw,萊姆,Ryme
+Trainer,zh-tw,萬靈藥,Full Heal
+Trainer,zh-tw,葉隱披風,Leafy Camo Poncho
+Trainer,zh-tw,蕾荷,Raifort
+Trainer,zh-tw,薩瓦羅,Saguaro
+Trainer,zh-tw,藤樹,Brawly
+Trainer,zh-tw,蝴蝶結徽章,Ribbon Badge
+Trainer,zh-tw,衝浪手,Surfer
+Trainer,zh-tw,裁判,Judge
+Trainer,zh-tw,西餐廚師,Cook
+Trainer,zh-tw,親送無人機,Delivery Drone
+Trainer,zh-tw,訓練場地,Training Court
+Trainer,zh-tw,詛咒之鏟,Cursed Shovel
+Trainer,zh-tw,詛咒撢子,Cursed Duster
+Trainer,zh-tw,誘餌模組,Lure Module
+Trainer,zh-tw,調換票,Redeemable Ticket
+Trainer,zh-tw,謎之化石,Unidentified Fossil
+Trainer,zh-tw,講究腰帶,Choice Belt
+Trainer,zh-tw,豪華斗篷,Luxurious Cape
+Trainer,zh-tw,貝里菈,Zisu
+Trainer,zh-tw,賽吉,Salvatore
+Trainer,zh-tw,賽寶利,Avery
+Trainer,zh-tw,赤松,Crispin
+Trainer,zh-tw,赫普,Hop
+Trainer,zh-tw,赫普的包包,Hop's Bag
+Trainer,zh-tw,赫普的講究頭帶,Hop's Choice Band
+Trainer,zh-tw,超級球,Great Ball
+Trainer,zh-tw,超級能量回收,Superior Energy Retrieval
+Trainer,zh-tw,超群眼鏡,Supereffective Glasses
+Trainer,zh-tw,足量水桶,Capacious Bucket
+Trainer,zh-tw,辛俐,Rika
+Trainer,zh-tw,迷光森林,Glimwood Tangle
+Trainer,zh-tw,逆境手套,Struggle Gloves
+Trainer,zh-tw,通頂雪道,Path to the Peak
+Trainer,zh-tw,連擊的卷軸 天之卷,Rapid Strike Scroll of the Skies
+Trainer,zh-tw,連擊的卷軸 旋渦之卷,Rapid Strike Scroll of Swirls
+Trainer,zh-tw,連擊的卷軸 飛龍之卷,Rapid Strike Scroll of the Flying Dragon
+Trainer,zh-tw,進化薰香,Evolution Incense
+Trainer,zh-tw,道具妨礙器,Tool Jammer
+Trainer,zh-tw,道具拆除器,Tool Scrapper
+Trainer,zh-tw,道具箱,Tool Box
+Trainer,zh-tw,遠古墓地,Old Cemetery
+Trainer,zh-tw,鄧培,Dan
+Trainer,zh-tw,配樂之笛,Accompanying Flute
+Trainer,zh-tw,醫生,Doctor
+Trainer,zh-tw,釀光市,Levincia
+Trainer,zh-tw,重力之玉,Gravity Gemstone
+Trainer,zh-tw,重新啟動箱,Reboot Pod
+Trainer,zh-tw,野賊三姐妹,Miss Fortune Sisters
+Trainer,zh-tw,野餐籃,Picnic Basket
+Trainer,zh-tw,金屬碟,Metal Saucer
+Trainer,zh-tw,金珠,Nugget
+Trainer,zh-tw,釣竿MAX,Max Rod
+Trainer,zh-tw,鍋型頭盔,Pot Helmet
+Trainer,zh-tw,鎖鏈糬,Binding Mochi
+Trainer,zh-tw,長袖和服少女,Furisode Girl
+Trainer,zh-tw,防火手套,Fire-Resistant Gloves
+Trainer,zh-tw,阻礙之塔,Jamming Tower
+Trainer,zh-tw,阿克羅瑪的執著,Colress's Tenacity
+Trainer,zh-tw,阿克羅瑪的實驗,Colress's Experiment
+Trainer,zh-tw,阿塞蘿拉的預感,Acerola's Premonition
+Trainer,zh-tw,阿杏的秘招,Janine's Secret Art
+Trainer,zh-tw,阿楓,Katy
+Trainer,zh-tw,阿渡,Lance
+Trainer,zh-tw,阿爾宙斯手機,Arc Phone
+Trainer,zh-tw,阿球,Ball Guy
+Trainer,zh-tw,阿芒,Iscan
+Trainer,zh-tw,阿蜜的目光,Jasmine's Gaze
+Trainer,zh-tw,阿速,Falkner
+Trainer,zh-tw,阿響的冒險,Ethan's Adventure
+Trainer,zh-tw,阿馴,Barry
+Trainer,zh-tw,除草手套,Weeding Gloves
+Trainer,zh-tw,陳舊的根狀化石,Antique Root Fossil
+Trainer,zh-tw,陳舊的甲殼化石,Antique Dome Fossil
+Trainer,zh-tw,陳舊的秘密琥珀,Antique Old Amber
+Trainer,zh-tw,陳舊的背蓋化石,Antique Cover Fossil
+Trainer,zh-tw,陳舊的貝殼化石,Antique Helix Fossil
+Trainer,zh-tw,陽傘姐姐,Parasol Lady
+Trainer,zh-tw,離洞繩,Escape Rope
+Trainer,zh-tw,雪葉徽章,Snow Leaf Badge
+Trainer,zh-tw,零之大空洞,Area Zero Underdepths
+Trainer,zh-tw,電氣發生器,Electric Generator
+Trainer,zh-tw,霧之水晶,Fog Crystal
+Trainer,zh-tw,露營組合,Camping Gear
+Trainer,zh-tw,露璃娜,Nessa
+Trainer,zh-tw,霹霹果,Babiri Berry
+Trainer,zh-tw,靈界面具,Spirit Mask
+Trainer,zh-tw,青木,Larry
+Trainer,zh-tw,青木的手法,Larry's Skill
+Trainer,zh-tw,頂尖捕捉器,Prime Catcher
+Trainer,zh-tw,風露,Skyla
+Trainer,zh-tw,飛羽球,Feather Ball
+Trainer,zh-tw,養鳥人,Bird Keeper
+Trainer,zh-tw,餘音大鈴鐺,Farewell Bell
+Trainer,zh-tw,香氛姐姐,Aroma Lady
+Trainer,zh-tw,馬加木,Kamado
+Trainer,zh-tw,馬士德 一擊流,Single Strike Style Mustard
+Trainer,zh-tw,馬士德 連擊流,Rapid Strike Style Mustard
+Trainer,zh-tw,驅勁能量 古代,Ancient Booster Energy Capsule
+Trainer,zh-tw,驅勁能量 未來,Future Booster Energy Capsule
+Trainer,zh-tw,高科技雷達,Techno Radar
+Trainer,zh-tw,高級球,Ultra Ball
+Trainer,zh-tw,高級香氛,Hyper Aroma
+Trainer,zh-tw,鬼之假面,Ogre's Mask
+Trainer,zh-tw,黑暗球,Dusk Ball
+Trainer,zh-tw,黑連的關心,Cheren's Care
+Trainer,zh-tw,龍之秘藥,Dragon Elixir

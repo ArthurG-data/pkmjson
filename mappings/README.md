@@ -37,14 +37,27 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   `local_language_id` `3=ko, 4=zh-tw, 5=fr, 6=de, 7=es, 8=it, 9=en, 11=ja, 12=zh-cn`; Thai `th` is not covered by
   PokéAPI). Used only by `tools/tcgdex.py` (`guess_dex`) to compute `neutral_fingerprint` for Pokémon cards whose
   TCGdex entry omits `dexId`; never written onto card files.
-- `oracle_splits.json`: curated oracle grouping overrides for English Trainer and Energy cards, read only by
+- `oracle_splits.json`: curated oracle grouping overrides for Trainer and Energy cards, read only by
   `tools/tcgdex.py` (`load_oracle_splits`) and checked by `tools/validate.py`. `splits` isolates historical or
-  multi-card prints that share an English name with a materially different card and have no official international
-  erratum in the Play! Pokémon TCG Errata
+  multi-card prints (both English and Asian) that share an English name with a materially different card and have no
+  official international erratum in the Play! Pokémon TCG Errata
   (`https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/tcg_errata.pdf`, checked
   against the 2026-08-17 revision; e.g. *Alph Lithograph* ONE–FOUR, classic *Master Ball* vs ACE SPEC, Base Set
-  *Super Potion*, *Pokémon Fan Club* Bench vs hand), so all other same-name English reprints and officially errata'd
-  prints group into one oracle per `(game, category, name)` (with Basic vs Special Energy separated automatically by
-  rules text). `trainerTypeFixes` overrides upstream TCGdex `trainerType` typos (`international/ecard1-139` *Dual
-  Ball*, mislabeled `Stadium`) for oracle grouping only without mutating card files.
+  *Super Potion*, Neo Genesis *Super Rod*, *Pokémon Fan Club* Bench vs hand), so all other same-name English reprints
+  and officially errata'd prints group into one oracle per `(game, category, canonical name)` (folding SV-era
+  `Basic <Type> Energy` into `<Type> Energy` and collapsing character subtitles on *Professor's Research* and
+  *Boss's Orders*, with Basic vs Special Energy separated automatically by rules text). `trainerTypeFixes` overrides
+  upstream TCGdex `trainerType` typos (`international/ecard1-139` *Dual Ball*, `asia/M1S-061`–`062`, `asia/SV3s-155`,
+  `asia/SVF-024`) for oracle grouping only without mutating card files. `enNameOverrides` supplies the canonical
+  English name for individual non-English cards whose TCGdex name drops a disambiguating symbol (`asia/SM8-092`
+  *Lusamine ◇*, where TCGdex omits `◇`).
+- `trainer_energy_names.csv`: non-English Trainer and Energy card name (`category`, `lang`, `name`) → canonical
+  English card name (`en_name`) across `ja`, `zh-tw`, `zh-cn`, `id`, `th`, and `ko` (2,350 rows). Built from
+  Pokémon-verified 1:1 aligned TCGplayer Pokémon Japan set catalogues (category 85 via `mappings/tcgplayer_groups.json`),
+  Bulbapedia TCG card pages (`jname` and `{{Langtable}}` templates), multi-language propagation across non-promo
+  Asian sets, and curated verified entries (Basic Energies, Prism Star cards, vintage `PMCG`–`PCG` names, and recent
+  Mega/SV energies). Basic Energy rows retain the `Basic <Type> Energy` prefix so `tools/tcgdex.py` (`guess_en_te_name`)
+  separates Asian Basic Energies from Special *Darkness Energy* / *Metal Energy* even when TCGdex mislabels
+  `energyType`; cards whose languages disagree on the mapped English card (upstream multi-language card corruptions)
+  stay unlinked. Used only for oracle grouping; never written onto card files. Checked by `tools/validate.py`.
 
