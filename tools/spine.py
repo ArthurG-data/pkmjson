@@ -495,9 +495,145 @@ def all_sets(spine: uuids.Spine) -> dict[str, dict]:
     return out
 
 
-def all_cards_and_printings(spine: uuids.Spine) -> tuple[dict[str, dict], dict[str, dict]]:
+_SET_TYPE_RANK = {
+    "expansion": 6,
+    "pocket_expansion": 6,
+    "special": 5,
+    "subset": 4,
+    "starter_deck": 3,
+    "promo": 2,
+    "pocket_promo": 2,
+    "energy": 2,
+    "pop": 1,
+    "trainer_kit": 1,
+    "mcdonalds": 1,
+    "memorabilia": 0,
+}
+
+ORACLE_GAMEPLAY_FIELDS = (
+    "hp", "types", "stage", "suffix", "evolveFrom", "retreat", "trainerType", "energyType",
+    "dexId", "effect", "item", "attacks", "abilities", "weaknesses", "resistances",
+)
+
+
+def _merge_localized(items: list[dict], field: str) -> dict[str, str]:
+    merged: dict[str, str] = {}
+    for card in items:
+        val = card.get(field)
+        if isinstance(val, dict):
+            for lang, text in val.items():
+                if isinstance(text, str) and text:
+                    merged[lang] = text
+    return merged
+
+
+def all_oracles(
+    spine: uuids.Spine,
+    legalities_by_oracle: dict[str, dict[str, str]] | None = None,
+    rules: dict | None = None,
+) -> dict[str, dict]:
+    """AllOracles: one record per oracleId (Scryfall oracle_cards equivalent) with canonical gameplay fields,
+    oracle-level legalities, the canonical representative card key, and the sorted AllCards keys of its prints."""
+    import legality
+
+    cfg = legality.load_formats() if rules is None else rules
+    by_legality = legality.oracle_legalities(spine, cfg) if legalities_by_oracle is None else legalities_by_oracle
+    grouped: dict[str, list[tuple[str, dict, dict, bool]]] = {}
+    for key, body in spine.cards.items():
+        set_entry = spine.sets[key]
+        for card in body["cards"]:
+            card_key = f"{body['region']}/{card['id']}"
+            has_tl = any(legality.is_tournament_legal(card, set_entry, p, cfg) for p in printings(card))
+            grouped.setdefault(card["oracleId"], []).append((card_key, set_entry, card, has_tl))
+
+    out: dict[str, dict] = {}
+    for oid, entries in sorted(grouped.items()):
+        # Ascending chronological/priority order for merging localised wording so newer tournament-legal text wins.
+        ordered = sorted(
+            entries,
+            key=lambda e: (e[3], e[1].get("releaseDate") or "", _SET_TYPE_RANK.get(e[1].get("setType") or "", 0), e[0]),
+        )
+        # Canonical representative card: prefer tournament-legal, English (else Japanese), then latest releaseDate.
+        canon_key, canon_set, canon_card, _ = max(
+            entries,
+            key=lambda e: (
+                e[3],
+                bool((e[2].get("name") or {}).get("en")),
+                bool((e[2].get("name") or {}).get("ja")),
+                e[1].get("releaseDate") or "",
+                _SET_TYPE_RANK.get(e[1].get("setType") or "", 0),
+                e[0],
+            ),
+        )
+        ordered_cards = [e[2] for e in ordered]
+        name = _merge_localized(ordered_cards, "name") or dict(canon_card.get("name") or {})
+        record: dict = {
+            "oracleId": oid,
+            "game": canon_set.get("game", "tcg"),
+            "category": canon_card["category"],
+            "name": name,
+            "legalities": by_legality[oid],
+            "canonicalCard": canon_key,
+            "cards": sorted(e[0] for e in entries),
+        }
+        for field in ORACLE_GAMEPLAY_FIELDS:
+            if field not in canon_card:
+                continue
+            val = canon_card[field]
+            if field in ("effect", "evolveFrom") and isinstance(val, dict):
+                merged = _merge_localized(ordered_cards, field)
+                record[field] = merged or dict(val)
+            elif field == "item" and isinstance(val, dict):
+                item_out = dict(val)
+                for sub in ("name", "effect"):
+                    if isinstance(val.get(sub), dict):
+                        sub_merged: dict[str, str] = {}
+                        for c in ordered_cards:
+                            if isinstance(c.get("item"), dict) and isinstance(c["item"].get(sub), dict):
+                                for lang, text in c["item"][sub].items():
+                                    if isinstance(text, str) and text:
+                                        sub_merged[lang] = text
+                        item_out[sub] = sub_merged or dict(val[sub])
+                record[field] = item_out
+            elif field in ("attacks", "abilities") and isinstance(val, list):
+                merged_list = []
+                for idx, entry in enumerate(val):
+                    if not isinstance(entry, dict):
+                        merged_list.append(entry)
+                        continue
+                    item_out = dict(entry)
+                    for sub in ("name", "effect"):
+                        if isinstance(entry.get(sub), dict):
+                            sub_merged = {}
+                            for c in ordered_cards:
+                                lst = c.get(field)
+                                if isinstance(lst, list) and len(lst) == len(val) and isinstance(lst[idx], dict):
+                                    sub_val = lst[idx].get(sub)
+                                    if isinstance(sub_val, dict):
+                                        for lang, text in sub_val.items():
+                                            if isinstance(text, str) and text:
+                                                sub_merged[lang] = text
+                            item_out[sub] = sub_merged or dict(entry[sub])
+                    merged_list.append(item_out)
+                record[field] = merged_list
+            else:
+                record[field] = val
+        out[oid] = record
+    return out
+
+
+def all_cards_and_printings(
+    spine: uuids.Spine,
+    legalities_by_oracle: dict[str, dict[str, str]] | None = None,
+    rules: dict | None = None,
+) -> tuple[dict[str, dict], dict[str, dict]]:
     """AllCards, keyed `<region>/<card id>`, and AllPrintings, keyed `<region>/<printing id>`. A card lists its
-    printings by key; a printing names its card, set and oracle by UUID and carries its image link."""
+    printings by key and carries oracle-level `legalities`; a printing names its card, set and oracle by UUID and
+    carries `tournamentLegal` and its image link."""
+    import legality
+
+    cfg = legality.load_formats() if rules is None else rules
+    by_legality = legality.oracle_legalities(spine, cfg) if legalities_by_oracle is None else legalities_by_oracle
     cards, prints = {}, {}
     for body in spine.cards.values():
         region, set_id = body["region"], body["set"]
@@ -509,13 +645,15 @@ def all_cards_and_printings(spine: uuids.Spine) -> tuple[dict[str, dict], dict[s
             record = {k: v for k, v in card.items() if k not in ("versions", "imageLanguages")}
             record = {"uuid": card["uuid"], "id": card["id"], "region": region, "set": set_id, "setUuid": s["uuid"],
                       **{k: v for k, v in record.items() if k not in ("uuid", "id")},
+                      "legalities": by_legality[card["oracleId"]],
                       "printings": [f"{region}/{p['id']}" for p in flat]}
             cards[card_key] = record
             images = set(card.get("imageLanguages", []))
             for p in flat:
                 printing = {"uuid": p["uuid"], "id": p["id"], "cardUuid": card["uuid"], "oracleId": card["oracleId"],
                             "card": card_key, "region": region, "set": set_id, "setUuid": s["uuid"],
-                            "localId": card["localId"], **{k: v for k, v in p.items() if k not in ("uuid", "id")}}
+                            "localId": card["localId"], **{k: v for k, v in p.items() if k not in ("uuid", "id")},
+                            "tournamentLegal": legality.is_tournament_legal(card, s, p, cfg)}
                 if p["language"] in images and serie:
                     printing["image"] = image(serie, set_id, card["localId"], p["language"])
                 prints[f"{region}/{p['id']}"] = printing
@@ -536,9 +674,19 @@ def all_products(spine: uuids.Spine) -> dict[str, dict]:
 
 
 def release_records(spine: uuids.Spine) -> dict[str, dict]:
-    """{release file: its records} of the four record files: AllSets, AllCards, AllPrintings and AllProducts."""
-    cards, prints = all_cards_and_printings(spine)
-    return {"AllSets": all_sets(spine), "AllCards": cards, "AllPrintings": prints, "AllProducts": all_products(spine)}
+    """{release file: its records} of the release record files: AllSets, AllOracles, AllCards, AllPrintings and AllProducts."""
+    import legality
+
+    cfg = legality.load_formats()
+    by_legality = legality.oracle_legalities(spine, cfg)
+    cards, prints = all_cards_and_printings(spine, by_legality, cfg)
+    return {
+        "AllSets": all_sets(spine),
+        "AllOracles": all_oracles(spine, by_legality, cfg),
+        "AllCards": cards,
+        "AllPrintings": prints,
+        "AllProducts": all_products(spine),
+    }
 
 
 def all_uuids(sets: dict, cards: dict, prints: dict, products: dict, series: dict) -> dict[str, dict]:

@@ -30,10 +30,10 @@ import uuids
 from pkmjson import CARDS, MAPPINGS, REVIEW, SERIES, SETS, TRANSLATIONS, read_json, write_cards, write_json
 
 # The card fields kept as TCGdex states them, in this order. A card's set, number and variants become the record's
-# own keys and its printings.
+# own keys and its printings. Format legality is computed at the oracle level from mappings/formats.json (tools/legality.py).
 CARD_FIELDS = ("category", "name", "rarity", "illustrator", "regulationMark", "hp", "types", "stage", "suffix",
                "evolveFrom", "retreat", "trainerType", "energyType", "dexId", "cameoDexIds", "effect", "description",
-               "item", "attacks", "abilities", "weaknesses", "resistances", "boosters", "legal", "banned")
+               "item", "attacks", "abilities", "weaknesses", "resistances", "boosters")
 
 
 def serie_key(serie: dict) -> str:

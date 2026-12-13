@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ArthurG-data/pkmjson/schema/formats.schema.json",
+  "title": "pkmjson format legality rules",
+  "description": "mappings/formats.json: curated Pokémon TCG and Pokémon TCG Pocket format rules, regulation marks, set/series boundaries, non-tournament-legal printing rules, BW ACE SPEC list, and oracle-level banlists.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asOf",
+    "sources",
+    "nonTournamentLegal",
+    "aceSpecCards",
+    "formats"
+  ],
+  "properties": {
+    "asOf": {
+      "description": "ISO date of the latest format rotation or banlist update reflected in this file.",
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "description": "Authoritative rule and banlist references.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "url"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "nonTournamentLegal": {
+      "description": "Rules identifying printings that are not legal for sanctioned tournament play (tournamentLegal: false) and cannot qualify an oracle for tournament formats.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "oversized",
+        "setTypes",
+        "sets",
+        "cards",
+        "rarities",
+        "promoCategories",
+        "promoTypes"
+      ],
+      "properties": {
+        "oversized": {
+          "type": "boolean"
+        },
+        "setTypes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/setKey"
+          }
+        },
+        "cards": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/cardKey"
+          }
+        },
+        "rarities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "promoCategories": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "promoTypes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "aceSpecCards": {
+      "description": "Seed card keys (<region>/<card id>) for ACE SPEC cards whose upstream rarity is not 'ACE SPEC Rare' (BW-era ACE SPECs). Resolved to oracleId so all prints are treated as ACE SPEC.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/cardKey"
+      }
+    },
+    "formats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "standard",
+        "expanded",
+        "glc",
+        "standardJp",
+        "extraJp",
+        "pocket"
+      ],
+      "properties": {
+        "standard": {
+          "$ref": "#/$defs/formatRule"
+        },
+        "expanded": {
+          "$ref": "#/$defs/formatRule"
+        },
+        "glc": {
+          "$ref": "#/$defs/formatRule"
+        },
+        "standardJp": {
+          "$ref": "#/$defs/formatRule"
+        },
+        "extraJp": {
+          "$ref": "#/$defs/formatRule"
+        },
+        "pocket": {
+          "$ref": "#/$defs/formatRule"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "setKey": {
+      "type": "string",
+      "pattern": "^(international|asia)/[A-Za-z0-9.+-]+$"
+    },
+    "cardKey": {
+      "type": "string",
+      "pattern": "^(international|asia)/[A-Za-z0-9.+-]+-[A-Za-z0-9._!?-]+$"
+    },
+    "formatRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "game",
+        "region",
+        "markets",
+        "series",
+        "banned"
+      ],
+      "properties": {
+        "game": {
+          "enum": [
+            "tcg",
+            "pocket"
+          ]
+        },
+        "region": {
+          "enum": [
+            "international",
+            "asia"
+          ]
+        },
+        "markets": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "international",
+              "global",
+              "jp",
+              "cn",
+              "tw",
+              "sea"
+            ]
+          }
+        },
+        "series": {
+          "description": "TCGdex serie ids whose tournament-legal cards qualify for this format (further restricted by regulationMarks when present).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sets": {
+          "description": "Additional individual set keys (<region>/<set>) whose tournament-legal cards qualify (e.g. BW+ Trainer Kits in the mixed-era tk series).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/setKey"
+          }
+        },
+        "regulationMarks": {
+          "description": "When present, qualifying cards must carry one of these uppercase regulation marks (in addition to matching region/markets/series).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]$"
+          }
+        },
+        "evergreenCards": {
+          "description": "Seed card keys (<region>/<card id>) whose oracles are always format-legal regardless of regulation mark (the 8 Standard Basic Energies).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/cardKey"
+          }
+        },
+        "excludeRuleBox": {
+          "description": "When true (GLC), any oracle with a Rule Box (EX, GX, TAG TEAM-GX, V, VMAX, VSTAR, V-UNION, ex, BREAK, Radiant, Prism Star) is not_legal.",
+          "type": "boolean"
+        },
+        "excludeAceSpec": {
+          "description": "When true (GLC), any ACE SPEC oracle is not_legal.",
+          "type": "boolean"
+        },
+        "banned": {
+          "description": "Seed card keys (<region>/<card id>) banned in this format, resolved to oracleId so every print and alternate art of that gameplay card is banned.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/cardKey"
+          }
+        }
+      }
+    }
+  }
+}

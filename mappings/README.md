@@ -98,4 +98,22 @@ Lookup tables the import tools read. Each row is a fact another source states; n
     (`international/sv01` -> `["asia/SV1S", "asia/SV1V"]`), expanded symmetrically onto both sides in `sets/sets.json`.
     Open-ended promo lines (`svp`/`SV-P`, `swshp`/`S-P`, `mep`/`M-P`) and non-JP Asian markets (`sea`/`cn`/`tw`) are
     deliberately excluded.
-
+- `formats.json`: curated format legality rules, non-tournament-legal printing rules, BW ACE SPEC list, and
+  oracle-level banlists read by `tools/legality.py` and checked against `schema/formats.schema.json` and the spine by
+  `tools/validate.py`.
+  - `nonTournamentLegal` marks printings `tournamentLegal: false` on `AllPrintings.json` (oversized/jumbo cards,
+    `memorabilia` sets, World Championships deck prints carrying `player-name` promo types, Classic Collection reprints
+    in `cel25cc`/`30th-c` and `rarity: "Classic Collection"` inside `asia/M6a`, `mfb` *My First Battle*, `miscp`
+    *Ancient Mew*, `metal` and `japanese-back` variants, and joke cards explicitly printed "cannot be used at official
+    tournaments" such as `xy12-112` / `PMCG6-074` *Imakuni?'s Doduo*, `basep-24` *Birthday Pikachu*, and `PMCG6-075`
+    *_____'s Chansey*). Non-tournament-legal printings cannot qualify an oracle for any tournament format.
+  - `aceSpecCards` lists the 13 Black & White ACE SPEC seed cards (which TCGdex tags `rarity: "Rare"` rather than
+    `"ACE SPEC Rare"`), resolved to `oracleId` so all prints are excluded from Gym Leader Challenge (`glc`).
+  - `formats` defines `standard` (2026 Play! Pokémon rotation: `H`/`I`/`J` in `sv`/`me` + 8 evergreen Basic Energies),
+    `expanded` (BW onward including BW+ Trainer Kits & McDonald's, minus the 27 official banned oracles), `glc` (Gym
+    Leader Challenge: BW onward excluding Rule Box Pokémon/Prism Star and ACE SPEC cards, minus the 13 official banned
+    oracles), `standardJp` (2026 Japan Standard: `H`/`I`/`J` in `asia` `market: "jp"` `SV`/`M` + 8 Basic Energies),
+    `extraJp` (Japan Extra: `asia` `market: "jp"` BW onward, minus the 27 official JP banned oracles), and `pocket`
+    (Pokémon TCG Pocket, emitted as the sole format key on Pocket oracles/cards). Every banlist and evergreen entry is
+    a natural `<region>/<card id>` key resolved to `oracleId` so reprints, alternate arts, and cross-region prints stay
+    in lockstep.

@@ -3,19 +3,19 @@ each and SHA256SUMS.
 
     uv run python tools/build.py --version 0.2.0 [--date 2026-11-27]
 
-The release files are AllSets, AllCards, AllPrintings, AllProducts, Uuids, AllUuids and AllTranslations, each with
-its schema beside it (AllSets.schema.json, ...; Uuids.json's is dataset_uuids.schema.json). The four record files'
-schemas extend dataset_release.schema.json, and a release ships both shared schemas as schema/release/ copies them
-(tools/release_schema.py). Uuids.json is the UUID registry in the shape the four datasets share (tools/
-uuids_file.py). AllUuids is the registry as pkmjson published it before, unchanged until its readers have moved.
-SHA256SUMS lists every other asset, one line each.
+The release files are AllSets, AllOracles, AllCards, AllPrintings, AllProducts, Uuids, AllUuids and AllTranslations,
+each with its schema beside it (AllSets.schema.json, ...; Uuids.json's is dataset_uuids.schema.json). The four record
+files' schemas extend dataset_release.schema.json, and a release ships both shared schemas as schema/release/ copies
+them (tools/release_schema.py). AllOracles is the Scryfall-style oracle_cards file, one record per oracleId. Uuids.json
+is the UUID registry in the shape the four datasets share (tools/uuids_file.py). AllUuids is the registry as pkmjson
+published it before, unchanged until its readers have moved. SHA256SUMS lists every other asset, one line each.
 
 It refuses to build invalid data, or a file its schema does not describe, and then writes nothing: dist/ holds the
 files of one build or of none. meta.sources names the TCGdex commit the cards come from.
 
-meta.date is the date of the data, not of the build: by default the UTC day of the last commit that changed sets/ or
-data/, so building one commit twice, on any day and in any timezone, writes the same bytes and the same SHA256SUMS.
-That needs the commit history: a release job checks out all of it.
+meta.date is the date of the data, not of the build: by default the UTC day of the last commit that changed sets/,
+data/ or mappings/formats.json, so building one commit twice, on any day and in any timezone, writes the same bytes
+and the same SHA256SUMS. That needs the commit history: a release job checks out all of it.
 """
 from __future__ import annotations
 
@@ -58,11 +58,11 @@ class Invalid(Exception):
 
 
 def data_date(root: Path = ROOT) -> str:
-    """The UTC day of the last commit that changed sets/ or data/; today when git cannot say. A commit made at
-    20:40 -05:00 on 2 December is dated 3 December."""
+    """The UTC day of the last commit that changed sets/, data/ or mappings/formats.json; today when git cannot say.
+    A commit made at 20:40 -05:00 on 2 December is dated 3 December."""
     try:
-        shown = subprocess.run(["git", "log", "-1", "--format=%ct", "--", "sets", "data"], cwd=root,
-                               capture_output=True, text=True, check=True).stdout.strip()
+        shown = subprocess.run(["git", "log", "-1", "--format=%ct", "--", "sets", "data", "mappings/formats.json"],
+                               cwd=root, capture_output=True, text=True, check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         shown = ""
     if not shown:
@@ -149,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     for name, data in written.items():
         net.write_atomic(args.out / name, data)
-    counts = {name: len(files[f"{name}.json"]["data"]) for name in release_schema.RECORD_FILES}
+    counts = {name: len(files[f"{name}.json"]["data"]) for name in (*release_schema.RECORD_FILES, "AllOracles")}
     retired = sum(e.get("status") == "retired" for kind in files["Uuids.json"]["data"].values() for e in kind.values())
     print(", ".join(f"{n} {name}" for name, n in counts.items()) + f", {retired} retired UUIDs, "
           f"{len(written)} assets dated {meta['date']} -> {args.out}")

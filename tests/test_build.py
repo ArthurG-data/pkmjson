@@ -38,8 +38,8 @@ def _unused_sets(tmp_path, *set_ids):
 
 def test_the_committed_data_builds_release_files_their_schemas_describe():
     files = build.outputs(uuids.Spine.load(), META)
-    assert set(files) == {f"{n}{s}" for n in ("AllSets", "AllCards", "AllPrintings", "AllProducts", "AllUuids",
-                                              "AllTranslations") for s in (".json", ".schema.json")} | {"Uuids.json"}
+    assert set(files) == {f"{n}{s}" for n in ("AllSets", "AllOracles", "AllCards", "AllPrintings", "AllProducts",
+                                              "AllUuids", "AllTranslations") for s in (".json", ".schema.json")} | {"Uuids.json"}
     product = files["AllProducts.json"]["data"]["sv08-etb:fr"]
     assert {"uuid", "familyUuid", "familyId", "language"} <= set(product) and product["id"] == "sv08-etb:fr"
     sv08 = files["AllSets.json"]["data"]["international/sv08"]
@@ -56,6 +56,7 @@ def test_the_committed_data_builds_release_files_their_schemas_describe():
     promo = product["contents"]["cards"][0]
     printing = files["AllPrintings.json"]["data"]["international/svp-159~fr"]
     assert promo["printing"] == printing["uuid"] and printing["card"] == "international/svp-159"
+    assert printing["tournamentLegal"] is True
     card = files["AllCards.json"]["data"]["international/svp-159"]
     assert printing["cardUuid"] == card["uuid"] and printing["oracleId"] == card["oracleId"]
     assert "international/svp-159~fr" in card["printings"]
@@ -72,9 +73,15 @@ def test_the_committed_data_builds_release_files_their_schemas_describe():
     assert shared["cards"][card["uuid"]] == {"id": "international/svp-159"}
     galaxy = next(e for e in shared["printings"].values() if e.get("id") == "international/base3-17~en~galaxy-foil")
     assert galaxy["status"] == "retired" and shared["printings"][galaxy["successors"][0]]["id"] == "international/base3-17~en"
-    # What AutoMana's TCGdex loader read from the API: CardTrader ids, the ban list and the enum translations.
-    assert files["AllCards.json"]["data"]["international/bw3-67"]["banned"] == ["expanded"]
-    assert "banned" not in card
+    # Oracle-level legalities, AllOracles.json, tournamentLegal flags, CardTrader ids, and enum translations.
+    assert files["AllCards.json"]["data"]["international/bw3-67"]["legalities"]["expanded"] == "banned"
+    assert files["AllCards.json"]["data"]["international/base1-95"]["legalities"]["standard"] == "legal"
+    assert files["AllCards.json"]["data"]["international/A1-001"]["legalities"] == {"pocket": "legal"}
+    assert files["AllPrintings.json"]["data"]["international/cel25cc-CC002~en"]["tournamentLegal"] is False
+    oracles = files["AllOracles.json"]["data"]
+    assert set(oracles) == set(ids["oracles"])
+    switch_oracle = oracles[files["AllCards.json"]["data"]["international/base1-95"]["oracleId"]]
+    assert switch_oracle["legalities"]["standard"] == "legal" and "international/base1-95" in switch_oracle["cards"]
     hoppip = files["AllPrintings.json"]["data"]["international/sv02-001~fr"]
     assert hoppip["identifiers"]["cardtraderIds"] == {"nonfoil": 248297, "reverse-holo": 248297}
     assert files["AllTranslations.json"]["data"]["fr"]["category"]["Trainer"] == "Dresseur"
@@ -93,6 +100,7 @@ def test_a_build_is_the_same_every_time(tmp_path):
     assert one == build.outputs(whole, META, **paths)
     printing = one["AllPrintings.json"]["data"]["international/zz1-1~en"]
     assert printing["finishes"] == ["nonfoil"] and printing["setUuid"] == whole.sets["international/zz1"]["uuid"]
+    assert printing["tournamentLegal"] is True
 
 
 def test_invalid_data_stops_the_build_before_any_file_is_written(tmp_path):
@@ -106,7 +114,8 @@ def test_invalid_data_stops_the_build_before_any_file_is_written(tmp_path):
 
 def test_the_build_is_dated_by_the_data_not_the_day():
     assert build.data_date() == subprocess.run(
-        ["git", "log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%d", "--", "sets", "data"], cwd=ROOT,
+        ["git", "log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%d", "--", "sets", "data",
+         "mappings/formats.json"], cwd=ROOT,
         capture_output=True, text=True, env={**os.environ, "TZ": "UTC"}).stdout.strip()
 
 
@@ -128,6 +137,7 @@ def test_the_assets_are_every_file_its_schemas_gzip_copies_and_their_sums(tmp_pa
     shared = {"dataset_release.schema.json", "dataset_uuids.schema.json"}
     assert set(assets) == {*files, *shared, *(f"{n}.gz" for n in [*files, *shared]), "SHA256SUMS"}
     assert gzip.decompress(assets["Uuids.json.gz"]) == assets["Uuids.json"]
+    assert gzip.decompress(assets["AllOracles.json.gz"]) == assets["AllOracles.json"]
     assert assets["dataset_release.schema.json"] == (release_schema.SHARED / "dataset_release.schema.json").read_bytes()
     sums = dict(reversed(line.split("  ")) for line in assets["SHA256SUMS"].decode().splitlines())
     assert set(sums) == set(assets) - {"SHA256SUMS"}
@@ -146,17 +156,22 @@ def test_the_record_files_meet_the_shared_release_schema(tmp_path):
     uuids_schema = Draft202012Validator(release_schema.shared()["dataset_uuids.schema.json"],
                                         registry=release_schema.registry())
     assert list(uuids_schema.iter_errors(files["Uuids.json"])) == []
-    # The registry pkmjson published before keeps its schema and its meta.
+    # Standalone release files keep their own $id and meta.
+    assert files["AllOracles.schema.json"]["$id"].endswith("/AllOracles.schema.json")
+    assert files["AllOracles.json"]["meta"] == META
     assert files["AllUuids.schema.json"]["$id"].endswith("/AllUuids.schema.json")
     assert files["AllUuids.json"]["meta"] == META
 
 
 def test_a_set_or_product_whose_id_is_not_its_key_is_refused():
     records = {"AllSets": {"international/zz1": {"id": "international/zz2"}}, "AllCards": {},
-               "AllPrintings": {"international/zz1-1~en": {"id": "zz1-1~en"}}, "AllProducts": {"zz1-box:en": {}}}
+               "AllPrintings": {"international/zz1-1~en": {"id": "zz1-1~en"}}, "AllProducts": {"zz1-box:en": {}},
+               "AllOracles": {"11111111-1111-5111-8111-111111111111": {"oracleId": "22222222-2222-5222-8222-222222222222"}}}
     assert release_schema.id_errors(records) == [
         "AllSets.json: international/zz1: id is international/zz2, not international/zz1",
-        "AllProducts.json: zz1-box:en: has no id"]
+        "AllProducts.json: zz1-box:en: has no id",
+        "AllOracles.json: 11111111-1111-5111-8111-111111111111: oracleId is 22222222-2222-5222-8222-222222222222, "
+        "not 11111111-1111-5111-8111-111111111111"]
 
 
 def test_a_loss_is_more_than_a_few_and_more_than_a_share():

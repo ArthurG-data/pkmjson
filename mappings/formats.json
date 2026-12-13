@@ -1,0 +1,315 @@
+{
+ "asOf": "2026-09-25",
+ "sources": [
+  {
+   "name": "Play! Pokémon 2026 Standard Format Rotation Announcement",
+   "url": "https://www.pokemon.com/us/pokemon-news/2026-pokemon-tcg-standard-format-rotation-announcement"
+  },
+  {
+   "name": "Play! Pokémon Banned Card List (Standard & Expanded)",
+   "url": "https://www.pokemon.com/us/play-pokemon/about/pokemon-tcg-banned-card-list/"
+  },
+  {
+   "name": "Pokémon Card Game Japan Regulations (Standard & Extra)",
+   "url": "https://www.pokemon-card.com/rules/regulation/"
+  },
+  {
+   "name": "Gym Leader Challenge Official Rules & Ban List",
+   "url": "https://gymleaderchallenge.com/ban-list"
+  }
+ ],
+ "nonTournamentLegal": {
+  "oversized": true,
+  "setTypes": [
+   "memorabilia"
+  ],
+  "sets": [
+   "asia/miscp",
+   "international/30th-c",
+   "international/cel25cc",
+   "international/jumbo",
+   "international/mfb",
+   "international/miscp",
+   "international/sp"
+  ],
+  "cards": [
+   "asia/PMCG6-074",
+   "asia/PMCG6-075",
+   "international/basep-24",
+   "international/xy12-112"
+  ],
+  "rarities": [
+   "Classic Collection"
+  ],
+  "promoCategories": [
+   "player-name"
+  ],
+  "promoTypes": [
+   "japanese-back",
+   "metal"
+  ]
+ },
+ "aceSpecCards": [
+  "international/bw7-137",
+  "international/bw7-138",
+  "international/bw7-139",
+  "international/bw7-140",
+  "international/bw8-128",
+  "international/bw8-129",
+  "international/bw8-130",
+  "international/bw9-107",
+  "international/bw9-108",
+  "international/bw10-92",
+  "international/bw10-93",
+  "international/bw10-94",
+  "international/bw10-95"
+ ],
+ "formats": {
+  "standard": {
+   "game": "tcg",
+   "region": "international",
+   "markets": [
+    "international"
+   ],
+   "series": [
+    "sv",
+    "me"
+   ],
+   "regulationMarks": [
+    "H",
+    "I",
+    "J"
+   ],
+   "evergreenCards": [
+    "international/sve-001",
+    "international/sve-002",
+    "international/sve-003",
+    "international/sve-004",
+    "international/sve-005",
+    "international/sve-006",
+    "international/sve-007",
+    "international/sve-008"
+   ],
+   "banned": []
+  },
+  "expanded": {
+   "game": "tcg",
+   "region": "international",
+   "markets": [
+    "international"
+   ],
+   "series": [
+    "bw",
+    "xy",
+    "sm",
+    "swsh",
+    "sv",
+    "me",
+    "mc"
+   ],
+   "sets": [
+    "international/tk-bw-e",
+    "international/tk-bw-z",
+    "international/tk-sm-l",
+    "international/tk-sm-r",
+    "international/tk-xy-b",
+    "international/tk-xy-latia",
+    "international/tk-xy-latio",
+    "international/tk-xy-n",
+    "international/tk-xy-p",
+    "international/tk-xy-su",
+    "international/tk-xy-sy",
+    "international/tk-xy-w"
+   ],
+   "evergreenCards": [
+    "international/sve-001",
+    "international/sve-002",
+    "international/sve-003",
+    "international/sve-004",
+    "international/sve-005",
+    "international/sve-006",
+    "international/sve-007",
+    "international/sve-008"
+   ],
+   "banned": [
+    "international/bw3-67",
+    "international/bw5-62",
+    "international/bw9-101",
+    "international/sm3.5-45",
+    "international/sm5-114",
+    "international/sm6-83",
+    "international/sm8-90",
+    "international/sm8-91",
+    "international/sm10-78",
+    "international/sm10-165",
+    "international/sm10-178",
+    "international/sm11-206",
+    "international/sm115-58",
+    "international/sm12-83",
+    "international/sm12-194",
+    "international/swsh2-22",
+    "international/swsh2-165",
+    "international/swsh7-83",
+    "international/xy1-124",
+    "international/xy2-23",
+    "international/xy4-99",
+    "international/xy5-133",
+    "international/xy6-77",
+    "international/xy7-74",
+    "international/xy7-75",
+    "international/xy9-98",
+    "international/xy9-109"
+   ]
+  },
+  "glc": {
+   "game": "tcg",
+   "region": "international",
+   "markets": [
+    "international"
+   ],
+   "series": [
+    "bw",
+    "xy",
+    "sm",
+    "swsh",
+    "sv",
+    "me",
+    "mc"
+   ],
+   "sets": [
+    "international/tk-bw-e",
+    "international/tk-bw-z",
+    "international/tk-sm-l",
+    "international/tk-sm-r",
+    "international/tk-xy-b",
+    "international/tk-xy-latia",
+    "international/tk-xy-latio",
+    "international/tk-xy-n",
+    "international/tk-xy-p",
+    "international/tk-xy-su",
+    "international/tk-xy-sy",
+    "international/tk-xy-w"
+   ],
+   "evergreenCards": [
+    "international/sve-001",
+    "international/sve-002",
+    "international/sve-003",
+    "international/sve-004",
+    "international/sve-005",
+    "international/sve-006",
+    "international/sve-007",
+    "international/sve-008"
+   ],
+   "excludeRuleBox": true,
+   "excludeAceSpec": true,
+   "banned": [
+    "international/base1-96",
+    "international/sm3.5-45",
+    "international/sm5-114",
+    "international/sm7-133",
+    "international/sm10-165",
+    "international/sm11-205",
+    "international/sm12-83",
+    "international/swsh2-174",
+    "international/swsh4-50",
+    "international/swsh4.5-21",
+    "international/xy4-93",
+    "international/xy4-99",
+    "international/xy7-74"
+   ]
+  },
+  "standardJp": {
+   "game": "tcg",
+   "region": "asia",
+   "markets": [
+    "jp"
+   ],
+   "series": [
+    "SV",
+    "M"
+   ],
+   "regulationMarks": [
+    "H",
+    "I",
+    "J"
+   ],
+   "evergreenCards": [
+    "international/sve-001",
+    "international/sve-002",
+    "international/sve-003",
+    "international/sve-004",
+    "international/sve-005",
+    "international/sve-006",
+    "international/sve-007",
+    "international/sve-008"
+   ],
+   "banned": []
+  },
+  "extraJp": {
+   "game": "tcg",
+   "region": "asia",
+   "markets": [
+    "jp"
+   ],
+   "series": [
+    "BW",
+    "XY",
+    "XYb",
+    "SM",
+    "S",
+    "SV",
+    "M"
+   ],
+   "evergreenCards": [
+    "international/sve-001",
+    "international/sve-002",
+    "international/sve-003",
+    "international/sve-004",
+    "international/sve-005",
+    "international/sve-006",
+    "international/sve-007",
+    "international/sve-008"
+   ],
+   "banned": [
+    "international/bw3-67",
+    "international/bw5-62",
+    "international/bw9-101",
+    "international/sm3.5-45",
+    "international/sm5-114",
+    "international/sm6-83",
+    "international/sm8-90",
+    "international/sm8-91",
+    "international/sm10-78",
+    "international/sm10-165",
+    "international/sm10-178",
+    "international/sm11-206",
+    "international/sm115-58",
+    "international/sm12-83",
+    "international/sm12-194",
+    "international/swsh2-22",
+    "international/swsh2-165",
+    "international/swsh7-83",
+    "international/xy1-124",
+    "international/xy2-23",
+    "international/xy4-99",
+    "international/xy5-133",
+    "international/xy6-77",
+    "international/xy7-74",
+    "international/xy7-75",
+    "international/xy9-98",
+    "international/xy9-109"
+   ]
+  },
+  "pocket": {
+   "game": "pocket",
+   "region": "international",
+   "markets": [
+    "global"
+   ],
+   "series": [
+    "tcgp"
+   ],
+   "banned": []
+  }
+ }
+}
