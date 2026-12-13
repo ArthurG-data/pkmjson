@@ -8,7 +8,7 @@ It writes:
 - sets/sets.json: in every set's entry, the keys this tool owns (`serie`, `identifiers` and `tcgdex`). The other
   keys are kept: `languages` is import_sets.py's, `uuid` is uuids.py's. A TCGdex set sets.json lacks is added.
 - data/cards/<region>/<set>.json: the set's cards, each with its printings (see tools/tcgdex.py for the rules);
-- data/translations.json: TCGdex's meta/translations, the word its API shows for each English enum value.
+- data/translations.json: TCGdex's meta/translations merged with mappings/translations.json (upstream wins on key conflict), giving localised enum labels across all 12 active card languages.
 
 Every UUID is kept or given by tools/uuids.py before anything is written. The repository's placeholders do not
 make it in, and review/tcgdex.json says why: a set file that declares another file's set id, and the cards filed
@@ -197,10 +197,20 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]])
     set_stamps = tcgdex.load_set_stamps()
     stats: Counter = Counter()
     series = {}
-    for s in sorted(raw_series, key=lambda s: (s["folder"], serie_key(s))):
+    for s in sorted((tcgdex.normalize_serie_languages(r) for r in raw_series), key=lambda s: (s["folder"], serie_key(s))):
         region = tcgdex.region_of(s["folder"])
         series[f"{region}/{serie_key(s)}"] = {"region": region, "serie": serie_key(s), "name": s["name"]}
-    kept, review = kept_sets(raw_sets)
+    kept_raw, review = kept_sets(raw_sets)
+    # Track canonical languages a set gained from an alias (e.g. Pocket's pt-br -> pt) so cards in that set whose
+    # name already used the canonical code (such as B2a's 103 pt cards) are published consistently with dump_tcgdex.ts.
+    aliased_set_langs: dict[tuple[str, str], set[str]] = {}
+    kept = {}
+    for key, s in kept_raw.items():
+        norm_s = tcgdex.normalize_set_languages(s)
+        kept[key] = norm_s
+        if isinstance(s.get("name"), dict) and isinstance(norm_s.get("name"), dict):
+            if added := set(norm_s["name"]) - set(s["name"]):
+                aliased_set_langs[key] = added
     if errors := set_stamp_errors(set_stamps, kept, promo_map):
         raise SystemExit("\n".join(errors))
     previous = read_json(sets_path) if sets_path.exists() else {}
@@ -212,7 +222,8 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]])
     valid_set_files = {(region, s["file"]) for (region, _), s in kept.items()}
     home_cards: dict[tuple[str, str], dict] = {}
     supplements: list[tuple[str, dict]] = []
-    for card in sorted(raw_cards, key=lambda c: (c["folder"], c["set"], c["setFile"], c["id"])):
+    for raw_card in sorted(raw_cards, key=lambda c: (c["folder"], c["set"], c["setFile"], c["id"])):
+        card = tcgdex.normalize_card_languages(raw_card)
         region = tcgdex.region_of(card["folder"])
         home = kept.get((region, card["set"]))
         if home is None or (region, card["setFile"]) not in valid_set_files:
@@ -222,6 +233,11 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]])
         if card["setFile"] != home["file"]:
             supplements.append((region, card))
             continue
+        if unlocked := aliased_set_langs.get((region, card["set"])):
+            names = card.get("name") if isinstance(card.get("name"), dict) else {}
+            extra_langs = [lang for lang in names if lang in unlocked and names[lang] and lang not in card["languages"]]
+            if extra_langs:
+                card = {**card, "languages": [*card["languages"], *extra_langs]}
         if not card["languages"]:
             fallback = [lang for lang, val in (card.get("name") or {}).items() if val]
             if not fallback:

@@ -80,8 +80,6 @@
               "es-mx",
               "it",
               "pt",
-              "pt-br",
-              "pt-pt",
               "de",
               "nl",
               "pl",
@@ -99,7 +97,7 @@
           }
         },
         "imageLanguages": {
-          "description": "The languages TCGdex has an image of the card in, at https://assets.tcgdex.net/<language>/<serie>/<set>/<number>.",
+          "description": "The canonical languages TCGdex has an image of the card in, at https://assets.tcgdex.net/<asset_language>/<serie>/<set>/<number> (where <asset_language> is pt-br for Pocket serie tcgp when language is pt, and <language> otherwise).",
           "type": "array",
           "items": {
             "enum": [
@@ -109,8 +107,6 @@
               "es-mx",
               "it",
               "pt",
-              "pt-br",
-              "pt-pt",
               "de",
               "nl",
               "pl",
@@ -282,8 +278,6 @@
               "es-mx",
               "it",
               "pt",
-              "pt-br",
-              "pt-pt",
               "de",
               "nl",
               "pl",

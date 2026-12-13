@@ -61,6 +61,8 @@ def test_a_japanese_release_belongs_to_the_asia_region(tmp_path):
     families = _write(tmp_path, _family("zz1-a", languages=("ja",)))
     assert validate(families, tmp_path) == [
         "international/zz1/zz1-a.json: language ja does not belong to region international"]
+    pocket_sets = {"international/zz1": {"region": "international", "set": "zz1", "serie": "tcgp", "languages": {}}}
+    assert validate(families, tmp_path, sets=pocket_sets) == []
 
 
 def test_a_file_must_sit_at_region_set_id(tmp_path):

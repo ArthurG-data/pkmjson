@@ -11,7 +11,7 @@ are what no other source publishes: the booster packs in a booster box, the pack
 Elite Trainer Box, and so on.
 
 The data holds 564 sets in 39 series, and 42672 cards: 24012 international and 18660 Asian. They are 18652 oracles
-and 171568 printings. 31295 printings carry a TCGplayer product and 140681 a Cardmarket product.
+and 171671 printings. 31295 printings carry a TCGplayer product and 140681 a Cardmarket product.
 
 The data also holds 3189 product families in 4445 language releases. 2905 families are international and
 284 are Japanese. By language, the releases are 2905 English, 553 French, 284 Japanese, 249 German, 230 Italian and
@@ -30,7 +30,7 @@ Each release attaches seven files to a GitHub release, each with its JSON schema
 | `AllProducts.json` | `<family id>:<language>` (`sv08-etb:fr`) | one sealed product in one language: its `id` (its key), its UUID, its family's UUID, its contents (each card with its printing's UUID, each pool set with its UUID) and the sources that state them |
 | `Uuids.json` | kind, then UUID | every UUID pkmjson ever gave: the key of its record, the ids it had before, and for a UUID no record holds any more, what replaced it (§ Resolving a UUID). Its schema is `dataset_uuids.schema.json` |
 | `AllUuids.json` | kind, then UUID | every UUID and the natural key of its record: a set's or series' `<region>/<code>`, a card's key and oracle id, a printing's card key, language and version key, an oracle's cards, a product release's key and family UUID. It is 19 MB, for a reader that only needs to match its own rows to pkmjson's UUIDs. It keeps this shape until its readers have moved to `Uuids.json` |
-| `AllTranslations.json` | language, then enum | the word TCGdex shows, in German, Spanish, French, Italian and Portuguese, for each English enum value. Cards and printings state their category, rarity, stage, types, finishes and so on as TCGdex's English keys; a value this file lacks is shown in English |
+| `AllTranslations.json` | language, then enum | localised labels for TCGdex's English enum keys across 12 languages (`de`, `es`, `fr`, `it`, `pt` from TCGdex, plus curated official Pokémon TCG terms for `es-mx`, `id`, `ja`, `ko`, `th`, `zh-cn`, `zh-tw`). Cards and printings state their category, rarity, stage, types, finishes and so on as English keys; any key a language lacks is shown in English |
 
 Every file is `{"meta": {"version", "date", "sources"}, "data": {...}}`, and `Uuids.json` adds `meta.uuidsVersion`.
 All seven come from one build, so a reader that downloads them separately can check that the versions agree.

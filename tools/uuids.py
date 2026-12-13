@@ -55,6 +55,7 @@ from pathlib import Path
 
 from pkmjson import (
     CARDS,
+    LANGUAGE_ALIASES,
     MAPPINGS,
     ROOT,
     SEALED,
@@ -75,6 +76,11 @@ KINDS = ("series", "sets", "cards", "printings", "oracles", "products", "product
 # The registry before it was split per kind.
 LEGACY_REGISTRY = ROOT / "data" / "uuids.json"
 RENAMES = MAPPINGS / "tcgdex_renames.json"
+# Canonical language -> retired non-canonical tags that bridge into it (e.g. pt <- pt-br).
+OLD_LANGUAGE_ALIASES: dict[str, tuple[str, ...]] = {
+    canonical: tuple(sorted(old for old, new in LANGUAGE_ALIASES.items() if new == canonical))
+    for canonical in sorted(set(LANGUAGE_ALIASES.values()))
+}
 # Kinds with hundreds of thousands of records keep no bridges in the registry: their aliases are read from the files
 # as they were before the run instead. A record re-keyed from one run to the next keeps its UUID; one that left for
 # a run and came back under another key does not.
@@ -290,11 +296,14 @@ def product_entries(families: list[dict]) -> dict[str, Entry]:
 
 
 def release_entries(families: list[dict]) -> dict[str, Entry]:
-    return {f"{f['id']}:{r['language']}": Entry(f"{f['uuid']}:{r['language']}",
-                                                 [f"id:{f['id']}:{r['language']}",
-                                                  *(f"tcgplayer:{p}" for p in _tcgplayer(r))],
-                                                 [(r, "uuid", "language")])
-            for f in families for r in f["releases"]}
+    out = {}
+    for f in families:
+        for r in f["releases"]:
+            lang = r["language"]
+            out[f"{f['id']}:{lang}"] = Entry(f"{f['uuid']}:{lang}",
+                                             [f"id:{f['id']}:{lang}", *(f"tcgplayer:{p}" for p in _tcgplayer(r))],
+                                             [(r, "uuid", "language")])
+    return out
 
 
 def assign(families: Iterable[dict], registry: dict) -> None:
@@ -359,12 +368,18 @@ def spine_entries(series: dict, sets: dict, cards: dict[str, dict]):
         for body in cards.values():
             for c in body["cards"]:
                 for version in c["versions"]:
+                    vkey = version.get("key", "")
                     for lang, own in version["printings"].items():
                         variants = {**version.get("identifiers", {}), **own.get("identifiers", {})}.get(
                             "tcgdexVariantIds") or {}
+                        var_ids = sorted(set(variants.values()))
+                        aliases = [f"variant:{c['uuid']}:{lang}:{v}" for v in var_ids]
+                        for old_lang in OLD_LANGUAGE_ALIASES.get(lang, ()):
+                            aliases.append(f"{c['uuid']}:{old_lang}:{vkey}")
+                            aliases.extend(f"variant:{c['uuid']}:{old_lang}:{v}" for v in var_ids)
                         out[f"{body['region']}/{printing_id(c['id'], lang, version)}"] = Entry(
-                            f"{c['uuid']}:{lang}:{version.get('key', '')}",
-                            [f"variant:{c['uuid']}:{lang}:{v}" for v in sorted(set(variants.values()))],
+                            f"{c['uuid']}:{lang}:{vkey}",
+                            aliases,
                             [(own, "uuid", None)])
         return out
 

@@ -68,14 +68,20 @@ for (const folder of FOLDERS) {
 		const dirSet = setsByDir.get(`${folder}/${serieFile}/${setFile}`)
 		// The compiler's rule (cardUtil.ts): the card's directory set and the card must both have the language.
 		// Keeps cross-set regional releases such as pl4-AR1..AR9 filed under Supreme Victors in French.
+		// Match after normalizing regional aliases (e.g. pt-br <-> pt) so Pocket sets like B2a do not drop cards
+		// whose set file uses pt-br while the card file uses pt.
+		const langAliases: Record<string, string> = { 'pt-br': 'pt', 'pt-pt': 'pt' }
+		const normLang = (lang: string) => langAliases[lang] ?? lang
 		const publishedIn = dirSet?.name ?? set.name
-		const matched = Object.keys(card.name).filter((lang) => lang in publishedIn)
+		const publishedNorm = new Set(Object.keys(publishedIn).map(normLang))
+		const matched = Object.keys(card.name).filter((lang) => publishedNorm.has(normLang(lang)))
 		const languages = matched.length || (dirSet && dirSet.id !== set.id)
 			? matched
 			: Object.keys(card.name).filter((lang) => Boolean(card.name[lang]))
+		const assetLang = (lang: string) => (set.serie.id === 'tcgp' && normLang(lang) === 'pt' ? 'pt-br' : lang)
 		const images = Object.fromEntries(languages
-			.filter((lang) => assets[lang]?.[set.serie.id]?.[set.id]?.[localId])
-			.map((lang) => [lang, `https://assets.tcgdex.net/${lang}/${set.serie.id}/${set.id}/${localId}`]))
+			.filter((lang) => assets[assetLang(lang)]?.[set.serie.id]?.[set.id]?.[localId])
+			.map((lang) => [lang, `https://assets.tcgdex.net/${assetLang(lang)}/${set.serie.id}/${set.id}/${localId}`]))
 		const id = `${set.id}-${localId}`
 		const banned = bannedIn(id)
 		cards.push({

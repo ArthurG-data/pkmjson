@@ -11,7 +11,7 @@ from collections import Counter
 from jsonschema import Draft202012Validator, FormatChecker
 
 import uuids
-from pkmjson import ROOT, flatten, pool_of, printings, read_json
+from pkmjson import POCKET_SERIE, ROOT, flatten, pool_of, printings, read_json
 
 ASSETS = "https://assets.tcgdex.net"
 
@@ -250,27 +250,63 @@ def language_integrity_errors(
     species_names=None,
     te_names=None,
 ) -> list[str]:
-    """Check that no Asian set carries phantom ``zh-cn`` copied verbatim from ``zh-tw`` and no Asian card fuses
-    colliding languages naming different cards."""
+    """Check language integrity across the spine: no non-canonical language aliases (such as ``pt-br``), every card
+    printing language valid for its ``(region, game)``, no Asian set carrying phantom ``zh-cn`` copied verbatim from
+    ``zh-tw``, and no Asian card fusing colliding languages naming different cards."""
     import tcgdex
+    from pkmjson import LANGUAGE_ALIASES, allowed_languages
 
     species = tcgdex.load_species_names() if species_names is None else species_names
     te = tcgdex.load_trainer_energy_names() if te_names is None else te_names
     views_by_set: dict[str, list[dict]] = {}
+    errors = []
+    for key, s in sorted(spine.series.items()):
+        for lang in sorted(set(s.get("name") or ()) & set(LANGUAGE_ALIASES)):
+            errors.append(f"sets/series.json: {key}: non-canonical language {lang}")
+    for key, s in sorted(spine.sets.items()):
+        game = "pocket" if s.get("serie") == tcgdex.POCKET_SERIE else "tcg"
+        allowed = allowed_languages(s["region"], game)
+        for lang in sorted(set(s.get("languages") or ()) & set(LANGUAGE_ALIASES)):
+            errors.append(f"sets/sets.json: {key}: non-canonical language {lang} in languages")
+        for lang in sorted((set(s.get("languages") or ()) - set(LANGUAGE_ALIASES)) - allowed):
+            errors.append(f"sets/sets.json: {key}: language {lang} not allowed for {s['region']}/{game} in languages")
+        tcg = s.get("tcgdex") or {}
+        for field in ("name", "releaseDate", "logos"):
+            val = tcg.get(field)
+            if isinstance(val, dict):
+                for lang in sorted(set(val) & set(LANGUAGE_ALIASES)):
+                    errors.append(f"sets/sets.json: {key}: non-canonical language {lang} in tcgdex.{field}")
     for key, body in sorted(spine.cards.items()):
         serie = (spine.sets.get(key) or {}).get("serie")
         views_by_set[key] = [uuids.card_view(c, body["region"], serie) for c in body["cards"]]
+        game = "pocket" if serie == tcgdex.POCKET_SERIE else "tcg"
+        allowed = allowed_languages(body["region"], game)
+        for card in body["cards"]:
+            text_langs = {lang for d in tcgdex._localized_dicts(card) for lang in d}
+            image_langs = set(card.get("imageLanguages") or ())
+            printing_langs = {lang for v in card["versions"] for lang in v["printings"]}
+            bad_aliases = sorted((text_langs | image_langs | printing_langs) & set(LANGUAGE_ALIASES))
+            for lang in bad_aliases:
+                errors.append(f"data/cards/{key}.json: {card['id']}: non-canonical language {lang}")
+            for lang in sorted(((printing_langs | image_langs) - set(LANGUAGE_ALIASES)) - allowed):
+                errors.append(f"data/cards/{key}.json: {card['id']}: language {lang} not allowed for "
+                              f"{body['region']}/{game}")
     extra_species = tcgdex.build_extra_species_names(v for vs in views_by_set.values() for v in vs)
-    errors = []
     for key, views in sorted(views_by_set.items()):
         if spine.cards[key]["region"] != "asia":
             continue
         if tcgdex.is_phantom_zh_cn_set(views):
             errors.append(f"data/cards/{key}.json: phantom zh-cn copied verbatim from zh-tw with no zh-cn images")
-        tcg_meta = (spine.sets.get(key) or {}).get("tcgdex") or {}
+        set_entry = spine.sets.get(key) or {}
+        tcg_meta = set_entry.get("tcgdex") or {}
         if not any(tcgdex._has_lang(v, "zh-cn") for v in views):
             for field in tcgdex.phantom_zh_cn_set_fields(tcg_meta):
                 errors.append(f"sets/sets.json: {key}: phantom zh-cn tcgdex.{field} copied verbatim from zh-tw")
+            langs_meta = set_entry.get("languages") or {}
+            zh_cn, zh_tw = langs_meta.get("zh-cn") or {}, langs_meta.get("zh-tw") or {}
+            if (zh_cn.get("name") and zh_cn.get("name") == zh_tw.get("name")
+                    and (not zh_cn.get("logo") or zh_cn.get("logoLanguage"))):
+                errors.append(f"sets/sets.json: {key}: phantom zh-cn languages entry copied verbatim from zh-tw")
         for card_id, bad in sorted(tcgdex.set_colliding_languages(views, species, te, extra_species).items()):
             errors.append(f"data/cards/{key}.json: {card_id}: colliding language(s) {', '.join(bad)}")
     return errors
@@ -287,8 +323,13 @@ def errors(spine: uuids.Spine, registry: dict) -> list[str]:
 # --- release records ----------------------------------------------------------------------------------------------
 
 
+def asset_language(region_serie: str, lang: str) -> str:
+    """Language path segment on assets.tcgdex.net (TCG Pocket Portuguese images live under pt-br)."""
+    return "pt-br" if region_serie == POCKET_SERIE and lang == "pt" else lang
+
+
 def image(region_serie: str, set_id: str, local_id: str, lang: str) -> str:
-    return f"{ASSETS}/{lang}/{region_serie}/{set_id}/{local_id}"
+    return f"{ASSETS}/{asset_language(region_serie, lang)}/{region_serie}/{set_id}/{local_id}"
 
 
 def all_sets(spine: uuids.Spine) -> dict[str, dict]:
