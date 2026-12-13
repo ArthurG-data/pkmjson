@@ -318,16 +318,18 @@ BASIC_ENERGY_NAMES = frozenset({
     "fighting energy", "darkness energy", "metal energy", "fairy energy",
 })
 _MISSING_EFFECT_TOKENS = frozenset({"$$$card.rules.missing.token$$$"})
+_COPYRIGHT_FOOTER_MARKERS = ("&copy;", "無断転載はお断りします")
 
 
 @dataclass(frozen=True)
 class OracleOverrides:
-    """Read-only curated oracle overrides for English Trainer/Energy grouping (mappings/oracle_splits.json)."""
+    """Read-only curated oracle overrides for Trainer/Energy grouping (mappings/oracle_splits.json)."""
     splits: Mapping[str, str]
     trainer_type_fixes: Mapping[str, str]
+    en_name_overrides: Mapping[str, str] = MappingProxyType({})
 
 
-EMPTY_ORACLE_OVERRIDES = OracleOverrides(MappingProxyType({}), MappingProxyType({}))
+EMPTY_ORACLE_OVERRIDES = OracleOverrides(MappingProxyType({}), MappingProxyType({}), MappingProxyType({}))
 
 
 @functools.lru_cache(maxsize=4)
@@ -336,7 +338,7 @@ def load_oracle_splits(path: Path = MAPPINGS / "oracle_splits.json") -> OracleOv
     raw = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(raw, dict):
         raise ValueError(f"{path}: expected a JSON object")
-    unknown = set(raw) - {"splits", "trainerTypeFixes"}
+    unknown = set(raw) - {"splits", "trainerTypeFixes", "enNameOverrides"}
     if unknown:
         raise ValueError(f"{path}: unexpected top-level keys {sorted(unknown)}")
     raw_splits = raw.get("splits", {})
@@ -361,23 +363,41 @@ def load_oracle_splits(path: Path = MAPPINGS / "oracle_splits.json") -> OracleOv
         if trainer_type not in VALID_TRAINER_TYPES:
             raise ValueError(f"{path}: invalid trainerType {trainer_type!r} for {card_key!r}")
         fixes[card_key] = trainer_type
-    return OracleOverrides(MappingProxyType(splits), MappingProxyType(fixes))
+    raw_name_overrides = raw.get("enNameOverrides", {})
+    if not isinstance(raw_name_overrides, dict):
+        raise ValueError(f"{path}: 'enNameOverrides' must be a JSON object")
+    name_overrides: dict[str, str] = {}
+    for card_key, en_name in raw_name_overrides.items():
+        if not isinstance(card_key, str) or "/" not in card_key:
+            raise ValueError(f"{path}: invalid enNameOverrides key {card_key!r}")
+        if not isinstance(en_name, str) or not en_name.strip():
+            raise ValueError(f"{path}: invalid enNameOverrides value {en_name!r} for {card_key!r}")
+        name_overrides[card_key] = en_name
+    return OracleOverrides(MappingProxyType(splits), MappingProxyType(fixes), MappingProxyType(name_overrides))
 
 
 def _card_key(card: dict) -> str:
     return f"{card['region']}/{card['id']}"
 
 
-def _energy_kind(card: dict, lang: str) -> str | None:
+def _is_missing_effect(eff) -> bool:
+    if not isinstance(eff, str) or not eff or eff in _MISSING_EFFECT_TOKENS:
+        return True
+    return any(marker in eff for marker in _COPYRIGHT_FOOTER_MARKERS)
+
+
+def _energy_kind(card: dict, lang: str, forced_kind: str | None = None) -> str | None:
     """Distinguish Basic vs Special Energy for oracle grouping.
 
-    TCGdex leaves ``energyType`` missing on Trainer Kits and recent gold reprints and occasionally tags Special
-    Energies as ``Normal`` (e.g. Reversal Energy, Prism Energy). Any non-empty rules effect (excluding upstream
-    missing-text tokens) marks a Special Energy; empty text with ``Normal`` marks a Basic Energy; empty text with
-    missing ``energyType`` stays ``None`` so it can join whichever single kind exists without bridging both.
+    TCGdex leaves ``energyType`` missing on Trainer Kits and recent gold reprints, occasionally tags Special Energies
+    as ``Normal`` (e.g. Reversal Energy, Prism Energy) and Asian Basic Energies as ``Special``, and scrapes Japanese
+    website copyright footers into some Basic Energy ``effect`` fields. When ``forced_kind`` is known (e.g. from an
+    explicit Asian Basic Energy name), it takes precedence; otherwise any real rules effect marks a Special Energy.
     """
+    if forced_kind is not None:
+        return forced_kind
     eff = norm(text(card.get("effect"), lang))
-    if isinstance(eff, str) and eff and eff not in _MISSING_EFFECT_TOKENS:
+    if not _is_missing_effect(eff):
         return "special"
     et = norm(card.get("energyType"))
     if et == "special":
@@ -385,6 +405,91 @@ def _energy_kind(card: dict, lang: str) -> str | None:
     if et == "normal":
         return "basic"
     return None
+
+
+def _canonical_te_name(category: str, raw_name: str, energy_kind: str | None = None) -> str:
+    """Canonical English Trainer/Energy name for oracle grouping.
+
+    Folds SV-era ``Basic <Type> Energy`` into ``<Type> Energy`` (for non-Special energies) and collapses character
+    subtitles on ``Professor's Research (...)`` and ``Boss's Orders (...)``, which are one gameplay card under the
+    official Pokémon TCG rules.
+    """
+    n = norm(_clean(raw_name))
+    if category == "Energy" and energy_kind != "special" and n.startswith("basic ") and n[6:] in BASIC_ENERGY_NAMES:
+        return n[6:]
+    if category == "Trainer":
+        if n.startswith("professor's research ("):
+            return "professor's research"
+        if n.startswith("boss's orders ("):
+            return "boss's orders"
+    return n
+
+
+@functools.lru_cache(maxsize=4)
+def load_trainer_energy_names(
+    path: Path = MAPPINGS / "trainer_energy_names.csv",
+) -> Mapping[str, Mapping[tuple[str, str], str]]:
+    """Read-only ``{category: {(lang, normalised name): normalised en_name}}`` from mappings/trainer_energy_names.csv.
+
+    Preserves the ``basic <type> energy`` prefix on Basic Energy rows so ``guess_en_te_name`` can tell an Asian
+    Basic Energy apart from a Special Darkness/Metal Energy even when TCGdex mislabels ``energyType``.
+    """
+    required = {"category", "lang", "name", "en_name"}
+    index: dict[str, dict[tuple[str, str], str]] = {"Trainer": {}, "Energy": {}}
+    with path.open(newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        if not required.issubset(set(reader.fieldnames or ())):
+            raise ValueError(f"{path}: missing required columns {sorted(required - set(reader.fieldnames or ()))}")
+        for row in reader:
+            cat = row["category"]
+            if cat not in index:
+                raise ValueError(f"{path}: invalid category {cat!r}")
+            lang = (row["lang"] or "").strip()
+            name_key = norm(_clean(row["name"] or ""))
+            en_name = norm(_clean(row["en_name"] or ""))
+            if not lang or not name_key or not en_name:
+                raise ValueError(f"{path}: empty field in row {row!r}")
+            pair = (lang, name_key)
+            if (existing := index[cat].get(pair)) is not None and existing != en_name:
+                raise ValueError(f"{path}: {cat} {pair!r} collides on {existing!r} and {en_name!r}")
+            index[cat][pair] = en_name
+    return MappingProxyType({cat: MappingProxyType(entries) for cat, entries in index.items()})
+
+
+def guess_en_te_name(
+    card: dict,
+    te_names: Mapping[str, Mapping[tuple[str, str], str]] | None = None,
+    overrides: OracleOverrides | None = None,
+) -> tuple[str, str | None] | None:
+    """Resolve a non-English Trainer/Energy card's canonical English name and optional forced energy kind.
+
+    Returns ``(canonical_en_name, forced_energy_kind)`` iff either an explicit ``enNameOverrides`` entry exists or
+    every non-empty language name on the card resolves in ``trainer_energy_names`` and agrees on one canonical English
+    card; returns ``None`` on Pokémon, unmapped cards, or upstream multi-language card corruptions whose languages name
+    different cards (including a Trainer/Energy fused with a Pokémon in another language).
+    """
+    cat = card.get("category")
+    if cat not in ("Trainer", "Energy"):
+        return None
+    eff_overrides = overrides or EMPTY_ORACLE_OVERRIDES
+    if override := eff_overrides.en_name_overrides.get(_card_key(card)):
+        raw_en = norm(_clean(override))
+        forced = "basic" if (cat == "Energy" and raw_en.startswith("basic ") and raw_en[6:] in BASIC_ENERGY_NAMES) else None
+        return _canonical_te_name(cat, raw_en, forced), forced
+    names = card.get("name")
+    if not isinstance(names, dict):
+        return None
+    lookup = (load_trainer_energy_names() if te_names is None else te_names).get(cat, {})
+    found: set[tuple[str, str | None]] = set()
+    for lang, raw in names.items():
+        if not raw:
+            continue
+        hit = lookup.get((lang, norm(_clean(raw))))
+        if hit is None:
+            return None
+        forced = "basic" if (cat == "Energy" and hit.startswith("basic ") and hit[6:] in BASIC_ENERGY_NAMES) else None
+        found.add((_canonical_te_name(cat, hit, forced), forced))
+    return next(iter(found)) if len(found) == 1 else None
 
 
 def _trainer_type(card: dict, overrides: OracleOverrides) -> str | None:
@@ -397,14 +502,18 @@ def _reprint_key(card: dict, lang: str, overrides: OracleOverrides | None = None
     Pokémon its stage, HP and the names, costs and damage of its attacks and the names of its abilities. Wording,
     and the fields TCGdex often leaves empty, are left out.
 
-    English Trainers and Energies omit ``trainerType`` and ``energyType`` from the bucket key (checked instead in
-    ``_fields_compatible``) and separate non-errata'd distinct cards via ``overrides.splits``.
+    English Trainers and Energies use canonical names (folding ``Basic <Type> Energy`` and ``Professor's Research`` /
+    ``Boss's Orders`` subtitles), omit ``trainerType`` and ``energyType`` from the bucket key (checked instead in
+    ``_fields_compatible``), and separate non-errata'd distinct cards via ``overrides.splits``.
     """
-    payload = {"game": game(card), "category": card["category"], "name": norm(text(card.get("name"), lang))}
+    raw_name = text(card.get("name"), lang) or ""
     if lang == "en" and card["category"] in ("Trainer", "Energy"):
+        ek = _energy_kind(card, "en") if card["category"] == "Energy" else None
+        payload = {"game": game(card), "category": card["category"], "name": _canonical_te_name(card["category"], raw_name, ek)}
         if overrides and (split := overrides.splits.get(_card_key(card))):
             payload["split"] = split
     else:
+        payload = {"game": game(card), "category": card["category"], "name": norm(raw_name)}
         payload["trainerType"] = norm(card.get("trainerType"))
         payload["energyType"] = norm(card.get("energyType"))
     if item := _item_payload(card, lang):
@@ -465,6 +574,33 @@ def _fields_compatible(one: dict, other: dict, lang: str, overrides: OracleOverr
     if bool(item_a) != bool(item_b):
         return False
     return not (item_a and item_b and item_a.get("name") != item_b.get("name"))
+
+
+def _te_link_compatible(
+    non_en: dict,
+    en_card: dict,
+    overrides: OracleOverrides,
+    forced_energy_kind: str | None = None,
+) -> bool:
+    """A non-English Trainer/Energy agrees with an English Trainer/Energy on every non-empty structured field."""
+    non_en_lang = canonical_language(non_en["languages"])
+    one_fields = _neutral_fields(non_en, GAMEPLAY_FIELDS)
+    other_fields = _neutral_fields(en_card, GAMEPLAY_FIELDS)
+    cat = non_en.get("category")
+    if cat != en_card.get("category"):
+        return False
+    for f in GAMEPLAY_FIELDS:
+        if f == "energyType" and cat == "Energy":
+            a = _energy_kind(non_en, non_en_lang, forced_energy_kind)
+            b = _energy_kind(en_card, "en")
+        elif f == "trainerType" and cat == "Trainer":
+            a = _trainer_type(non_en, overrides)
+            b = _trainer_type(en_card, overrides)
+        else:
+            a, b = one_fields[f], other_fields[f]
+        if a not in (None, "") and b not in (None, "") and a != b:
+            return False
+    return bool(_item_payload(non_en, non_en_lang)) == bool(_item_payload(en_card, "en"))
 
 
 def _compatible(one: dict, other: dict, lang: str, overrides: OracleOverrides | None = None) -> bool:
@@ -541,7 +677,9 @@ def _merge_reprints(cards: list[dict], keys: dict[tuple[str, str], str], lang: s
 
 def group_cards(cards: list[dict],
                 species_names: Mapping[str, Mapping[str, int]] | None = None,
-                oracle_splits: OracleOverrides | None = None) -> tuple[dict[tuple[str, str], str], Counter]:
+                oracle_splits: OracleOverrides | None = None,
+                trainer_energy_names: Mapping[str, Mapping[tuple[str, str], str]] | None = None,
+                ) -> tuple[dict[tuple[str, str], str], Counter]:
     """{(region, card id): oracle fingerprint} for every card, and how each was grouped. An oracle is one gameplay
     card, whatever its reprints: MTG's oracle id.
 
@@ -551,16 +689,20 @@ def group_cards(cards: list[dict],
        canonical name, Basic/Special energy kind, structured gameplay fields, and curated non-errata exceptions in
        ``mappings/oracle_splits.json``. Different cards of one name (two Pikachu with other attacks, Alph Lithograph
        ONE–FOUR) and a TCG Pocket card and its paper namesake stay apart.
-    3. Any other card (Asia-only, French-only...): the one English oracle of the same game matching its
-       language-free fingerprint (using ``guess_dex`` from mappings/species_names.csv when TCGdex omits ``dexId``,
-       full or core without optional-field conflicts; when multiple English oracles fit and every candidate has a
-       known illustrator, a unique matching illustrator breaks the tie; otherwise ambiguous), else the fingerprint
-       in its own canonical language, joined like 2 within that language.
+    3. Any other card (Asia-only, French-only...):
+       - Pokémon: the one English oracle of the same game matching its language-free fingerprint (using ``guess_dex``
+         from mappings/species_names.csv when TCGdex omits ``dexId``, full or core without optional-field conflicts;
+         when multiple English oracles fit and every candidate has a known illustrator, a unique matching illustrator
+         breaks the tie; otherwise ambiguous).
+       - Trainers and Energies: the one compatible English oracle of the same game, category, canonical English name
+         (via ``mappings/trainer_energy_names.csv`` and ``enNameOverrides``) and ``oracle_splits`` group.
+       - Anything still unmatched or ambiguous takes the fingerprint in its own canonical language, joined like 2.
     """
     keys: dict[tuple[str, str], str] = {}
     stats: Counter = Counter()
     species = load_species_names() if species_names is None else species_names
     overrides = load_oracle_splits() if oracle_splits is None else oracle_splits
+    te_names = load_trainer_energy_names() if trainer_energy_names is None else trainer_energy_names
     english = [c for c in cards if canonical_language(c["languages"]) == "en"]
     for c in english:
         keys[c["region"], c["id"]] = fingerprint(c, "en")
@@ -568,10 +710,17 @@ def group_cards(cards: list[dict],
     full: dict[str, set[str]] = defaultdict(set)
     core: dict[str, dict[str, dict]] = defaultdict(dict)
     illustrators: dict[str, set[str]] = defaultdict(set)
+    en_te: dict[tuple[str, str, str, str | None], dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
     for c in english:
         fp = keys[c["region"], c["id"]]
         if ill := norm(_clean(c.get("illustrator"))):
             illustrators[fp].add(ill)
+        if c["category"] in ("Trainer", "Energy"):
+            raw_name = text(c.get("name"), "en") or ""
+            ek = _energy_kind(c, "en") if c["category"] == "Energy" else None
+            cname = _canonical_te_name(c["category"], raw_name, ek)
+            if cname:
+                en_te[(game(c), c["category"], cname, overrides.splits.get(_card_key(c)))][fp].append(c)
         if nf := neutral_fingerprint(c, species_names=species):
             full[nf].add(fp)
             by_fp = core[neutral_fingerprint(c, core=True, species_names=species)]
@@ -599,6 +748,15 @@ def group_cards(cards: list[dict],
                 by_illustrator = {fp for fp in candidates if ill in illustrators[fp]}
                 if len(by_illustrator) == 1:
                     candidates, how = by_illustrator, "linked_illustrator"
+        elif c["category"] in ("Trainer", "Energy"):
+            if guessed := guess_en_te_name(c, te_names, overrides):
+                en_name, forced_kind = guessed
+                bucket = en_te.get((game(c), c["category"], en_name, overrides.splits.get(_card_key(c))), {})
+                candidates = {
+                    fp for fp, members in bucket.items()
+                    if all(_te_link_compatible(c, en_c, overrides, forced_kind) for en_c in members)
+                }
+                how = "linked_name"
         if len(candidates) == 1:
             keys[c["region"], c["id"]] = next(iter(candidates))
             stats[how] += 1

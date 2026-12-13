@@ -694,6 +694,178 @@ def test_load_oracle_splits_and_spine_validation(tmp_path):
     assert any("unknown basic/special kind" in e for e in errs)
 
 
+def test_canonical_english_te_names_fold_basic_energy_and_character_subtitles():
+    views = [
+        _energy("base1-99", "Grass Energy", energy_type="Normal"),
+        _energy("sve-001", "Basic Grass Energy", energy_type="Normal"),
+        _trainer("swsh1-178", "Professor's Research", trainer_type="Supporter", effect="Discard your hand and draw 7."),
+        _trainer("cel25-23", "Professor's Research (Professor Oak)", trainer_type="Supporter",
+                 effect="Discard your hand and draw 7 cards."),
+        _trainer("sv01-189", "Professor's Research (Professor Sada)", trainer_type="Supporter",
+                 effect="Discard your hand and draw 7 cards."),
+        _trainer("swsh2-154", "Boss's Orders", trainer_type="Supporter", effect="Switch 1 of opponent's Benched."),
+        _trainer("swsh45-58", "Boss's Orders (Giovanni)", trainer_type="Supporter", effect="Switch 1 Benched."),
+        _trainer("sv02-172", "Boss's Orders (Ghetsis)", trainer_type="Supporter", effect="Switch in 1 Benched."),
+    ]
+    keys, _ = tcgdex.group_cards(views, oracle_splits=tcgdex.EMPTY_ORACLE_OVERRIDES)
+    assert keys["international", "base1-99"] == keys["international", "sve-001"]
+    assert len({keys["international", "swsh1-178"], keys["international", "cel25-23"],
+                keys["international", "sv01-189"]}) == 1
+    assert len({keys["international", "swsh2-154"], keys["international", "swsh45-58"],
+                keys["international", "sv02-172"]}) == 1
+
+
+def test_non_english_trainers_and_energies_link_by_name_with_splits_fixes_and_conflict_guard():
+    # Multi-language card helper for testing upstream multi-language corruptions.
+    def _multi_trainer(cid, names, trainer_type="Item"):
+        return uuids.card_view({
+            "id": cid, "localId": cid.split("-")[-1], "category": "Trainer", "name": names,
+            "trainerType": trainer_type,
+            "versions": [{"finishes": ["nonfoil"], "printings": {lang: {} for lang in names}}],
+        }, "asia", "SV")
+
+    views = [
+        # English anchors
+        _trainer("base1-71", "Computer Search", effect="Discard 2 cards."),
+        _trainer("bw7-137", "Computer Search", trainer_type="Item", effect="ACE SPEC."),
+        _trainer("sv1-194", "Switch", trainer_type="Item", effect="Switch your Active."),
+        _trainer("sv1-196", "Ultra Ball", trainer_type="Item", effect="Discard 2, search a Pokémon."),
+        _trainer("sm4-96", "Lusamine", trainer_type="Supporter", effect="Put 2 Supporters/Stadiums into hand."),
+        _trainer("sm8-182", "Lusamine ◇", trainer_type="Supporter", effect="Prevent all damage done to Ultra Beasts."),
+        _trainer("me01-125", "Mystery Garden", trainer_type="Stadium", effect="Draw until you have Psychic cards."),
+        _energy("bw1-111", "Darkness Energy", energy_type="Normal"),
+        _energy("neo1-104", "Darkness Energy", energy_type="Special", effect="Between turns damage."),
+        _energy("col1-86", "Darkness Energy", energy_type="Special", effect="Attacks do 10 more damage."),
+        # Asian cards
+        _trainer("PMCG1-090", "パソコン通信", lang="ja", region="asia"),
+        _trainer("SV-P-224", "パソコン通信", trainer_type="Item", effect="山札から選ぶ。", lang="ja", region="asia"),
+        _trainer("SM8-092", "ルザミーネ", trainer_type="Supporter", lang="ja", region="asia"),
+        _trainer("M1S-061", "ミステリーガーデン", trainer_type="Item", lang="ja", region="asia"),
+        # Upstream multi-language corruptions: conflicting Trainer names (SV4K-060) and Trainer/Energy fused with an
+        # unmapped Pokémon in another language (SV-P-043) must both stay unlinked.
+        _multi_trainer("SV4K-060", {"ja": "ポケモンいれかえ", "ko": "하이퍼볼"}),
+        uuids.card_view({
+            "id": "SV-P-043", "localId": "043", "category": "Energy", "energyType": "Normal",
+            "name": {"ja": "基本悪エネルギー", "zh-tw": "狠辣椒ex"},
+            "versions": [{"finishes": ["nonfoil"], "printings": {"ja": {}, "zh-tw": {}}}],
+        }, "asia", "SV"),
+        # Basic Darkness Energy with scraped copyright footer in ja, and zh-tw mislabeled energyType="Special".
+        _energy("SV-P-181", "基本悪エネルギー", energy_type="Normal",
+                effect="&copy;Pokémon/Nintendo/Creatures/GAME FREAK.", lang="ja", region="asia"),
+        _energy("SVB-DAR", "基本惡能量", energy_type="Special", lang="zh-tw", region="asia"),
+        # Neo Special Darkness Energy routed by split, not basic or EX special.
+        _energy("neo1-094", "闇のエネルギー", lang="ja", region="asia"),
+    ]
+    overrides = tcgdex.OracleOverrides(
+        splits={
+            "international/base1-71": "computer-search/wotc",
+            "asia/PMCG1-090": "computer-search/wotc",
+            "international/neo1-104": "darkness-energy/special-neo",
+            "asia/neo1-094": "darkness-energy/special-neo",
+        },
+        trainer_type_fixes={"asia/M1S-061": "Stadium"},
+        en_name_overrides={"asia/SM8-092": "Lusamine ◇"},
+    )
+    te_names = {
+        "Trainer": {
+            ("ja", "パソコン通信"): "computer search",
+            ("ja", "ルザミーネ"): "lusamine",
+            ("ja", "ミステリーガーデン"): "mystery garden",
+            ("ja", "ポケモンいれかえ"): "switch",
+            ("ko", "하이퍼볼"): "ultra ball",
+        },
+        "Energy": {
+            ("ja", "基本悪エネルギー"): "basic darkness energy",
+            ("zh-tw", "基本惡能量"): "basic darkness energy",
+            ("ja", "闇のエネルギー"): "darkness energy",
+        },
+    }
+    keys, stats = tcgdex.group_cards(views, oracle_splits=overrides, trainer_energy_names=te_names)
+    assert keys["asia", "PMCG1-090"] == keys["international", "base1-71"]
+    assert keys["asia", "SV-P-224"] == keys["international", "bw7-137"]
+    assert keys["asia", "SM8-092"] == keys["international", "sm8-182"] != keys["international", "sm4-96"]
+    assert keys["asia", "M1S-061"] == keys["international", "me01-125"]
+    assert keys["asia", "SV4K-060"] not in {keys["international", "sv1-194"], keys["international", "sv1-196"]}
+    assert keys["asia", "SV-P-043"] != keys["international", "bw1-111"]
+    assert keys["asia", "SV-P-181"] == keys["international", "bw1-111"]
+    assert keys["asia", "SVB-DAR"] == keys["international", "bw1-111"]
+    assert keys["asia", "neo1-094"] == keys["international", "neo1-104"] != keys["international", "col1-86"]
+    assert stats["linked_name"] == 7 and stats["unmatched"] == 2
+
+
+def test_trainer_energy_names_and_non_english_split_validation(tmp_path):
+    loaded = tcgdex.load_trainer_energy_names()
+    with pytest.raises(TypeError):
+        loaded["Trainer"][("ja", "x")] = "y"  # type: ignore[index]
+
+    bad_dup = tmp_path / "dup.csv"
+    bad_dup.write_text("category,lang,name,en_name\nTrainer,ja,キズぐすり,Potion\nTrainer,ja,キズぐすり,Super Potion\n",
+                       encoding="utf-8")
+    with pytest.raises(ValueError, match="collides"):
+        tcgdex.load_trainer_energy_names(bad_dup)
+
+    bad_cat = tmp_path / "cat.csv"
+    bad_cat.write_text("category,lang,name,en_name\nPokemon,ja,ピカチュウ,Pikachu\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="invalid category"):
+        tcgdex.load_trainer_energy_names(bad_cat)
+
+    bad_hdr = tmp_path / "hdr.csv"
+    bad_hdr.write_text("cat,lang,name\nTrainer,ja,マサキ\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="missing required columns"):
+        tcgdex.load_trainer_energy_names(bad_hdr)
+
+    # Spine checks validate trainer_energy_names targets and non-English splits / enNameOverrides.
+    en_bill = {"id": "zz1-1", "localId": "1", "category": "Trainer", "name": {"en": "Bill"},
+               "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    ja_bill = {"id": "ZZ1-1", "localId": "1", "category": "Trainer", "name": {"ja": "マサキ"},
+               "versions": [{"finishes": ["nonfoil"], "printings": {"ja": {}}}]}
+    sp = write_spine(tmp_path / "sp", [en_bill])
+    sp.sets["asia/ZZ1"] = {"region": "asia", "set": "ZZ1", "serie": "ZZ", "languages": {}}
+    ja_bill["oracleId"] = sp.cards["international/zz1"]["cards"][0]["oracleId"]
+    sp.cards["asia/ZZ1"] = {"region": "asia", "set": "ZZ1", "cards": [ja_bill]}
+
+    good_csv = tmp_path / "good.csv"
+    good_csv.write_text("category,lang,name,en_name\nTrainer,ja,マサキ,Bill\n", encoding="utf-8")
+    assert spine_module.trainer_energy_name_errors(sp, good_csv) == []
+    assert any("missing required columns" in e for e in spine_module.trainer_energy_name_errors(sp, bad_hdr))
+
+    bad_csv = tmp_path / "bad.csv"
+    bad_csv.write_text(
+        "category,lang,name,en_name\n"
+        "Trainer,en,Bill,Bill\n"
+        "Trainer,ja,存在しない,Ghost Card\n"
+        "Energy,ja,変なエネルギー,Basic Dragon Energy\n",
+        encoding="utf-8",
+    )
+    csv_errs = spine_module.trainer_energy_name_errors(sp, bad_csv)
+    assert any("must not map English" in e for e in csv_errs)
+    assert any("targets unknown English card 'ghost card'" in e for e in csv_errs)
+    assert any("invalid Basic Energy 'basic dragon energy'" in e for e in csv_errs)
+
+    good_splits = tmp_path / "good_splits.json"
+    good_splits.write_text(json.dumps({
+        "splits": {"bill/wotc": {"cards": ["international/zz1-1", "asia/ZZ1-1"]}},
+        "trainerTypeFixes": {"asia/ZZ1-1": "Item"},
+        "enNameOverrides": {"asia/ZZ1-1": "Bill"},
+    }))
+    assert spine_module.oracle_split_errors(sp, good_splits, good_csv) == []
+
+    # Catch a non-English split member that failed to land on the split group's English oracle.
+    ja_bill["oracleId"] = "00000000-0000-0000-0000-000000000000"
+    assert any("span 2 oracles" in e for e in spine_module.oracle_split_errors(sp, good_splits, good_csv))
+    ja_bill["oracleId"] = sp.cards["international/zz1"]["cards"][0]["oracleId"]
+
+    bad_override = tmp_path / "bad_override.json"
+    bad_override.write_text(json.dumps({
+        "splits": {},
+        "trainerTypeFixes": {},
+        "enNameOverrides": {"international/zz1-1": "Bill", "asia/ZZ1-1": "No Such Card"},
+    }))
+    ov_errs = spine_module.oracle_split_errors(sp, bad_override, good_csv)
+    assert any("not a non-English Trainer/Energy" in e for e in ov_errs)
+    assert any("targets unknown English card 'No Such Card'" in e for e in ov_errs)
+
+
 # --- UUIDs --------------------------------------------------------------------------------------------------------
 
 

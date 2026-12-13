@@ -17,31 +17,31 @@
       "reason": "distinct Alph Lithograph card (shuffle your deck)"
     },
     "bill/wotc": {
-      "cards": ["international/base1-91", "international/base4-118", "international/lc-108"],
+      "cards": ["asia/PMCG1-074", "international/base1-91", "international/base4-118", "international/lc-108"],
       "reason": "WOTC Trainer (Item) vs HGSS Supporter; Japan-only Supporter erratum, no international erratum"
     },
     "claw-fossil/ex": {
-      "cards": ["international/ex12-78", "international/ex13-91", "international/ex16-84", "international/ex2-90"],
+      "cards": ["asia/PCG5-077", "international/ex12-78", "international/ex13-91", "international/ex16-84", "international/ex2-90"],
       "reason": "EX Series Claw Fossil does not award a Prize card on Knock Out, unlike DP6 Legends Awakened; no erratum"
     },
     "computer-search/wotc": {
-      "cards": ["international/base1-71", "international/base4-101"],
+      "cards": ["asia/PMCG1-090", "international/base1-71", "international/base4-101"],
       "reason": "WOTC non-ACE SPEC Trainer vs BW7 ACE SPEC Item; no erratum"
     },
     "darkness-energy/special-neo": {
-      "cards": ["international/ecard1-158", "international/ecard2-142", "international/neo1-104"],
+      "cards": ["asia/VS1-144", "asia/neo1-094", "international/ecard1-158", "international/ecard2-142", "international/neo1-104"],
       "reason": "Neo/e-Card Special Darkness Energy damages non-Darkness Pokemon between turns, unlike EX/DP/HGSS Special Darkness Energy; no erratum"
     },
     "devolution-spray/base": {
-      "cards": ["international/base1-72"],
+      "cards": ["asia/PMCG1-086", "international/base1-72"],
       "reason": "Base Set discards Evolution cards and clears Special Conditions vs BW/XY returns highest Stage Evolution to hand; no erratum"
     },
     "erika/wotc": {
-      "cards": ["international/gym1-100", "international/gym1-16"],
+      "cards": ["asia/PMCG5-083", "international/gym1-100", "international/gym1-16"],
       "reason": "Gym Heroes Trainer (Item) vs Cosmic Eclipse Supporter; Japan-only Supporter erratum, no international erratum"
     },
     "here-comes-team-rocket/wotc": {
-      "cards": ["international/base5-15", "international/base5-71", "international/cel25cc-CC006"],
+      "cards": ["asia/PMCG4-062", "international/base5-15", "international/base5-71", "international/cel25cc-CC006"],
       "reason": "Team Rocket Trainer (Item) and its verbatim Celebrations Classic Collection reprint vs EX Team Rocket Returns / Evolutions Supporter; no international erratum"
     },
     "magnetic-storm/ex": {
@@ -49,55 +49,68 @@
       "reason": "EX Hidden Legends removes Resistance only for Psychic and Fighting attacks vs Flashfire removes all Resistance; no erratum"
     },
     "master-ball/classic": {
-      "cards": ["international/ecard1-143", "international/ex11-99", "international/ex16-78", "international/ex8-88", "international/gym2-116"],
+      "cards": ["asia/E1-061", "asia/VS1-141", "international/ecard1-143", "international/ex11-99", "international/ex16-78", "international/ex8-88", "international/gym2-116"],
       "reason": "pre-BW top-7 Item vs BW10/SV05 ACE SPEC search-any-Pokemon; no erratum"
     },
     "max-revive/wotc": {
-      "cards": ["international/gym2-117"],
+      "cards": ["asia/web1-030", "international/gym2-117"],
       "reason": "Gym Challenge discards 2 Energy to Bench a Basic from discard vs XY puts a Pokemon from discard on top of deck; no erratum"
     },
     "metal-energy/special-neo": {
-      "cards": ["international/ecard1-159", "international/ecard2-143", "international/neo1-19"],
+      "cards": ["asia/VS1-143", "asia/neo1-095", "international/ecard1-159", "international/ecard2-143", "international/neo1-19"],
       "reason": "Neo/e-Card Special Metal Energy reduces damage dealt by non-Metal Pokemon by 10, unlike EX/DP/HGSS Special Metal Energy; no erratum"
     },
     "mysterious-fossil/10hp": {
-      "cards": ["international/base3-62", "international/ex2-91", "international/lc-109"],
+      "cards": ["asia/PMCG3-046", "international/base3-62", "international/ex2-91", "international/lc-109"],
       "reason": "10 HP Mysterious Fossil vs 50 HP EX Legend Maker+ Mysterious Fossil; no erratum"
     },
     "pokemon-breeder/wotc": {
-      "cards": ["international/base1-76", "international/base4-105", "international/lc-102"],
+      "cards": ["asia/PMCG1-094", "international/base1-76", "international/base4-105", "international/lc-102"],
       "reason": "Base Set Trainer (Basic to Stage 2) vs Shining Legends Supporter (draw 2, heal 20); different Japanese names and cards"
     },
     "pokemon-center/wotc": {
-      "cards": ["international/base1-85", "international/base4-114", "international/basep-40"],
+      "cards": ["asia/PMCG1-083", "international/base1-85", "international/base4-114", "international/basep-40"],
       "reason": "Base Set Trainer (heal all, discard Energy) vs BW4 Stadium (heal 20 from 1 Benched Pokemon)"
     },
     "pokemon-fan-club/ecard": {
-      "cards": ["international/ecard2-130", "international/pop4-9"],
+      "cards": ["asia/E2-078", "international/ecard2-130", "international/pop4-9"],
       "reason": "Aquapolis/POP4 puts up to 2 Basic Pokemon onto the Bench vs XY/SM puts them into hand; no erratum"
     },
     "power-plant/ecard": {
-      "cards": ["international/ecard2-139"],
+      "cards": ["asia/E2-089", "international/ecard2-139"],
       "reason": "Aquapolis Stadium (discard/recover Basic Energy) vs Unbroken Bonds Stadium (Pokemon-GX/EX have no Abilities)"
     },
     "revive/base": {
-      "cards": ["international/base1-89"],
+      "cards": ["asia/PMCG1-078", "international/base1-89"],
       "reason": "Base Set puts Basic Pokemon onto Bench with half its HP in damage counters vs BW/XY puts it undamaged; no erratum"
     },
     "rockets-hideout/neo": {
-      "cards": ["international/neo3-63"],
+      "cards": ["asia/neo3-057", "international/neo3-63"],
       "reason": "Neo Revelation boosts Dark Pokemon only vs EX Team Rocket Returns boosts Dark or Rocket's Pokemon; no erratum"
     },
     "root-fossil/ex": {
-      "cards": ["international/ex12-80", "international/ex13-93", "international/ex16-86", "international/ex2-92"],
+      "cards": ["asia/PCG5-079", "international/ex12-80", "international/ex13-93", "international/ex16-86", "international/ex2-92"],
       "reason": "EX Series Root Fossil does not award a Prize card on Knock Out, unlike DP6 Legends Awakened; no erratum"
     },
     "super-potion/base": {
-      "cards": ["international/base1-90", "international/base4-117"],
+      "cards": ["asia/PMCG1-075", "international/base1-90", "international/base4-117"],
       "reason": "Base Set discards an Energy as a cost to remove up to 4 damage counters vs XY/SV heals 60 then discards an Energy; no erratum"
+    },
+    "super-rod/neo": {
+      "cards": ["asia/neo1-074", "international/neo1-103"],
+      "reason": "Neo Genesis Super Rod (Japanese: スーパーロッド, coin flip for 1 Evolution/Basic to hand) vs BW3+ Super Rod (すごいつりざお, shuffle 3 Pokemon/Basic Energy into deck); different cards, no erratum"
     }
   },
   "trainerTypeFixes": {
+    "asia/M1S-061": "Stadium",
+    "asia/M1S-062": "Stadium",
+    "asia/SV3s-155": "Tool",
+    "asia/SVF-024": "Tool",
     "international/ecard1-139": "Item"
+  },
+  "enNameOverrides": {
+    "asia/E1-051": "Power Charge",
+    "asia/PCG1-081": "EXP. ALL",
+    "asia/SM8-092": "Lusamine ◇"
   }
 }
