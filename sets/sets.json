@@ -18,7 +18,7 @@
   "languages": {
    "zh-tw": {
     "name": "眾星雲集組合篇",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/AC1D",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-10-09"
    }
   }
@@ -42,7 +42,7 @@
   "languages": {
    "zh-tw": {
     "name": "眾星雲集組合篇 SET A",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/AC1a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-10-09"
    }
   }
@@ -66,7 +66,7 @@
   "languages": {
    "zh-tw": {
     "name": "眾星雲集組合篇 SET B",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/AC1b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-10-09"
    }
   }
@@ -90,7 +90,7 @@
   "languages": {
    "zh-tw": {
     "name": "美夢成真組合篇",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/AC2D",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-12-20"
    }
   }
@@ -114,7 +114,7 @@
   "languages": {
    "zh-tw": {
     "name": "美夢成真組合篇 SET A",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/AC2a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-12-20"
    }
   }
@@ -138,7 +138,7 @@
   "languages": {
    "zh-tw": {
     "name": "美夢成真組合篇 SET B",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/AC2b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-12-20"
    }
   }
@@ -162,7 +162,7 @@
   "languages": {
    "id": {
     "name": "Booster Pack Koleksi TAG TEAM",
-    "source": "https://api.tcgdex.net/v2/id/sets/AC3D",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2020-07-10"
    }
   }
@@ -186,7 +186,7 @@
   "languages": {
    "id": {
     "name": "Booster Pack Koleksi TAG TEAM Set A",
-    "source": "https://api.tcgdex.net/v2/id/sets/AC3a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2020-07-10"
    }
   }
@@ -210,7 +210,7 @@
   "languages": {
    "id": {
     "name": "Booster Pack Koleksi TAG TEAM Set B",
-    "source": "https://api.tcgdex.net/v2/id/sets/AC3b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2020-07-10"
    }
   }
@@ -394,7 +394,7 @@
   "languages": {
    "id": {
     "name": "Starter Deck GX Hantaman Pertama",
-    "source": "https://api.tcgdex.net/v2/id/sets/AS1D",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-08-09"
    }
   }
@@ -422,12 +422,12 @@
   "languages": {
    "id": {
     "name": "Matahari & Bulan: Hantaman Pertama Set A",
-    "source": "https://api.tcgdex.net/v2/id/sets/AS1a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-08-09"
    },
    "th": {
     "name": "ซันแอนด์มูน เฟิร์สอิมแพค Sun & Moon: First Impact Set A",
-    "source": "https://api.tcgdex.net/v2/th/sets/AS1a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-02-01"
    }
   }
@@ -455,12 +455,12 @@
   "languages": {
    "id": {
     "name": "Matahari & Bulan: Hantaman Pertama Set B",
-    "source": "https://api.tcgdex.net/v2/id/sets/AS1b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-08-09"
    },
    "th": {
     "name": "ซันแอนด์มูน เฟิร์สอิมแพค Sun & Moon: First Impact Set B",
-    "source": "https://api.tcgdex.net/v2/th/sets/AS1b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-02-01"
    }
   }
@@ -484,7 +484,7 @@
   "languages": {
    "id": {
     "name": "Starter Deck GX Kebangkitan Legenda",
-    "source": "https://api.tcgdex.net/v2/id/sets/AS2D",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-10-23"
    }
   }
@@ -508,7 +508,7 @@
   "languages": {
    "id": {
     "name": "Booster Pack Kebangkitan Legenda Set A",
-    "source": "https://api.tcgdex.net/v2/id/sets/AS2a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-10-23"
    }
   }
@@ -532,7 +532,7 @@
   "languages": {
    "id": {
     "name": "Booster Pack Kebangkitan Legenda Set B",
-    "source": "https://api.tcgdex.net/v2/id/sets/AS2b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-10-23"
    }
   }
@@ -556,7 +556,7 @@
   "languages": {
    "id": {
     "name": "Starter Deck GX Bayangan Tersembunyi",
-    "source": "https://api.tcgdex.net/v2/id/sets/AS3D",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-12-21"
    }
   }
@@ -580,7 +580,7 @@
   "languages": {
    "id": {
     "name": "Booster Pack Bayangan Tersembunyi Set A",
-    "source": "https://api.tcgdex.net/v2/id/sets/AS3a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-12-21"
    }
   }
@@ -604,7 +604,7 @@
   "languages": {
    "id": {
     "name": "Booster Pack Bayangan Tersembunyi Set B",
-    "source": "https://api.tcgdex.net/v2/id/sets/AS3b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-12-21"
    }
   }
@@ -628,7 +628,7 @@
   "languages": {
    "id": {
     "name": "Starter Deck GX Penguasa Langit",
-    "source": "https://api.tcgdex.net/v2/id/sets/AS4D",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2020-03-04"
    }
   }
@@ -652,7 +652,7 @@
   "languages": {
    "id": {
     "name": "Booster Pack Penguasa Langit Set A",
-    "source": "https://api.tcgdex.net/v2/id/sets/AS4a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2020-03-04"
    }
   }
@@ -676,7 +676,7 @@
   "languages": {
    "id": {
     "name": "Booster Pack Penguasa Langit Set B",
-    "source": "https://api.tcgdex.net/v2/id/sets/AS4b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2020-03-04"
    }
   }
@@ -702,7 +702,7 @@
   "languages": {
    "zh-tw": {
     "name": "雙倍爆擊",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/AS5D",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2020-02-21"
    }
   }
@@ -728,7 +728,7 @@
   "languages": {
    "zh-tw": {
     "name": "雙倍爆擊 SET A",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/AS5a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2020-02-21"
    }
   }
@@ -754,7 +754,7 @@
   "languages": {
    "zh-tw": {
     "name": "雙倍爆擊 SET B",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/AS5b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2020-02-21"
    }
   }
@@ -780,7 +780,7 @@
   "languages": {
    "zh-tw": {
     "name": "傳說交鋒",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/AS6D",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2020-04-10"
    }
   }
@@ -806,7 +806,7 @@
   "languages": {
    "zh-tw": {
     "name": "傳說交鋒 SET A",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/AS6a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2020-04-10"
    }
   }
@@ -832,7 +832,7 @@
   "languages": {
    "zh-tw": {
     "name": "傳說交鋒 SET B",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/AS6b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2020-04-10"
    }
   }
@@ -857,12 +857,12 @@
   "languages": {
    "ja": {
     "name": "ブラックコレクション",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW1a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2010-12-17"
    },
    "ko": {
     "name": "블랙 컬렉션",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW1a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2010-12-17"
    }
   }
@@ -887,12 +887,12 @@
   "languages": {
    "ja": {
     "name": "ホワイトコレクション",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW1b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2010-12-17"
    },
    "ko": {
     "name": "화이트 컬렉션",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW1b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2010-12-17"
    }
   }
@@ -917,12 +917,12 @@
   "languages": {
    "ja": {
     "name": "レッドコレクション",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW2",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2011-07-15"
    },
    "ko": {
     "name": "레드 컬렉션",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW2",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2011-07-15"
    }
   }
@@ -947,12 +947,12 @@
   "languages": {
    "ja": {
     "name": "サイコドライブ",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW3a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2011-09-16"
    },
    "ko": {
     "name": "사이코 드라이브",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW3a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2011-09-16"
    }
   }
@@ -977,12 +977,12 @@
   "languages": {
    "ja": {
     "name": "ヘイルブリザード",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW3b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2011-09-16"
    },
    "ko": {
     "name": "헤일 블리자드",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW3b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2011-09-16"
    }
   }
@@ -1007,12 +1007,12 @@
   "languages": {
    "ja": {
     "name": "ダークラッシュ",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW4",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2011-12-16"
    },
    "ko": {
     "name": "다크러시",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW4",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2011-12-16"
    }
   }
@@ -1037,12 +1037,12 @@
   "languages": {
    "ja": {
     "name": "リューズブラスト",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW5a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-03-16"
    },
    "ko": {
     "name": "드래곤 블라스트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW5a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-03-16"
    }
   }
@@ -1067,12 +1067,12 @@
   "languages": {
    "ja": {
     "name": "リューノブレード",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW5b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-03-16"
    },
    "ko": {
     "name": "드래곤 블레이드",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW5b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-03-16"
    }
   }
@@ -1097,12 +1097,12 @@
   "languages": {
    "ja": {
     "name": "フリーズボルト",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW6a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-07-13"
    },
    "ko": {
     "name": "프리즈볼트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW6a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-07-13"
    }
   }
@@ -1127,12 +1127,12 @@
   "languages": {
    "ja": {
     "name": "コールドフレア",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW6b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-07-13"
    },
    "ko": {
     "name": "콜드플레어",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW6b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-07-13"
    }
   }
@@ -1157,12 +1157,12 @@
   "languages": {
    "ja": {
     "name": "プラズマゲイル",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW7",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-09-14"
    },
    "ko": {
     "name": "플라스마게일",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW7",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-09-14"
    }
   }
@@ -1187,12 +1187,12 @@
   "languages": {
    "ja": {
     "name": "ラセンフォース",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW8a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-12-14"
    },
    "ko": {
     "name": "스파이럴포스",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW8a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-12-14"
    }
   }
@@ -1217,12 +1217,12 @@
   "languages": {
    "ja": {
     "name": "ライデンナックル",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW8b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-12-14"
    },
    "ko": {
     "name": "볼트너클",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW8b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-12-14"
    }
   }
@@ -1247,12 +1247,12 @@
   "languages": {
    "ja": {
     "name": "メガロキャノン",
-    "source": "https://api.tcgdex.net/v2/ja/sets/BW9",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2013-03-15"
    },
    "ko": {
     "name": "메갈로캐논",
-    "source": "https://api.tcgdex.net/v2/ko/sets/BW9",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2013-03-15"
    }
   }
@@ -1276,7 +1276,7 @@
   "languages": {
    "zh-cn": {
     "name": "宝石包 第一卷",
-    "source": "https://api.tcgdex.net/v2/zh-cn/sets/CBB1C",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2025-01-17"
    }
   }
@@ -1410,7 +1410,7 @@
    },
    "ko": {
     "name": "마그마단vs아쿠아단 더블크라이시스",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CP1",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2015-01-30",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-8.jpg",
     "logoSource": "pokemon-card.com",
@@ -1452,7 +1452,7 @@
    },
    "ko": {
     "name": "레전드 컬렉션",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CP2",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2015-07-18",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-11.jpg",
     "logoSource": "pokemon-card.com",
@@ -1494,7 +1494,7 @@
    },
    "ko": {
     "name": "포켓심쿵 컬렉션",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CP3",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2016-01-29",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-15.jpg",
     "logoSource": "pokemon-card.com",
@@ -1536,7 +1536,7 @@
    },
    "ko": {
     "name": "프리미엄 챔피언팩",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CP4",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2016-04-16",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-17.jpg",
     "logoSource": "pokemon-card.com",
@@ -1578,7 +1578,7 @@
    },
    "ko": {
     "name": "냉혹한 반역자",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CP5",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2016-07-16",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-19.jpg",
     "logoSource": "pokemon-card.com",
@@ -1620,7 +1620,7 @@
    },
    "ko": {
     "name": "BASE PACK 20th Anniversary",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CP6",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2016-09-16",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-21.jpg",
     "logoSource": "pokemon-card.com",
@@ -3256,7 +3256,7 @@
   "languages": {
    "ja": {
     "name": "時空の創造: ダイヤモンドコレクション",
-    "source": "https://api.tcgdex.net/v2/ja/sets/DP1a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2006-11-30"
    }
   }
@@ -3280,7 +3280,7 @@
   "languages": {
    "ja": {
     "name": "時空の創造: パールコレクション",
-    "source": "https://api.tcgdex.net/v2/ja/sets/DP1b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2006-11-30"
    }
   }
@@ -3304,7 +3304,7 @@
   "languages": {
    "ja": {
     "name": "湖の秘密",
-    "source": "https://api.tcgdex.net/v2/ja/sets/DP2",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2007-03-02"
    }
   }
@@ -3328,7 +3328,7 @@
   "languages": {
    "ja": {
     "name": "ひかる闇",
-    "source": "https://api.tcgdex.net/v2/ja/sets/DP3",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2007-07-05"
    }
   }
@@ -3352,7 +3352,7 @@
   "languages": {
    "ja": {
     "name": "月光の追跡",
-    "source": "https://api.tcgdex.net/v2/ja/sets/DP4a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2007-10-26"
    }
   }
@@ -3376,7 +3376,7 @@
   "languages": {
    "ja": {
     "name": "夜明けの疾走",
-    "source": "https://api.tcgdex.net/v2/ja/sets/DP4b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2007-10-26"
    }
   }
@@ -3400,7 +3400,7 @@
   "languages": {
    "ja": {
     "name": "秘境の叫び",
-    "source": "https://api.tcgdex.net/v2/ja/sets/DP5a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2008-03-14"
    }
   }
@@ -3424,7 +3424,7 @@
   "languages": {
    "ja": {
     "name": "怒りの神殿",
-    "source": "https://api.tcgdex.net/v2/ja/sets/DP5b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2008-03-14"
    }
   }
@@ -3448,7 +3448,7 @@
   "languages": {
    "ja": {
     "name": "破空の激闘",
-    "source": "https://api.tcgdex.net/v2/ja/sets/DP6",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2008-07-10"
    }
   }
@@ -3473,12 +3473,12 @@
   "languages": {
    "ja": {
     "name": "ドラゴンセレクション",
-    "source": "https://api.tcgdex.net/v2/ja/sets/DS",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-01-27"
    },
    "ko": {
     "name": "드래곤 컬렉션",
-    "source": "https://api.tcgdex.net/v2/ko/sets/DS",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2012-01-27"
    }
   }
@@ -3663,12 +3663,12 @@
   "languages": {
    "ja": {
     "name": "EXバトルブースト",
-    "source": "https://api.tcgdex.net/v2/ja/sets/EBB",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2013-07-13"
    },
    "ko": {
     "name": "EX 배틀 부스트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/EBB",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2013-07-13"
    }
   }
@@ -3841,7 +3841,7 @@
   "uuid": "fbc726a4-a154-54c2-acac-1d267d6d04ec",
   "serie": "M",
   "releaseDate": "2025-07-28",
-  "cardDataStatus": "complete",
+  "cardDataStatus": "unknown",
   "identifiers": {
    "tcgplayerGroupIds": [
     24423
@@ -4162,7 +4162,7 @@
   "languages": {
    "ja": {
     "name": "30th CELEBRATION",
-    "source": "https://api.tcgdex.net/v2/ja/sets/M6a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2026-09-16"
    }
   }
@@ -4188,7 +4188,7 @@
   "languages": {
    "ja": {
     "name": "スターターセットMEGA メガゲンガーex",
-    "source": "https://api.tcgdex.net/v2/ja/sets/MBG",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2025-09-05"
    }
   }
@@ -4248,7 +4248,7 @@
   "languages": {
    "ja": {
     "name": "30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー",
-    "source": "https://api.tcgdex.net/v2/ja/sets/MF",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2026-09-16"
    }
   }
@@ -4777,7 +4777,7 @@
   "languages": {
    "ja": {
     "name": "ギンガの覇道",
-    "source": "https://api.tcgdex.net/v2/ja/sets/Pt1",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2008-10-10"
    }
   }
@@ -4801,7 +4801,7 @@
   "languages": {
    "ja": {
     "name": "時の果ての絆",
-    "source": "https://api.tcgdex.net/v2/ja/sets/Pt2",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2008-12-26"
    }
   }
@@ -4825,7 +4825,7 @@
   "languages": {
    "ja": {
     "name": "フロンティアの鼓動",
-    "source": "https://api.tcgdex.net/v2/ja/sets/Pt3",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2009-03-06"
    }
   }
@@ -4849,7 +4849,7 @@
   "languages": {
    "ja": {
     "name": "アルセウス光臨",
-    "source": "https://api.tcgdex.net/v2/ja/sets/Pt4",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2009-07-08"
    }
   }
@@ -4860,7 +4860,7 @@
   "uuid": "4b7bc115-890a-5a59-8b98-c664a5e8273c",
   "serie": "S",
   "releaseDate": "2022-05-11",
-  "cardDataStatus": "complete",
+  "cardDataStatus": "unknown",
   "identifiers": {
    "tcgplayerGroupIds": [
     23876
@@ -6974,12 +6974,12 @@
   "languages": {
    "ja": {
     "name": "シャイニーコレクション",
-    "source": "https://api.tcgdex.net/v2/ja/sets/SC",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2013-02-01"
    },
    "ko": {
     "name": "샤이니 컬렉션",
-    "source": "https://api.tcgdex.net/v2/ko/sets/SC",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2013-02-01"
    }
   }
@@ -7759,7 +7759,7 @@
   "languages": {
    "zh-tw": {
     "name": "特典卡 太陽&月亮",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/SM-P",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-10-09"
    }
   }
@@ -8452,7 +8452,7 @@
    },
    "ko": {
     "name": "빛나는 전설",
-    "source": "https://api.tcgdex.net/v2/ko/sets/SM3+",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2017-07-15"
    }
   }
@@ -9483,7 +9483,7 @@
   "uuid": "cc599df0-f020-5487-998b-a69697e51400",
   "serie": "S",
   "releaseDate": "2021-08-27",
-  "cardDataStatus": "complete",
+  "cardDataStatus": "unknown",
   "identifiers": {
    "tcgplayerGroupIds": [
     23840
@@ -9607,7 +9607,7 @@
   "uuid": "8a73adb3-6131-5bb1-8e42-55c3f0ab35b4",
   "serie": "SV",
   "releaseDate": "2022-11-29",
-  "cardDataStatus": "complete",
+  "cardDataStatus": "unknown",
   "identifiers": {
    "tcgplayerGroupIds": [
     23779
@@ -12081,7 +12081,7 @@
   "languages": {
    "ja": {
     "name": "ポケモンワールドチャンピオンシップス2023横浜 記念デッキ「ピカチュウ」",
-    "source": "https://api.tcgdex.net/v2/ja/sets/WCS23",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2023-07-28"
    }
   }
@@ -12106,12 +12106,12 @@
   "languages": {
    "ja": {
     "name": "THE BEST OF XY",
-    "source": "https://api.tcgdex.net/v2/ja/sets/XY",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2017-04-21"
    },
    "ko": {
     "name": "THE BEST OF XY",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2017-04-21"
    }
   }
@@ -12149,7 +12149,7 @@
    },
    "ko": {
     "name": "초능력의 제왕",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY10",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2016-03-18",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-16.jpg",
     "logoSource": "pokemon-card.com",
@@ -12191,7 +12191,7 @@
    },
    "ko": {
     "name": "타오르는 투사",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY11a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2016-06-17",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-18.jpg",
     "logoSource": "pokemon-card.com",
@@ -12233,7 +12233,7 @@
    },
    "ko": {
     "name": "냉혹한 반역자",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY11b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2016-06-17",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-19.jpg",
     "logoSource": "pokemon-card.com",
@@ -12275,7 +12275,7 @@
    },
    "ko": {
     "name": "X컬렉션",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY1a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2013-12-13",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-1.jpg",
     "logoSource": "pokemon-card.com",
@@ -12317,7 +12317,7 @@
    },
    "ko": {
     "name": "Y컬렉션",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY1b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2013-12-13",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-2.jpg",
     "logoSource": "pokemon-card.com",
@@ -12359,7 +12359,7 @@
    },
    "ko": {
     "name": "와일드 블레이즈",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY2",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2014-03-15",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-3.jpg",
     "logoSource": "pokemon-card.com",
@@ -12398,7 +12398,7 @@
    },
    "ko": {
     "name": "라이징피스트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY3",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2014-09-13"
    }
   }
@@ -12436,7 +12436,7 @@
    },
    "ko": {
     "name": "팬텀게이트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY4",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2014-09-13",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-5.jpg",
     "logoSource": "pokemon-card.com",
@@ -12478,7 +12478,7 @@
    },
    "ko": {
     "name": "가이아 볼케이노",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY5a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2014-12-13",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-7.jpg",
     "logoSource": "pokemon-card.com",
@@ -12520,7 +12520,7 @@
    },
    "ko": {
     "name": "타이달스톰",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY5b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2014-12-13",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-6.jpg",
     "logoSource": "pokemon-card.com",
@@ -12562,7 +12562,7 @@
    },
    "ko": {
     "name": "마그마단vs아쿠아단 더블크라이시스",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY6",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2015-03-14",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-9.jpg",
     "logoSource": "pokemon-card.com",
@@ -12604,7 +12604,7 @@
    },
    "ko": {
     "name": "밴디트링",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY7",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2015-06-20",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-10.jpg",
     "logoSource": "pokemon-card.com",
@@ -12646,7 +12646,7 @@
    },
    "ko": {
     "name": "푸른 충격",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY8a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2015-09-26",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-13.jpg",
     "logoSource": "pokemon-card.com",
@@ -12688,7 +12688,7 @@
    },
    "ko": {
     "name": "붉은 섬광 충격",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY8b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2015-09-26",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-12.jpg",
     "logoSource": "pokemon-card.com",
@@ -12730,7 +12730,7 @@
    },
    "ko": {
     "name": "천공의 분노",
-    "source": "https://api.tcgdex.net/v2/ko/sets/XY9",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2015-12-11",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/xy/extend-item-xy-14.jpg",
     "logoSource": "pokemon-card.com",
@@ -12950,7 +12950,7 @@
   "languages": {
    "ja": {
     "name": "その他プロモ",
-    "source": "https://github.com/tcgdex/cards-database/blob/master/data-asia/misc/miscp.ts",
+    "source": "https://github.com/tcgdex/cards-database/blob/110917524aefd6eee70d40e008e73bf629c227ff/data-asia/Miscellaneous/Miscellaneous%20Promos.ts",
     "releaseDate": "1996-01-01"
    }
   }
@@ -13192,7 +13192,7 @@
    },
    "de": {
     "name": "McDonald’s Kollektion 2011",
-    "source": "https://api.tcgdex.net/v2/de/sets/2011bw",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2011-06-17"
    }
   }
@@ -13453,7 +13453,7 @@
    },
    "de": {
     "name": "McDonald’s Kollektion 2017",
-    "source": "https://api.tcgdex.net/v2/de/sets/2017sm",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2017-08-03"
    }
   }
@@ -13497,7 +13497,7 @@
    },
    "de": {
     "name": "McDonald's Kollektion 2018",
-    "source": "https://api.tcgdex.net/v2/de/sets/2018sm",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2018-10-19"
    }
   }
@@ -13570,7 +13570,7 @@
    },
    "de": {
     "name": "McDonald’s Kollektion 2019",
-    "source": "https://api.tcgdex.net/v2/de/sets/2019sm",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2019-10-15"
    }
   }
@@ -13664,7 +13664,7 @@
    },
    "de": {
     "name": "McDonald’s Kollektion 2021",
-    "source": "https://api.tcgdex.net/v2/de/sets/2021swsh",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2021-02-09",
     "logo": "https://assets.tcgdex.net/univ/mc/2021swsh/symbol.png",
     "logoSource": "tcgdex",
@@ -13724,7 +13724,7 @@
    },
    "de": {
     "name": "McDonald's Kollektion 2022",
-    "source": "https://api.tcgdex.net/v2/de/sets/2022swsh",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2022-08-03"
    }
   }
@@ -13781,7 +13781,7 @@
    },
    "de": {
     "name": "McDonald's Kollektion 2023",
-    "source": "https://api.tcgdex.net/v2/de/sets/2023sv",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2023-08-01"
    }
   }
@@ -13838,7 +13838,7 @@
    },
    "de": {
     "name": "McDonald's Kollektion 2024",
-    "source": "https://api.tcgdex.net/v2/de/sets/2024sv",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2024-12-04"
    }
   }
@@ -14077,7 +14077,7 @@
    },
    "ko": {
     "name": "최강의 유전자",
-    "source": "https://api.tcgdex.net/v2/ko/sets/A1",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2024-10-30",
     "logo": "https://assets.tcgdex.net/en/tcgp/A1/logo.png",
     "logoSource": "tcgdex",
@@ -14160,7 +14160,7 @@
    },
    "ko": {
     "name": "환상이 있는 섬",
-    "source": "https://api.tcgdex.net/v2/ko/sets/A1a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2024-12-17",
     "logo": "https://assets.tcgdex.net/en/tcgp/A1a/logo.png",
     "logoSource": "tcgdex",
@@ -14243,7 +14243,7 @@
    },
    "ko": {
     "name": "시공의 격투",
-    "source": "https://api.tcgdex.net/v2/ko/sets/A2",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2025-01-30",
     "logo": "https://assets.tcgdex.net/en/tcgp/A2/logo.png",
     "logoSource": "tcgdex",
@@ -14327,7 +14327,7 @@
    },
    "ko": {
     "name": "초극의 빛",
-    "source": "https://api.tcgdex.net/v2/ko/sets/A2a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2025-02-28",
     "logo": "https://assets.tcgdex.net/en/tcgp/A2a/logo.png",
     "logoSource": "tcgdex",
@@ -14411,7 +14411,7 @@
    },
    "ko": {
     "name": "샤이닝 하이",
-    "source": "https://api.tcgdex.net/v2/ko/sets/A2b",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2025-03-27",
     "logo": "https://assets.tcgdex.net/en/tcgp/A2b/logo.png",
     "logoSource": "tcgdex",
@@ -14494,7 +14494,7 @@
    },
    "ko": {
     "name": "쌍천의 수호자",
-    "source": "https://api.tcgdex.net/v2/ko/sets/A3",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2025-04-30",
     "logo": "https://assets.tcgdex.net/en/tcgp/A3/logo.png",
     "logoSource": "tcgdex",
@@ -14617,8 +14617,7 @@
     "pt": "Nascentes Reclusas",
     "ko": "미지의 수역",
     "ja": "未知なる水域",
-    "zh-tw": "未知水域",
-    "zh-cn": "未知水域"
+    "zh-tw": "未知水域"
    },
    "releaseDate": "2025-08-28",
    "cardCount": {
@@ -14679,7 +14678,7 @@
    },
    "ja": {
     "name": "未知なる水域",
-    "source": "https://api.tcgdex.net/v2/ja/sets/A4a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2025-08-28",
     "logo": "https://assets.tcgdex.net/en/tcgp/A4a/logo.png",
     "logoSource": "tcgdex",
@@ -14687,7 +14686,7 @@
    },
    "ko": {
     "name": "미지의 수역",
-    "source": "https://api.tcgdex.net/v2/ko/sets/A4a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2025-08-28",
     "logo": "https://assets.tcgdex.net/en/tcgp/A4a/logo.png",
     "logoSource": "tcgdex",
@@ -14695,15 +14694,7 @@
    },
    "zh-tw": {
     "name": "未知水域",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/A4a",
-    "releaseDate": "2025-08-28",
-    "logo": "https://assets.tcgdex.net/en/tcgp/A4a/logo.png",
-    "logoSource": "tcgdex",
-    "logoLanguage": "en"
-   },
-   "zh-cn": {
-    "name": "未知水域",
-    "source": "https://api.tcgdex.net/v2/zh-cn/sets/A4a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2025-08-28",
     "logo": "https://assets.tcgdex.net/en/tcgp/A4a/logo.png",
     "logoSource": "tcgdex",
@@ -14805,7 +14796,7 @@
    },
    "ko": {
     "name": "홍련 블레이즈",
-    "source": "https://api.tcgdex.net/v2/ko/sets/B1a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2025-12-17"
    }
   }
@@ -14886,7 +14877,7 @@
    },
    "ko": {
     "name": "몽환 퍼레이드",
-    "source": "https://api.tcgdex.net/v2/ko/sets/B2",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2026-01-29",
     "logo": "https://assets.tcgdex.net/en/tcgp/B2/logo.png",
     "logoSource": "tcgdex",
@@ -14949,7 +14940,7 @@
    },
    "ko": {
     "name": "Paldean Wonders",
-    "source": "https://api.tcgdex.net/v2/ko/sets/B2a",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2026-02-26"
    }
   }
@@ -14960,7 +14951,7 @@
   "uuid": "f4b3b5c9-cc29-5f80-9ead-62195cf169c0",
   "serie": "tcgp",
   "releaseDate": "2024-10-30",
-  "cardDataStatus": "complete",
+  "cardDataStatus": "unknown",
   "tcgdex": {
    "name": {
     "de": "PROMO-A",
@@ -15029,7 +15020,7 @@
    },
    "ko": {
     "name": "Promo-A",
-    "source": "https://api.tcgdex.net/v2/ko/sets/P-A",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2024-10-30",
     "logo": "https://assets.tcgdex.net/en/tcgp/P-A/logo.png",
     "logoSource": "tcgdex",
@@ -15693,7 +15684,7 @@
    },
    "es": {
     "name": "Explosión Plasma",
-    "source": "https://api.tcgdex.net/v2/es/sets/bw10",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2013-08-14",
     "logo": "https://assets.tcgdex.net/en/bw/bw10/logo.png",
     "logoSource": "tcgdex",
@@ -15769,7 +15760,7 @@
    },
    "es": {
     "name": "Tesoros Legendarios",
-    "source": "https://api.tcgdex.net/v2/es/sets/bw11",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2013-11-06",
     "logo": "https://assets.tcgdex.net/en/bw/bw11/logo.png",
     "logoSource": "tcgdex",
@@ -15785,7 +15776,7 @@
    },
    "de": {
     "name": "Legendäre Schätze",
-    "source": "https://api.tcgdex.net/v2/de/sets/bw11",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2013-11-06",
     "logo": "https://assets.tcgdex.net/en/bw/bw11/logo.png",
     "logoSource": "tcgdex",
@@ -16756,7 +16747,7 @@
    },
    "es": {
     "name": "Llamada de las Leyendas",
-    "source": "https://api.tcgdex.net/v2/es/sets/col1",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2011-02-09",
     "logo": "https://assets.tcgdex.net/en/col/col1/logo.png",
     "logoSource": "tcgdex",
@@ -16848,7 +16839,7 @@
    },
    "de": {
     "name": "Doppeltes Dilemma",
-    "source": "https://api.tcgdex.net/v2/de/sets/dc1",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2015-03-25",
     "logo": "https://assets.tcgdex.net/en/xy/dc1/logo.png",
     "logoSource": "tcgdex",
@@ -20365,17 +20356,17 @@
   "languages": {
    "en": {
     "name": "Delta Reign",
-    "source": "https://api.tcgdex.net/v2/en/sets/me06",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2026-11-06"
    },
    "fr": {
     "name": "Règne Delta",
-    "source": "https://api.tcgdex.net/v2/fr/sets/me06",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2026-11-06"
    },
    "es": {
     "name": "Dominio Delta",
-    "source": "https://api.tcgdex.net/v2/es/sets/me06",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2026-11-06"
    },
    "es-mx": {
@@ -20385,7 +20376,7 @@
    },
    "it": {
     "name": "Dominio Delta ",
-    "source": "https://api.tcgdex.net/v2/it/sets/me06",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2026-11-06"
    },
    "pt": {
@@ -20395,7 +20386,7 @@
    },
    "de": {
     "name": "Delta-Herrschaft",
-    "source": "https://api.tcgdex.net/v2/de/sets/me06",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2026-11-06"
    }
   }
@@ -20468,7 +20459,7 @@
   "uuid": "7ab2ada7-a472-5623-bf84-52204caaf5ca",
   "serie": "me",
   "releaseDate": "2025-09-26",
-  "cardDataStatus": "complete",
+  "cardDataStatus": "unknown",
   "identifiers": {
    "tcgplayerGroupIds": [
     24451
@@ -20942,7 +20933,7 @@
    },
    "de": {
     "name": "Nintendo Black Star Promos",
-    "source": "https://api.tcgdex.net/v2/de/sets/np",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2003-10-01",
     "logo": "https://assets.tcgdex.net/en/pop/np/logo.png",
     "logoSource": "tcgdex",
@@ -21281,7 +21272,7 @@
    },
    "de": {
     "name": "POP Serie 1",
-    "source": "https://api.tcgdex.net/v2/de/sets/pop1",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2004-09-01",
     "logo": "https://assets.tcgdex.net/en/pop/pop1/logo.png",
     "logoSource": "tcgdex",
@@ -21350,7 +21341,7 @@
    },
    "de": {
     "name": "POP Serie 2",
-    "source": "https://api.tcgdex.net/v2/de/sets/pop2",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2005-08-01",
     "logo": "https://assets.tcgdex.net/en/pop/pop2/logo.png",
     "logoSource": "tcgdex",
@@ -21419,7 +21410,7 @@
    },
    "de": {
     "name": "POP Serie 3",
-    "source": "https://api.tcgdex.net/v2/de/sets/pop3",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2006-04-01",
     "logo": "https://assets.tcgdex.net/en/pop/pop3/logo.png",
     "logoSource": "tcgdex",
@@ -21488,7 +21479,7 @@
    },
    "de": {
     "name": "POP Serie 4",
-    "source": "https://api.tcgdex.net/v2/de/sets/pop4",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2006-08-01",
     "logo": "https://assets.tcgdex.net/en/pop/pop4/logo.png",
     "logoSource": "tcgdex",
@@ -21547,7 +21538,7 @@
    },
    "de": {
     "name": "POP Serie 5",
-    "source": "https://api.tcgdex.net/v2/de/sets/pop5",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2007-03-01",
     "logo": "https://assets.tcgdex.net/en/pop/pop5/logo.png",
     "logoSource": "tcgdex",
@@ -21597,7 +21588,7 @@
    },
    "de": {
     "name": "POP Series 6",
-    "source": "https://api.tcgdex.net/v2/de/sets/pop6",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2007-09-01",
     "logo": "https://assets.tcgdex.net/en/pop/pop6/logo.png",
     "logoSource": "tcgdex",
@@ -21666,7 +21657,7 @@
    },
    "de": {
     "name": "POP Serie 7",
-    "source": "https://api.tcgdex.net/v2/de/sets/pop7",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2008-03-01",
     "logo": "https://assets.tcgdex.net/en/pop/pop7/logo.png",
     "logoSource": "tcgdex",
@@ -21716,7 +21707,7 @@
    },
    "de": {
     "name": "POP Series 8",
-    "source": "https://api.tcgdex.net/v2/de/sets/pop8",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2008-09-01",
     "logo": "https://assets.tcgdex.net/en/pop/pop8/logo.png",
     "logoSource": "tcgdex",
@@ -21785,7 +21776,7 @@
    },
    "de": {
     "name": "POP Serie 9",
-    "source": "https://api.tcgdex.net/v2/de/sets/pop9",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2009-03-01",
     "logo": "https://assets.tcgdex.net/en/pop/pop9/logo.png",
     "logoSource": "tcgdex",
@@ -21824,7 +21815,7 @@
    },
    "es": {
     "name": "Colección Radiante",
-    "source": "https://api.tcgdex.net/v2/es/sets/rc",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2013-11-06"
    }
   }
@@ -27057,7 +27048,7 @@
    },
    "de": {
     "name": "EX trainer Kit (Latias)",
-    "source": "https://api.tcgdex.net/v2/de/sets/tk-ex-latia",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2004-07-01",
     "logo": "https://assets.tcgdex.net/univ/tk/tk-ex-latia/symbol.png",
     "logoSource": "tcgdex",
@@ -27130,7 +27121,7 @@
    },
    "de": {
     "name": "EX trainer Kit (Latios)",
-    "source": "https://api.tcgdex.net/v2/de/sets/tk-ex-latio",
+    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
     "releaseDate": "2004-07-01",
     "logo": "https://assets.tcgdex.net/univ/tk/tk-ex-latio/symbol.png",
     "logoSource": "tcgdex",

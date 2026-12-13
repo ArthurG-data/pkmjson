@@ -56,7 +56,8 @@
           ]
         },
         "additionalProperties": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         }
       }
     }

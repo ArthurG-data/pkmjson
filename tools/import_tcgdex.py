@@ -5,8 +5,9 @@
 
 It writes:
 - sets/series.json: every TCGdex series, keyed `<region>/<serie>`, with its name per language;
-- sets/sets.json: in every set's entry, the keys this tool owns (`serie`, `identifiers` and `tcgdex`). The other
-  keys are kept: `languages` is import_sets.py's, `uuid` is uuids.py's. A TCGdex set sets.json lacks is added.
+- sets/sets.json: in every set's entry, the keys this tool owns (`serie`, `releaseDate`, `cardDataStatus`,
+  `identifiers` and `tcgdex`). The other keys are kept: `languages` is import_sets.py's, `uuid` is uuids.py's. A
+  TCGdex set sets.json lacks is added.
 - data/cards/<region>/<set>.json: the set's cards, each with its printings (see tools/tcgdex.py for the rules);
 - data/translations.json: TCGdex's meta/translations merged with mappings/translations.json (upstream wins on key conflict), giving localised enum labels across all 12 active card languages.
 
@@ -273,12 +274,13 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
                            "reason": "filed under a set file that declares another file's set id"})
             continue
         home_cards[region, card["id"]] = _merge_language_supplement(base, card)
-    asia_by_set: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    cards_by_set: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
     for region, card_id in sorted(home_cards):
-        if region == "asia":
-            asia_by_set[home_cards[region, card_id]["set"]].append((region, card_id))
-    for set_id, card_keys in sorted(asia_by_set.items()):
-        tcg = (sets.get(f"asia/{set_id}") or {}).get("tcgdex") or {}
+        cards_by_set[region, home_cards[region, card_id]["set"]].append((region, card_id))
+    for _key, entry in sorted(sets.items()):
+        region, set_id = entry["region"], entry["set"]
+        card_keys = cards_by_set.get((region, set_id), ())
+        tcg = entry.get("tcgdex") or {}
         phantom_cards = tcgdex.is_phantom_zh_cn_set(home_cards[k] for k in card_keys)
         has_any_zh_cn = any(tcgdex._has_lang(home_cards[k], "zh-cn") for k in card_keys)
         phantom_meta = tcgdex.phantom_zh_cn_set_fields(tcg) if (phantom_cards or not has_any_zh_cn) else []
@@ -295,12 +297,14 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
                         tcg[field] = rem
                     else:
                         tcg.pop(field)
-            review.append({"region": "asia", "set": set_id, "language": "zh-cn", "cards": stripped,
+            review.append({"region": region, "set": set_id, "language": "zh-cn", "cards": stripped,
                            "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"})
     species_names = tcgdex.load_species_names()
     te_names = tcgdex.load_trainer_energy_names()
     extra_species = tcgdex.build_extra_species_names(home_cards.values())
-    for _set_id, card_keys in sorted(asia_by_set.items()):
+    for (region, _set_id), card_keys in sorted(cards_by_set.items()):
+        if region != "asia":
+            continue
         bad_by_id = tcgdex.set_colliding_languages(
             (home_cards[k] for k in card_keys), species_names, te_names, extra_species,
         )

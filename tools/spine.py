@@ -67,7 +67,7 @@ def card_errors(spine: uuids.Spine) -> list[str]:
     import tcgdex
 
     for key, s in sorted(spine.series.items()):
-        if not s.get("name"):
+        if not any(v for v in (s.get("name") or {}).values()):
             errors.append(f"sets/series.json: {key}: empty name")
     for key, s in sorted(spine.sets.items()):
         if s.get("serie") and f"{s['region']}/{s['serie']}" not in spine.series:
@@ -265,7 +265,7 @@ def language_integrity_errors(
     te_names=None,
 ) -> list[str]:
     """Check language integrity across the spine: no non-canonical language aliases (such as ``pt-br``), every card
-    printing language valid for its ``(region, game)``, no Asian set carrying phantom ``zh-cn`` copied verbatim from
+    printing language valid for its ``(region, game)``, no set carrying phantom ``zh-cn`` copied verbatim from
     ``zh-tw``, and no Asian card fusing colliding languages naming different cards."""
     import tcgdex
     from pkmjson import LANGUAGE_ALIASES, allowed_languages
@@ -306,12 +306,10 @@ def language_integrity_errors(
                 errors.append(f"data/cards/{key}.json: {card['id']}: language {lang} not allowed for "
                               f"{body['region']}/{game}")
     extra_species = tcgdex.build_extra_species_names(v for vs in views_by_set.values() for v in vs)
-    for key, views in sorted(views_by_set.items()):
-        if spine.cards[key]["region"] != "asia":
-            continue
-        if tcgdex.is_phantom_zh_cn_set(views):
+    for key, set_entry in sorted(spine.sets.items()):
+        views = views_by_set.get(key) or []
+        if views and tcgdex.is_phantom_zh_cn_set(views):
             errors.append(f"data/cards/{key}.json: phantom zh-cn copied verbatim from zh-tw with no zh-cn images")
-        set_entry = spine.sets.get(key) or {}
         tcg_meta = set_entry.get("tcgdex") or {}
         if not any(tcgdex._has_lang(v, "zh-cn") for v in views):
             for field in tcgdex.phantom_zh_cn_set_fields(tcg_meta):
@@ -321,8 +319,9 @@ def language_integrity_errors(
             if (zh_cn.get("name") and zh_cn.get("name") == zh_tw.get("name")
                     and (not zh_cn.get("logo") or zh_cn.get("logoLanguage"))):
                 errors.append(f"sets/sets.json: {key}: phantom zh-cn languages entry copied verbatim from zh-tw")
-        for card_id, bad in sorted(tcgdex.set_colliding_languages(views, species, te, extra_species).items()):
-            errors.append(f"data/cards/{key}.json: {card_id}: colliding language(s) {', '.join(bad)}")
+        if views and set_entry["region"] == "asia":
+            for card_id, bad in sorted(tcgdex.set_colliding_languages(views, species, te, extra_species).items()):
+                errors.append(f"data/cards/{key}.json: {card_id}: colliding language(s) {', '.join(bad)}")
     return errors
 
 

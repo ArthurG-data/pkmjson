@@ -1319,20 +1319,23 @@ def load_set_metadata(path: Path = MAPPINGS / "set_metadata.json") -> dict:
 def canonical_release_date(raw: str | dict | None, region: str) -> str | None:
     """Single ISO release date from TCGdex's string-or-dict releaseDate: home language when present, else earliest."""
     if isinstance(raw, str):
-        return raw
-    if isinstance(raw, dict) and raw:
+        return raw or None
+    if isinstance(raw, dict):
         home = "en" if region == "international" else "ja"
-        return raw.get(home) or min(raw.values())
+        if isinstance(home_rd := raw.get(home), str) and home_rd:
+            return home_rd
+        dates = [v for v in raw.values() if isinstance(v, str) and v]
+        return min(dates) if dates else None
     return None
 
 
 def card_data_status(card_count: int, official_count: int | None) -> str:
-    """'empty' when no cards are imported, 'partial' when fewer than official_count, else 'complete'."""
+    """'empty' when no cards are imported, 'unknown' when cards exist but official_count is 0/absent (open-ended
+    promo sets), 'partial' when fewer than official_count, else 'complete'."""
     if card_count == 0:
         return "empty"
-    if official_count and card_count < official_count:
+    if not official_count:
+        return "unknown"
+    if card_count < official_count:
         return "partial"
     return "complete"
-
-
-

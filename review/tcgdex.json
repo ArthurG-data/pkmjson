@@ -49,6 +49,13 @@
   "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"
  },
  {
+  "region": "international",
+  "set": "A4a",
+  "language": "zh-cn",
+  "cards": 0,
+  "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"
+ },
+ {
   "region": "asia",
   "card": "S-P-068",
   "languages": [

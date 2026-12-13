@@ -24,7 +24,7 @@ Each release attaches seven files to a GitHub release, each with its JSON schema
 
 | File | Keyed by | Holds |
 |---|---|---|
-| `AllSets.json` | `<region>/<set>` (`international/sv08`) | the set's `id` (its key) and UUID, its series (id, UUID, names), canonical `releaseDate`, `cardDataStatus` (`complete`/`partial`/`empty`), TCGplayer group and Cardmarket expansion ids, raw TCGdex metadata (`tcgdex`), and per-language `languages` (the canonical lookup for localized set name, `releaseDate`, and logo with source attribution) |
+| `AllSets.json` | `<region>/<set>` (`international/sv08`) | the set's `id` (its key) and UUID, its series (id, UUID, names), canonical `releaseDate`, `cardDataStatus` (`complete`/`partial`/`unknown`/`empty`), TCGplayer group and Cardmarket expansion ids, raw TCGdex metadata (`tcgdex`), and per-language `languages` (the canonical lookup for localized set name, `releaseDate`, and logo with source attribution) |
 | `AllCards.json` | `<region>/<card id>` (`international/sv08-001`) | the card's UUID, its oracle id, its set and set UUID, its number, its gameplay facts and text in every language, its legality (`legal`, and `banned`: the formats that ban it by name), and the keys of its printings |
 | `AllPrintings.json` | `<region>/<printing id>` (`international/sv08-001~fr`) | one card in one language and version: its UUID, its card's and oracle's UUIDs, its finishes, promo types, image, TCGdex variant ids, the TCGplayer and Cardmarket product and the CardTrader id of each finish |
 | `AllProducts.json` | `<family id>:<language>` (`sv08-etb:fr`) | one sealed product in one language: its `id` (its key), its UUID, its family's UUID, its contents (each card with its printing's UUID, each pool set with its UUID) and the sources that state them |
@@ -123,8 +123,8 @@ of its own. `AllPrintings` lays them out one printing per entry.
 
 - `sets/series.json` lists the TCGdex series, keyed `<region>/<serie>`.
 - `sets/sets.json` lists every set, keyed `<region>/<set>`. `tools/import_tcgdex.py` writes its `serie`,
-  `identifiers` and `tcgdex` facts, and `tools/import_sets.py` writes its `languages`: the name printed on the
-  packs and a logo, each citing its source.
+  `releaseDate`, `cardDataStatus`, `identifiers` and `tcgdex` facts, and `tools/import_sets.py` writes its `languages`:
+  each language's set name, `releaseDate` and logo, citing its source.
 - `data/cards/<region>/<set>.json` holds the set's cards, one per line.
 - `data/sealed/<region>/<set>/<id>.json` holds one product family.
 - `data/uuids/<kind>.json` is the UUID registry.

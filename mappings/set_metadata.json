@@ -1,7 +1,7 @@
 {
  "seriesNames": {
   "asia/DP": {
-   "ja": "ダイヤモンド&パール"
+   "ja": "DP"
   },
   "asia/DPt": {
    "ja": "DPt"
@@ -11,7 +11,7 @@
   "asia/miscp": {
    "ja": {
     "name": "その他プロモ",
-    "source": "https://github.com/tcgdex/cards-database/blob/master/data-asia/misc/miscp.ts"
+    "source": "https://github.com/tcgdex/cards-database/blob/110917524aefd6eee70d40e008e73bf629c227ff/data-asia/Miscellaneous/Miscellaneous%20Promos.ts"
    }
   }
  },
