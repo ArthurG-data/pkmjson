@@ -638,7 +638,12 @@ def test_load_oracle_splits_and_spine_validation(tmp_path):
     with pytest.raises(ValueError, match="invalid trainerType"):
         tcgdex.load_oracle_splits(bad_fix)
 
-    # Spine check catches missing cards, cross-name split groups, and raw-fingerprint collisions.
+    bad_shape = tmp_path / "shape.json"
+    bad_shape.write_text(json.dumps({"splits": [], "trainerTypeFixes": {}}))
+    with pytest.raises(ValueError, match="must be a JSON object"):
+        tcgdex.load_oracle_splits(bad_shape)
+
+    # Spine check catches missing cards, cross-name split groups, raw-fingerprint collisions, and unexplained splits.
     t1 = {"id": "zz1-1", "localId": "1", "category": "Trainer", "name": {"en": "Bill"},
           "effect": {"en": "Draw 2 cards."}, "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
     t2 = {"id": "zz1-2", "localId": "2", "category": "Trainer", "name": {"en": "Bill"},
@@ -651,6 +656,7 @@ def test_load_oracle_splits_and_spine_validation(tmp_path):
     good.write_text(json.dumps({"splits": {"bill/wotc": {"cards": ["international/zz1-1", "international/zz1-2"]}},
                                 "trainerTypeFixes": {}}))
     assert spine_module.oracle_split_errors(spine, good) == []
+    assert any("must be a JSON object" in e for e in spine_module.oracle_split_errors(spine, bad_shape))
 
     bad_fp = tmp_path / "bad_fp.json"
     bad_fp.write_text(json.dumps({"splits": {"bill/wotc": {"cards": ["international/zz1-1"]}}, "trainerTypeFixes": {}}))
@@ -660,6 +666,32 @@ def test_load_oracle_splits_and_spine_validation(tmp_path):
     bad_span.write_text(json.dumps({"splits": {"mixed": {"cards": ["international/zz1-1", "international/zz1-2",
                                                                    "international/zz1-3"]}}, "trainerTypeFixes": {}}))
     assert any("spans multiple cards" in e for e in spine_module.oracle_split_errors(spine, bad_span))
+
+    # Unexplained split guard catches a Trainer type typo, a textless Special Energy tagged Normal, and a typeless
+    # Basic/Special-ambiguous Darkness Energy.
+    d1 = {"id": "zz1-4", "localId": "4", "category": "Trainer", "trainerType": "Item", "name": {"en": "Dual Ball"},
+          "effect": {"en": "Flip 2 coins."}, "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    d2 = {"id": "zz1-5", "localId": "5", "category": "Trainer", "trainerType": "Stadium", "name": {"en": "Dual Ball"},
+          "effect": {"en": "Flip 2 coins."}, "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    e1 = {"id": "zz1-6", "localId": "6", "category": "Energy", "energyType": "Special",
+          "name": {"en": "Bubbly Water Energy"}, "effect": {"en": "Provides {W} Energy."},
+          "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    e2 = {"id": "zz1-7", "localId": "7", "category": "Energy", "energyType": "Normal",
+          "name": {"en": "Bubbly Water Energy"}, "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    k1 = {"id": "zz1-8", "localId": "8", "category": "Energy", "energyType": "Normal",
+          "name": {"en": "Darkness Energy"}, "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    k2 = {"id": "zz1-9", "localId": "9", "category": "Energy", "energyType": "Special",
+          "name": {"en": "Darkness Energy"}, "effect": {"en": "+10 damage."},
+          "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    k3 = {"id": "zz1-10", "localId": "10", "category": "Energy", "name": {"en": "Darkness Energy"},
+          "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
+    sp2 = write_spine(tmp_path / "sp2", [d1, d2, e1, e2, k1, k2, k3])
+    empty = tmp_path / "empty.json"
+    empty.write_text(json.dumps({"splits": {}, "trainerTypeFixes": {}}))
+    errs = spine_module.oracle_split_errors(sp2, empty)
+    assert any("unexplained split on tcg/Trainer 'dual ball'" in e for e in errs)
+    assert any("unexplained split on tcg/Energy 'bubbly water energy'" in e for e in errs)
+    assert any("unknown basic/special kind" in e for e in errs)
 
 
 # --- UUIDs --------------------------------------------------------------------------------------------------------

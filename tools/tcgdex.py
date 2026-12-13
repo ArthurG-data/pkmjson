@@ -313,6 +313,10 @@ def canonical_language(languages: Iterable[str]) -> str:
 VALID_TRAINER_TYPES = frozenset({
     "Item", "Rocket's Secret Machine", "Stadium", "Supporter", "Technical Machine", "Tool",
 })
+BASIC_ENERGY_NAMES = frozenset({
+    "grass energy", "fire energy", "water energy", "lightning energy", "psychic energy",
+    "fighting energy", "darkness energy", "metal energy", "fairy energy",
+})
 _MISSING_EFFECT_TOKENS = frozenset({"$$$card.rules.missing.token$$$"})
 
 
@@ -335,8 +339,11 @@ def load_oracle_splits(path: Path = MAPPINGS / "oracle_splits.json") -> OracleOv
     unknown = set(raw) - {"splits", "trainerTypeFixes"}
     if unknown:
         raise ValueError(f"{path}: unexpected top-level keys {sorted(unknown)}")
+    raw_splits = raw.get("splits", {})
+    if not isinstance(raw_splits, dict):
+        raise ValueError(f"{path}: 'splits' must be a JSON object")
     splits: dict[str, str] = {}
-    for group, entry in raw.get("splits", {}).items():
+    for group, entry in raw_splits.items():
         cards = entry.get("cards") if isinstance(entry, dict) else None
         if not isinstance(cards, list) or not cards or not all(isinstance(c, str) and "/" in c for c in cards):
             raise ValueError(f"{path}: split {group!r} must have a non-empty list of '<region>/<card id>' strings")
@@ -344,8 +351,11 @@ def load_oracle_splits(path: Path = MAPPINGS / "oracle_splits.json") -> OracleOv
             if card_key in splits:
                 raise ValueError(f"{path}: card {card_key!r} listed in both {splits[card_key]!r} and {group!r}")
             splits[card_key] = group
+    raw_fixes = raw.get("trainerTypeFixes", {})
+    if not isinstance(raw_fixes, dict):
+        raise ValueError(f"{path}: 'trainerTypeFixes' must be a JSON object")
     fixes: dict[str, str] = {}
-    for card_key, trainer_type in raw.get("trainerTypeFixes", {}).items():
+    for card_key, trainer_type in raw_fixes.items():
         if not isinstance(card_key, str) or "/" not in card_key:
             raise ValueError(f"{path}: invalid trainerTypeFixes key {card_key!r}")
         if trainer_type not in VALID_TRAINER_TYPES:

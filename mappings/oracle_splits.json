@@ -41,8 +41,8 @@
       "reason": "Gym Heroes Trainer (Item) vs Cosmic Eclipse Supporter; Japan-only Supporter erratum, no international erratum"
     },
     "here-comes-team-rocket/wotc": {
-      "cards": ["international/base5-15", "international/base5-71"],
-      "reason": "Team Rocket Trainer (Item) vs EX Team Rocket Returns / Evolutions Supporter; no international erratum"
+      "cards": ["international/base5-15", "international/base5-71", "international/cel25cc-CC006"],
+      "reason": "Team Rocket Trainer (Item) and its verbatim Celebrations Classic Collection reprint vs EX Team Rocket Returns / Evolutions Supporter; no international erratum"
     },
     "magnetic-storm/ex": {
       "cards": ["international/ex5-91"],
@@ -91,6 +91,10 @@
     "root-fossil/ex": {
       "cards": ["international/ex12-80", "international/ex13-93", "international/ex16-86", "international/ex2-92"],
       "reason": "EX Series Root Fossil does not award a Prize card on Knock Out, unlike DP6 Legends Awakened; no erratum"
+    },
+    "super-potion/base": {
+      "cards": ["international/base1-90", "international/base4-117"],
+      "reason": "Base Set discards an Energy as a cost to remove up to 4 damage counters vs XY/SV heals 60 then discards an Energy; no erratum"
     }
   },
   "trainerTypeFixes": {

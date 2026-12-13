@@ -99,8 +99,9 @@ def link_errors(spine: uuids.Spine) -> list[str]:
 
 def oracle_split_errors(spine: uuids.Spine, path=None) -> list[str]:
     """Check mappings/oracle_splits.json against the spine: every named card exists, is an English Trainer/Energy,
-    split groups stay within one (game, category, name), and no split or trainerTypeFix is bypassed by a shared raw
-    English fingerprint."""
+    split groups stay within one (game, category, name), no split or trainerTypeFix is bypassed by a shared raw
+    English fingerprint, and every multi-oracle English Trainer/Energy name is explained by ``splits`` or Basic vs
+    Special Energy."""
     import tcgdex
     from pkmjson import MAPPINGS
 
@@ -111,6 +112,7 @@ def oracle_split_errors(spine: uuids.Spine, path=None) -> list[str]:
         return [str(exc)]
     views: dict[str, dict] = {}
     en_fps: dict[str, list[str]] = {}
+    by_te_name: dict[tuple[str, str, str], list[tuple[str, dict]]] = {}
     for body in spine.cards.values():
         serie = (spine.sets.get(f"{body['region']}/{body['set']}") or {}).get("serie")
         for card in body["cards"]:
@@ -119,6 +121,10 @@ def oracle_split_errors(spine: uuids.Spine, path=None) -> list[str]:
             views[key] = view
             if tcgdex.canonical_language(view["languages"]) == "en":
                 en_fps.setdefault(tcgdex.fingerprint(view, "en"), []).append(key)
+                if view["category"] in ("Trainer", "Energy"):
+                    name = tcgdex.norm(tcgdex.text(view.get("name"), "en") or "")
+                    if name:
+                        by_te_name.setdefault((tcgdex.game(view), view["category"], name), []).append((key, view))
     errors = []
     by_group: dict[str, set[tuple[str, str, str]]] = {}
     for card_key, group in sorted(overrides.splits.items()):
@@ -150,6 +156,22 @@ def oracle_split_errors(spine: uuids.Spine, path=None) -> list[str]:
         for peer in en_fps.get(fp, []):
             if overrides.trainer_type_fixes.get(peer) != fixed:
                 errors.append(f"{splits_path}: trainerTypeFixes card {card_key} shares raw fingerprint with {peer}")
+    for (g, cat, name), items in sorted(by_te_name.items()):
+        oracle_ids = {view.get("oracleId") for _, view in items}
+        if len(oracle_ids) <= 1:
+            continue
+        by_bucket: dict[tuple[str | None, str | None], set[str | None]] = {}
+        for card_key, view in items:
+            kind = tcgdex._energy_kind(view, "en") if cat == "Energy" and name in tcgdex.BASIC_ENERGY_NAMES else None
+            if cat == "Energy" and name in tcgdex.BASIC_ENERGY_NAMES and kind is None:
+                errors.append(f"{splits_path}: {g}/{cat} {name!r} card {card_key} has unknown basic/special kind")
+                continue
+            bucket = (overrides.splits.get(card_key), kind)
+            by_bucket.setdefault(bucket, set()).add(view.get("oracleId"))
+        for bucket, bucket_oracles in sorted(by_bucket.items(), key=lambda kv: str(kv[0])):
+            if len(bucket_oracles) > 1:
+                errors.append(f"{splits_path}: unexplained split on {g}/{cat} {name!r} "
+                              f"(bucket {bucket} has {len(bucket_oracles)} oracles)")
     return errors
 
 
