@@ -4,10 +4,10 @@
     uv run python tools/import_tcgdex.py [--dump .cache/tcgdex] [--dry-run]
 
 It writes:
-- sets/series.json: every TCGdex series, keyed `<region>/<serie>`, with its name per language;
-- sets/sets.json: in every set's entry, the keys this tool owns (`serie`, `releaseDate`, `cardDataStatus`,
-  `identifiers` and `tcgdex`). The other keys are kept: `languages` is import_sets.py's, `uuid` is uuids.py's. A
-  TCGdex set sets.json lacks is added.
+- sets/series.json: every TCGdex series, keyed `<region>/<serie>`, with its `game` and name per language;
+- sets/sets.json: in every set's entry, the keys this tool owns (`serie`, `game`, `setType`, `market`, `parentSet`,
+  `correspondingSets`, `releaseDate`, `cardDataStatus`, `identifiers` and `tcgdex`). The other keys are kept:
+  `languages` is import_sets.py's, `uuid` is uuids.py's. A TCGdex set sets.json lacks is added.
 - data/cards/<region>/<set>.json: the set's cards, each with its printings (see tools/tcgdex.py for the rules);
 - data/translations.json: TCGdex's meta/translations merged with mappings/translations.json (upstream wins on key conflict), giving localised enum labels across all 12 active card languages.
 
@@ -205,13 +205,18 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
     metadata = tcgdex.load_set_metadata() if set_metadata is None else set_metadata
     series_overrides = metadata.get("seriesNames") or {}
     id_overrides = metadata.get("duplicateSetIdOverrides") or {}
+    type_overrides = metadata.get("setTypes") or {}
+    market_overrides = metadata.get("markets") or {}
+    parent_sets = metadata.get("parentSets") or {}
+    correspondences = tcgdex.symmetric_correspondences(metadata.get("setCorrespondences") or {})
     stats: Counter = Counter()
     series = {}
     for s in sorted((tcgdex.normalize_serie_languages(r) for r in raw_series), key=lambda s: (s["folder"], serie_key(s))):
         region = tcgdex.region_of(s["folder"])
-        key = f"{region}/{serie_key(s)}"
+        sid = serie_key(s)
+        key = f"{region}/{sid}"
         name = {**(series_overrides.get(key) or {}), **(s.get("name") or {})}
-        series[key] = {"region": region, "serie": serie_key(s), "name": name}
+        series[key] = {"region": region, "serie": sid, "game": tcgdex.set_game(sid), "name": name}
     kept_raw, review = kept_sets(raw_sets, id_overrides)
     # Track canonical languages a set gained from an alias (e.g. Pocket's pt-br -> pt) so cards in that set whose
     # name already used the canonical code (such as B2a's 103 pt cards) are published consistently with dump_tcgdex.ts.
@@ -323,27 +328,38 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
         body["cards"].append(card_record(card, region, promo_map, stats, set_stamps.get((region, card["set"]))))
     for body in files.values():
         body["cards"].sort(key=lambda c: natural(c["localId"]))
-    # Stamp canonical releaseDate and cardDataStatus on every set after phantom-language cleanup and card counting.
+    # Stamp taxonomy, canonical releaseDate, and cardDataStatus on every set after phantom-language cleanup.
+    owned_fields = ("game", "setType", "market", "parentSet", "correspondingSets", "releaseDate", "cardDataStatus")
     for key, entry in sets.items():
-        region, set_id = entry["region"], entry["set"]
+        region, set_id, serie = entry["region"], entry["set"], entry.get("serie")
         tcg = entry.get("tcgdex") or {}
         rd = tcgdex.canonical_release_date(tcg.get("releaseDate"), region)
         n_cards = len((files.get((region, set_id)) or {}).get("cards") or ())
         official_count = (tcg.get("cardCount") or {}).get("official")
         status = tcgdex.card_data_status(n_cards, official_count)
+        stamped: dict = {
+            "game": tcgdex.set_game(serie),
+            "setType": tcgdex.set_type(region, set_id, serie, type_overrides),
+            "market": tcgdex.set_market(region, set_id, serie, market_overrides),
+        }
+        if parent := parent_sets.get(key):
+            stamped["parentSet"] = parent
+        if corr := correspondences.get(key):
+            stamped["correspondingSets"] = corr
+        if rd:
+            stamped["releaseDate"] = rd
+        stamped["cardDataStatus"] = status
         reordered = {}
+        inserted = False
         for k, v in entry.items():
-            if k in ("releaseDate", "cardDataStatus"):
+            if k in owned_fields:
                 continue
             reordered[k] = v
             if k == "serie":
-                if rd:
-                    reordered["releaseDate"] = rd
-                reordered["cardDataStatus"] = status
-        if "cardDataStatus" not in reordered:
-            if rd:
-                reordered["releaseDate"] = rd
-            reordered["cardDataStatus"] = status
+                reordered.update(stamped)
+                inserted = True
+        if not inserted:
+            reordered.update(stamped)
         sets[key] = reordered
     stats["cards"] = len(seen)
     stats["printings"] = sum(len(v["printings"]) for b in files.values() for c in b["cards"] for v in c["versions"])

@@ -68,13 +68,24 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   (`load_translations`), where upstream TCGdex entries always win per key; unmapped keys (such as promo-specific
   `variantStamp`, `variantFoil`, `variantSubtype`) fall back to English. Checked against `schema/translations.schema.json`
   by `tools/validate.py`.
-- `set_metadata.json`: curated upstream-gap overrides read by `tools/import_tcgdex.py` and `tools/import_sets.py`,
-  checked against `schema/set_metadata.schema.json` by `tools/validate.py`. `seriesNames` backfills empty upstream
-  TCGdex series names (`asia/DP`, `asia/DPt`; upstream always wins per language). `setNames` supplies a fallback
-  regional name when upstream lacks one: `asia/miscp` (whose only card is Japanese *Ancient Mew*, `エンシェントミュウ`)
-  is named only `en: "Miscellaneous Promos"` in pinned upstream `data-asia/Miscellaneous/Miscellaneous Promos.ts`, so
-  `その他プロモ` is a pkmjson-curated Japanese translation matching sibling series `asia/misc` (`その他`).
-  `duplicateSetIdOverrides` rescues the 7 distinct Asian sets (`AC1D`, `AC1b`, `AC3D`, `AC3b`, `AS5b`, `AS6D`, `CBB1C`)
-  whose upstream TCGdex `.ts` file accidentally declares a sibling set's `id`, giving each its true file name as set id
-  (forward-compatible when TCGdex fixes the upstream typo).
+- `set_metadata.json`: curated set metadata overrides and taxonomy mappings read by `tools/import_tcgdex.py` and
+  `tools/import_sets.py`, checked against `schema/set_metadata.schema.json` and cross-checked against the spine and
+  `mappings/pack_pools.json` by `tools/validate.py`.
+  - `seriesNames` backfills empty upstream TCGdex series names (`asia/DP`, `asia/DPt`; upstream always wins per
+    language).
+  - `setNames` supplies a fallback regional name when upstream lacks one: `asia/miscp` (whose only card is Japanese
+    *Ancient Mew*, `エンシェントミュウ`) is named only `en: "Miscellaneous Promos"` in pinned upstream
+    `data-asia/Miscellaneous/Miscellaneous Promos.ts`, so `その他プロモ` is a pkmjson-curated Japanese translation
+    matching sibling series `asia/misc` (`その他`).
+  - `duplicateSetIdOverrides` rescues the 7 distinct Asian sets (`AC1D`, `AC1b`, `AC3D`, `AC3b`, `AS5b`, `AS6D`,
+    `CBB1C`) whose upstream TCGdex `.ts` file accidentally declares a sibling set's `id`, giving each its true file name
+    as set id (forward-compatible when TCGdex fixes the upstream typo).
+  - `setTypes` overrides `setType` for sets not covered by deterministic series/id rules (`special`, `subset`,
+    `starter_deck`, `energy`, `memorabilia`, and non-`*-P` `promo` sets).
+  - `markets` overrides `market` for sets whose code prefix does not uniquely identify their market (`asia/SDL`,
+    `asia/SDM`, `asia/SDP` -> `tw`).
+  - `parentSets` maps each subset (`setType: "subset"`) to its parent set (`international/swsh9tg` ->
+    `international/swsh9`, etc.), verified against `mappings/pack_pools.json` `extraSets`.
+  - `setCorrespondences` maps international sets to their canonical Japanese (`market: "jp"`) counterpart set(s)
+    (`international/sv01` -> `["asia/SV1S", "asia/SV1V"]`), expanded symmetrically onto both sides in `sets/sets.json`.
 

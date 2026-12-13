@@ -35,7 +35,7 @@ def main(argv: list[str] | None = None) -> int:
         errors += spine.errors(whole, uuids.load_registry(args.registry))
     if not errors:
         errors += (spine.oracle_split_errors(whole) + spine.trainer_energy_name_errors(whole)
-                   + spine.language_integrity_errors(whole))
+                   + spine.language_integrity_errors(whole) + spine.set_metadata_errors(whole))
     if not errors:
         errors += release_schema.id_errors(spine.release_records(whole))
     if args.since:

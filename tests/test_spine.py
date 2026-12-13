@@ -1587,8 +1587,162 @@ def test_spine_card_errors_checks_series_names_release_date_and_card_data_status
     assert "sets/sets.json: international/zz1: phantom zh-cn languages entry copied verbatim from zh-tw" in lang_errs
 
     # Committed sets/series.json and sets/sets.json have no empty series names, no empty set languages,
-    # and every set carries releaseDate and cardDataStatus.
+    # and every set carries releaseDate, cardDataStatus, game, setType, and market.
     committed_series = json.loads((tcgdex.ROOT / "sets" / "series.json").read_text(encoding="utf-8"))
     committed_sets = json.loads((tcgdex.ROOT / "sets" / "sets.json").read_text(encoding="utf-8"))
-    assert all(any(v for v in (s.get("name") or {}).values()) for s in committed_series.values())
-    assert all(s.get("languages") and s.get("releaseDate") and s.get("cardDataStatus") for s in committed_sets.values())
+    assert all(any(v for v in (s.get("name") or {}).values()) and s.get("game") in tcgdex.GAMES
+               for s in committed_series.values())
+    assert all(
+        s.get("languages") and s.get("releaseDate") and s.get("cardDataStatus")
+        and s.get("game") in tcgdex.GAMES and s.get("setType") in tcgdex.SET_TYPES
+        and s.get("market") in tcgdex.MARKETS
+        for s in committed_sets.values()
+    )
+
+
+def test_set_taxonomy_helpers_and_import_stamping(tmp_path, monkeypatch):
+    assert tcgdex.set_game("tcgp") == "pocket"
+    assert tcgdex.set_game("sv") == "tcg"
+    assert tcgdex.set_type("international", "A1", "tcgp") == "pocket_expansion"
+    assert tcgdex.set_type("international", "P-A", "tcgp") == "pocket_promo"
+    assert tcgdex.set_type("international", "2024sv", "mc") == "mcdonalds"
+    assert tcgdex.set_type("international", "tk-xy-p", "tk") == "trainer_kit"
+    assert tcgdex.set_type("international", "pop1", "pop") == "pop"
+    assert tcgdex.set_type("international", "np", "pop") == "promo"
+    assert tcgdex.set_type("asia", "SV-P", "SV") == "promo"
+    assert tcgdex.set_type("international", "sv01", "sv") == "expansion"
+    assert tcgdex.set_type("international", "swsh9tg", "swsh", {"international/swsh9tg": "subset"}) == "subset"
+    assert tcgdex.set_market("international", "A1", "tcgp") == "global"
+    assert tcgdex.set_market("international", "sv01", "sv") == "international"
+    assert tcgdex.set_market("asia", "SV1S", "SV") == "jp"
+    assert tcgdex.set_market("asia", "CSV1C", "SV") == "cn"
+    assert tcgdex.set_market("asia", "AC1a", "SM") == "tw"
+    assert tcgdex.set_market("asia", "SV7s", "SV") == "sea"
+    assert tcgdex.set_market("asia", "SC", "BW") == "jp"
+    assert tcgdex.set_market("asia", "SDL", "S", {"asia/SDL": "tw"}) == "tw"
+    assert tcgdex.symmetric_correspondences({"international/sv01": ["asia/SV1V", "asia/SV1S"]}) == {
+        "asia/SV1S": ["international/sv01"],
+        "asia/SV1V": ["international/sv01"],
+        "international/sv01": ["asia/SV1S", "asia/SV1V"],
+    }
+
+    monkeypatch.setattr(import_tcgdex.tcgdex, "load_promo_map", lambda: {})
+    monkeypatch.setattr(import_tcgdex.tcgdex, "load_set_stamps", lambda: {})
+    series = [
+        {"id": "sv", "folder": "data", "name": {"en": "Scarlet & Violet"}},
+        {"id": "tcgp", "folder": "data", "name": {"en": "Pokémon TCG Pocket"}},
+        {"id": "SV", "folder": "data-asia", "name": {"ja": "スカーレット&バイオレット"}},
+    ]
+    sets = [
+        {"id": "sv01", "file": "sv01", "folder": "data", "serie": "sv",
+         "name": {"en": "Scarlet & Violet"}, "releaseDate": "2023-03-31", "cardCount": {"official": 1}},
+        {"id": "sv01sub", "file": "sv01sub", "folder": "data", "serie": "sv",
+         "name": {"en": "Subset"}, "releaseDate": "2023-03-31", "cardCount": {"official": 1}},
+        {"id": "P-A", "file": "P-A", "folder": "data", "serie": "tcgp",
+         "name": {"en": "Promo-A"}, "releaseDate": "2024-10-30", "cardCount": {"official": 0}},
+        {"id": "SV1S", "file": "SV1S", "folder": "data-asia", "serie": "SV",
+         "name": {"ja": "スカーレットex"}, "releaseDate": "2023-01-20", "cardCount": {"official": 1}},
+    ]
+    dump, sets_path = _write_dump(tmp_path, series, sets, [])
+    # Pre-seed a stale parentSet/correspondingSets on SV1S to confirm build() replaces owned fields cleanly.
+    sets_path.write_text(json.dumps({
+        "asia/SV1S": {"region": "asia", "set": "SV1S", "parentSet": "asia/stale", "languages": {}},
+    }), encoding="utf-8")
+    meta = {
+        "seriesNames": {},
+        "setNames": {},
+        "duplicateSetIdOverrides": {},
+        "setTypes": {"international/sv01sub": "subset"},
+        "markets": {},
+        "parentSets": {"international/sv01sub": "international/sv01"},
+        "setCorrespondences": {"international/sv01": ["asia/SV1S"]},
+    }
+    out_series, out_sets, _, _, _ = import_tcgdex.build(dump, sets_path, {}, set_metadata=meta)
+    assert out_series["international/sv"]["game"] == "tcg"
+    assert out_series["international/tcgp"]["game"] == "pocket"
+    assert out_sets["international/P-A"]["game"] == "pocket"
+    assert out_sets["international/P-A"]["setType"] == "pocket_promo"
+    assert out_sets["international/P-A"]["market"] == "global"
+    assert out_sets["international/sv01"]["correspondingSets"] == ["asia/SV1S"]
+    assert out_sets["asia/SV1S"]["correspondingSets"] == ["international/sv01"]
+    assert "parentSet" not in out_sets["asia/SV1S"]
+    assert out_sets["international/sv01sub"]["parentSet"] == "international/sv01"
+
+
+def test_spine_taxonomy_validation_and_all_sets_uuids(tmp_path):
+    sets = {
+        "international/zz1": {
+            "region": "international", "set": "zz1", "serie": "zz",
+            "game": "tcg", "setType": "expansion", "market": "international",
+            "correspondingSets": ["asia/ZZ1"],
+            "releaseDate": "2024-01-01", "cardDataStatus": "complete", "languages": {},
+        },
+        "international/zz1sub": {
+            "region": "international", "set": "zz1sub", "serie": "zz",
+            "game": "tcg", "setType": "subset", "market": "international",
+            "parentSet": "international/zz1",
+            "releaseDate": "2024-01-01", "cardDataStatus": "empty", "languages": {},
+        },
+        "asia/ZZ1": {
+            "region": "asia", "set": "ZZ1", "serie": "ZZ",
+            "game": "tcg", "setType": "expansion", "market": "jp",
+            "correspondingSets": ["international/zz1"],
+            "releaseDate": "2024-01-01", "cardDataStatus": "empty", "languages": {},
+        },
+    }
+    sp = write_spine(tmp_path, [card("zz1-1")], sets=sets)
+    sp.series["asia/ZZ"] = {"region": "asia", "serie": "ZZ", "game": "tcg", "name": {"ja": "ZZ"}}
+    sp.stamp()
+    assert spine_module.card_errors(sp) == []
+
+    # Release AllSets includes serie.game, parentSetUuid, and correspondingSetUuids, and validates against AllSets schema.
+    from jsonschema import Draft202012Validator, FormatChecker
+
+    import release_schema
+
+    rel_sets = spine_module.all_sets(sp)
+    assert rel_sets["international/zz1"]["serie"]["game"] == "tcg"
+    assert rel_sets["international/zz1"]["correspondingSetUuids"] == [sp.sets["asia/ZZ1"]["uuid"]]
+    assert rel_sets["asia/ZZ1"]["correspondingSetUuids"] == [sp.sets["international/zz1"]["uuid"]]
+    assert rel_sets["international/zz1sub"]["parentSetUuid"] == sp.sets["international/zz1"]["uuid"]
+    validator = Draft202012Validator(
+        release_schema.schemas()["AllSets"], registry=release_schema.registry(), format_checker=FormatChecker(),
+    )
+    assert list(validator.iter_errors({"meta": {"version": "1.0.0", "date": "2024-01-01"}, "data": rel_sets})) == []
+    # dependentRequired refuses missing parentSetUuid when parentSet is present.
+    broken = {**rel_sets["international/zz1sub"]}
+    broken.pop("parentSetUuid")
+    assert list(validator.iter_errors({"meta": {"version": "1.0.0", "date": "2024-01-01"},
+                                       "data": {"international/zz1sub": broken}}))
+
+    # set_metadata_errors catches stale metadata, non-jp correspondence target, and pack_pools mismatch.
+    meta_path = tmp_path / "set_metadata.json"
+    pools_path = tmp_path / "pack_pools.json"
+    meta_path.write_text(json.dumps({
+        "seriesNames": {"asia/MISSING": {"ja": "x"}},
+        "setNames": {},
+        "duplicateSetIdOverrides": {},
+        "setTypes": {"international/zz1sub": "subset"},
+        "markets": {},
+        "parentSets": {"international/zz1sub": "international/zz1"},
+        "setCorrespondences": {"international/zz1": ["asia/ZZ1"]},
+    }), encoding="utf-8")
+    pools_path.write_text(json.dumps({"extraSets": {"international/zz1": ["zz1sub"]}}), encoding="utf-8")
+    assert spine_module.set_metadata_errors(sp, meta_path, pools_path) == [
+        f"{meta_path}: seriesNames names missing series asia/MISSING",
+    ]
+    sp.sets["asia/ZZ1"]["market"] = "sea"
+    assert any("expected 'jp'" in e for e in spine_module.set_metadata_errors(sp, meta_path, pools_path))
+    sp.sets["asia/ZZ1"]["market"] = "jp"
+
+    # card_errors catches broken taxonomy invariants.
+    sp.sets["international/zz1sub"].pop("parentSet")
+    sp.sets["asia/ZZ1"].pop("correspondingSets")
+    sp.sets["international/zz1"]["market"] = "jp"
+    sp.series["asia/ZZ"]["game"] = "pocket"
+    errs = spine_module.card_errors(sp)
+    assert "sets/series.json: asia/ZZ: game is 'pocket', not 'tcg'" in errs
+    assert "sets/sets.json: international/zz1sub: subset is missing parentSet" in errs
+    assert "sets/sets.json: international/zz1: correspondingSet asia/ZZ1 does not link back to international/zz1" in errs
+    assert "sets/sets.json: international/zz1: international TCG set must have market 'international', not 'jp'" in errs
+

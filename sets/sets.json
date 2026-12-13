@@ -4,6 +4,9 @@
   "set": "AC1D",
   "uuid": "e1b70a2f-90b2-5b54-bb69-83a71552cf7c",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "tw",
   "releaseDate": "2019-10-09",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -28,6 +31,9 @@
   "set": "AC1a",
   "uuid": "dbc14313-57bb-5111-aeee-180b548c549f",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "tw",
   "releaseDate": "2019-10-09",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -52,6 +58,9 @@
   "set": "AC1b",
   "uuid": "40a02041-c478-59ad-9a89-2de4592008c9",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "tw",
   "releaseDate": "2019-10-09",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -76,6 +85,9 @@
   "set": "AC2D",
   "uuid": "071afa9c-49ad-5c00-abd0-4610e738d1ce",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "tw",
   "releaseDate": "2019-12-20",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -100,6 +112,9 @@
   "set": "AC2a",
   "uuid": "05463b7d-3c1e-5046-81d4-930c53f43a1b",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "tw",
   "releaseDate": "2019-12-20",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -124,6 +139,9 @@
   "set": "AC2b",
   "uuid": "30d8a8d8-476f-5a70-8a68-8d2cec410f21",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "tw",
   "releaseDate": "2019-12-20",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -148,6 +166,9 @@
   "set": "AC3D",
   "uuid": "e950ac1d-865b-5fd0-be1f-0800aaba4785",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2020-07-10",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -172,6 +193,9 @@
   "set": "AC3a",
   "uuid": "714c44a2-6e8e-5a7d-abff-5cee2d1d38af",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2020-07-10",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -196,6 +220,9 @@
   "set": "AC3b",
   "uuid": "25bdb9dc-a257-5fdd-a027-d1911d993ffc",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2020-07-10",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -220,6 +247,12 @@
   "set": "ADV1",
   "uuid": "0785d605-b19c-5696-a043-46005be8b2c3",
   "serie": "ADV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex1"
+  ],
   "releaseDate": "2003-01-31",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -252,6 +285,12 @@
   "set": "ADV2",
   "uuid": "52300078-0071-5fc1-b5ba-9f20e916ca85",
   "serie": "ADV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex2"
+  ],
   "releaseDate": "2003-04-18",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -284,6 +323,12 @@
   "set": "ADV3",
   "uuid": "56f2315d-a7b4-55e5-9d1d-9e0e6ef3d666",
   "serie": "ADV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex3"
+  ],
   "releaseDate": "2003-06-25",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -316,6 +361,12 @@
   "set": "ADV4",
   "uuid": "4fa5771e-b713-5b6a-b957-2d52f627d681",
   "serie": "ADV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex4"
+  ],
   "releaseDate": "2003-10-24",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -348,6 +399,12 @@
   "set": "ADV5",
   "uuid": "40301819-3a4c-5e74-bc04-593f8433c1ac",
   "serie": "ADV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex5"
+  ],
   "releaseDate": "2004-01-16",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -380,6 +437,9 @@
   "set": "AS1D",
   "uuid": "3c0cff67-5cf8-5ea1-8182-f49eb6f474a8",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2019-08-09",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -404,6 +464,9 @@
   "set": "AS1a",
   "uuid": "e94c5943-9432-5148-9ab3-dce2d27cccfa",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2019-02-01",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -437,6 +500,9 @@
   "set": "AS1b",
   "uuid": "9f8b1eec-3f8c-54ee-84b3-bdda71700db4",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2019-02-01",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -470,6 +536,9 @@
   "set": "AS2D",
   "uuid": "657f1034-1079-5e2e-a62f-58e264754cac",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2019-10-23",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -494,6 +563,9 @@
   "set": "AS2a",
   "uuid": "7844bb88-0f45-56a8-8723-618a2fb3280f",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2019-10-23",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -518,6 +590,9 @@
   "set": "AS2b",
   "uuid": "0def2ed8-8032-5c61-a978-a821cedfbfcd",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2019-10-23",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -542,6 +617,9 @@
   "set": "AS3D",
   "uuid": "4ce1aa05-d2d1-5d13-90d2-6e2b1f5ea320",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2019-12-21",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -566,6 +644,9 @@
   "set": "AS3a",
   "uuid": "3025221d-f5ae-5f65-9c9c-ba774baa9d05",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2019-12-21",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -590,6 +671,9 @@
   "set": "AS3b",
   "uuid": "7764d2a6-cee9-5199-8dae-cd6c3a7fec1a",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2019-12-21",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -614,6 +698,9 @@
   "set": "AS4D",
   "uuid": "f3941d65-6eb1-5465-a5b1-405057b81fa8",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2020-03-04",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -638,6 +725,9 @@
   "set": "AS4a",
   "uuid": "914834b5-268d-5b74-887e-00b228bf1334",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2020-03-04",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -662,6 +752,9 @@
   "set": "AS4b",
   "uuid": "a08c03e2-0f6a-5738-a3a4-257157899e8d",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2020-03-04",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -686,6 +779,9 @@
   "set": "AS5D",
   "uuid": "719651e9-9e7a-5f06-a880-0060f9312cae",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "tw",
   "releaseDate": "2020-02-21",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -712,6 +808,9 @@
   "set": "AS5a",
   "uuid": "a327fd9a-25a8-5345-b006-269b2e04e780",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "tw",
   "releaseDate": "2020-02-21",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -738,6 +837,9 @@
   "set": "AS5b",
   "uuid": "5f8ffcab-4527-53d9-b7c7-ddffca947235",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "tw",
   "releaseDate": "2020-02-21",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -764,6 +866,9 @@
   "set": "AS6D",
   "uuid": "8f458383-4db7-5241-b938-f3dcb0963c8d",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "tw",
   "releaseDate": "2020-04-10",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -790,6 +895,9 @@
   "set": "AS6a",
   "uuid": "00410ee6-2db5-532f-8bf2-d05d8a4e12ba",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "tw",
   "releaseDate": "2020-04-10",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -816,6 +924,9 @@
   "set": "AS6b",
   "uuid": "c2cf07ca-59a9-5b34-b098-fcc577a37daf",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "tw",
   "releaseDate": "2020-04-10",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -842,6 +953,12 @@
   "set": "BW1a",
   "uuid": "88001d08-1a93-52d2-90c7-a81582109508",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw1"
+  ],
   "releaseDate": "2010-12-17",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -872,6 +989,12 @@
   "set": "BW1b",
   "uuid": "59189c99-960e-595c-9e0d-72f070638716",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw1"
+  ],
   "releaseDate": "2010-12-17",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -902,6 +1025,12 @@
   "set": "BW2",
   "uuid": "6b2f3923-e843-55f3-a613-f95c4dd21349",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw3"
+  ],
   "releaseDate": "2011-07-15",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -932,6 +1061,12 @@
   "set": "BW3a",
   "uuid": "edeb531d-c718-5c99-aa38-ffb98ad29f2c",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw4"
+  ],
   "releaseDate": "2011-09-16",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -962,6 +1097,12 @@
   "set": "BW3b",
   "uuid": "78694f18-d2b0-50a0-a755-d478b2e20fa0",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw4"
+  ],
   "releaseDate": "2011-09-16",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -992,6 +1133,12 @@
   "set": "BW4",
   "uuid": "0cf5dba2-6dd5-5105-9508-3a89f352c3bc",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw5"
+  ],
   "releaseDate": "2011-12-16",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1022,6 +1169,12 @@
   "set": "BW5a",
   "uuid": "7cb0f7ac-f106-5288-86de-ce7f201727d4",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw6"
+  ],
   "releaseDate": "2012-03-16",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1052,6 +1205,12 @@
   "set": "BW5b",
   "uuid": "99995b20-d71b-5881-93f0-8de76997b9af",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw6"
+  ],
   "releaseDate": "2012-03-16",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1082,6 +1241,12 @@
   "set": "BW6a",
   "uuid": "1ada438d-d7ee-5254-88bb-3a04d72603a5",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw7"
+  ],
   "releaseDate": "2012-07-13",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1112,6 +1277,12 @@
   "set": "BW6b",
   "uuid": "89d777aa-95cb-501b-9d35-f18c2cf3cb9e",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw7"
+  ],
   "releaseDate": "2012-07-13",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1142,6 +1313,12 @@
   "set": "BW7",
   "uuid": "3791f535-f420-53cb-aa8a-d4eedd6bc9d4",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw8"
+  ],
   "releaseDate": "2012-09-14",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1172,6 +1349,12 @@
   "set": "BW8a",
   "uuid": "617f5395-f0d9-5965-b9c9-9dba5ef93ed1",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw9"
+  ],
   "releaseDate": "2012-12-14",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -1202,6 +1385,12 @@
   "set": "BW8b",
   "uuid": "f3290558-0787-51eb-98ce-6b989a73d80b",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw9"
+  ],
   "releaseDate": "2012-12-14",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1232,6 +1421,12 @@
   "set": "BW9",
   "uuid": "b0bff8c0-0731-528f-ad81-a34a9a8a0558",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw10"
+  ],
   "releaseDate": "2013-03-15",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1262,6 +1457,9 @@
   "set": "CBB1C",
   "uuid": "d6bf53ab-217a-54c0-8e00-0bd1085d2c41",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "special",
+  "market": "cn",
   "releaseDate": "2025-01-17",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1286,6 +1484,9 @@
   "set": "CBB2C",
   "uuid": "cf3f0b67-d94a-5438-a969-6d38f380bafb",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "special",
+  "market": "cn",
   "releaseDate": "2025-05-16",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1310,6 +1511,9 @@
   "set": "CBB3C",
   "uuid": "d3556d7a-68d5-54d3-a96b-f684d404c1b1",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "special",
+  "market": "cn",
   "releaseDate": "2025-09-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1334,6 +1538,9 @@
   "set": "CBB4C",
   "uuid": "e2de1000-160d-5774-ad1f-7461b1aadb56",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "special",
+  "market": "cn",
   "releaseDate": "2026-02-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1358,6 +1565,9 @@
   "set": "CBB5C",
   "uuid": "56a7b3ff-d840-52af-829d-9bf194cb48ec",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "special",
+  "market": "cn",
   "releaseDate": "2026-04-24",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1382,6 +1592,12 @@
   "set": "CP1",
   "uuid": "ff9c3898-a23a-5f80-869b-f258505ca534",
   "serie": "XY",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/dc1"
+  ],
   "releaseDate": "2015-01-30",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -1424,6 +1640,9 @@
   "set": "CP2",
   "uuid": "9a68e203-eae5-5810-adbb-f032dbac557a",
   "serie": "XY",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
   "releaseDate": "2015-07-18",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -1466,6 +1685,12 @@
   "set": "CP3",
   "uuid": "5f286fa8-8522-51a5-89ac-2f1c0aa1816a",
   "serie": "XYb",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/g1"
+  ],
   "releaseDate": "2016-01-29",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -1508,6 +1733,9 @@
   "set": "CP4",
   "uuid": "0e9ae79b-fbe5-51ec-be40-93f151ae484e",
   "serie": "XYb",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
   "releaseDate": "2016-04-16",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -1550,6 +1778,9 @@
   "set": "CP5",
   "uuid": "31a972ed-1930-54a3-908f-6291307c1421",
   "serie": "XYb",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
   "releaseDate": "2016-07-16",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -1592,6 +1823,12 @@
   "set": "CP6",
   "uuid": "eb2f9ca8-6618-59da-b51b-b329a956e4b4",
   "serie": "XYb",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy12"
+  ],
   "releaseDate": "2016-09-16",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -1634,6 +1871,9 @@
   "set": "CS1.5",
   "uuid": "da27762f-b804-54ab-90aa-b8e140ea20c6",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1682,6 +1922,9 @@
   "set": "CS1.5C",
   "uuid": "b4e84148-10a7-5496-b680-d62e177b7663",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-06-28",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1706,6 +1949,9 @@
   "set": "CS1a",
   "uuid": "95486997-3234-5023-b993-5596673f2568",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1754,6 +2000,9 @@
   "set": "CS1aC",
   "uuid": "9d45a1d9-a019-5f9f-9e9a-c2dde1f7ae58",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-05-19",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1778,6 +2027,9 @@
   "set": "CS1b",
   "uuid": "d7567cf3-b802-53b3-9622-700956c6fa9e",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1826,6 +2078,9 @@
   "set": "CS1bC",
   "uuid": "1db291e6-dc68-5c72-a435-c24615d120a2",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-05-19",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1850,6 +2105,9 @@
   "set": "CS2.5",
   "uuid": "6658e537-f29c-5b3e-9921-3513de5f7806",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1898,6 +2156,9 @@
   "set": "CS2.5C",
   "uuid": "f087509f-171e-535e-be3a-fdfbd51b751a",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-09-29",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1922,6 +2183,9 @@
   "set": "CS2a",
   "uuid": "582e042c-4b0c-5954-90e7-995969fb8352",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1970,6 +2234,9 @@
   "set": "CS2aC",
   "uuid": "79668b05-7dda-5eea-a914-ada30cea32d8",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-08-18",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -1994,6 +2261,9 @@
   "set": "CS2b",
   "uuid": "d1d13167-0875-5f87-b248-788f178976bb",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2042,6 +2312,9 @@
   "set": "CS2bC",
   "uuid": "48d7b097-b729-5c50-86bd-3c609420a55d",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-08-18",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2066,6 +2339,9 @@
   "set": "CS3.5",
   "uuid": "996da57f-0d38-538d-a6ab-6f19a6c3f51a",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2114,6 +2390,9 @@
   "set": "CS3.5C",
   "uuid": "3331ee5b-6ab7-588a-901b-ab221b71a9c6",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-01-05",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2138,6 +2417,9 @@
   "set": "CS3D",
   "uuid": "ebb3093a-6113-55ac-be3a-8968ead187fd",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2186,6 +2468,9 @@
   "set": "CS3a",
   "uuid": "b7be0c9e-b90f-56db-aa3b-fcf612925071",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2234,6 +2519,9 @@
   "set": "CS3aC",
   "uuid": "bfe3d188-6d20-552f-b37d-48e8ee3b84d3",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-11-17",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2258,6 +2546,9 @@
   "set": "CS3b",
   "uuid": "d773d4d5-9979-56c0-a282-79cc2a398fdb",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2306,6 +2597,9 @@
   "set": "CS3bC",
   "uuid": "414adc6a-af9e-5cea-861b-43535acc68c1",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-11-17",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2330,6 +2624,9 @@
   "set": "CS4",
   "uuid": "68c0a444-b0b5-5f4f-b27d-ae2676e5b845",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2378,6 +2675,9 @@
   "set": "CS4.5C",
   "uuid": "b50d3d95-4963-5b20-ba80-cee851732781",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2402,6 +2702,9 @@
   "set": "CS4Da",
   "uuid": "68454cc5-d998-5d7e-8b89-461d095af8c4",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2450,6 +2753,9 @@
   "set": "CS4a",
   "uuid": "67211fe9-c9c7-5e61-bae0-04dd2f4534e1",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2498,6 +2804,9 @@
   "set": "CS4aC",
   "uuid": "85ad74d1-c3f0-52a9-8672-30db82e83c1e",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-03-01",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2522,6 +2831,9 @@
   "set": "CS4b",
   "uuid": "05f3843d-8161-5bef-a0fb-65d510866b09",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2570,6 +2882,9 @@
   "set": "CS4bC",
   "uuid": "d356be43-c5d4-559b-8ae3-71726c3601df",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-03-01",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2594,6 +2909,9 @@
   "set": "CS5.5C",
   "uuid": "57feeb54-f832-503b-a1c5-f583650ffec0",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-08-02",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2618,6 +2936,9 @@
   "set": "CS5aC",
   "uuid": "806c1888-9237-5dda-99e4-c1d27948ee8c",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-06-18",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2642,6 +2963,9 @@
   "set": "CS5bC",
   "uuid": "2b0fa312-2dbb-57f5-8287-fe8ec1c8e06e",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-06-18",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2666,6 +2990,9 @@
   "set": "CS6.5C",
   "uuid": "04c59413-df73-5930-9cfa-1f1413927ff5",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-11-15",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2690,6 +3017,9 @@
   "set": "CS6aC",
   "uuid": "4c7d615e-6bc1-50f6-9386-33bd16184c34",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-09-20",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2714,6 +3044,9 @@
   "set": "CS6bC",
   "uuid": "09ddfc9e-3965-55eb-a6d0-624745fd3285",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2024-09-20",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2738,6 +3071,9 @@
   "set": "CSA",
   "uuid": "81928248-8bf1-5923-851b-4e2c1543ee71",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "cn",
   "releaseDate": "2024-04-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2786,6 +3122,9 @@
   "set": "CSM1.5C",
   "uuid": "0610ae72-030a-58cc-9023-1348615cbc8b",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2022-12-16",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2810,6 +3149,9 @@
   "set": "CSM1aC",
   "uuid": "77466b00-bd3e-5a2d-a156-41e14f77ea40",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2020-10-28",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2834,6 +3176,9 @@
   "set": "CSM1bC",
   "uuid": "f72a7993-4f3e-58ff-abf2-ab2a5abcf70a",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2020-10-28",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2858,6 +3203,9 @@
   "set": "CSM1cC",
   "uuid": "5744d0ef-64ae-548c-9283-dd3ef93ffa95",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2020-10-28",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2882,6 +3230,9 @@
   "set": "CSM2.5C",
   "uuid": "42a3360c-42d8-5c1c-a11e-4d9ae3d70812",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-03-17",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2906,6 +3257,9 @@
   "set": "CSM2aC",
   "uuid": "a98d8c4d-c5b3-598e-b975-a8f5e7efff2e",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-01-18",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2930,6 +3284,9 @@
   "set": "CSM2bC",
   "uuid": "2b0ed0bc-5c4a-5aec-84cc-8141849a9fea",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-01-18",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2954,6 +3311,9 @@
   "set": "CSM2cC",
   "uuid": "ea0b6687-8c89-528c-a948-460ea4936c05",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-01-18",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -2978,6 +3338,9 @@
   "set": "CSMPiC",
   "uuid": "783509c7-1eab-566e-a4be-de605e940526",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "special",
+  "market": "cn",
   "releaseDate": "2023-04-15",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -3002,6 +3365,9 @@
   "set": "CSV1C",
   "uuid": "03850737-d49b-5389-93bf-69364d2eaed1",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2025-01-17",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3026,6 +3392,9 @@
   "set": "CSV2C",
   "uuid": "e8d974b1-a764-54de-8da8-8302acee50bc",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2025-03-21",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3050,6 +3419,9 @@
   "set": "CSV3C",
   "uuid": "9feb2974-62ef-5e6b-a820-298a8cec2cb3",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2025-05-16",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3074,6 +3446,9 @@
   "set": "CSV4C",
   "uuid": "33546a06-60fb-5e55-9b8f-5b071da92e6e",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2025-07-18",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3098,6 +3473,9 @@
   "set": "CSV5C",
   "uuid": "f33535e0-5c6d-59b4-bf40-305419b5d360",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2025-09-12",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3122,6 +3500,9 @@
   "set": "CSV6C",
   "uuid": "45626f6d-4ff6-58b3-997a-a53cc356c946",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2025-11-07",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3146,6 +3527,9 @@
   "set": "CSV7C",
   "uuid": "5cc4701f-3a58-5192-90b7-604ce740cbd8",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2026-01-16",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3170,6 +3554,9 @@
   "set": "CSV8C",
   "uuid": "6f461b6e-0c43-52a1-a344-8f8e734eaaa7",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2026-03-13",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3194,6 +3581,9 @@
   "set": "CSV9.5C",
   "uuid": "4eb9cd56-d41f-5f0f-bd4a-0b806e21e986",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2026-06-12",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3218,6 +3608,9 @@
   "set": "CSV9C",
   "uuid": "b541b202-124c-5bd2-8baf-372a614a72f4",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2026-05-15",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3242,6 +3635,12 @@
   "set": "DP1a",
   "uuid": "341659c6-af6f-5401-81cf-c159b0457e94",
   "serie": "DP",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/dp1"
+  ],
   "releaseDate": "2006-11-30",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3266,6 +3665,12 @@
   "set": "DP1b",
   "uuid": "b8801839-bb33-5e4a-ac31-c1a91eb6bc89",
   "serie": "DP",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/dp1"
+  ],
   "releaseDate": "2006-11-30",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3290,6 +3695,12 @@
   "set": "DP2",
   "uuid": "ccb6d031-dddf-56d8-b59a-c09c515c9313",
   "serie": "DP",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/dp2"
+  ],
   "releaseDate": "2007-03-02",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3314,6 +3725,12 @@
   "set": "DP3",
   "uuid": "1e14436d-25ec-52e2-b484-b8f9a0f52443",
   "serie": "DP",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/dp3"
+  ],
   "releaseDate": "2007-07-05",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3338,6 +3755,12 @@
   "set": "DP4a",
   "uuid": "841096b9-f1f8-511e-b94b-c2333fd13987",
   "serie": "DP",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/dp4"
+  ],
   "releaseDate": "2007-10-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3362,6 +3785,12 @@
   "set": "DP4b",
   "uuid": "25cda2b0-a392-5064-a4e8-28d87d7277b5",
   "serie": "DP",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/dp5"
+  ],
   "releaseDate": "2007-10-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3386,6 +3815,12 @@
   "set": "DP5a",
   "uuid": "66c8c030-058a-593e-81e0-5b003588ffea",
   "serie": "DP",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/dp6"
+  ],
   "releaseDate": "2008-03-14",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3410,6 +3845,12 @@
   "set": "DP5b",
   "uuid": "f70b4e62-f637-542b-a315-28064bc9bcdf",
   "serie": "DP",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/dp6"
+  ],
   "releaseDate": "2008-03-14",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3434,6 +3875,12 @@
   "set": "DP6",
   "uuid": "da9644ba-fa14-51ff-b78c-023fa7bf5bad",
   "serie": "DP",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/dp7"
+  ],
   "releaseDate": "2008-07-10",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3458,6 +3905,12 @@
   "set": "DS",
   "uuid": "0881a342-4d52-5c8b-9707-d9728e7ef6f0",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/dv1"
+  ],
   "releaseDate": "2012-01-27",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3488,6 +3941,12 @@
   "set": "E1",
   "uuid": "e1409460-6500-5504-b77a-75b8fb093827",
   "serie": "e",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ecard1"
+  ],
   "releaseDate": "2001-12-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -3520,6 +3979,12 @@
   "set": "E2",
   "uuid": "f6baf9ec-8d32-55f2-a9b9-a611a1c5afaf",
   "serie": "e",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ecard2"
+  ],
   "releaseDate": "2002-03-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -3552,6 +4017,12 @@
   "set": "E3",
   "uuid": "d1f920cb-9687-57e6-af89-b36e206e08c0",
   "serie": "e",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ecard2"
+  ],
   "releaseDate": "2002-05-24",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -3584,6 +4055,12 @@
   "set": "E4",
   "uuid": "c42e30d5-63ba-55e3-bf3c-1a1133dfe3b8",
   "serie": "e",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ecard3"
+  ],
   "releaseDate": "2002-08-23",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -3616,6 +4093,12 @@
   "set": "E5",
   "uuid": "63692396-5379-513e-983e-4e32f7b08176",
   "serie": "e",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ecard3"
+  ],
   "releaseDate": "2002-10-04",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -3648,6 +4131,12 @@
   "set": "EBB",
   "uuid": "e31ef318-5918-5b5e-ae78-87a55a54ba54",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/bw11"
+  ],
   "releaseDate": "2013-07-13",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -3678,6 +4167,12 @@
   "set": "L1a",
   "uuid": "474b2cd8-9ec6-57a4-be56-7b89ff5c94db",
   "serie": "L",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/hgss1"
+  ],
   "releaseDate": "2009-10-09",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -3710,6 +4205,12 @@
   "set": "L1b",
   "uuid": "bd571836-da3d-532b-bec0-327ba061baa3",
   "serie": "L",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/hgss1"
+  ],
   "releaseDate": "2009-10-09",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -3742,6 +4243,13 @@
   "set": "L2",
   "uuid": "0bf2ab25-03fe-5234-8046-dcfd5100c979",
   "serie": "L",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/hgss2",
+   "international/hgss3"
+  ],
   "releaseDate": "2010-02-11",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -3776,6 +4284,13 @@
   "set": "L3",
   "uuid": "05de6603-ec13-51cd-9f79-7403a7181a5c",
   "serie": "L",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/hgss3",
+   "international/hgss4"
+  ],
   "releaseDate": "2010-07-08",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -3808,6 +4323,12 @@
   "set": "LL",
   "uuid": "9b7b4735-9e30-5db0-b7e0-a048ed85cc14",
   "serie": "L",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/hgss4"
+  ],
   "releaseDate": "2010-04-16",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -3840,6 +4361,9 @@
   "set": "M-P",
   "uuid": "fbc726a4-a154-54c2-acac-1d267d6d04ec",
   "serie": "M",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "jp",
   "releaseDate": "2025-07-28",
   "cardDataStatus": "unknown",
   "identifiers": {
@@ -3874,6 +4398,12 @@
   "set": "M1L",
   "uuid": "9de5cb79-e758-508f-a0c6-a6638b2e838d",
   "serie": "M",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/me01"
+  ],
   "releaseDate": "2025-08-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -3908,6 +4438,12 @@
   "set": "M1S",
   "uuid": "cd094948-e31f-5f7b-a0a5-7ae2048138f5",
   "serie": "M",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/me01"
+  ],
   "releaseDate": "2025-08-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -3942,6 +4478,12 @@
   "set": "M2",
   "uuid": "954b5407-cce4-53be-99fb-ff648c046d84",
   "serie": "M",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/me02"
+  ],
   "releaseDate": "2025-09-26",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -3976,6 +4518,12 @@
   "set": "M2a",
   "uuid": "85866d81-1197-59e7-a271-43de4cba3328",
   "serie": "M",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/me02.5"
+  ],
   "releaseDate": "2025-11-28",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4010,6 +4558,12 @@
   "set": "M3",
   "uuid": "f310fbf8-7562-5f1f-aa32-a9b3ccda8bc6",
   "serie": "M",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/me03"
+  ],
   "releaseDate": "2026-01-23",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4044,6 +4598,12 @@
   "set": "M4",
   "uuid": "feac094e-6777-50ac-b8df-7f05a3f6cee1",
   "serie": "M",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/me04"
+  ],
   "releaseDate": "2026-03-13",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4078,6 +4638,12 @@
   "set": "M5",
   "uuid": "d5e59928-e3ec-5633-b6cb-4ce2dbc020e2",
   "serie": "M",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/me05"
+  ],
   "releaseDate": "2026-05-22",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4112,6 +4678,12 @@
   "set": "M6",
   "uuid": "0171ddc5-6e20-5ae5-838b-d508c170a556",
   "serie": "M",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/me06"
+  ],
   "releaseDate": "2026-07-31",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4146,6 +4718,13 @@
   "set": "M6a",
   "uuid": "69c54b54-16c2-5a0e-a98a-e1c48a6622cd",
   "serie": "M",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/30th",
+   "international/30th-c"
+  ],
   "releaseDate": "2026-09-16",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -4172,6 +4751,9 @@
   "set": "MBG",
   "uuid": "f0523368-c0e8-50a7-95c3-20b30444888a",
   "serie": "M",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2025-09-05",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -4198,6 +4780,9 @@
   "set": "MC",
   "uuid": "75a083b8-76d3-5095-b79a-23403f7a1078",
   "serie": "M",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2025-12-19",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4232,6 +4817,9 @@
   "set": "MF",
   "uuid": "0afc0a89-84df-55c6-8822-2a25d002690c",
   "serie": "M",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2026-09-16",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -4258,6 +4846,12 @@
   "set": "PCG1",
   "uuid": "cce2a2b6-50e4-5315-9dc3-d76dc0de41b5",
   "serie": "PCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex6"
+  ],
   "releaseDate": "2004-04-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4290,6 +4884,12 @@
   "set": "PCG10",
   "uuid": "f98a8bcb-1547-584a-88f5-2868db8f74e5",
   "serie": "PCG",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex16"
+  ],
   "releaseDate": "2007-07-05",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -4314,6 +4914,12 @@
   "set": "PCG2",
   "uuid": "58aca023-aa43-5aae-baa9-efa2702a1885",
   "serie": "PCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex8"
+  ],
   "releaseDate": "2004-07-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4346,6 +4952,12 @@
   "set": "PCG3",
   "uuid": "3bfbe265-4db8-5b12-b444-923f260d11fc",
   "serie": "PCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex7"
+  ],
   "releaseDate": "2004-10-15",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4378,6 +4990,12 @@
   "set": "PCG4",
   "uuid": "a21842e9-6ff6-5f9b-bab9-14669ca1c395",
   "serie": "PCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex10"
+  ],
   "releaseDate": "2005-04-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4410,6 +5028,12 @@
   "set": "PCG5",
   "uuid": "df3f8d9f-32f5-5941-99e6-dabf8c485133",
   "serie": "PCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex12"
+  ],
   "releaseDate": "2005-06-30",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4442,6 +5066,12 @@
   "set": "PCG6",
   "uuid": "efa45e89-b6d6-5b43-901d-b9f40bd8ad55",
   "serie": "PCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex11"
+  ],
   "releaseDate": "2005-10-28",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4474,6 +5104,12 @@
   "set": "PCG7",
   "uuid": "2b75091a-774c-5db5-9205-68f1ab610b3b",
   "serie": "PCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex13"
+  ],
   "releaseDate": "2006-01-27",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4506,6 +5142,12 @@
   "set": "PCG8",
   "uuid": "81270a9e-e8eb-5be9-a3a2-c38727449306",
   "serie": "PCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex14"
+  ],
   "releaseDate": "2006-03-10",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4538,6 +5180,12 @@
   "set": "PCG9",
   "uuid": "6aeddd9d-853f-5f7e-8952-7a312dbc053c",
   "serie": "PCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/ex15"
+  ],
   "releaseDate": "2006-06-29",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4570,6 +5218,12 @@
   "set": "PMCG1",
   "uuid": "ade98bb5-c971-595c-b58e-534b49782b02",
   "serie": "PMCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/base1"
+  ],
   "releaseDate": "1996-10-20",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4603,6 +5257,12 @@
   "set": "PMCG2",
   "uuid": "f749def2-d89a-554d-94d7-9272d5d8b9a4",
   "serie": "PMCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/base2"
+  ],
   "releaseDate": "1997-03-05",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4635,6 +5295,12 @@
   "set": "PMCG3",
   "uuid": "b16d84d2-a151-55a8-b84f-1cc2b58a31f9",
   "serie": "PMCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/base3"
+  ],
   "releaseDate": "1997-06-21",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4667,6 +5333,12 @@
   "set": "PMCG4",
   "uuid": "1809abe6-3a69-5f5f-a99a-af9809cc9a52",
   "serie": "PMCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/base5"
+  ],
   "releaseDate": "1997-11-21",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4699,6 +5371,13 @@
   "set": "PMCG5",
   "uuid": "a0aecc16-592c-5915-ac85-d49618ecc2ec",
   "serie": "PMCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/gym1",
+   "international/gym2"
+  ],
   "releaseDate": "1998-10-24",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4731,6 +5410,13 @@
   "set": "PMCG6",
   "uuid": "dc57437a-639e-5e2a-8880-ecea5f5f32f8",
   "serie": "PMCG",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/gym1",
+   "international/gym2"
+  ],
   "releaseDate": "1999-06-25",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4763,6 +5449,12 @@
   "set": "Pt1",
   "uuid": "9d2b9f2b-04f0-535a-bcef-3864c672d683",
   "serie": "DPt",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/pl1"
+  ],
   "releaseDate": "2008-10-10",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -4787,6 +5479,12 @@
   "set": "Pt2",
   "uuid": "6b5986e1-f5ef-5b99-b8ef-32ea59ac50d0",
   "serie": "DPt",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/pl2"
+  ],
   "releaseDate": "2008-12-26",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -4811,6 +5509,12 @@
   "set": "Pt3",
   "uuid": "428af77e-b9dd-50d6-af01-0c9c6b14b521",
   "serie": "DPt",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/pl3"
+  ],
   "releaseDate": "2009-03-06",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -4835,6 +5539,12 @@
   "set": "Pt4",
   "uuid": "df536741-3b48-572a-a5db-ed96520baa99",
   "serie": "DPt",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/pl4"
+  ],
   "releaseDate": "2009-07-08",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -4859,6 +5569,9 @@
   "set": "S-P",
   "uuid": "4b7bc115-890a-5a59-8b98-c664a5e8273c",
   "serie": "S",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "jp",
   "releaseDate": "2022-05-11",
   "cardDataStatus": "unknown",
   "identifiers": {
@@ -4897,6 +5610,12 @@
   "set": "S10D",
   "uuid": "c279053a-e488-54dd-9a3c-b06e9013110b",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh10"
+  ],
   "releaseDate": "2022-04-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -4976,6 +5695,12 @@
   "set": "S10P",
   "uuid": "4b49d442-d6e7-5ffc-9ea7-cf246553b68c",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh10"
+  ],
   "releaseDate": "2022-04-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -5055,6 +5780,13 @@
   "set": "S10a",
   "uuid": "abfa48ff-3baa-52c3-94a9-f9d60f723259",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh11",
+   "international/swsh11tg"
+  ],
   "releaseDate": "2022-05-13",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -5134,6 +5866,12 @@
   "set": "S10b",
   "uuid": "db403a3d-bb01-5ca9-9fcb-c956d0b741a5",
   "serie": "S",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh10.5"
+  ],
   "releaseDate": "2022-06-17",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -5213,6 +5951,12 @@
   "set": "S11",
   "uuid": "c301db00-8e03-5b65-8e77-b05c8b3dc0e8",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh11"
+  ],
   "releaseDate": "2022-07-15",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -5292,6 +6036,13 @@
   "set": "S11a",
   "uuid": "3d603149-65b6-5526-8374-6931ff0b6690",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh12",
+   "international/swsh12tg"
+  ],
   "releaseDate": "2022-09-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -5373,6 +6124,12 @@
   "set": "S12",
   "uuid": "74916696-348b-5b38-980b-d7551f66e795",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh12"
+  ],
   "releaseDate": "2022-10-21",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -5452,6 +6209,13 @@
   "set": "S12a",
   "uuid": "04c5a58f-f518-5ab1-9591-dcdc488636b8",
   "serie": "S",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh12.5",
+   "international/swsh12.5gg"
+  ],
   "releaseDate": "2022-12-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -5529,6 +6293,12 @@
   "set": "S1H",
   "uuid": "383fd7e4-927c-5b2a-9279-d706edd71441",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh1"
+  ],
   "releaseDate": "2019-12-06",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -5574,6 +6344,12 @@
   "set": "S1W",
   "uuid": "38898b81-edea-577a-9c35-44981ed3f08c",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh1"
+  ],
   "releaseDate": "2019-12-06",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -5619,6 +6395,12 @@
   "set": "S1a",
   "uuid": "50a52148-01d7-5539-9710-f0cc096b2dc2",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh2"
+  ],
   "releaseDate": "2020-02-07",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -5664,6 +6446,12 @@
   "set": "S2",
   "uuid": "2b5b690b-05bb-5302-a352-0171184225a7",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh2"
+  ],
   "releaseDate": "2020-03-06",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -5709,6 +6497,12 @@
   "set": "S2a",
   "uuid": "bff35f3f-2b5b-5c03-9fa8-9695b52c71a1",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh3"
+  ],
   "releaseDate": "2020-04-24",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -5755,6 +6549,12 @@
   "set": "S3",
   "uuid": "bce110b5-230a-53b5-a4c1-af347674d3db",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh3"
+  ],
   "releaseDate": "2020-06-05",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -5800,6 +6600,12 @@
   "set": "S3a",
   "uuid": "629abccd-a26b-53e6-b5a1-0592b35d836a",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh4"
+  ],
   "releaseDate": "2020-07-10",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -5845,6 +6651,12 @@
   "set": "S4",
   "uuid": "715d19fd-9bc9-5c3d-a51d-c45c29c4be16",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh4"
+  ],
   "releaseDate": "2020-09-18",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -5902,6 +6714,13 @@
   "set": "S4a",
   "uuid": "f7a2579d-dc93-5b4a-a6b5-42559e8c18f9",
   "serie": "S",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh4.5",
+   "international/swsh4.5sv"
+  ],
   "releaseDate": "2020-11-20",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -5959,6 +6778,12 @@
   "set": "S5I",
   "uuid": "7ec5d554-629b-54e1-8db4-009b24215581",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh5"
+  ],
   "releaseDate": "2021-01-22",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6038,6 +6863,12 @@
   "set": "S5R",
   "uuid": "949bbe5a-b772-53b1-8301-5b4f00e4a4da",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh5"
+  ],
   "releaseDate": "2021-01-22",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6117,6 +6948,12 @@
   "set": "S5a",
   "uuid": "e4fb214c-c130-5ae9-85e8-209f937f54dc",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh6"
+  ],
   "releaseDate": "2021-03-19",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6196,6 +7033,12 @@
   "set": "S6H",
   "uuid": "e10b842e-0b42-5732-b4cc-fbd81f35f40a",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh6"
+  ],
   "releaseDate": "2021-04-23",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6275,6 +7118,12 @@
   "set": "S6K",
   "uuid": "6ab8f6b9-c48a-5ba4-83fd-1c355a66c69d",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh6"
+  ],
   "releaseDate": "2021-04-23",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6351,6 +7200,12 @@
   "set": "S6a",
   "uuid": "cc0aaa16-9501-5c1b-bfd7-f358c73e8991",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh7"
+  ],
   "releaseDate": "2021-05-28",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6427,6 +7282,12 @@
   "set": "S7D",
   "uuid": "71a81f1b-419e-5c32-94a4-4929f5364943",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh7"
+  ],
   "releaseDate": "2021-07-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6503,6 +7364,12 @@
   "set": "S7R",
   "uuid": "35f902bd-b668-542c-bc95-fa3c798c0ceb",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh7"
+  ],
   "releaseDate": "2021-07-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6582,6 +7449,12 @@
   "set": "S8",
   "uuid": "7ce4cd8b-c622-503a-8021-4b7f6f28bfa2",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh8"
+  ],
   "releaseDate": "2021-09-24",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6661,6 +7534,12 @@
   "set": "S8a",
   "uuid": "7622e108-2461-5964-baa6-b8fa8be1849f",
   "serie": "S",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/cel25"
+  ],
   "releaseDate": "2021-10-22",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6722,6 +7601,15 @@
   "set": "S8b",
   "uuid": "0ebba2e5-bbc9-5029-a3a9-e2e0952d371a",
   "serie": "S",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh10tg",
+   "international/swsh11tg",
+   "international/swsh12tg",
+   "international/swsh9tg"
+  ],
   "releaseDate": "2021-12-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6801,6 +7689,12 @@
   "set": "S9",
   "uuid": "0d21e688-9b11-5f1b-8c3b-0ef6408485f9",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh9"
+  ],
   "releaseDate": "2022-01-14",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6880,6 +7774,13 @@
   "set": "S9a",
   "uuid": "a8084088-958d-51ec-845c-fca4c6caca09",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/swsh10",
+   "international/swsh10tg"
+  ],
   "releaseDate": "2022-02-25",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -6959,6 +7860,12 @@
   "set": "SC",
   "uuid": "c912f0d1-b3d0-54cd-8f5d-62a76d8fa4da",
   "serie": "BW",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/rc"
+  ],
   "releaseDate": "2013-02-01",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -6989,6 +7896,9 @@
   "set": "SC1D",
   "uuid": "9153ea5f-2394-58e7-91e6-d23148f28f80",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2020-06-19",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -7029,6 +7939,9 @@
   "set": "SC1a",
   "uuid": "fe6e70ba-b1a7-56a8-93c5-3fce28665044",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2020-06-19",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -7069,6 +7982,9 @@
   "set": "SC1b",
   "uuid": "6037f1fd-3be6-5bf7-9bfc-86c6ca951b12",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2020-06-19",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -7109,6 +8025,9 @@
   "set": "SC2D",
   "uuid": "76c1985a-d5e0-5388-9286-bd27c3e65fc8",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "tw",
   "releaseDate": "2020-08-21",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -7133,6 +8052,9 @@
   "set": "SC2a",
   "uuid": "3264f833-ac9e-5881-84df-3c9b281508d5",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "tw",
   "releaseDate": "2020-08-21",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -7157,6 +8079,9 @@
   "set": "SC2b",
   "uuid": "925c27fb-93a9-50ff-b1ea-4c708db38a0e",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "tw",
   "releaseDate": "2020-08-21",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -7181,6 +8106,9 @@
   "set": "SC3a",
   "uuid": "ffbbddaf-0055-5326-9b53-f0d5307a40af",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2021-01-29",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -7214,6 +8142,9 @@
   "set": "SC3b",
   "uuid": "4d1e493a-f2de-5c0a-a70d-4cba4fa74510",
   "serie": "S",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2021-01-29",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -7247,6 +8178,9 @@
   "set": "SCA",
   "uuid": "2a37182b-f020-5225-b1d9-3abd56bcf8fb",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2020-11-27",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -7287,6 +8221,9 @@
   "set": "SCB",
   "uuid": "871b9949-ec67-5c1a-ae0f-4e7721e9907f",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2021-01-29",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -7327,6 +8264,9 @@
   "set": "SCC",
   "uuid": "cbbfeea8-c407-5739-b380-1f04b9323993",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2021-06-11",
   "cardDataStatus": "partial",
   "tcgdex": {
@@ -7367,6 +8307,9 @@
   "set": "SCD",
   "uuid": "00f427f4-8eaa-523f-bc20-b99ed8b5b256",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2021-10-01",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -7407,6 +8350,9 @@
   "set": "SCE",
   "uuid": "d2469125-4d11-5ddb-bcb3-7d32b528e279",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2022-01-28",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -7440,6 +8386,9 @@
   "set": "SCF",
   "uuid": "d87314d2-655a-57dc-b8b3-0a6d85ff281a",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2022-11-11",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -7473,6 +8422,9 @@
   "set": "SDL",
   "uuid": "b5fc97b2-f021-5060-a95d-5c5aa4df95eb",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "tw",
   "releaseDate": "2022-11-04",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -7499,6 +8451,9 @@
   "set": "SDM",
   "uuid": "b752fef3-28c9-56d9-92d2-4c73bc1bcf97",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "tw",
   "releaseDate": "2022-11-04",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -7525,6 +8480,9 @@
   "set": "SDP",
   "uuid": "f3faf406-4db0-5ee5-95df-0048897281b8",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "tw",
   "releaseDate": "2022-11-04",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -7551,6 +8509,9 @@
   "set": "SH",
   "uuid": "45af710b-2014-5b6b-bbf9-8e24de0ffb0d",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2021-06-28",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -7589,6 +8550,9 @@
   "set": "SI",
   "uuid": "e7f1fcf6-eae5-5d9b-af76-4f13ff81048f",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2022-02-18",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -7621,6 +8585,9 @@
   "set": "SJ",
   "uuid": "9659e14d-e65c-5fc1-8b6f-7fa4aad869ec",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2022-01-28",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -7652,6 +8619,9 @@
   "set": "SK",
   "uuid": "70807083-0276-5a7f-acb4-b2c1fd303752",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2022-01-28",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -7683,6 +8653,9 @@
   "set": "SLD",
   "uuid": "e162d1b0-ecae-5331-9ff0-505111ef349d",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2022-03-11",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -7714,6 +8687,9 @@
   "set": "SLL",
   "uuid": "15d187cd-8e01-5a4a-97d5-bc467fa39fbc",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2022-03-11",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -7745,6 +8721,9 @@
   "set": "SM-P",
   "uuid": "c6c3df7b-df63-5a47-ba02-0490493b976b",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "jp",
   "releaseDate": "2019-10-09",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -7769,6 +8748,9 @@
   "set": "SM0",
   "uuid": "f31c1da9-2c57-5598-b3fd-42672bde7be5",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2016-11-18",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -7801,6 +8783,9 @@
   "set": "SM1+",
   "uuid": "970b8bce-5d8e-596e-bd5e-d40ce89a8724",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
   "releaseDate": "2017-01-27",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -7836,6 +8821,12 @@
   "set": "SM10",
   "uuid": "1bfa4ab7-aec6-5e0c-b970-6bd28f309cdf",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm10"
+  ],
   "releaseDate": "2019-03-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -7881,6 +8872,12 @@
   "set": "SM10a",
   "uuid": "619853e3-e690-59e4-978f-374679cd65db",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm11"
+  ],
   "releaseDate": "2019-04-05",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -7926,6 +8923,12 @@
   "set": "SM10b",
   "uuid": "1bb86555-240d-5664-b606-0368698531ad",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm11"
+  ],
   "releaseDate": "2019-04-26",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -7971,6 +8974,12 @@
   "set": "SM11",
   "uuid": "7d95d3a2-babf-5a4a-8ccf-73a89d01b363",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm11"
+  ],
   "releaseDate": "2019-05-31",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8016,6 +9025,12 @@
   "set": "SM11a",
   "uuid": "e45bf3b1-f2b1-587c-a264-7e4a71f01b23",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm12"
+  ],
   "releaseDate": "2019-07-05",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8061,6 +9076,12 @@
   "set": "SM11b",
   "uuid": "32ab4f7f-95e0-5ab0-957e-98307880b1da",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm12"
+  ],
   "releaseDate": "2019-08-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8106,6 +9127,12 @@
   "set": "SM12",
   "uuid": "a457b771-692f-5cd6-a46b-b895f90b3195",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm12"
+  ],
   "releaseDate": "2019-09-06",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8151,6 +9178,9 @@
   "set": "SM12a",
   "uuid": "f6409f7d-f7fa-5194-b31a-435771eeb756",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
   "releaseDate": "2019-10-04",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8196,6 +9226,12 @@
   "set": "SM1M",
   "uuid": "94cd4e5f-9ff8-557f-92ed-c078770d6b36",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm1"
+  ],
   "releaseDate": "2016-12-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8238,6 +9274,12 @@
   "set": "SM1S",
   "uuid": "a86c1bac-ac4d-5c66-ba5d-2b1459685e67",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm1"
+  ],
   "releaseDate": "2016-12-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8280,6 +9322,12 @@
   "set": "SM1p",
   "uuid": "42333375-be70-5950-b550-53b616dfc8e5",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm2"
+  ],
   "releaseDate": "2017-01-27",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8314,6 +9362,12 @@
   "set": "SM2K",
   "uuid": "8843d603-1cb5-54a4-ab4f-bee6d68f338c",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm2"
+  ],
   "releaseDate": "2017-03-17",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8356,6 +9410,12 @@
   "set": "SM2L",
   "uuid": "01d6b901-8bdd-5d5b-a9f9-7c5df5e2da2f",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm2"
+  ],
   "releaseDate": "2017-03-17",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8398,6 +9458,12 @@
   "set": "SM2p",
   "uuid": "5fab4309-bfb2-5e40-8291-fb0f06130048",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm3"
+  ],
   "releaseDate": "2017-04-21",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8432,6 +9498,9 @@
   "set": "SM3+",
   "uuid": "76a3e031-d509-572b-8154-0cb5393fdcbe",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
   "releaseDate": "2017-07-15",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -8462,6 +9531,12 @@
   "set": "SM3H",
   "uuid": "fe198c37-5336-58a5-a5f3-80464bd8ab5a",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm3"
+  ],
   "releaseDate": "2017-06-16",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8504,6 +9579,12 @@
   "set": "SM3N",
   "uuid": "f5d0817b-7a76-56ed-9317-b09ed54aaa63",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm3"
+  ],
   "releaseDate": "2017-06-16",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8546,6 +9627,12 @@
   "set": "SM3p",
   "uuid": "8e80c37f-4ca5-5c10-867f-350d21e0b78c",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm3.5"
+  ],
   "releaseDate": "2017-07-15",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8588,6 +9675,9 @@
   "set": "SM4+",
   "uuid": "5e56a39f-867e-5731-a7f9-a08d6a0058b4",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
   "releaseDate": "2017-10-20",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -8618,6 +9708,12 @@
   "set": "SM4A",
   "uuid": "6302c192-737c-5089-b7e0-654e60345b51",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm4"
+  ],
   "releaseDate": "2017-09-15",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8660,6 +9756,12 @@
   "set": "SM4S",
   "uuid": "de10d506-49d6-524c-94b8-b78b729c62d5",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm4"
+  ],
   "releaseDate": "2017-09-15",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8702,6 +9804,12 @@
   "set": "SM4p",
   "uuid": "06605322-fe8d-56b6-91ec-811061fe4a43",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm5"
+  ],
   "releaseDate": "2017-10-20",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8736,6 +9844,9 @@
   "set": "SM5+",
   "uuid": "5c1a49f1-4360-5f0b-ac5f-c76dc477acc0",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
   "releaseDate": "2018-01-19",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -8766,6 +9877,12 @@
   "set": "SM5M",
   "uuid": "2ecd1b1a-e524-54f8-8b97-443c16de8110",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm5"
+  ],
   "releaseDate": "2017-12-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8808,6 +9925,12 @@
   "set": "SM5S",
   "uuid": "5be8c0b6-9a9b-594c-9412-2c5c9f01fbfb",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm5"
+  ],
   "releaseDate": "2017-12-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8850,6 +9973,12 @@
   "set": "SM5p",
   "uuid": "3fac4549-bd20-5785-815c-c0183799a73e",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm6"
+  ],
   "releaseDate": "2018-01-19",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8884,6 +10013,12 @@
   "set": "SM6",
   "uuid": "0828ef8c-3f69-5ce9-bbf9-4fff950383c1",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm6"
+  ],
   "releaseDate": "2018-03-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8926,6 +10061,12 @@
   "set": "SM6a",
   "uuid": "b54badb9-e3a9-5b0f-a79f-da50c4a32839",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm7.5"
+  ],
   "releaseDate": "2018-04-06",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -8968,6 +10109,12 @@
   "set": "SM6b",
   "uuid": "d6f61682-3831-53fb-a700-95a1dbcb495e",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm7"
+  ],
   "releaseDate": "2018-05-30",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9010,6 +10157,12 @@
   "set": "SM7",
   "uuid": "9d52a2da-76ce-5795-babd-e7fb3a69ec58",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm7"
+  ],
   "releaseDate": "2018-06-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9052,6 +10205,12 @@
   "set": "SM7a",
   "uuid": "aa58cdac-b24f-5456-98d0-da5b06c4d6ec",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm8"
+  ],
   "releaseDate": "2018-08-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9094,6 +10253,12 @@
   "set": "SM7b",
   "uuid": "6d93724b-d91b-5d1b-8a39-e811a4b4f666",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm8"
+  ],
   "releaseDate": "2018-08-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9136,6 +10301,12 @@
   "set": "SM8",
   "uuid": "8fe1db2b-fb1a-52ec-a004-0ead1303b046",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm8"
+  ],
   "releaseDate": "2018-09-07",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9181,6 +10352,12 @@
   "set": "SM8a",
   "uuid": "1efe6f3e-250e-507d-be91-ea4b4976d9b7",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm9"
+  ],
   "releaseDate": "2018-10-05",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9226,6 +10403,12 @@
   "set": "SM8b",
   "uuid": "89fda1af-fb2b-5eb6-a072-72401cfb9936",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sma"
+  ],
   "releaseDate": "2018-10-05",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9271,6 +10454,12 @@
   "set": "SM9",
   "uuid": "06b8b3db-55df-5e39-9a33-492fc03f5799",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm9"
+  ],
   "releaseDate": "2018-12-07",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9316,6 +10505,12 @@
   "set": "SM9a",
   "uuid": "57307919-b5cd-5dc2-b3b9-a64e4269e358",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm10"
+  ],
   "releaseDate": "2019-01-11",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9361,6 +10556,12 @@
   "set": "SM9b",
   "uuid": "b6680020-68c7-51ca-b159-ffefaa731799",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sm10"
+  ],
   "releaseDate": "2019-02-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9406,6 +10607,12 @@
   "set": "SMP2",
   "uuid": "1298b1dd-53c3-5b6a-aba1-b56bcc64121a",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/det1"
+  ],
   "releaseDate": "2019-04-26",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -9451,6 +10658,9 @@
   "set": "SN",
   "uuid": "a5bcf93e-ae2e-5539-9a67-7cec20dd6d6c",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2022-10-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9482,6 +10692,9 @@
   "set": "SP5",
   "uuid": "cc599df0-f020-5487-998b-a69697e51400",
   "serie": "S",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
   "releaseDate": "2021-08-27",
   "cardDataStatus": "unknown",
   "identifiers": {
@@ -9513,6 +10726,9 @@
   "set": "SP6",
   "uuid": "85b0b01b-3762-5332-be06-80fa0a6a8e4b",
   "serie": "S",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
   "releaseDate": "2022-08-26",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9544,6 +10760,9 @@
   "set": "SPD",
   "uuid": "14a3d2b3-7be2-5ec1-a178-528b837aea85",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2022-08-26",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9575,6 +10794,9 @@
   "set": "SPZ",
   "uuid": "5065e2e7-e915-5feb-8413-34b3d2637476",
   "serie": "S",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2022-08-26",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9606,6 +10828,9 @@
   "set": "SV-P",
   "uuid": "8a73adb3-6131-5bb1-8e42-55c3f0ab35b4",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "jp",
   "releaseDate": "2022-11-29",
   "cardDataStatus": "unknown",
   "identifiers": {
@@ -9673,6 +10898,12 @@
   "set": "SV10",
   "uuid": "539b4a73-5dd7-5d38-b7cf-6061ab6407cd",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv10"
+  ],
   "releaseDate": "2025-04-18",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9718,6 +10949,12 @@
   "set": "SV11B",
   "uuid": "77b46c6b-c000-5cf3-911c-88b566f3a9d6",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv10.5b"
+  ],
   "releaseDate": "2025-06-06",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9752,6 +10989,12 @@
   "set": "SV11W",
   "uuid": "f78701f1-127f-5a28-a2d4-a28b5d19492c",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv10.5w"
+  ],
   "releaseDate": "2025-06-06",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9789,6 +11032,12 @@
   "set": "SV1S",
   "uuid": "b8cf440a-835b-5389-88cf-c733713ae7c3",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv01"
+  ],
   "releaseDate": "2023-01-20",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9868,6 +11117,12 @@
   "set": "SV1V",
   "uuid": "645695e4-6738-5e99-8da2-bdfa9efeea01",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv01"
+  ],
   "releaseDate": "2023-01-20",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -9947,6 +11202,12 @@
   "set": "SV1a",
   "uuid": "2710d0d6-3e92-5874-8a85-d76fee2d4d1e",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv02"
+  ],
   "releaseDate": "2023-03-10",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10026,6 +11287,12 @@
   "set": "SV2D",
   "uuid": "0630d034-0d6b-54a1-82b9-d02ed0dbd94a",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv02"
+  ],
   "releaseDate": "2023-04-14",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10105,6 +11372,12 @@
   "set": "SV2P",
   "uuid": "28a85579-bfd9-528e-a42a-2c2d3f8a5104",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv02"
+  ],
   "releaseDate": "2023-04-14",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10184,6 +11457,12 @@
   "set": "SV2a",
   "uuid": "6a76a636-17d2-521b-b0a8-1f1ae929a5db",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv03.5"
+  ],
   "releaseDate": "2023-06-16",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10263,6 +11542,12 @@
   "set": "SV3",
   "uuid": "bc33d029-f93c-5e61-bb04-35cd17af6357",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv03"
+  ],
   "releaseDate": "2023-07-28",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10331,6 +11616,12 @@
   "set": "SV3a",
   "uuid": "dbdd8b41-0b0f-5dff-b2fa-a3d8f92a6d59",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv04"
+  ],
   "releaseDate": "2023-09-22",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10400,6 +11691,9 @@
   "set": "SV3s",
   "uuid": "cb0eb544-77e1-5783-8a4d-e4c581cc1ae1",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2023-10-27",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -10424,6 +11718,12 @@
   "set": "SV4K",
   "uuid": "accc7708-3757-5735-a009-de5903124256",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv04"
+  ],
   "releaseDate": "2023-10-27",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10490,6 +11790,12 @@
   "set": "SV4M",
   "uuid": "557612ba-08ef-5ef2-88ca-07dacf15e68c",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv04"
+  ],
   "releaseDate": "2023-10-27",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10556,6 +11862,12 @@
   "set": "SV4a",
   "uuid": "583207d5-c7b9-5ad7-b8d1-059a5c418563",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv04.5"
+  ],
   "releaseDate": "2023-12-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10616,6 +11928,9 @@
   "set": "SV4s",
   "uuid": "267516a9-4d3b-586c-9a75-d9a88bc8e150",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2023-12-15",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -10640,6 +11955,12 @@
   "set": "SV5K",
   "uuid": "58f3c5dd-a196-548e-89e3-14023344b825",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv05"
+  ],
   "releaseDate": "2024-01-26",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10708,6 +12029,12 @@
   "set": "SV5M",
   "uuid": "d5c92fc7-e89d-5a36-9696-a37af58e92d1",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv05"
+  ],
   "releaseDate": "2024-01-26",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10776,6 +12103,12 @@
   "set": "SV5a",
   "uuid": "240c9238-a97b-5daf-b82c-4aec58b8559c",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv06"
+  ],
   "releaseDate": "2024-03-22",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10846,6 +12179,9 @@
   "set": "SV5s",
   "uuid": "d801d529-2807-587c-9d83-3468b983f2ed",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2024-03-29",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -10870,6 +12206,12 @@
   "set": "SV6",
   "uuid": "b2645312-3984-51e2-91d1-46cf31199158",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv06"
+  ],
   "releaseDate": "2024-04-26",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10937,6 +12279,12 @@
   "set": "SV6a",
   "uuid": "003ddf67-6fce-5318-9aae-ef710d16908e",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv06.5"
+  ],
   "releaseDate": "2024-06-07",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -10985,6 +12333,9 @@
   "set": "SV6s",
   "uuid": "08bc99df-5a3b-576f-a166-c164d396a647",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2024-05-31",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -11011,6 +12362,12 @@
   "set": "SV7",
   "uuid": "0724c5df-0300-5feb-8b9a-6baa224e15a0",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv07"
+  ],
   "releaseDate": "2024-07-19",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11059,6 +12416,12 @@
   "set": "SV7a",
   "uuid": "90b773fe-4ad1-593a-8d46-4f90e72ea969",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv08"
+  ],
   "releaseDate": "2024-09-13",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11107,6 +12470,9 @@
   "set": "SV7s",
   "uuid": "688da72f-4268-5515-9393-63db7822df0f",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2024-09-20",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -11140,6 +12506,12 @@
   "set": "SV8",
   "uuid": "d7547691-d06a-5aa4-ba4e-86716c17bcd7",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv08"
+  ],
   "releaseDate": "2024-10-18",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11188,6 +12560,12 @@
   "set": "SV8a",
   "uuid": "a4997363-d77c-57bf-9f7e-34bf35ea5f22",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv08.5"
+  ],
   "releaseDate": "2024-12-06",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11255,6 +12633,9 @@
   "set": "SV8s",
   "uuid": "3ef3adff-7cfd-5bea-8d31-cdb86cb4e597",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2024-11-29",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -11288,6 +12669,12 @@
   "set": "SV9",
   "uuid": "fb895db9-909f-5d47-a061-022cbfef8282",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv09"
+  ],
   "releaseDate": "2025-01-24",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11336,6 +12723,12 @@
   "set": "SV9a",
   "uuid": "56073d87-8115-50a5-b85f-ee784062f097",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/sv10"
+  ],
   "releaseDate": "2025-03-14",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11384,6 +12777,9 @@
   "set": "SV9s",
   "uuid": "4d2ce941-e07d-5f97-a592-4dfb8acccac8",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "sea",
   "releaseDate": "2025-04-11",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -11417,6 +12813,9 @@
   "set": "SVAL",
   "uuid": "4df1ec36-dc6e-59a6-b442-1dd7b0347dbc",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2023-02-24",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11469,6 +12868,9 @@
   "set": "SVAM",
   "uuid": "04726a20-915f-5916-8263-64bd80cecef3",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2023-02-24",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11521,6 +12923,9 @@
   "set": "SVAW",
   "uuid": "3ef16174-11c2-5412-b203-851f49ca16bd",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2023-02-24",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11573,6 +12978,9 @@
   "set": "SVB",
   "uuid": "f1aa2239-8fce-5b88-922d-32fab14d38dd",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2023-03-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11604,6 +13012,9 @@
   "set": "SVC",
   "uuid": "0091dd5d-be86-51fe-9f64-5b6522a4f29b",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2023-04-28",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11644,6 +13055,9 @@
   "set": "SVD",
   "uuid": "3d35a8e4-c25c-5368-98aa-2bf952a658ef",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2023-07-21",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11684,6 +13098,9 @@
   "set": "SVDs",
   "uuid": "de7dde5a-ad67-5570-a776-9d0bf3081716",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "sea",
   "releaseDate": "2023-11-10",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -11714,6 +13131,9 @@
   "set": "SVEL",
   "uuid": "f8eaeb29-91cd-5cf4-a8ac-4d7136cf4ae3",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2023-09-29",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11745,6 +13165,9 @@
   "set": "SVEM",
   "uuid": "eac97e8f-2ffb-50d0-ab5e-266c519f5aaa",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2023-09-29",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11785,6 +13208,9 @@
   "set": "SVF",
   "uuid": "7462a678-afa2-5678-9e66-0fd4f6da0b99",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2023-08-11",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11816,6 +13242,9 @@
   "set": "SVHK",
   "uuid": "13ab68eb-e039-5931-8494-9ecf3d80e588",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2024-02-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11861,6 +13290,9 @@
   "set": "SVHM",
   "uuid": "b83c07e1-4e97-5f67-8cc3-b0fd740f81c4",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2024-02-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11906,6 +13338,9 @@
   "set": "SVK",
   "uuid": "e3333aca-21a4-5d9d-8178-f952f5d647fd",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2024-07-19",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11937,6 +13372,9 @@
   "set": "SVLN",
   "uuid": "be827525-46af-5ec2-98f3-8ce87ac7de10",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2024-08-30",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -11971,6 +13409,9 @@
   "set": "SVLS",
   "uuid": "c3915dfc-226b-5242-ad18-b1e7269c5075",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2024-08-30",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -12005,6 +13446,9 @@
   "set": "SVP1",
   "uuid": "152fe95f-1c49-5db7-b1eb-03a5e00b6e40",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
   "releaseDate": "2023-06-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -12036,6 +13480,9 @@
   "set": "VS1",
   "uuid": "00d3436f-b4a9-5e73-a5ae-62f03775c19a",
   "serie": "VS",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
   "releaseDate": "2001-07-19",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -12065,6 +13512,9 @@
   "set": "WCS23",
   "uuid": "11afa547-df6b-5082-b8ab-006ab25e47c3",
   "serie": "SV",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "jp",
   "releaseDate": "2023-07-28",
   "cardDataStatus": "partial",
   "tcgdex": {
@@ -12091,6 +13541,9 @@
   "set": "XY",
   "uuid": "7b9ed164-d53e-51c3-9527-c9b9ed7ff431",
   "serie": "XYb",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
   "releaseDate": "2017-04-21",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -12121,6 +13574,12 @@
   "set": "XY10",
   "uuid": "853f82fc-d6be-55ef-8846-7f28c5653b78",
   "serie": "XYb",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy10"
+  ],
   "releaseDate": "2016-03-18",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12163,6 +13622,12 @@
   "set": "XY11a",
   "uuid": "f02f57ae-4ecf-5cbc-843e-23fc133c4757",
   "serie": "XYb",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy11"
+  ],
   "releaseDate": "2016-06-17",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12205,6 +13670,12 @@
   "set": "XY11b",
   "uuid": "9d0be39b-dd5f-5e31-a983-a42bd6fb12bb",
   "serie": "XYb",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy11"
+  ],
   "releaseDate": "2016-06-17",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12247,6 +13718,12 @@
   "set": "XY1a",
   "uuid": "e9239f43-9e89-5626-8ec8-f5af9da4ec48",
   "serie": "XY",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy1"
+  ],
   "releaseDate": "2013-12-13",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12289,6 +13766,12 @@
   "set": "XY1b",
   "uuid": "a4625143-3421-5e16-adec-a8a841d5cb71",
   "serie": "XY",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy1"
+  ],
   "releaseDate": "2013-12-13",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12331,6 +13814,12 @@
   "set": "XY2",
   "uuid": "f83195ba-adf3-5106-bb5b-aab00a90a3c4",
   "serie": "XY",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy2"
+  ],
   "releaseDate": "2014-03-15",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12373,6 +13862,12 @@
   "set": "XY3",
   "uuid": "1a9a8b17-83c6-583c-bd78-4671e6df7bf7",
   "serie": "XY",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy3"
+  ],
   "releaseDate": "2014-09-13",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12408,6 +13903,12 @@
   "set": "XY4",
   "uuid": "e83cfd66-e94f-5b74-a319-2be78e2d2c74",
   "serie": "XY",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy4"
+  ],
   "releaseDate": "2014-09-13",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12450,6 +13951,12 @@
   "set": "XY5a",
   "uuid": "0952d8ac-64d2-5b6a-b70f-65aeada42d63",
   "serie": "XY",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy5"
+  ],
   "releaseDate": "2014-12-13",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12492,6 +13999,12 @@
   "set": "XY5b",
   "uuid": "f267f732-3ce0-5fb8-aa5b-4a6d8ac3e7ea",
   "serie": "XY",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy5"
+  ],
   "releaseDate": "2014-12-13",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12534,6 +14047,12 @@
   "set": "XY6",
   "uuid": "ee3c40d2-d293-5d08-a615-d38a3fb8fcf1",
   "serie": "XY",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy6"
+  ],
   "releaseDate": "2015-03-14",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12576,6 +14095,12 @@
   "set": "XY7",
   "uuid": "a3dc1267-d09f-5189-88f7-5c3cf95cdc79",
   "serie": "XY",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy7"
+  ],
   "releaseDate": "2015-06-20",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12618,6 +14143,12 @@
   "set": "XY8a",
   "uuid": "ea64402a-4034-5c49-b642-c18f75560fbc",
   "serie": "XYb",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy8"
+  ],
   "releaseDate": "2015-09-26",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12660,6 +14191,12 @@
   "set": "XY8b",
   "uuid": "8ac3e013-4a80-5d15-b5df-43525201028c",
   "serie": "XYb",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy8"
+  ],
   "releaseDate": "2015-09-26",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12702,6 +14239,12 @@
   "set": "XY9",
   "uuid": "79b570f9-78b0-5a19-8fe2-24ba6592ecbe",
   "serie": "XYb",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/xy9"
+  ],
   "releaseDate": "2015-12-11",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -12744,6 +14287,9 @@
   "set": "csm1.5",
   "uuid": "bd4e290e-f566-549f-ab1f-2a9165a53746",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2022-12-16",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -12768,6 +14314,9 @@
   "set": "csm1a",
   "uuid": "c4161bac-9d8a-53d2-933b-e8bc8086c1ff",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2022-10-22",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -12792,6 +14341,9 @@
   "set": "csm1b",
   "uuid": "ba80282c-dc56-53f0-b5fb-71b47c8961ec",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2022-10-22",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -12816,6 +14368,9 @@
   "set": "csm1c",
   "uuid": "803787c2-53e2-57aa-b962-641a44567855",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2022-10-22",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -12840,6 +14395,9 @@
   "set": "csm2.5",
   "uuid": "e4f4e003-3159-5319-b4c8-ec41797cc461",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-03-13",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -12864,6 +14422,9 @@
   "set": "csm2a",
   "uuid": "34b2913d-2fd0-51dd-bbe3-521d4f41e64a",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-01-18",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -12888,6 +14449,9 @@
   "set": "csm2b",
   "uuid": "a343f227-09a3-510f-b1b1-3f651b7675b3",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-01-18",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -12912,6 +14476,9 @@
   "set": "csm2c",
   "uuid": "733f008f-570c-5c1e-a51b-d821fa53a926",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "cn",
   "releaseDate": "2023-01-18",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -12936,6 +14503,9 @@
   "set": "miscp",
   "uuid": "a8105fc9-bd22-59bf-ad9e-82784a72005d",
   "serie": "misc",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "jp",
   "releaseDate": "1996-01-01",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -12960,6 +14530,12 @@
   "set": "neo1",
   "uuid": "84cf8d29-443d-583c-9031-3371d763bbb9",
   "serie": "neo",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/neo1"
+  ],
   "releaseDate": "2000-02-04",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -12993,6 +14569,12 @@
   "set": "neo2",
   "uuid": "dc6e4c47-b4b7-5540-a558-b3720dcbf2d6",
   "serie": "neo",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/neo2"
+  ],
   "releaseDate": "2000-07-07",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13026,6 +14608,12 @@
   "set": "neo3",
   "uuid": "a5de662a-1ffa-5e03-b276-575bb77316e0",
   "serie": "neo",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/neo3"
+  ],
   "releaseDate": "2000-11-23",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13059,6 +14647,12 @@
   "set": "neo4",
   "uuid": "0ec35224-dba2-55a5-9a72-fa75abc49dd8",
   "serie": "neo",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
+  "correspondingSets": [
+   "international/neo4"
+  ],
   "releaseDate": "2001-04-20",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13092,6 +14686,9 @@
   "set": "sm2+",
   "uuid": "5c3a62b0-0c2a-59b5-b3a3-8195783f5538",
   "serie": "SM",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "jp",
   "releaseDate": "2017-04-21",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -13116,6 +14713,9 @@
   "set": "web1",
   "uuid": "13c6fad9-9b28-5abe-9c6d-f400e403d5be",
   "serie": "web",
+  "game": "tcg",
+  "setType": "special",
+  "market": "jp",
   "releaseDate": "2001-10-20",
   "cardDataStatus": "partial",
   "identifiers": {
@@ -13145,6 +14745,9 @@
   "set": "2011bw",
   "uuid": "d90530e6-0b09-5b45-bc8b-b2da6323aee0",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2011-06-17",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13202,6 +14805,9 @@
   "set": "2012bw",
   "uuid": "fa5a3b34-6327-50a2-8cb2-8ed2b1b96aa0",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2012-06-15",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13253,6 +14859,9 @@
   "set": "2013bw",
   "uuid": "eebd50b9-5395-57a2-96d8-19319d1ab9a0",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2013-11-01",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -13277,6 +14886,9 @@
   "set": "2014xy",
   "uuid": "9cca16e7-7014-51d6-85c7-750d55539f03",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2014-05-23",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13322,6 +14934,9 @@
   "set": "2015xy",
   "uuid": "3a85a6a1-c2c4-59c7-8b6e-f1857295c923",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2015-11-27",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13367,6 +14982,9 @@
   "set": "2016xy",
   "uuid": "443b5138-01c3-5aba-aba6-af5ee570ade1",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2016-08-20",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13412,6 +15030,9 @@
   "set": "2017sm",
   "uuid": "332c390e-45dd-5d06-b2bd-b8e9117c7af6",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2017-08-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13463,6 +15084,9 @@
   "set": "2018sm",
   "uuid": "b07d7d96-871e-55e6-9e68-3582c860b1ba",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2018-10-19",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13507,6 +15131,9 @@
   "set": "2018sm-fr",
   "uuid": "1f97921c-befe-5bee-98fe-ad965d45282b",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2018-06-13",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13536,6 +15163,9 @@
   "set": "2019sm",
   "uuid": "53e3086e-3e37-5217-9c89-f6cb642a5071",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2019-10-15",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13580,6 +15210,9 @@
   "set": "2019sm-fr",
   "uuid": "ca49c66c-51cf-5f70-a700-7c15c82c28c0",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2019-10-30",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -13604,6 +15237,9 @@
   "set": "2021swsh",
   "uuid": "8bacc374-1c6e-5cc4-818d-8d8a70f71197",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2021-02-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13677,6 +15313,9 @@
   "set": "2022swsh",
   "uuid": "2890d45c-6237-5f69-9e59-db7810c34484",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2022-08-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13734,6 +15373,9 @@
   "set": "2023sv",
   "uuid": "60b8e5cf-10a1-57bd-9832-762d0893682a",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2023-08-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13791,6 +15433,9 @@
   "set": "2024sv",
   "uuid": "ed9a1818-4a7b-562f-aa27-5c65fd832c22",
   "serie": "mc",
+  "game": "tcg",
+  "setType": "mcdonalds",
+  "market": "international",
   "releaseDate": "2024-12-04",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13848,6 +15493,12 @@
   "set": "30th",
   "uuid": "996a8a83-cc3c-5368-931e-3b6e3dfd06bf",
   "serie": "me",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/M6a"
+  ],
   "releaseDate": "2026-09-16",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -13935,6 +15586,13 @@
   "set": "30th-c",
   "uuid": "2547f45d-5211-5c44-b304-5815fe784288",
   "serie": "me",
+  "game": "tcg",
+  "setType": "subset",
+  "market": "international",
+  "parentSet": "international/30th",
+  "correspondingSets": [
+   "asia/M6a"
+  ],
   "releaseDate": "2026-09-16",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -14006,6 +15664,9 @@
   "set": "A1",
   "uuid": "77928c3f-4df5-5780-9e60-568b5f601e58",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2024-10-30",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14090,6 +15751,9 @@
   "set": "A1a",
   "uuid": "960e5e3c-8f3a-55be-b0a0-6f5f056fd3cf",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2024-12-17",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14173,6 +15837,9 @@
   "set": "A2",
   "uuid": "8595ea3b-8487-5c9d-a709-6c6d7de7b14f",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2025-01-30",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14256,6 +15923,9 @@
   "set": "A2a",
   "uuid": "a888b2c1-c8b3-53be-9ea7-e4415dc9ebc1",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2025-02-28",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14340,6 +16010,9 @@
   "set": "A2b",
   "uuid": "9e64f257-9c7e-5b8a-8d02-6b0f2152e0f5",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2025-03-27",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14424,6 +16097,9 @@
   "set": "A3",
   "uuid": "64561da5-3bb7-584b-94ed-62ba971b873e",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2025-04-30",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14507,6 +16183,9 @@
   "set": "A3a",
   "uuid": "8089a9c9-a7cd-5773-b092-4313d93a6145",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2025-05-29",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14537,6 +16216,9 @@
   "set": "A3b",
   "uuid": "1a9b7987-3079-5b2d-8429-dd56160e1ded",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2025-06-26",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14567,6 +16249,9 @@
   "set": "A4",
   "uuid": "06b80514-ec98-582c-9526-6ee162cf87d7",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2025-07-30",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14605,6 +16290,9 @@
   "set": "A4a",
   "uuid": "d763b231-0dce-5e21-89b7-89160852a284",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2025-08-28",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14707,6 +16395,9 @@
   "set": "B1",
   "uuid": "162a0203-cd87-56e4-bd39-f5900be19d9e",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2025-10-30",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14746,6 +16437,9 @@
   "set": "B1a",
   "uuid": "35e5da28-608d-5d1a-a8a4-6e942eb9c680",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2025-12-17",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14806,6 +16500,9 @@
   "set": "B2",
   "uuid": "bcacc9c2-8ce5-56cc-ac21-c46de84299fc",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2026-01-29",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14890,6 +16587,9 @@
   "set": "B2a",
   "uuid": "4386dce3-904b-52a6-82bf-9a32401234ee",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_expansion",
+  "market": "global",
   "releaseDate": "2026-02-26",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -14950,6 +16650,9 @@
   "set": "P-A",
   "uuid": "f4b3b5c9-cc29-5f80-9ead-62195cf169c0",
   "serie": "tcgp",
+  "game": "pocket",
+  "setType": "pocket_promo",
+  "market": "global",
   "releaseDate": "2024-10-30",
   "cardDataStatus": "unknown",
   "tcgdex": {
@@ -15033,6 +16736,12 @@
   "set": "base1",
   "uuid": "3e9872b0-faaf-5293-82f5-e0adf4fbce58",
   "serie": "base",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PMCG1"
+  ],
   "releaseDate": "1999-01-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -15130,6 +16839,12 @@
   "set": "base2",
   "uuid": "ceffec27-86d7-5909-a9e7-381b0de514a7",
   "serie": "base",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PMCG2"
+  ],
   "releaseDate": "1999-06-16",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -15227,6 +16942,12 @@
   "set": "base3",
   "uuid": "172b8713-30e9-5454-8385-268cfae9dfc8",
   "serie": "base",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PMCG3"
+  ],
   "releaseDate": "1999-10-10",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -15324,6 +17045,9 @@
   "set": "base4",
   "uuid": "cf52158a-2a92-5984-8869-f23f3731bb58",
   "serie": "base",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
   "releaseDate": "2000-02-24",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -15366,6 +17090,12 @@
   "set": "base5",
   "uuid": "27d2088f-96a7-52f0-8ca2-92a61ffe32cf",
   "serie": "base",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PMCG4"
+  ],
   "releaseDate": "2000-04-24",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -15436,6 +17166,9 @@
   "set": "basep",
   "uuid": "72916fbb-b32d-5fed-bc2e-06fc7b70c542",
   "serie": "base",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "1999-07-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -15512,6 +17245,9 @@
   "set": "bog",
   "uuid": "692dae7c-b9cc-56bc-85d3-c95cf9f16116",
   "serie": "ecard",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2002-12-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -15548,6 +17284,13 @@
   "set": "bw1",
   "uuid": "87236cb5-44fb-572b-8974-1fe9d9c7fe5f",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/BW1a",
+   "asia/BW1b"
+  ],
   "releaseDate": "2011-04-25",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -15633,6 +17376,12 @@
   "set": "bw10",
   "uuid": "3a5f30cd-2082-54eb-bf39-2c897a1d5452",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/BW9"
+  ],
   "releaseDate": "2013-08-14",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -15719,6 +17468,12 @@
   "set": "bw11",
   "uuid": "9c89c470-58f2-5938-a0c9-b1192128beb9",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/EBB"
+  ],
   "releaseDate": "2013-11-06",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -15789,6 +17544,9 @@
   "set": "bw2",
   "uuid": "39dd6ed1-14f4-543a-943c-820317dffa08",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
   "releaseDate": "2011-08-31",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -15874,6 +17632,12 @@
   "set": "bw3",
   "uuid": "2a1765da-58e9-50cf-ba8d-86e8d06c5ed5",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/BW2"
+  ],
   "releaseDate": "2011-11-16",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -15959,6 +17723,13 @@
   "set": "bw4",
   "uuid": "9dadf653-dcd5-564d-b836-b877b3c947f3",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/BW3a",
+   "asia/BW3b"
+  ],
   "releaseDate": "2012-02-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -16044,6 +17815,12 @@
   "set": "bw5",
   "uuid": "4826b2e0-4e53-5ac6-acde-70be72a25197",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/BW4"
+  ],
   "releaseDate": "2012-05-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -16130,6 +17907,13 @@
   "set": "bw6",
   "uuid": "503b9558-86f3-5c19-94e0-e41e5960ae05",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/BW5a",
+   "asia/BW5b"
+  ],
   "releaseDate": "2012-08-15",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -16215,6 +17999,13 @@
   "set": "bw7",
   "uuid": "b97b6db2-e686-5564-93de-74240c5bf2f0",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/BW6a",
+   "asia/BW6b"
+  ],
   "releaseDate": "2012-11-07",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -16300,6 +18091,12 @@
   "set": "bw8",
   "uuid": "0b134edd-4c4e-5f62-9644-f6a6e20f0323",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/BW7"
+  ],
   "releaseDate": "2013-02-06",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -16384,6 +18181,13 @@
   "set": "bw9",
   "uuid": "b5b5a117-e407-590f-bcce-24a097b0f338",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/BW8a",
+   "asia/BW8b"
+  ],
   "releaseDate": "2013-05-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -16469,6 +18273,9 @@
   "set": "bwp",
   "uuid": "1d922183-ff13-597a-98dd-d06fc4f036e4",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2011-04-26",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -16545,6 +18352,12 @@
   "set": "cel25",
   "uuid": "890bb703-433a-5fc0-906b-e45c2fa72d9c",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S8a"
+  ],
   "releaseDate": "2021-10-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -16633,6 +18446,10 @@
   "set": "cel25cc",
   "uuid": "42b86a76-10a0-5171-a044-e0a5aaf15d65",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "subset",
+  "market": "international",
+  "parentSet": "international/cel25",
   "releaseDate": "2021-10-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -16696,6 +18513,9 @@
   "set": "col1",
   "uuid": "fb1acff1-9354-54c5-b6ec-94a74de4949e",
   "serie": "col",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
   "releaseDate": "2011-02-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -16782,6 +18602,12 @@
   "set": "dc1",
   "uuid": "1eecff05-7719-570b-830a-aa8c81fce364",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/CP1"
+  ],
   "releaseDate": "2015-03-25",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -16852,6 +18678,12 @@
   "set": "det1",
   "uuid": "899e54c0-f4ff-5c3d-9ed3-53098af443d9",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SMP2"
+  ],
   "releaseDate": "2019-03-29",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -16937,6 +18769,13 @@
   "set": "dp1",
   "uuid": "eb82f344-158a-583f-9e5a-030cfd5b0128",
   "serie": "dp",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/DP1a",
+   "asia/DP1b"
+  ],
   "releaseDate": "2007-05-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17031,6 +18870,12 @@
   "set": "dp2",
   "uuid": "78f09780-5254-57c0-b59d-72b184d7724f",
   "serie": "dp",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/DP2"
+  ],
   "releaseDate": "2007-08-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17125,6 +18970,12 @@
   "set": "dp3",
   "uuid": "863f6a76-d185-5968-9f90-ec1ecf7e39cb",
   "serie": "dp",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/DP3"
+  ],
   "releaseDate": "2007-11-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17211,6 +19062,12 @@
   "set": "dp4",
   "uuid": "e613e07d-510c-5d89-b63d-09b30b970715",
   "serie": "dp",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/DP4a"
+  ],
   "releaseDate": "2008-02-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17287,6 +19144,12 @@
   "set": "dp5",
   "uuid": "ed5e9377-939d-576b-ab45-5ae0aad11ca2",
   "serie": "dp",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/DP4b"
+  ],
   "releaseDate": "2008-05-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17355,6 +19218,13 @@
   "set": "dp6",
   "uuid": "359f0130-6e7c-598e-b334-ac0d29db7b94",
   "serie": "dp",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/DP5a",
+   "asia/DP5b"
+  ],
   "releaseDate": "2008-08-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17431,6 +19301,12 @@
   "set": "dp7",
   "uuid": "382c5169-ac4f-5954-a9d7-b751e534e016",
   "serie": "dp",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/DP6"
+  ],
   "releaseDate": "2008-11-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17507,6 +19383,9 @@
   "set": "dpp",
   "uuid": "efa5829b-1fb4-55ba-9c3f-0ac7b00b9d55",
   "serie": "dp",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2007-05-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17579,6 +19458,12 @@
   "set": "dv1",
   "uuid": "43bc04a3-b9d7-5290-8d3e-5c68ba7e8610",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/DS"
+  ],
   "releaseDate": "2012-10-05",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17666,6 +19551,12 @@
   "set": "ecard1",
   "uuid": "02f2eefb-86b8-5afa-8db3-1c3c4178e13b",
   "serie": "ecard",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/E1"
+  ],
   "releaseDate": "2002-09-15",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17736,6 +19627,13 @@
   "set": "ecard2",
   "uuid": "fccaf82d-6b9d-5963-98ed-14ea760ff227",
   "serie": "ecard",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/E2",
+   "asia/E3"
+  ],
   "releaseDate": "2003-01-15",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17806,6 +19704,13 @@
   "set": "ecard3",
   "uuid": "d242cf81-db64-59dd-a24c-dfe93fe06018",
   "serie": "ecard",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/E4",
+   "asia/E5"
+  ],
   "releaseDate": "2003-05-12",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17866,6 +19771,12 @@
   "set": "ex1",
   "uuid": "10b2febb-170e-5b93-acc0-7cc9a249dbad",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/ADV1"
+  ],
   "releaseDate": "2003-07-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -17954,6 +19865,12 @@
   "set": "ex10",
   "uuid": "e2cd5365-a802-5b8b-b27d-9a26b2fd8d82",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PCG4"
+  ],
   "releaseDate": "2005-08-22",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18042,6 +19959,12 @@
   "set": "ex11",
   "uuid": "087e36ac-2883-58fe-9553-03815a372816",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PCG6"
+  ],
   "releaseDate": "2005-10-31",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18112,6 +20035,12 @@
   "set": "ex12",
   "uuid": "d0bd915b-bb93-5c22-80c0-b93038f67e78",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PCG5"
+  ],
   "releaseDate": "2006-02-13",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18182,6 +20111,12 @@
   "set": "ex13",
   "uuid": "8027d6c7-d551-554c-92ed-da2011de49f9",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PCG7"
+  ],
   "releaseDate": "2006-05-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18252,6 +20187,12 @@
   "set": "ex14",
   "uuid": "9cc88415-3041-5add-b3e7-6c2879d8875a",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PCG8"
+  ],
   "releaseDate": "2006-08-30",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18322,6 +20263,12 @@
   "set": "ex15",
   "uuid": "aee8bd50-1ff3-5c1f-aad4-c9eaac9945f4",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PCG9"
+  ],
   "releaseDate": "2006-11-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18392,6 +20339,12 @@
   "set": "ex16",
   "uuid": "31bb58c6-7c49-574f-9d22-13a16d04c4bf",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PCG10"
+  ],
   "releaseDate": "2007-02-17",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18453,6 +20406,12 @@
   "set": "ex2",
   "uuid": "dc151a9e-65da-5156-a8fb-2fbf4f60ba81",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/ADV2"
+  ],
   "releaseDate": "2003-09-18",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18523,6 +20482,12 @@
   "set": "ex3",
   "uuid": "9cf37d99-94ab-50ee-952c-549fb80495c5",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/ADV3"
+  ],
   "releaseDate": "2003-11-24",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18593,6 +20558,12 @@
   "set": "ex4",
   "uuid": "d080025a-31a9-5696-aa96-45849088a6d1",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/ADV4"
+  ],
   "releaseDate": "2004-03-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18663,6 +20634,12 @@
   "set": "ex5",
   "uuid": "ff0a57ab-7a73-55d8-ac4a-8278a49aaf88",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/ADV5"
+  ],
   "releaseDate": "2004-06-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18724,6 +20701,9 @@
   "set": "ex5.5",
   "uuid": "91546a01-358d-5232-9457-4fa22da12328",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2004-07-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18756,6 +20736,12 @@
   "set": "ex6",
   "uuid": "ae48a90c-501b-5a03-9ccd-e1dbe4997854",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PCG1"
+  ],
   "releaseDate": "2004-09-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18826,6 +20812,12 @@
   "set": "ex7",
   "uuid": "2a750e28-4f08-5b91-aa1c-fc32994f5110",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PCG3"
+  ],
   "releaseDate": "2004-11-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18877,6 +20869,12 @@
   "set": "ex8",
   "uuid": "2dfe8c0d-da76-5176-9bcc-7e5967580ff9",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PCG2"
+  ],
   "releaseDate": "2005-02-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -18956,6 +20954,9 @@
   "set": "ex9",
   "uuid": "d6173f58-ccba-573f-beda-44b3b078a3e0",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
   "releaseDate": "2005-05-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -19035,6 +21036,10 @@
   "set": "exu",
   "uuid": "006e4f0d-7e74-5db2-8a7d-f246a928a1f0",
   "serie": "ex",
+  "game": "tcg",
+  "setType": "subset",
+  "market": "international",
+  "parentSet": "international/ex10",
   "releaseDate": "2005-08-22",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -19083,6 +21088,9 @@
   "set": "fut2020",
   "uuid": "a2b5ab61-0bd2-55ff-9e7b-d7b039d0e45b",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2020-09-11",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -19116,6 +21124,12 @@
   "set": "g1",
   "uuid": "f79327f3-1613-5d26-afba-50ddcfec1c3b",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/CP3"
+  ],
   "releaseDate": "2016-02-22",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -19202,6 +21216,13 @@
   "set": "gym1",
   "uuid": "c6bb89aa-b693-5975-9327-e8d8a657e327",
   "serie": "gym",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PMCG5",
+   "asia/PMCG6"
+  ],
   "releaseDate": "2000-08-14",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -19244,6 +21265,13 @@
   "set": "gym2",
   "uuid": "e3b653f5-22a3-5528-9e5d-bea70112821e",
   "serie": "gym",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/PMCG5",
+   "asia/PMCG6"
+  ],
   "releaseDate": "2000-10-16",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -19286,6 +21314,13 @@
   "set": "hgss1",
   "uuid": "82e086aa-9400-529d-82f1-a04d55212ab9",
   "serie": "hgss",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/L1a",
+   "asia/L1b"
+  ],
   "releaseDate": "2010-02-10",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -19371,6 +21406,12 @@
   "set": "hgss2",
   "uuid": "bbced71f-9e15-50dd-a5e6-1829b7fc8c5a",
   "serie": "hgss",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/L2"
+  ],
   "releaseDate": "2010-05-12",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -19456,6 +21497,13 @@
   "set": "hgss3",
   "uuid": "3e0953f7-3ab1-5392-95e1-f262a49592ff",
   "serie": "hgss",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/L2",
+   "asia/L3"
+  ],
   "releaseDate": "2010-08-18",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -19533,6 +21581,13 @@
   "set": "hgss4",
   "uuid": "0b26c16c-af8b-5d99-8998-7abde72fa10f",
   "serie": "hgss",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/L3",
+   "asia/LL"
+  ],
   "releaseDate": "2010-11-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -19610,6 +21665,9 @@
   "set": "hgssp",
   "uuid": "eec837ad-03f7-5a7d-aeba-fc2cf9d87216",
   "serie": "hgss",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2010-02-11",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -19682,6 +21740,9 @@
   "set": "jumbo",
   "uuid": "5a2c952e-c777-50f1-9727-ecb48c4647cb",
   "serie": "misc",
+  "game": "tcg",
+  "setType": "memorabilia",
+  "market": "international",
   "releaseDate": "2000-02-01",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -19712,6 +21773,9 @@
   "set": "lc",
   "uuid": "9e4d5486-bcc5-5932-8bd8-f69ff8d41f17",
   "serie": "lc",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
   "releaseDate": "2002-05-24",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -19754,6 +21818,13 @@
   "set": "me01",
   "uuid": "117392a6-f11e-5748-bb1f-e93381a7f2b8",
   "serie": "me",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/M1L",
+   "asia/M1S"
+  ],
   "releaseDate": "2025-09-26",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -19849,6 +21920,12 @@
   "set": "me02",
   "uuid": "9e575ba5-7782-5680-8a24-4ba0bfa882c0",
   "serie": "me",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/M2"
+  ],
   "releaseDate": "2025-11-14",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -19943,6 +22020,12 @@
   "set": "me02.5",
   "uuid": "45420e2f-ecb5-5c51-8a79-091ed0da962a",
   "serie": "me",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/M2a"
+  ],
   "releaseDate": "2026-01-30",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -20039,6 +22122,12 @@
   "set": "me03",
   "uuid": "73b30339-6191-5622-9561-4adec7121be4",
   "serie": "me",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/M3"
+  ],
   "releaseDate": "2026-03-27",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -20135,6 +22224,12 @@
   "set": "me04",
   "uuid": "f7d6e2d2-5070-5fd3-beec-3fef5cbd8890",
   "serie": "me",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/M4"
+  ],
   "releaseDate": "2026-05-22",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -20230,6 +22325,12 @@
   "set": "me05",
   "uuid": "704c1a71-3e7a-5625-9782-229a9d169c54",
   "serie": "me",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/M5"
+  ],
   "releaseDate": "2026-07-17",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -20325,6 +22426,12 @@
   "set": "me06",
   "uuid": "b3161980-9cc2-5a3a-aeaf-4705d686243c",
   "serie": "me",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/M6"
+  ],
   "releaseDate": "2026-11-06",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -20396,6 +22503,9 @@
   "set": "mee",
   "uuid": "74060408-af6a-5a4e-b43f-63206ec50797",
   "serie": "me",
+  "game": "tcg",
+  "setType": "energy",
+  "market": "international",
   "releaseDate": "2025-09-25",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -20458,6 +22568,9 @@
   "set": "mep",
   "uuid": "7ab2ada7-a472-5623-bf84-52204caaf5ca",
   "serie": "me",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2025-09-26",
   "cardDataStatus": "unknown",
   "identifiers": {
@@ -20529,6 +22642,9 @@
   "set": "mfb",
   "uuid": "ec59131e-811f-5747-ac9f-288283006f10",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "international",
   "releaseDate": "2023-09-29",
   "cardDataStatus": "partial",
   "identifiers": {
@@ -20561,6 +22677,9 @@
   "set": "miscp",
   "uuid": "8339aba9-b34c-5d40-804d-b975d8186704",
   "serie": "misc",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "1996-01-01",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -20585,6 +22704,12 @@
   "set": "neo1",
   "uuid": "1ea1c5cf-7b79-5416-ac43-fa329bab5bd1",
   "serie": "neo",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/neo1"
+  ],
   "releaseDate": "2000-12-16",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -20664,6 +22789,12 @@
   "set": "neo2",
   "uuid": "ecbd3eac-99de-599a-86b9-dfee96485d48",
   "serie": "neo",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/neo2"
+  ],
   "releaseDate": "2001-06-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -20734,6 +22865,12 @@
   "set": "neo3",
   "uuid": "9ff8198e-a6a0-50f9-9925-db5dda4da5c5",
   "serie": "neo",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/neo3"
+  ],
   "releaseDate": "2001-09-21",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -20804,6 +22941,12 @@
   "set": "neo4",
   "uuid": "72b1064e-25f9-5c08-908f-ff899e597373",
   "serie": "neo",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/neo4"
+  ],
   "releaseDate": "2002-02-28",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -20874,6 +23017,9 @@
   "set": "np",
   "uuid": "1637bd68-cdba-594f-bf47-5f7b7ca12538",
   "serie": "pop",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2003-10-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -20946,6 +23092,12 @@
   "set": "pl1",
   "uuid": "8246de15-81a5-5c90-a848-49ed5a065d1b",
   "serie": "pl",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/Pt1"
+  ],
   "releaseDate": "2009-02-11",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21022,6 +23174,12 @@
   "set": "pl2",
   "uuid": "3a8ef6b6-ee80-5402-ade9-8a1fba0af0bd",
   "serie": "pl",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/Pt2"
+  ],
   "releaseDate": "2009-05-16",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21090,6 +23248,12 @@
   "set": "pl3",
   "uuid": "01cfb4c5-b6ff-54dc-b850-3a32f7ebfda9",
   "serie": "pl",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/Pt3"
+  ],
   "releaseDate": "2009-08-19",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21150,6 +23314,12 @@
   "set": "pl4",
   "uuid": "7c4c16ac-60bc-58b5-bd29-8eab75b8f1cf",
   "serie": "pl",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/Pt4"
+  ],
   "releaseDate": "2009-11-04",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21216,6 +23386,9 @@
   "set": "pop1",
   "uuid": "9c2b12a9-66b0-5abe-9e47-6a677b77dc57",
   "serie": "pop",
+  "game": "tcg",
+  "setType": "pop",
+  "market": "international",
   "releaseDate": "2004-09-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21285,6 +23458,9 @@
   "set": "pop2",
   "uuid": "7bf4612c-8f7e-5c4f-9eef-11a87e4b00b8",
   "serie": "pop",
+  "game": "tcg",
+  "setType": "pop",
+  "market": "international",
   "releaseDate": "2005-08-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21354,6 +23530,9 @@
   "set": "pop3",
   "uuid": "e80d4ede-8707-5189-8e37-e318ef117e3a",
   "serie": "pop",
+  "game": "tcg",
+  "setType": "pop",
+  "market": "international",
   "releaseDate": "2006-04-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21423,6 +23602,9 @@
   "set": "pop4",
   "uuid": "be63ee69-4b7c-58b3-8b24-edc22c8a3d71",
   "serie": "pop",
+  "game": "tcg",
+  "setType": "pop",
+  "market": "international",
   "releaseDate": "2006-08-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21492,6 +23674,9 @@
   "set": "pop5",
   "uuid": "5af0bd51-9d04-5e3d-ad57-c7559b7edfca",
   "serie": "pop",
+  "game": "tcg",
+  "setType": "pop",
+  "market": "international",
   "releaseDate": "2007-03-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21551,6 +23736,9 @@
   "set": "pop6",
   "uuid": "dca54ca2-3219-5594-8d04-4c260b93ecf0",
   "serie": "pop",
+  "game": "tcg",
+  "setType": "pop",
+  "market": "international",
   "releaseDate": "2007-09-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21601,6 +23789,9 @@
   "set": "pop7",
   "uuid": "57dd3c77-2543-5c64-8119-55fe78eff3d5",
   "serie": "pop",
+  "game": "tcg",
+  "setType": "pop",
+  "market": "international",
   "releaseDate": "2008-03-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21670,6 +23861,9 @@
   "set": "pop8",
   "uuid": "1fc4b29a-0c5d-5210-a9bf-5b7f64fe7ecd",
   "serie": "pop",
+  "game": "tcg",
+  "setType": "pop",
+  "market": "international",
   "releaseDate": "2008-09-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21720,6 +23914,9 @@
   "set": "pop9",
   "uuid": "52cd2101-4e51-52e0-b262-a5e507b41658",
   "serie": "pop",
+  "game": "tcg",
+  "setType": "pop",
+  "market": "international",
   "releaseDate": "2009-03-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21789,6 +23986,13 @@
   "set": "rc",
   "uuid": "6e912935-81e9-508f-943a-189cad806fd2",
   "serie": "bw",
+  "game": "tcg",
+  "setType": "subset",
+  "market": "international",
+  "parentSet": "international/bw11",
+  "correspondingSets": [
+   "asia/SC"
+  ],
   "releaseDate": "2013-11-06",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -21825,6 +24029,9 @@
   "set": "ru1",
   "uuid": "7ebc6667-6e01-5ee9-969a-82e7a7e6fb9e",
   "serie": "pl",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
   "releaseDate": "2009-12-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21875,6 +24082,9 @@
   "set": "si1",
   "uuid": "79c4b568-3653-5da9-bc64-fd07e9ee1c3e",
   "serie": "neo",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
   "releaseDate": "2001-07-31",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -21916,6 +24126,13 @@
   "set": "sm1",
   "uuid": "5c206925-00e1-500e-9dc1-4ed1763dcf13",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM1M",
+   "asia/SM1S"
+  ],
   "releaseDate": "2017-02-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -22001,6 +24218,14 @@
   "set": "sm10",
   "uuid": "4fca6f2b-ac35-5d7f-809e-3990117cacf7",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM10",
+   "asia/SM9a",
+   "asia/SM9b"
+  ],
   "releaseDate": "2019-05-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -22086,6 +24311,14 @@
   "set": "sm11",
   "uuid": "14bd8b65-d2d1-508d-8a23-1a56a5c1abf4",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM10a",
+   "asia/SM10b",
+   "asia/SM11"
+  ],
   "releaseDate": "2019-08-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -22171,6 +24404,9 @@
   "set": "sm115",
   "uuid": "6b7e4841-bdaf-5d0d-ba67-ff7558532394",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
   "releaseDate": "2019-08-23",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -22256,6 +24492,14 @@
   "set": "sm12",
   "uuid": "49bca288-df67-5f03-9231-5f62752152c6",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM11a",
+   "asia/SM11b",
+   "asia/SM12"
+  ],
   "releaseDate": "2019-11-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -22341,6 +24585,14 @@
   "set": "sm2",
   "uuid": "1a2868ca-f489-5856-a6a3-1d1530721315",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM1p",
+   "asia/SM2K",
+   "asia/SM2L"
+  ],
   "releaseDate": "2017-05-05",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -22426,6 +24678,14 @@
   "set": "sm3",
   "uuid": "f96a34a3-b8f9-51f9-993d-6ae491b424fe",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM2p",
+   "asia/SM3H",
+   "asia/SM3N"
+  ],
   "releaseDate": "2017-08-04",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -22511,6 +24771,12 @@
   "set": "sm3.5",
   "uuid": "a3d17d2b-5f30-551b-9545-42b8564b4cbe",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM3p"
+  ],
   "releaseDate": "2017-10-06",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -22594,6 +24860,13 @@
   "set": "sm4",
   "uuid": "8061396b-90bf-5f72-9e41-154f85f81287",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM4A",
+   "asia/SM4S"
+  ],
   "releaseDate": "2017-11-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -22679,6 +24952,14 @@
   "set": "sm5",
   "uuid": "5c74da0e-cf04-5480-ac02-f1e3bc6b792d",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM4p",
+   "asia/SM5M",
+   "asia/SM5S"
+  ],
   "releaseDate": "2018-02-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -22764,6 +25045,13 @@
   "set": "sm6",
   "uuid": "5d5cf769-c298-5e95-9558-8c3f68efaf79",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM5p",
+   "asia/SM6"
+  ],
   "releaseDate": "2018-05-04",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -22849,6 +25137,13 @@
   "set": "sm7",
   "uuid": "76e32381-6393-574e-aee1-3b30a4cc1692",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM6b",
+   "asia/SM7"
+  ],
   "releaseDate": "2018-08-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -22934,6 +25229,12 @@
   "set": "sm7.5",
   "uuid": "97b01b0c-f2e2-5238-8af6-7a33761288f0",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM6a"
+  ],
   "releaseDate": "2018-09-07",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -23017,6 +25318,14 @@
   "set": "sm8",
   "uuid": "06d9de79-e00a-545f-9cc4-9d31b134835f",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM7a",
+   "asia/SM7b",
+   "asia/SM8"
+  ],
   "releaseDate": "2018-11-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -23102,6 +25411,13 @@
   "set": "sm9",
   "uuid": "210a766c-d351-59bb-af51-7a5a4b35fe67",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SM8a",
+   "asia/SM9"
+  ],
   "releaseDate": "2019-01-31",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -23187,6 +25503,13 @@
   "set": "sma",
   "uuid": "bec052b2-a1e5-5b81-80e0-2d6570b99375",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "subset",
+  "market": "international",
+  "parentSet": "international/sm115",
+  "correspondingSets": [
+   "asia/SM8b"
+  ],
   "releaseDate": "2019-08-23",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -23265,6 +25588,9 @@
   "set": "smp",
   "uuid": "736fdbd0-006a-56ec-9f74-ef0b0d1f00b8",
   "serie": "sm",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2017-02-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -23353,6 +25679,9 @@
   "set": "sp",
   "uuid": "33409e35-66d2-5660-a830-55a9d2d18d2d",
   "serie": "ecard",
+  "game": "tcg",
+  "setType": "memorabilia",
+  "market": "international",
   "releaseDate": "2002-08-01",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -23381,6 +25710,13 @@
   "set": "sv01",
   "uuid": "5b6d001e-1d8c-5774-8c88-319f7850b3b3",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV1S",
+   "asia/SV1V"
+  ],
   "releaseDate": "2023-03-31",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -23468,6 +25804,14 @@
   "set": "sv02",
   "uuid": "f105dfcb-4784-532c-b0c3-78560ada2ac0",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV1a",
+   "asia/SV2D",
+   "asia/SV2P"
+  ],
   "releaseDate": "2023-06-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -23555,6 +25899,12 @@
   "set": "sv03",
   "uuid": "cfdf8bfe-dc90-5128-a6e9-c88cdee174b0",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV3"
+  ],
   "releaseDate": "2023-08-11",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -23642,6 +25992,12 @@
   "set": "sv03.5",
   "uuid": "33f27b8e-5276-52fb-886b-da3c0bdc122d",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV2a"
+  ],
   "releaseDate": "2023-09-22",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -23729,6 +26085,14 @@
   "set": "sv04",
   "uuid": "4d0d483e-b3dd-5316-bab3-64ab4bafd5e4",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV3a",
+   "asia/SV4K",
+   "asia/SV4M"
+  ],
   "releaseDate": "2023-11-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -23816,6 +26180,12 @@
   "set": "sv04.5",
   "uuid": "ed6739ee-3253-55df-85e6-910dfa19478e",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV4a"
+  ],
   "releaseDate": "2024-01-26",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -23903,6 +26273,13 @@
   "set": "sv05",
   "uuid": "51c99a19-c452-5a82-a15b-b45d06aeae6e",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV5K",
+   "asia/SV5M"
+  ],
   "releaseDate": "2024-03-22",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -23988,6 +26365,13 @@
   "set": "sv06",
   "uuid": "4d0978d2-0903-5592-b2c9-556799d037eb",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV5a",
+   "asia/SV6"
+  ],
   "releaseDate": "2024-05-24",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -24075,6 +26459,12 @@
   "set": "sv06.5",
   "uuid": "ddfe0089-90e2-5107-ad72-fd9df2603e13",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV6a"
+  ],
   "releaseDate": "2024-08-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -24162,6 +26552,12 @@
   "set": "sv07",
   "uuid": "f5b9b879-3672-5c9a-a1d1-a913e96998c5",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV7"
+  ],
   "releaseDate": "2024-09-13",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -24247,6 +26643,13 @@
   "set": "sv08",
   "uuid": "7204f969-4391-5998-95a0-95fd29749ec9",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV7a",
+   "asia/SV8"
+  ],
   "releaseDate": "2024-11-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -24333,6 +26736,12 @@
   "set": "sv08.5",
   "uuid": "61fcdfc1-7019-5021-880d-3278a40d98b6",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV8a"
+  ],
   "releaseDate": "2025-01-17",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -24418,6 +26827,12 @@
   "set": "sv09",
   "uuid": "31bb0d3e-bc9f-5dda-9dad-79f2f8723d07",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV9"
+  ],
   "releaseDate": "2025-03-28",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -24513,6 +26928,13 @@
   "set": "sv10",
   "uuid": "8970d543-4b3c-50dd-a5a6-4ede7c7e3121",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV10",
+   "asia/SV9a"
+  ],
   "releaseDate": "2025-05-30",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -24606,6 +27028,12 @@
   "set": "sv10.5b",
   "uuid": "c12e3d25-dfe9-5b5e-9f9f-928237cd72be",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV11B"
+  ],
   "releaseDate": "2025-07-17",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -24689,6 +27117,12 @@
   "set": "sv10.5w",
   "uuid": "35cb2a5f-8cf4-5bc4-9032-53d70ce9bf0e",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/SV11W"
+  ],
   "releaseDate": "2025-07-17",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -24772,6 +27206,9 @@
   "set": "sve",
   "uuid": "dacfc82a-0742-5d87-97e0-ffcd621382a5",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "energy",
+  "market": "international",
   "releaseDate": "2023-03-31",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -24834,6 +27271,9 @@
   "set": "svp",
   "uuid": "7a3bc387-ac36-58c8-ad91-c2ef64d58397",
   "serie": "sv",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2023-03-31",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -24899,6 +27339,13 @@
   "set": "swsh1",
   "uuid": "bd9417a3-1f18-53cd-a538-e9c591ad0121",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S1H",
+   "asia/S1W"
+  ],
   "releaseDate": "2020-02-07",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -24987,6 +27434,14 @@
   "set": "swsh10",
   "uuid": "fbcb50fa-472a-50aa-b808-1026778c16b3",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S10D",
+   "asia/S10P",
+   "asia/S9a"
+  ],
   "releaseDate": "2022-05-27",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -25075,6 +27530,12 @@
   "set": "swsh10.5",
   "uuid": "a02e625b-96b3-59ad-8aee-786f035ecfc1",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S10b"
+  ],
   "releaseDate": "2022-07-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -25163,6 +27624,14 @@
   "set": "swsh10tg",
   "uuid": "0ea40e0c-d678-5c1d-bbd0-0d639794df6b",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "subset",
+  "market": "international",
+  "parentSet": "international/swsh10",
+  "correspondingSets": [
+   "asia/S8b",
+   "asia/S9a"
+  ],
   "releaseDate": "2022-05-27",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -25226,6 +27695,13 @@
   "set": "swsh11",
   "uuid": "dd7f9f32-2659-5718-9c6e-fe46bb94aefb",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S10a",
+   "asia/S11"
+  ],
   "releaseDate": "2022-09-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -25313,6 +27789,14 @@
   "set": "swsh11tg",
   "uuid": "f203c2e3-3f97-591f-8173-0a07ec405b74",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "subset",
+  "market": "international",
+  "parentSet": "international/swsh11",
+  "correspondingSets": [
+   "asia/S10a",
+   "asia/S8b"
+  ],
   "releaseDate": "2022-09-09",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -25376,6 +27860,13 @@
   "set": "swsh12",
   "uuid": "75ce59bb-6812-51d8-aa00-e28b562375dd",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S11a",
+   "asia/S12"
+  ],
   "releaseDate": "2022-11-11",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -25463,6 +27954,12 @@
   "set": "swsh12.5",
   "uuid": "74ef88bb-ffee-56b6-a24c-9e5288d1d511",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S12a"
+  ],
   "releaseDate": "2023-01-20",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -25550,6 +28047,13 @@
   "set": "swsh12.5gg",
   "uuid": "1e8e8a27-68af-508c-be7a-662c5bbb036d",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "subset",
+  "market": "international",
+  "parentSet": "international/swsh12.5",
+  "correspondingSets": [
+   "asia/S12a"
+  ],
   "releaseDate": "2023-01-20",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -25613,6 +28117,14 @@
   "set": "swsh12tg",
   "uuid": "5c853f42-777b-5a4b-9721-49bfa22113d6",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "subset",
+  "market": "international",
+  "parentSet": "international/swsh12",
+  "correspondingSets": [
+   "asia/S11a",
+   "asia/S8b"
+  ],
   "releaseDate": "2022-11-11",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -25676,6 +28188,13 @@
   "set": "swsh2",
   "uuid": "38e1781b-7bd6-5d9f-8dc7-6438195e403c",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S1a",
+   "asia/S2"
+  ],
   "releaseDate": "2020-05-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -25764,6 +28283,13 @@
   "set": "swsh3",
   "uuid": "467429d3-dd67-5585-a2af-a45ca59d18c5",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S2a",
+   "asia/S3"
+  ],
   "releaseDate": "2020-08-14",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -25852,6 +28378,9 @@
   "set": "swsh3.5",
   "uuid": "c02cbd26-8bab-57c2-b894-9af0ad345359",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
   "releaseDate": "2020-09-25",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -25940,6 +28469,13 @@
   "set": "swsh4",
   "uuid": "2ca5c7c3-8ce4-51e6-b532-ab186923f31a",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S3a",
+   "asia/S4"
+  ],
   "releaseDate": "2020-11-13",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26028,6 +28564,12 @@
   "set": "swsh4.5",
   "uuid": "c69f39b8-9340-54af-97c9-8670e30950fd",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "special",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S4a"
+  ],
   "releaseDate": "2021-02-19",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26116,6 +28658,13 @@
   "set": "swsh4.5sv",
   "uuid": "31f084fb-c0cf-51df-8bd7-9f813a95cb94",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "subset",
+  "market": "international",
+  "parentSet": "international/swsh4.5",
+  "correspondingSets": [
+   "asia/S4a"
+  ],
   "releaseDate": "2021-02-19",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26179,6 +28728,13 @@
   "set": "swsh5",
   "uuid": "60552d6d-53cb-5de1-9c41-c7027398b1d1",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S5I",
+   "asia/S5R"
+  ],
   "releaseDate": "2021-03-19",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26267,6 +28823,14 @@
   "set": "swsh6",
   "uuid": "40229fa7-953a-5268-840a-4d348b839853",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S5a",
+   "asia/S6H",
+   "asia/S6K"
+  ],
   "releaseDate": "2021-06-18",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26355,6 +28919,14 @@
   "set": "swsh7",
   "uuid": "732518f0-5bf0-5151-9770-39f030e89bd2",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S6a",
+   "asia/S7D",
+   "asia/S7R"
+  ],
   "releaseDate": "2021-08-27",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26443,6 +29015,12 @@
   "set": "swsh8",
   "uuid": "ad502c4e-76dc-5b46-a44a-29a729193e44",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S8"
+  ],
   "releaseDate": "2021-11-12",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26531,6 +29109,12 @@
   "set": "swsh9",
   "uuid": "5f064d7f-b3e5-5f56-98b9-ca68a229ff54",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/S9"
+  ],
   "releaseDate": "2022-02-25",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26619,6 +29203,13 @@
   "set": "swsh9tg",
   "uuid": "3442f4ab-d8d6-501e-89d8-445ee04afc21",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "subset",
+  "market": "international",
+  "parentSet": "international/swsh9",
+  "correspondingSets": [
+   "asia/S8b"
+  ],
   "releaseDate": "2022-02-25",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26683,6 +29274,9 @@
   "set": "swshp",
   "uuid": "a9888d1a-2598-5463-a01e-4aab30b3c870",
   "serie": "swsh",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2019-11-15",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26766,6 +29360,9 @@
   "set": "tk-bw-e",
   "uuid": "f9b13e61-056d-5ef3-b402-8a33ad776bdc",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2011-09-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26811,6 +29408,9 @@
   "set": "tk-bw-z",
   "uuid": "1861483f-15f0-5b05-850c-e751c2beb5ce",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2011-09-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26856,6 +29456,9 @@
   "set": "tk-dp-l",
   "uuid": "1554f8f3-a476-5181-90a3-c318afb62b73",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2007-09-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26920,6 +29523,9 @@
   "set": "tk-dp-m",
   "uuid": "a1fa9d62-d274-56a9-b352-9cbac5914db2",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2007-09-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -26985,6 +29591,9 @@
   "set": "tk-ex-latia",
   "uuid": "92371533-7bfe-505c-ae3f-31b80e591679",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2004-07-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27061,6 +29670,9 @@
   "set": "tk-ex-latio",
   "uuid": "1982325b-32e9-51f2-8de6-2f0e0afffad3",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2004-07-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27134,6 +29746,9 @@
   "set": "tk-ex-m",
   "uuid": "131aee9c-0c0e-5fc3-a903-994556e3358c",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2006-03-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27185,6 +29800,9 @@
   "set": "tk-ex-p",
   "uuid": "4f1ef0db-d85e-55c6-81eb-01d771bfdfc1",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2006-03-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27249,6 +29867,9 @@
   "set": "tk-hs-g",
   "uuid": "dc800c6c-0d66-5d99-9da0-e0fd233e8c15",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2010-05-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27313,6 +29934,9 @@
   "set": "tk-hs-r",
   "uuid": "0ee008fa-a7dc-5177-ab94-e5c7b82f9d91",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2010-05-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27377,6 +30001,9 @@
   "set": "tk-sm-l",
   "uuid": "7b39996b-4fd0-5962-bfe9-c3f781fa159c",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2017-04-21",
   "cardDataStatus": "partial",
   "identifiers": {
@@ -27441,6 +30068,9 @@
   "set": "tk-sm-r",
   "uuid": "1611f327-2a9b-531c-a7b5-9777e56040cf",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2017-04-21",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27505,6 +30135,9 @@
   "set": "tk-xy-b",
   "uuid": "439cd38a-97cc-5d0f-8d04-6d93ccaaed54",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2014-11-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27569,6 +30202,9 @@
   "set": "tk-xy-latia",
   "uuid": "fbf3230d-0b6d-5e6a-9110-d2286cb70098",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2015-04-29",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27633,6 +30269,9 @@
   "set": "tk-xy-latio",
   "uuid": "d68b125a-d704-582c-9d4a-4fbe03aa268d",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2015-04-29",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27697,6 +30336,9 @@
   "set": "tk-xy-n",
   "uuid": "adbe5ad0-ffcd-55bc-b905-de8a45ce32a2",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2014-03-12",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27761,6 +30403,9 @@
   "set": "tk-xy-p",
   "uuid": "e2039f18-1ed4-5adf-9c25-f8468e433c14",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2016-04-27",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27825,6 +30470,9 @@
   "set": "tk-xy-su",
   "uuid": "611c3612-5795-5700-bc34-0e844927428e",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2016-04-27",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27889,6 +30537,9 @@
   "set": "tk-xy-sy",
   "uuid": "ed49fae8-5b41-5b8b-a896-0b1ed4db003a",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2014-03-12",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -27953,6 +30604,9 @@
   "set": "tk-xy-w",
   "uuid": "49d74317-1398-58a6-a671-693c4b0dad4b",
   "serie": "tk",
+  "game": "tcg",
+  "setType": "trainer_kit",
+  "market": "international",
   "releaseDate": "2014-11-01",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -28017,6 +30671,9 @@
   "set": "wp",
   "uuid": "6efe5d05-15bc-58a7-9b29-1c5591ed645a",
   "serie": "base",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "1999-09-01",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -28053,6 +30710,9 @@
   "set": "xy0",
   "uuid": "145a736a-b653-5ddf-af3c-7e4657f4f0c0",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "starter_deck",
+  "market": "international",
   "releaseDate": "2013-11-08",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -28139,6 +30799,13 @@
   "set": "xy1",
   "uuid": "8a5fe34a-f6a3-54d8-a441-74fbccdecda1",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/XY1a",
+   "asia/XY1b"
+  ],
   "releaseDate": "2014-02-05",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -28233,6 +30900,12 @@
   "set": "xy10",
   "uuid": "ab9c246a-f61e-5a83-b57b-33567d53e094",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/XY10"
+  ],
   "releaseDate": "2016-05-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -28318,6 +30991,13 @@
   "set": "xy11",
   "uuid": "ea543d8d-15d1-5d46-a7bf-4089de5d03a1",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/XY11a",
+   "asia/XY11b"
+  ],
   "releaseDate": "2016-08-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -28403,6 +31083,12 @@
   "set": "xy12",
   "uuid": "8898a821-d0e3-5460-b086-38021a0a7645",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/CP6"
+  ],
   "releaseDate": "2016-11-02",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -28488,6 +31174,12 @@
   "set": "xy2",
   "uuid": "052ea5a3-5884-5666-ba80-a4422af221e7",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/XY2"
+  ],
   "releaseDate": "2014-05-07",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -28582,6 +31274,12 @@
   "set": "xy3",
   "uuid": "811ae9fd-30d1-55b9-9d73-ab0d23c626a1",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/XY3"
+  ],
   "releaseDate": "2014-08-13",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -28676,6 +31374,12 @@
   "set": "xy4",
   "uuid": "a9d2498a-44a2-5cf4-8b66-21717db2cd01",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/XY4"
+  ],
   "releaseDate": "2014-11-05",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -28770,6 +31474,13 @@
   "set": "xy5",
   "uuid": "9b198eec-6277-5991-86ec-dacb8944428e",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/XY5a",
+   "asia/XY5b"
+  ],
   "releaseDate": "2015-02-04",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -28864,6 +31575,12 @@
   "set": "xy6",
   "uuid": "08f977a7-0c36-596b-876a-7d9b4c8ab602",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/XY6"
+  ],
   "releaseDate": "2015-05-06",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -28958,6 +31675,12 @@
   "set": "xy7",
   "uuid": "05eed692-abb9-5ccf-8a69-71653c4a3745",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/XY7"
+  ],
   "releaseDate": "2015-08-12",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -29052,6 +31775,13 @@
   "set": "xy8",
   "uuid": "8f8ce219-7206-5bdc-8d4e-1c91295734a9",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/XY8a",
+   "asia/XY8b"
+  ],
   "releaseDate": "2015-11-04",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -29146,6 +31876,12 @@
   "set": "xy9",
   "uuid": "bdcbc434-e7e8-5869-b382-cbba4cf36361",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "expansion",
+  "market": "international",
+  "correspondingSets": [
+   "asia/XY9"
+  ],
   "releaseDate": "2016-02-03",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -29231,6 +31967,9 @@
   "set": "xya",
   "uuid": "358105f0-7437-585f-8dbf-3159c92d9f71",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2014-02-05",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -29284,6 +32023,9 @@
   "set": "xyp",
   "uuid": "a10dd7f5-b34c-5598-a44f-fb7766583000",
   "serie": "xy",
+  "game": "tcg",
+  "setType": "promo",
+  "market": "international",
   "releaseDate": "2013-10-12",
   "cardDataStatus": "complete",
   "identifiers": {

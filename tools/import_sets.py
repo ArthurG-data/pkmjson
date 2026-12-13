@@ -50,7 +50,7 @@ from pkmjson import (
     write_family,
     write_json,
 )
-from tcgdex import load_set_metadata
+from tcgdex import load_set_metadata, set_market, set_type
 
 POKEMON_COM = "https://www.pokemon.com"
 TCGDEX_LANGUAGES = {"international": INTERNATIONAL_LANGUAGES, "asia": ASIA_LANGUAGES}
@@ -246,8 +246,9 @@ def main(argv: list[str] | None = None) -> int:
     set_metadata = load_set_metadata()
     curated_set_names = set_metadata.get("setNames") or {}
     dump_source = tcgdex_dump_source()
-    # import_tcgdex.py owns the other keys of an entry (`serie`, `releaseDate`, `cardDataStatus`, `identifiers`,
-    # `tcgdex`); this tool populates `languages` for every set in sets.json and every set a product family names.
+    # import_tcgdex.py owns the other keys of an entry (`serie`, `game`, `setType`, `market`, `parentSet`,
+    # `correspondingSets`, `releaseDate`, `cardDataStatus`, `identifiers`, `tcgdex`); this tool populates `languages`
+    # for every set in sets.json and every set a product family names.
     sets, missing_logo = dict(previous), []
     all_sets = sorted(set(by_set) | {(s["region"], s["set"]) for s in previous.values()})
     for region, set_id in all_sets:
@@ -262,8 +263,12 @@ def main(argv: list[str] | None = None) -> int:
         missing_logo.extend(missing)
         # A set no source names (one TCGplayer files products under that TCGdex does not list) is still listed, so
         # every family's set is in this file.
-        sets[key] = {**(previous.get(key) or {"region": region, "set": set_id, "cardDataStatus": "empty"}),
-                     "languages": entry}
+        sets[key] = {**(previous.get(key) or {
+            "region": region, "set": set_id, "game": "tcg",
+            "setType": set_type(region, set_id, None, set_metadata.get("setTypes")),
+            "market": set_market(region, set_id, None, set_metadata.get("markets")),
+            "cardDataStatus": "empty",
+        }), "languages": entry}
     sets = dict(sorted(sets.items()))
 
     # Each set's plain booster pack takes the set's official name, as printed on the pack.
