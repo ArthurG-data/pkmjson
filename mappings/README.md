@@ -128,7 +128,7 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   data, plus complete multi-card sets, read by `tools/mechanics.py` and checked against `schema/mechanics.schema.json`
   and the spine by `tools/validate.py`.
   - `oracleMechanics` maps canonical all-lowercase kebab-case mechanic tags (`tera`, `ancient`, `future`,
-    `single-strike`, `rapid-strike`, `fusion-strike`, `team-plasma`, BW `ace-spec`, the 7 `tag-team` Supporters, and
+    `single-strike`, `rapid-strike`, `fusion-strike`, `team-plasma`, BW `ace-spec`, the `tag-team` Supporters, and
     rare upstream TCGdex omissions such as `delta-species` `international/swshp-SWSH136` and 4 `prime` promos) to one
     seed `<region>/<card id>` key per oracle. Seeds are resolved to `oracleId` and merged with deterministic rules in
     `tools/mechanics.py` (`ex`, `ex-bw-xy`, `mega`, `gx`, `tag-team` Pokémon-GX, `v`, `vmax`, `vstar`, `v-union`,
@@ -138,6 +138,7 @@ Lookup tables the import tools read. Each row is a fact another source states; n
     `tools/legality.py`). Built against MIT-licensed `PokemonTCG/pokemon-tcg-data` and audited for Asia-only prints.
   - `multiCard` lists all 11 complete 2-card LEGEND pairs and all 8 complete 4-card V-UNION sets (ordered by set
     number within a single set), emitted onto `AllCards.json` as `multiCard` (`type`, `part`, `totalParts`, `parts`,
-    `partUuids`). Partial single-card Asian V-UNION entries (`asia/S8a-025`, `SP5-001/005/009`) carry `v-union` and
-    `ruleBox: true` without fabricating missing partner keys.
+    `partUuids`). `incompleteMultiCard` explicitly waives the 4 partial single-card Asian V-UNION entries
+    (`asia/S8a-025`, `SP5-001/005/009`), which carry `v-union` and `ruleBox: true` without fabricating missing partner
+    keys; `mechanics_errors()` rejects any other ungrouped `legend` or `v-union` card.
 

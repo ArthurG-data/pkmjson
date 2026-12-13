@@ -312,6 +312,7 @@
       "international/swshp-SWSH119"
     ],
     "tag-team": [
+      "asia/S-P-142",
       "international/sm12-186",
       "international/sm12-189",
       "international/sm12-193",
@@ -626,5 +627,11 @@
         "international/swshp-SWSH290"
       ]
     }
+  ],
+  "incompleteMultiCard": [
+    "asia/S8a-025",
+    "asia/SP5-001",
+    "asia/SP5-005",
+    "asia/SP5-009"
   ]
 }

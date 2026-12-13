@@ -98,11 +98,6 @@ def has_rule_box(card: dict, set_entry: dict | None = None) -> bool:
     return mechanics.has_rule_box(card, set_entry)
 
 
-def is_ace_spec(card: dict, ace_spec_oracles: set[str]) -> bool:
-    """Whether ``card`` is an ACE SPEC card (SV/ME 'ACE SPEC Rare' or curated BW ACE SPEC oracle)."""
-    return card.get("oracleId") in ace_spec_oracles or card.get("rarity") == "ACE SPEC Rare"
-
-
 def _card_key_to_oracle(spine: uuids.Spine) -> dict[str, str]:
     return {
         f"{body['region']}/{card['id']}": card["oracleId"]

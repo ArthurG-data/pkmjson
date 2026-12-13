@@ -92,12 +92,62 @@ def test_normalize_card_gameplay_cleans_tcgdex_quirks_and_is_idempotent():
 
     energy = tcgdex.normalize_card_gameplay(
         {"id": "M-P-011", "category": "Energy", "energyType": "Normal", "name": {"ja": "基本炎エネルギー"},
-         "hp": 0, "stage": "Basic", "retreat": 0, "types": ["Fire"], "regulationMark": "None",
+         "hp": 0, "stage": "Basic", "retreat": 0, "types": ["Fire", "Fire"], "regulationMark": "None",
          "effect": {"ja": "&copy; 2025 Pokémon. 無断転載はお断りします。"}},
         "asia",
     )
-    for dropped in ("hp", "stage", "retreat", "types", "regulationMark", "effect"):
+    assert energy["types"] == ["Fire"]
+    for dropped in ("hp", "stage", "retreat", "regulationMark", "effect"):
         assert dropped not in energy
+
+    # VSTAR / VMAX / V-UNION stage-vs-name normalization (before Basic evolveFrom cleanup).
+    jp_vstar = tcgdex.normalize_card_gameplay(
+        {"id": "S9-015", "category": "Pokemon", "stage": "VMAX", "name": {"ja": "リザードンVSTAR"}},
+        "asia",
+    )
+    assert jp_vstar["stage"] == "VSTAR"
+
+    arceus_vstar = tcgdex.normalize_card_gameplay(
+        {"id": "30th-c-027", "category": "Pokemon", "stage": "Basic", "name": {"en": "Arceus VSTAR"},
+         "evolveFrom": {"en": "Arceus V"}},
+        "international",
+    )
+    assert arceus_vstar["stage"] == "VSTAR"
+    assert arceus_vstar["evolveFrom"] == {"en": "Arceus V"}
+
+    cn_vmax = tcgdex.normalize_card_gameplay(
+        {"id": "SI-192", "category": "Pokemon", "stage": "Basic", "name": {"zh-tw": "仙子伊布VMAX"}},
+        "asia",
+    )
+    assert cn_vmax["stage"] == "VMAX"
+
+    vunion = tcgdex.normalize_card_gameplay(
+        {"id": "swshp-SWSH215", "category": "Pokemon", "name": {"en": "Morpeko V-UNION"}},
+        "international",
+    )
+    assert vunion["stage"] == "V-UNION"
+
+    # Incomplete item, attack, and ability objects missing schema-required fields are dropped cleanly.
+    incomplete = tcgdex.normalize_card_gameplay(
+        {
+            "id": "zz1-2",
+            "category": "Pokemon",
+            "name": {"en": "Pikachu"},
+            "item": {"name": {"en": "Light Ball"}, "effect": {"en": ""}},
+            "attacks": [
+                {"cost": ["Lightning"], "name": {"en": ""}, "damage": "20"},
+                {"name": {"en": "Quick Attack"}, "damage": "10+"},
+            ],
+            "abilities": [
+                {"type": "Ability", "name": {"en": "Static"}, "effect": {"en": ""}},
+                {"type": "Ability", "name": {"en": "Surge"}, "effect": {"en": "Draw a card."}},
+            ],
+        },
+        "international",
+    )
+    assert "item" not in incomplete
+    assert incomplete["attacks"] == [{"name": {"en": "Quick Attack"}, "damage": "10+"}]
+    assert incomplete["abilities"] == [{"type": "Ability", "name": {"en": "Surge"}, "effect": {"en": "Draw a card."}}]
 
     # CARD_FIXES: mislabeled category, stage, and suffix.
     fixed_trainer = tcgdex.normalize_card_gameplay(
@@ -175,6 +225,27 @@ def test_release_schemas_have_no_untyped_pattern_properties_and_require_rule_box
     assert "mechanics" in card_rec["properties"]
     assert "multiCard" in card_rec["properties"]
 
+    mc_validator = Draft202012Validator(all_cards["$defs"]["multiCard"], format_checker=FormatChecker())
+    u1 = "00000000-0000-5000-8000-000000000001"
+    u2 = "00000000-0000-5000-8000-000000000002"
+    u3 = "00000000-0000-5000-8000-000000000003"
+    u4 = "00000000-0000-5000-8000-000000000004"
+    valid_legend = {"type": "legend", "part": 2, "totalParts": 2,
+                    "parts": ["international/hgss1-111", "international/hgss1-112"], "partUuids": [u1, u2]}
+    assert list(mc_validator.iter_errors(valid_legend)) == []
+    # legend must not allow part=3 or 4 parts; v-union must not allow totalParts=2.
+    assert list(mc_validator.iter_errors({**valid_legend, "part": 3}))
+    assert list(mc_validator.iter_errors({**valid_legend, "totalParts": 4}))
+    assert list(mc_validator.iter_errors({
+        "type": "v-union", "part": 1, "totalParts": 2,
+        "parts": ["international/swshp-SWSH139", "international/swshp-SWSH140"], "partUuids": [u1, u2],
+    }))
+    valid_vu = {
+        "type": "v-union", "part": 4, "totalParts": 4,
+        "parts": [f"international/swshp-SWSH{i}" for i in range(139, 143)], "partUuids": [u1, u2, u3, u4],
+    }
+    assert list(mc_validator.iter_errors(valid_vu)) == []
+
 
 # --- deterministic mechanics unit tests -------------------------------------------------------------------------
 
@@ -212,18 +283,27 @@ def test_card_mechanics_ex_vs_ex_bw_xy_and_mega_edge_cases():
     assert mechanics.card_mechanics(
         {"category": "Trainer", "name": {"en": "Mega Rayquaza Cap"}}, {"serie": "me"}
     ) == set()
+    # VSTAR takes precedence over mislabeled stage="VMAX" as defense in depth.
+    assert mechanics.card_mechanics(
+        {"category": "Pokemon", "name": {"ja": "リザードンVSTAR"}, "stage": "VMAX"}, {"serie": "S"}
+    ) == {"vstar"}
 
 
 def test_card_mechanics_unown_and_owners_pokemon_negative_cases():
-    # Unown V / C / G must NOT trigger V or SP.
+    # Unown V / C / G (English and Japanese) must NOT trigger V or SP.
     assert mechanics.card_mechanics({"category": "Pokemon", "name": {"en": "Unown V"}}) == set()
     assert mechanics.card_mechanics({"category": "Pokemon", "name": {"en": "Unown C"}}) == set()
     assert mechanics.card_mechanics({"category": "Pokemon", "name": {"en": "Unown G"}}) == set()
+    assert mechanics.card_mechanics({"category": "Pokemon", "name": {"ja": "アンノーンG"}}) == set()
+    assert mechanics.card_mechanics({"category": "Pokemon", "name": {"ja": "クロバットG"}}) == {"sp"}
     assert mechanics.has_rule_box({"category": "Pokemon", "name": {"en": "Unown V"}}) is False
 
-    # Owner's Pokémon: English and Japanese positive + negative cases.
+    # Owner's Pokémon: English and Japanese positive + negative cases (including Holon region & Sunny Castform).
     assert "owners-pokemon" in mechanics.card_mechanics({"category": "Pokemon", "name": {"en": "Iono's Bellibolt ex"}})
     assert "owners-pokemon" in mechanics.card_mechanics({"category": "Pokemon", "name": {"ja": "タケシのダグトリオ"}})
+    assert "owners-pokemon" not in mechanics.card_mechanics({"category": "Pokemon", "name": {"en": "Holon's Magneton"}})
+    assert "owners-pokemon" not in mechanics.card_mechanics({"category": "Pokemon", "name": {"ja": "ホロンのコイル"}})
+    assert "owners-pokemon" not in mechanics.card_mechanics({"category": "Pokemon", "name": {"ja": "日当たりの良いキャストフォーム"}})
     assert "owners-pokemon" not in mechanics.card_mechanics({"category": "Pokemon", "name": {"ja": "シブヤのピカチュウ"}})
     assert "owners-pokemon" not in mechanics.card_mechanics({"category": "Pokemon", "name": {"ja": "いたずら好きのピチュー"}})
     assert "owners-pokemon" not in mechanics.card_mechanics({"category": "Pokemon", "name": {"ja": "ネクロズマ あかつきのつばさGX"}})
@@ -243,7 +323,9 @@ def test_mechanics_errors_catches_invalid_references_and_multi_card_violations(t
     c1 = card("zz1-1", name="Ho-Oh LEGEND", suffix="Legend")
     c2 = card("zz1-2", name="Ho-Oh LEGEND", suffix="Legend")
     c3 = card("zz1-3", name="Pikachu")
-    whole = write_spine(tmp_path, [c1, c2, c3], [])
+    c4 = card("zz1-4", name="Lugia VSTAR", stage="VMAX")
+    c5 = card("zz1-5", name="Lugia LEGEND", suffix="Legend")
+    whole = write_spine(tmp_path, [c1, c2, c3, c4, c5], [])
     # Put c1 and c2 on the same oracle to trigger duplicate oracle check.
     oid = whole.cards["international/zz1"]["cards"][0]["oracleId"]
     whole.cards["international/zz1"]["cards"][1]["oracleId"] = oid
@@ -259,6 +341,11 @@ def test_mechanics_errors_catches_invalid_references_and_multi_card_violations(t
             {"type": "legend", "parts": ["international/zz1-1", "international/zz1-3"]},
             {"type": "v-union", "parts": ["international/zz1-1", "international/zz1-2"]},
         ],
+        "incompleteMultiCard": [
+            "international/zz1-4",
+            "international/zz1-1",
+            "international/zz1-999",
+        ],
     }
     path = tmp_path / "mechanics.json"
     path.write_text(json.dumps(bad_cfg), encoding="utf-8")
@@ -268,9 +355,13 @@ def test_mechanics_errors_catches_invalid_references_and_multi_card_violations(t
     assert "unknown mechanic 'bogus-mech'" in joined
     assert "names missing card international/zz1-999" in joined
     assert "for the same oracle" in joined
+    assert "name ends in VSTAR but stage is 'VMAX'" in joined
     assert "does not carry mechanic 'legend'" in joined
     assert "has 2 parts, expected 4" in joined
     assert "repeats card international/zz1-1" in joined
+    assert "incompleteMultiCard entry international/zz1-4 does not carry 'legend' or 'v-union'" in joined
+    assert "incompleteMultiCard lists international/zz1-1 which is already in multiCard" in joined
+    assert "international/zz1-5 carries legend/v-union but is in neither multiCard nor incompleteMultiCard" in joined
 
 
 # --- committed dataset regression tests -------------------------------------------------------------------------
@@ -315,6 +406,16 @@ def test_committed_curated_and_deterministic_mechanics_spot_checks(committed_mec
     assert mechs_of("international/sm12-186") == (["tag-team"], False)               # Bellelba & Brycen-Man (Supporter)
     assert by_leg[key_to_card["international/sm12-186"]["oracleId"]]["glc"] == "legal"
     assert mechs_of("international/smp-SM246") == (["tag-team"], False)              # Sabrina & Brycen (Supporter)
+    assert mechs_of("asia/S-P-142") == (["tag-team"], False)                         # JP Sabrina & Brycen (Supporter)
+    assert mechs_of("asia/M6a-149") == (["sp"], False)                               # JP Crobat G (SP)
+    assert mechs_of("asia/S9-015") == (["vstar"], True)                              # JP Charizard VSTAR (stage fixed)
+    assert key_to_card["asia/S9-015"]["stage"] == "VSTAR"
+    assert mechs_of("asia/S12-080") == (["vstar"], True)                             # JP Lugia VSTAR (stage fixed)
+    assert key_to_card["international/30th-c-027"]["stage"] == "VSTAR"               # 30th Arceus VSTAR (stage fixed)
+    assert "owners-pokemon" not in mechs_of("asia/PCG6-015")[0]                      # Sunny Castform (NOT Owner's)
+    assert "owners-pokemon" not in mechs_of("international/ex11-21")[0]              # Holon's Magneton (NOT Owner's)
+    assert "owners-pokemon" not in mechs_of("asia/PCG6-031")[0]                      # JP Holon's Magneton (NOT Owner's)
+    assert key_to_card["international/sv01-257"]["types"] == ["Lightning"]           # Basic Energy retains types
     assert mechs_of("international/sm9-33") == (["gx", "tag-team"], True)            # Pikachu & Zekrom-GX
     assert mechs_of("international/cel25cc-CC013") == (["ex"], True)                 # Mew ex (lowercase ex)
     assert mechs_of("asia/SV-P-134") == (["ex-bw-xy"], True)                         # Dragonite-EX (uppercase EX)

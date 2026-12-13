@@ -250,7 +250,7 @@
           "minimum": 1
         },
         "types": {
-          "description": "The Pokémon's type(s).",
+          "description": "The Pokémon's (or Energy's, when provided upstream) type(s).",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,

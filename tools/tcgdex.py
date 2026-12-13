@@ -1454,6 +1454,20 @@ CARD_FIXES: Mapping[str, Mapping[str, object]] = MappingProxyType({
 })
 
 _NON_VALUE_DAMAGES = frozenset({"", "n/a"})
+_RE_STAGE_VSTAR = re.compile(r"(?:\s|-|(?<=[^\x00-\x7f]))VSTAR$")
+_RE_STAGE_VMAX = re.compile(r"(?:\s|-|(?<=[^\x00-\x7f]))VMAX$")
+_RE_STAGE_VUNION = re.compile(r"(?:\s|-|(?<=[^\x00-\x7f]))V-UNION$")
+
+
+def _primary_card_names(card: dict) -> list[str]:
+    names = card.get("name")
+    if not isinstance(names, dict):
+        return []
+    if isinstance(names.get("en"), str) and names["en"]:
+        return [names["en"]]
+    if isinstance(names.get("ja"), str) and names["ja"]:
+        return [names["ja"]]
+    return [v for v in names.values() if isinstance(v, str) and v]
 
 
 def _clean_localized(value: object, *, strip_missing_effect: bool = False) -> dict[str, str] | None:
@@ -1570,10 +1584,17 @@ def normalize_card_gameplay(card: dict, region: str) -> dict:
             else:
                 out.pop(dex_field)
 
-    # Category-scoped cross-category field cleanup.
+    # Category-scoped cross-category field cleanup and deterministic stage fixes.
     if cat == "Pokemon":
         out.pop("trainerType", None)
         out.pop("energyType", None)
+        primary = _primary_card_names(out)
+        if any(_RE_STAGE_VSTAR.search(v) for v in primary):
+            out["stage"] = "VSTAR"
+        elif any(_RE_STAGE_VMAX.search(v) for v in primary):
+            out["stage"] = "VMAX"
+        elif any(_RE_STAGE_VUNION.search(v) for v in primary):
+            out["stage"] = "V-UNION"
         if out.get("stage") == "Basic":
             out.pop("evolveFrom", None)
     elif cat == "Trainer":
@@ -1586,7 +1607,6 @@ def normalize_card_gameplay(card: dict, region: str) -> dict:
         out.pop("stage", None)
         out.pop("retreat", None)
         out.pop("suffix", None)
-        out.pop("types", None)
 
     # Dedupe and drop empty lists for types and boosters.
     for list_field in ("types", "boosters"):
@@ -1609,7 +1629,7 @@ def normalize_card_gameplay(card: dict, region: str) -> dict:
             else:
                 out.pop(text_field)
 
-    # Held item.
+    # Held item (requires both name and effect per cards.schema.json).
     if "item" in out:
         raw_item = out["item"]
         if isinstance(raw_item, dict):
@@ -1618,14 +1638,14 @@ def normalize_card_gameplay(card: dict, region: str) -> dict:
                 if sub in raw_item:
                     if cleaned := _clean_localized(raw_item[sub]):
                         item_out[sub] = cleaned
-            if item_out:
+            if "name" in item_out and "effect" in item_out:
                 out["item"] = item_out
             else:
                 out.pop("item")
         else:
             out.pop("item")
 
-    # Attacks.
+    # Attacks (each attack requires name per cards.schema.json).
     if "attacks" in out:
         norm_attacks = []
         for a in out["attacks"] or []:
@@ -1640,14 +1660,14 @@ def normalize_card_gameplay(card: dict, region: str) -> dict:
                 entry["damage"] = dmg
             if eff := _clean_localized(a.get("effect")):
                 entry["effect"] = eff
-            if entry:
+            if "name" in entry:
                 norm_attacks.append(entry)
         if norm_attacks:
             out["attacks"] = norm_attacks
         else:
             out.pop("attacks")
 
-    # Abilities.
+    # Abilities (each ability requires name and effect per cards.schema.json).
     if "abilities" in out:
         norm_abilities = []
         for ab in out["abilities"] or []:
@@ -1660,7 +1680,7 @@ def normalize_card_gameplay(card: dict, region: str) -> dict:
                 entry["name"] = name
             if eff := _clean_localized(ab.get("effect")):
                 entry["effect"] = eff
-            if entry:
+            if "name" in entry and "effect" in entry:
                 norm_abilities.append(entry)
         if norm_abilities:
             out["abilities"] = norm_abilities
