@@ -143,10 +143,31 @@ def schemas() -> dict[str, dict]:
     set_record["properties"] = {"id": {"description": "Its key: <region>/<set>.", "type": "string",
                                        "pattern": "^(international|asia)/"}, **set_record["properties"]}
     set_record["required"] = ["id", *set_record.get("required", [])]
-    set_record["properties"]["serie"] = {"type": "object", "additionalProperties": False,
-                                         "required": ["id", "uuid", "name"],
-                                         "properties": {"id": {"type": "string"}, "uuid": family["uuid"],
-                                                        "name": {"type": "object"}}}
+    set_record["properties"]["serie"] = {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["id", "uuid", "game", "name"],
+        "properties": {
+            "id": {"type": "string"},
+            "uuid": family["uuid"],
+            "game": {"enum": ["tcg", "pocket"]},
+            "name": {"type": "object"},
+        },
+    }
+    set_record["properties"]["parentSetUuid"] = family["uuid"] | {"description": "The UUID of parentSet."}
+    set_record["properties"]["correspondingSetUuids"] = {
+        "description": "The UUIDs of correspondingSets, in the same order.",
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": True,
+        "items": family["uuid"],
+    }
+    set_record["dependentRequired"] = {
+        "parentSet": ["parentSetUuid"],
+        "parentSetUuid": ["parentSet"],
+        "correspondingSets": ["correspondingSetUuids"],
+        "correspondingSetUuids": ["correspondingSets"],
+    }
     cards = _source("cards.schema.json")
     card_defs = cards["$defs"]
     card = copy.deepcopy(card_defs["card"])

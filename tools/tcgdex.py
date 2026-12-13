@@ -1309,11 +1309,90 @@ def normalize_card_languages(card: dict) -> dict:
 # --- set metadata helpers -----------------------------------------------------------------------------------------
 
 
+GAMES = ("tcg", "pocket")
+SET_TYPES = (
+    "expansion", "special", "subset", "promo", "starter_deck", "trainer_kit",
+    "mcdonalds", "pop", "energy", "memorabilia", "pocket_expansion", "pocket_promo",
+)
+MARKETS = ("international", "global", "jp", "cn", "tw", "sea")
+
+_CN_SET_RE = re.compile(r"^(?:CBB|CS|csm)")
+_TW_SET_RE = re.compile(r"^(?:AC[12]|AS[56]|SC2)")
+_SEA_SET_RE = re.compile(r"^(?:AC3|AS[1-4]|SC[13A-F]|SV\d+s$|SVDs$)")
+
+
 def load_set_metadata(path: Path = MAPPINGS / "set_metadata.json") -> dict:
-    """Curated set metadata overrides (seriesNames, setNames, duplicateSetIdOverrides)."""
+    """Curated set metadata overrides and taxonomy tables (mappings/set_metadata.json)."""
+    empty = {
+        "seriesNames": {},
+        "setNames": {},
+        "duplicateSetIdOverrides": {},
+        "setTypes": {},
+        "markets": {},
+        "parentSets": {},
+        "setCorrespondences": {},
+    }
     if not path.exists():
-        return {"seriesNames": {}, "setNames": {}, "duplicateSetIdOverrides": {}}
-    return json.loads(path.read_text(encoding="utf-8"))
+        return empty
+    return {**empty, **json.loads(path.read_text(encoding="utf-8"))}
+
+
+def set_game(serie: str | None) -> str:
+    """'pocket' for Pokémon TCG Pocket (serie == 'tcgp'), else 'tcg'."""
+    return "pocket" if serie == POCKET_SERIE else "tcg"
+
+
+def set_type(region: str, set_id: str, serie: str | None, overrides: Mapping[str, str] | None = None) -> str:
+    """Classify a set into pkmjson's 12-value setType taxonomy.
+
+    Curated overrides in mappings/set_metadata.json (`setTypes`) win first; remaining sets follow deterministic
+    series/id defaults (Pocket -> pocket_promo / pocket_expansion; international mc -> mcdonalds, tk -> trainer_kit,
+    pop -> promo for Nintendo Promos `np` else pop; `*-P` -> promo; default -> expansion).
+    """
+    key = f"{region}/{set_id}"
+    if overrides and key in overrides:
+        return overrides[key]
+    if serie == POCKET_SERIE:
+        return "pocket_promo" if set_id.startswith("P-") else "pocket_expansion"
+    if region == "international":
+        if serie == "mc":
+            return "mcdonalds"
+        if serie == "tk":
+            return "trainer_kit"
+        if serie == "pop":
+            return "promo" if set_id == "np" else "pop"
+    if set_id.endswith("-P"):
+        return "promo"
+    return "expansion"
+
+
+def set_market(region: str, set_id: str, serie: str | None, overrides: Mapping[str, str] | None = None) -> str:
+    """Primary release market of a set: 'global' for TCG Pocket, 'international' for Western paper TCG, or one of
+    the Asian sub-markets ('jp', 'cn', 'tw', 'sea')."""
+    key = f"{region}/{set_id}"
+    if overrides and key in overrides:
+        return overrides[key]
+    if serie == POCKET_SERIE:
+        return "global"
+    if region == "international":
+        return "international"
+    if _CN_SET_RE.match(set_id):
+        return "cn"
+    if _TW_SET_RE.match(set_id):
+        return "tw"
+    if _SEA_SET_RE.match(set_id):
+        return "sea"
+    return "jp"
+
+
+def symmetric_correspondences(correspondences: Mapping[str, Iterable[str]]) -> dict[str, list[str]]:
+    """Expand `<international set> -> [<asia set>, ...]` into a symmetric `{set_key: sorted counterparts}` map."""
+    out: dict[str, set[str]] = defaultdict(set)
+    for left, rights in correspondences.items():
+        for right in rights:
+            out[left].add(right)
+            out[right].add(left)
+    return {k: sorted(v) for k, v in sorted(out.items())}
 
 
 def canonical_release_date(raw: str | dict | None, region: str) -> str | None:

@@ -14,6 +14,7 @@
       "region",
       "serie",
       "uuid",
+      "game",
       "name"
     ],
     "properties": {
@@ -30,6 +31,13 @@
       "uuid": {
         "type": "string",
         "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      },
+      "game": {
+        "description": "Which Pokémon game this series belongs to: paper TCG ('tcg') or Pokémon TCG Pocket ('pocket').",
+        "enum": [
+          "tcg",
+          "pocket"
+        ]
       },
       "name": {
         "description": "Text per language.",

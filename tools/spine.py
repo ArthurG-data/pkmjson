@@ -69,9 +69,60 @@ def card_errors(spine: uuids.Spine) -> list[str]:
     for key, s in sorted(spine.series.items()):
         if not any(v for v in (s.get("name") or {}).values()):
             errors.append(f"sets/series.json: {key}: empty name")
+        want_game = tcgdex.set_game(s.get("serie"))
+        if s.get("game") != want_game:
+            errors.append(f"sets/series.json: {key}: game is {s.get('game')!r}, not {want_game!r}")
+    pocket_types = ("pocket_expansion", "pocket_promo")
+    asia_markets = ("jp", "cn", "tw", "sea")
     for key, s in sorted(spine.sets.items()):
         if s.get("serie") and f"{s['region']}/{s['serie']}" not in spine.series:
             errors.append(f"sets/sets.json: {key}: serie {s['serie']} is not in sets/series.json")
+        want_game = tcgdex.set_game(s.get("serie"))
+        if s.get("game") != want_game:
+            errors.append(f"sets/sets.json: {key}: game is {s.get('game')!r}, not {want_game!r}")
+        st, mkt = s.get("setType"), s.get("market")
+        if st not in tcgdex.SET_TYPES:
+            errors.append(f"sets/sets.json: {key}: invalid setType {st!r}")
+        elif (want_game == "pocket") != (st in pocket_types):
+            errors.append(f"sets/sets.json: {key}: setType {st!r} does not match game {want_game!r}")
+        if mkt not in tcgdex.MARKETS:
+            errors.append(f"sets/sets.json: {key}: invalid market {mkt!r}")
+        elif want_game == "pocket" and mkt != "global":
+            errors.append(f"sets/sets.json: {key}: Pocket set must have market 'global', not {mkt!r}")
+        elif want_game == "tcg" and s["region"] == "international" and mkt != "international":
+            errors.append(f"sets/sets.json: {key}: international TCG set must have market 'international', not {mkt!r}")
+        elif want_game == "tcg" and s["region"] == "asia" and mkt not in asia_markets:
+            errors.append(f"sets/sets.json: {key}: Asian set must have Asian market, not {mkt!r}")
+        parent = s.get("parentSet")
+        if st == "subset" and not parent:
+            errors.append(f"sets/sets.json: {key}: subset is missing parentSet")
+        if parent is not None and st != "subset":
+            errors.append(f"sets/sets.json: {key}: non-subset (setType={st!r}) must not carry parentSet")
+        if parent is not None:
+            if parent == key:
+                errors.append(f"sets/sets.json: {key}: parentSet cannot reference itself")
+            elif parent not in spine.sets:
+                errors.append(f"sets/sets.json: {key}: parentSet {parent} is not in sets/sets.json")
+            else:
+                parent_entry = spine.sets[parent]
+                if parent_entry["region"] != s["region"] or parent_entry.get("game") != s.get("game"):
+                    errors.append(f"sets/sets.json: {key}: parentSet {parent} has mismatched region/game")
+                if parent_entry.get("setType") == "subset":
+                    errors.append(f"sets/sets.json: {key}: parentSet {parent} cannot itself be a subset")
+        if (corr := s.get("correspondingSets")) is not None:
+            if not corr or corr != sorted(set(corr)):
+                errors.append(f"sets/sets.json: {key}: correspondingSets must be non-empty, unique, and sorted")
+            for target in corr:
+                if target not in spine.sets:
+                    errors.append(f"sets/sets.json: {key}: correspondingSet {target} is not in sets/sets.json")
+                    continue
+                other = spine.sets[target]
+                if other["region"] == s["region"]:
+                    errors.append(f"sets/sets.json: {key}: correspondingSet {target} is in the same region")
+                if other.get("game") != s.get("game"):
+                    errors.append(f"sets/sets.json: {key}: correspondingSet {target} has mismatched game")
+                if key not in (other.get("correspondingSets") or ()):
+                    errors.append(f"sets/sets.json: {key}: correspondingSet {target} does not link back to {key}")
         if tcg := s.get("tcgdex"):
             want_rd = tcgdex.canonical_release_date(tcg.get("releaseDate"), s["region"])
             if want_rd and s.get("releaseDate") != want_rd:
@@ -325,6 +376,78 @@ def language_integrity_errors(
     return errors
 
 
+def set_metadata_errors(
+    spine: uuids.Spine,
+    metadata_path=None,
+    pack_pools_path=None,
+) -> list[str]:
+    """Check mappings/set_metadata.json and mappings/pack_pools.json against sets/series.json and sets/sets.json:
+    no stale keys, every set's taxonomy agrees with set_metadata.json, every correspondence targets a 'jp' set, and
+    every pack_pools.json extraSets subset agrees with parentSet."""
+    import tcgdex
+    from pkmjson import MAPPINGS
+
+    meta_path = MAPPINGS / "set_metadata.json" if metadata_path is None else metadata_path
+    pools_path = MAPPINGS / "pack_pools.json" if pack_pools_path is None else pack_pools_path
+    meta = tcgdex.load_set_metadata(meta_path)
+    errors = []
+    for skey in sorted(meta.get("seriesNames") or ()):
+        if skey not in spine.series:
+            errors.append(f"{meta_path}: seriesNames names missing series {skey}")
+    for section in ("setNames", "setTypes", "markets"):
+        for skey in sorted(meta.get(section) or ()):
+            if skey not in spine.sets:
+                errors.append(f"{meta_path}: {section} names missing set {skey}")
+    parent_sets = meta.get("parentSets") or {}
+    for child, parent in sorted(parent_sets.items()):
+        if child not in spine.sets:
+            errors.append(f"{meta_path}: parentSets names missing child set {child}")
+        elif spine.sets[child].get("setType") != "subset":
+            errors.append(f"{meta_path}: parentSets child {child} has setType {spine.sets[child].get('setType')!r}, "
+                          f"expected 'subset'")
+        if parent not in spine.sets:
+            errors.append(f"{meta_path}: parentSets names missing parent set {parent}")
+    raw_corr = meta.get("setCorrespondences") or {}
+    for left, rights in sorted(raw_corr.items()):
+        if left not in spine.sets:
+            errors.append(f"{meta_path}: setCorrespondences names missing set {left}")
+        for right in rights:
+            if right not in spine.sets:
+                errors.append(f"{meta_path}: setCorrespondences[{left}] names missing set {right}")
+            elif spine.sets[right].get("market") != "jp":
+                errors.append(f"{meta_path}: setCorrespondences[{left}] target {right} has market "
+                              f"{spine.sets[right].get('market')!r}, expected 'jp'")
+    type_overrides = meta.get("setTypes") or {}
+    market_overrides = meta.get("markets") or {}
+    expected_corr = tcgdex.symmetric_correspondences(raw_corr)
+    for key, s in sorted(spine.sets.items()):
+        want_type = tcgdex.set_type(s["region"], s["set"], s.get("serie"), type_overrides)
+        if s.get("setType") != want_type:
+            errors.append(f"sets/sets.json: {key}: setType is {s.get('setType')!r}, not {want_type!r}")
+        want_market = tcgdex.set_market(s["region"], s["set"], s.get("serie"), market_overrides)
+        if s.get("market") != want_market:
+            errors.append(f"sets/sets.json: {key}: market is {s.get('market')!r}, not {want_market!r}")
+        want_parent = parent_sets.get(key)
+        if s.get("parentSet") != want_parent:
+            errors.append(f"sets/sets.json: {key}: parentSet is {s.get('parentSet')!r}, not {want_parent!r}")
+        want_corr = expected_corr.get(key)
+        if s.get("correspondingSets") != want_corr:
+            errors.append(f"sets/sets.json: {key}: correspondingSets is {s.get('correspondingSets')!r}, "
+                          f"not {want_corr!r}")
+    if pools_path.exists():
+        pools = read_json(pools_path)
+        for parent_key, children in sorted((pools.get("extraSets") or {}).items()):
+            region = parent_key.split("/", 1)[0]
+            for child_set in children:
+                child_key = f"{region}/{child_set}"
+                if child_key not in spine.sets:
+                    errors.append(f"{pools_path}: extraSets[{parent_key}] names missing set {child_key}")
+                elif spine.sets[child_key].get("parentSet") != parent_key:
+                    errors.append(f"{pools_path}: extraSets[{parent_key}] child {child_key} has parentSet "
+                                  f"{spine.sets[child_key].get('parentSet')!r}, not {parent_key!r}")
+    return errors
+
+
 def errors(spine: uuids.Spine, registry: dict) -> list[str]:
     """Everything wrong with the spine, its links and its UUIDs."""
     found = card_errors(spine)
@@ -346,14 +469,28 @@ def image(region_serie: str, set_id: str, local_id: str, lang: str) -> str:
 
 
 def all_sets(spine: uuids.Spine) -> dict[str, dict]:
-    """AllSets: each set with its id (its key), its UUID, its series and the series' UUID."""
+    """AllSets: each set with its id (its key), its UUID, its series (id, UUID, game, name), and UUID counterparts
+    for parentSet and correspondingSets."""
     out = {}
     for key, s in spine.sets.items():
-        entry = {"id": key, **s}
+        entry: dict = {"id": key}
+        for k, v in s.items():
+            if k == "serie":
+                continue
+            entry[k] = v
+            if k == "parentSet":
+                entry["parentSetUuid"] = spine.sets[v]["uuid"]
+            elif k == "correspondingSets":
+                entry["correspondingSetUuids"] = [spine.sets[c]["uuid"] for c in v]
         if (serie := spine.series.get(f"{s['region']}/{s.get('serie')}")) is not None:
-            entry = {**{k: v for k, v in entry.items() if k != "serie"}, "serie": {"id": s["serie"],
-                                                                                 "uuid": serie["uuid"],
-                                                                                 "name": serie["name"]}}
+            entry["serie"] = {
+                "id": s["serie"],
+                "uuid": serie["uuid"],
+                "game": serie["game"],
+                "name": serie["name"],
+            }
+        elif "serie" in s:
+            entry["serie"] = s["serie"]
         out[key] = entry
     return out
 

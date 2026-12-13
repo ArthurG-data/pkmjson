@@ -68,13 +68,34 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   (`load_translations`), where upstream TCGdex entries always win per key; unmapped keys (such as promo-specific
   `variantStamp`, `variantFoil`, `variantSubtype`) fall back to English. Checked against `schema/translations.schema.json`
   by `tools/validate.py`.
-- `set_metadata.json`: curated upstream-gap overrides read by `tools/import_tcgdex.py` and `tools/import_sets.py`,
-  checked against `schema/set_metadata.schema.json` by `tools/validate.py`. `seriesNames` backfills empty upstream
-  TCGdex series names (`asia/DP`, `asia/DPt`; upstream always wins per language). `setNames` supplies a fallback
-  regional name when upstream lacks one: `asia/miscp` (whose only card is Japanese *Ancient Mew*, `エンシェントミュウ`)
-  is named only `en: "Miscellaneous Promos"` in pinned upstream `data-asia/Miscellaneous/Miscellaneous Promos.ts`, so
-  `その他プロモ` is a pkmjson-curated Japanese translation matching sibling series `asia/misc` (`その他`).
-  `duplicateSetIdOverrides` rescues the 7 distinct Asian sets (`AC1D`, `AC1b`, `AC3D`, `AC3b`, `AS5b`, `AS6D`, `CBB1C`)
-  whose upstream TCGdex `.ts` file accidentally declares a sibling set's `id`, giving each its true file name as set id
-  (forward-compatible when TCGdex fixes the upstream typo).
+- `set_metadata.json`: curated set metadata overrides and taxonomy mappings read by `tools/import_tcgdex.py` and
+  `tools/import_sets.py`, checked against `schema/set_metadata.schema.json` and cross-checked against the spine and
+  `mappings/pack_pools.json` by `tools/validate.py`.
+  - `seriesNames` backfills empty upstream TCGdex series names (`asia/DP`, `asia/DPt`; upstream always wins per
+    language).
+  - `setNames` supplies a fallback regional name when upstream lacks one: `asia/miscp` (whose only card is Japanese
+    *Ancient Mew*, `エンシェントミュウ`) is named only `en: "Miscellaneous Promos"` in pinned upstream
+    `data-asia/Miscellaneous/Miscellaneous Promos.ts`, so `その他プロモ` is a pkmjson-curated Japanese translation
+    matching sibling series `asia/misc` (`その他`).
+  - `duplicateSetIdOverrides` rescues the 7 distinct Asian sets (`AC1D`, `AC1b`, `AC3D`, `AC3b`, `AS5b`, `AS6D`,
+    `CBB1C`) whose upstream TCGdex `.ts` file accidentally declares a sibling set's `id`, giving each its true file name
+    as set id (forward-compatible when TCGdex fixes the upstream typo).
+  - `setTypes` overrides `setType` for sets not covered by deterministic series/id rules (`special`, `subset`,
+    `starter_deck`, `energy`, `memorabilia`, and non-`*-P` `promo` sets). In Asia, High Class Packs, Concept Packs
+    (`CP*`), themed special packs (`SV2a`, `S10b`, `SM3p`, `SMP2`, `M2a`, `M6a`, `CBB*C`, etc.) are `special`, while
+    standard Japanese Enhanced Expansion Packs (強化拡張パック, e.g. `SV1a`, `SV5a`, `SV6a`, `SM6a`) remain
+    `expansion`.
+  - `markets` overrides `market` for sets whose code prefix does not uniquely identify their market (`asia/SDL`,
+    `asia/SDM`, `asia/SDP` -> `tw`). `jp` denotes a Japan-line set code (including Japan-launched decks whose TCGdex
+    metadata only carries `zh-tw`/`th`/`id` names, and sets also localized to Korean — check `languages["ko"]` for
+    Korean availability); `cn` includes the 15 empty TCGdex `CS*` placeholder files whose upstream template copied
+    `SV1a`.
+  - `parentSets` maps each subset (`setType: "subset"`) to its parent set (`international/swsh9tg` ->
+    `international/swsh9`, etc.); only `subset` sets may carry `parentSet`, and the 9 `mappings/pack_pools.json`
+    `extraSets` subsets are cross-checked against it (`rc` has no booster-pack extraSets entry and `30th-c` has its own
+    pack pool).
+  - `setCorrespondences` maps international sets to their canonical Japanese (`market: "jp"`) counterpart set(s)
+    (`international/sv01` -> `["asia/SV1S", "asia/SV1V"]`), expanded symmetrically onto both sides in `sets/sets.json`.
+    Open-ended promo lines (`svp`/`SV-P`, `swshp`/`S-P`, `mep`/`M-P`) and non-JP Asian markets (`sea`/`cn`/`tw`) are
+    deliberately excluded.
 

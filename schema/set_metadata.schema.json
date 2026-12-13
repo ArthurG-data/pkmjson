@@ -2,20 +2,24 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ArthurG-data/pkmjson/schema/set_metadata.schema.json",
   "title": "pkmjson set metadata overrides",
-  "description": "mappings/set_metadata.json: curated upstream-gap overrides for series names, set names, and duplicate-ID set files.",
+  "description": "mappings/set_metadata.json: curated set metadata overrides and taxonomy mappings (series/set names, duplicate-ID rescues, setTypes, markets, parentSets, and cross-region setCorrespondences).",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "seriesNames",
     "setNames",
-    "duplicateSetIdOverrides"
+    "duplicateSetIdOverrides",
+    "setTypes",
+    "markets",
+    "parentSets",
+    "setCorrespondences"
   ],
   "properties": {
     "seriesNames": {
       "description": "Fallback localised names for series whose upstream TCGdex name is empty (<region>/<serie> -> {lang: name}). Upstream wins per language.",
       "type": "object",
       "propertyNames": {
-        "pattern": "^(international|asia)/[A-Za-z0-9.+-]+$"
+        "$ref": "#/$defs/setKey"
       },
       "additionalProperties": {
         "type": "object",
@@ -33,7 +37,7 @@
       "description": "Fallback localised names for sets that lack a valid regional name upstream (<region>/<set> -> {lang: {name, source}}).",
       "type": "object",
       "propertyNames": {
-        "pattern": "^(international|asia)/[A-Za-z0-9.+-]+$"
+        "$ref": "#/$defs/setKey"
       },
       "additionalProperties": {
         "type": "object",
@@ -65,15 +69,91 @@
       "description": "Set files whose upstream TCGdex .ts file accidentally declares a sibling set's id (<region>/<file> -> declared_id). Rescued under <file> when declared_id matches.",
       "type": "object",
       "propertyNames": {
-        "pattern": "^(international|asia)/[A-Za-z0-9.+-]+$"
+        "$ref": "#/$defs/setKey"
       },
       "additionalProperties": {
         "type": "string",
         "minLength": 1
       }
+    },
+    "setTypes": {
+      "description": "Curated setType overrides (<region>/<set> -> setType) for sets that are not covered by deterministic series/id defaults.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/setKey"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/setType"
+      }
+    },
+    "markets": {
+      "description": "Curated market overrides (<region>/<set> -> market) for sets whose code pattern does not uniquely identify their primary market.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/setKey"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/market"
+      }
+    },
+    "parentSets": {
+      "description": "Subset-to-parent hierarchy (<region>/<subset> -> <region>/<parentSet>).",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/setKey"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/setKey"
+      }
+    },
+    "setCorrespondences": {
+      "description": "Cross-region set correspondences (international/<set> -> [asia/<jp set>, ...]). Expanded symmetrically onto both sides in sets/sets.json.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^international/[A-Za-z0-9.+-]+$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^asia/[A-Za-z0-9.+-]+$"
+        }
+      }
     }
   },
   "$defs": {
+    "setKey": {
+      "type": "string",
+      "pattern": "^(international|asia)/[A-Za-z0-9.+-]+$"
+    },
+    "setType": {
+      "enum": [
+        "expansion",
+        "special",
+        "subset",
+        "promo",
+        "starter_deck",
+        "trainer_kit",
+        "mcdonalds",
+        "pop",
+        "energy",
+        "memorabilia",
+        "pocket_expansion",
+        "pocket_promo"
+      ]
+    },
+    "market": {
+      "enum": [
+        "international",
+        "global",
+        "jp",
+        "cn",
+        "tw",
+        "sea"
+      ]
+    },
     "language": {
       "enum": [
         "en",

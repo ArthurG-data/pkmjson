@@ -42,7 +42,17 @@ def test_the_committed_data_builds_release_files_their_schemas_describe():
                                               "AllTranslations") for s in (".json", ".schema.json")} | {"Uuids.json"}
     product = files["AllProducts.json"]["data"]["sv08-etb:fr"]
     assert {"uuid", "familyUuid", "familyId", "language"} <= set(product) and product["id"] == "sv08-etb:fr"
-    assert files["AllSets.json"]["data"]["international/sv08"]["id"] == "international/sv08"
+    sv08 = files["AllSets.json"]["data"]["international/sv08"]
+    assert sv08["id"] == "international/sv08" and sv08["game"] == "tcg" and sv08["setType"] == "expansion"
+    assert sv08["market"] == "international" and sv08["serie"]["game"] == "tcg"
+    assert sv08["correspondingSets"] == ["asia/SV7a", "asia/SV8"]
+    assert sv08["correspondingSetUuids"] == [files["AllSets.json"]["data"][k]["uuid"] for k in ("asia/SV7a", "asia/SV8")]
+    swsh9tg = files["AllSets.json"]["data"]["international/swsh9tg"]
+    assert swsh9tg["setType"] == "subset" and swsh9tg["parentSet"] == "international/swsh9"
+    assert swsh9tg["parentSetUuid"] == files["AllSets.json"]["data"]["international/swsh9"]["uuid"]
+    pocket_a1 = files["AllSets.json"]["data"]["international/A1"]
+    assert pocket_a1["game"] == "pocket" and pocket_a1["setType"] == "pocket_expansion" and pocket_a1["market"] == "global"
+    assert pocket_a1["serie"]["game"] == "pocket"
     promo = product["contents"]["cards"][0]
     printing = files["AllPrintings.json"]["data"]["international/svp-159~fr"]
     assert promo["printing"] == printing["uuid"] and printing["card"] == "international/svp-159"

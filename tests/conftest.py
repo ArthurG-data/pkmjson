@@ -30,10 +30,11 @@ def write_spine(root, cards=(), families=(), sets=None):
     """A spine in root (sets/, data/cards/, data/sealed/, data/uuids/) holding the cards of set zz1 and the
     families, stamped by uuids.py. The uuids.Spine is returned."""
     sets = sets or {"international/zz1": {"region": "international", "set": "zz1", "serie": "zz",
+                                          "game": "tcg", "setType": "expansion", "market": "international",
                                           "releaseDate": "2024-01-01",
                                           "cardDataStatus": "complete" if cards else "empty",
                                           "languages": {}}}
-    series = {"international/zz": {"region": "international", "serie": "zz", "name": {"en": "Zz"}}}
+    series = {"international/zz": {"region": "international", "serie": "zz", "game": "tcg", "name": {"en": "Zz"}}}
     spine = uuids.Spine(families=[], series=series, sets=sets,
                         cards={"international/zz1": {"region": "international", "set": "zz1", "cards": list(cards)}},
                         registry_path=root / "data" / "uuids", sealed_path=root / "data" / "sealed")
