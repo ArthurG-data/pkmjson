@@ -23,8 +23,9 @@ import json
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from pathlib import Path
+from types import MappingProxyType
 
 from pkmjson import MAPPINGS, ROOT
 
@@ -115,8 +116,12 @@ def _clean(value):
 
 
 def _neutral_fields(card: dict, fields: list[str]) -> dict:
-    """``gameplay_fields`` of a cleaned copy of the card: empty lists become None and fullwidth signs become ASCII."""
-    return gameplay_fields({f: _clean(card.get(f)) for f in fields}, fields)
+    """``gameplay_fields`` of a cleaned copy of the card: empty lists become None, fullwidth signs become ASCII,
+    and valueless resistances (upstream TCGdex junk like ``[{"type": "Colorless"}]``) are ignored."""
+    payload = gameplay_fields({f: _clean(card.get(f)) for f in fields}, fields)
+    if payload.get("resistances"):
+        payload["resistances"] = [r for r in payload["resistances"] if r.get("value")] or None
+    return payload
 
 
 def _optional_values(card: dict) -> dict:
@@ -186,16 +191,19 @@ def normalize_species_name(name: str) -> str:
 
 
 @functools.lru_cache(maxsize=4)
-def load_species_names(path: Path = MAPPINGS / "species_names.csv") -> dict[str, dict[str, int]]:
-    """{lang: {normalised species name: dex_id}} from mappings/species_names.csv."""
+def load_species_names(path: Path = MAPPINGS / "species_names.csv") -> Mapping[str, Mapping[str, int]]:
+    """Read-only ``{lang: {normalised species name: dex_id}}`` from mappings/species_names.csv."""
     index: dict[str, dict[str, int]] = defaultdict(dict)
     with path.open(newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
-            index[row["lang"]][normalize_species_name(row["name"])] = int(row["dex_id"])
-    return dict(index)
+            lang, key, dex_id = row["lang"], normalize_species_name(row["name"]), int(row["dex_id"])
+            if (existing := index[lang].get(key)) is not None and existing != dex_id:
+                raise ValueError(f"{path}: {lang} name {row['name']!r} collides on dex_id {existing} and {dex_id}")
+            index[lang][key] = dex_id
+    return MappingProxyType({lang: MappingProxyType(names) for lang, names in index.items()})
 
 
-def guess_dex(card: dict, species_names: dict[str, dict[str, int]] | None = None) -> list[int] | None:
+def guess_dex(card: dict, species_names: Mapping[str, Mapping[str, int]] | None = None) -> list[int] | None:
     """Infer a single Pokédex number from a Pokémon card's localised name(s) when TCGdex omits ``dexId``.
 
     Used only inside ``neutral_fingerprint`` (never written onto the card). Returns ``[dex_id]`` iff every matching
@@ -272,7 +280,7 @@ def _sorted_cost(cost):
 
 
 def neutral_fingerprint(card: dict, core: bool = False,
-                        species_names: dict[str, dict[str, int]] | None = None) -> str | None:
+                        species_names: Mapping[str, Mapping[str, int]] | None = None) -> str | None:
     """A language-free identity (numbers, types, costs, game) to link cards with no English text. With core, the
     fields data-asia often leaves empty are ignored. None for anything but a Pokémon with a Pokédex number (or a
     species name that ``guess_dex`` resolves unambiguously).
@@ -424,7 +432,7 @@ def _merge_reprints(cards: list[dict], keys: dict[tuple[str, str], str], lang: s
 
 
 def group_cards(cards: list[dict],
-                species_names: dict[str, dict[str, int]] | None = None) -> tuple[dict[tuple[str, str], str], Counter]:
+                species_names: Mapping[str, Mapping[str, int]] | None = None) -> tuple[dict[tuple[str, str], str], Counter]:
     """{(region, card id): oracle fingerprint} for every card, and how each was grouped. An oracle is one gameplay
     card, whatever its reprints: MTG's oracle id.
 
@@ -433,8 +441,9 @@ def group_cards(cards: list[dict],
        field TCGdex left empty on one of them are joined (_merge_reprints). Different cards of one name (two
        Pikachu with other attacks) and a TCG Pocket card and its paper namesake stay apart.
     3. Any other card (Asia-only, French-only...): the one English oracle of the same game matching its
-       language-free fingerprint (full or core without optional-field conflicts; ambiguous when multiple English
-       oracles fit), else the fingerprint in its own canonical language, joined like 2 within that language.
+       language-free fingerprint (using ``guess_dex`` from mappings/species_names.csv when TCGdex omits ``dexId``,
+       full or core without optional-field conflicts; ambiguous when multiple English oracles fit), else the
+       fingerprint in its own canonical language, joined like 2 within that language.
     """
     keys: dict[tuple[str, str], str] = {}
     stats: Counter = Counter()
