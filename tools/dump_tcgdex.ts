@@ -69,7 +69,10 @@ for (const folder of FOLDERS) {
 		// The compiler's rule (cardUtil.ts): the card's directory set and the card must both have the language.
 		// Keeps cross-set regional releases such as pl4-AR1..AR9 filed under Supreme Victors in French.
 		const publishedIn = dirSet?.name ?? set.name
-		const languages = Object.keys(card.name).filter((lang) => lang in publishedIn)
+		const matched = Object.keys(card.name).filter((lang) => lang in publishedIn)
+		const languages = matched.length || (dirSet && dirSet.id !== set.id)
+			? matched
+			: Object.keys(card.name).filter((lang) => Boolean(card.name[lang]))
 		const images = Object.fromEntries(languages
 			.filter((lang) => assets[lang]?.[set.serie.id]?.[set.id]?.[localId])
 			.map((lang) => [lang, `https://assets.tcgdex.net/${lang}/${set.serie.id}/${set.id}/${localId}`]))

@@ -5,8 +5,11 @@ stamp,1st-edition,1st-edition,edition
 subtype,unlimited,unlimited,print-run
 subtype,shadowless,shadowless,print-run
 subtype,shadowless-red-cheek,shadowless-red-cheek,print-run
+subtype,1995-1998-copyright,1995-1998-copyright,print-run
 subtype,1999-2000-copyright,1999-2000-copyright,print-run
 subtype,1999-copyright,1999-copyright,print-run
+subtype,2019-copyright,2019-copyright,print-run
+subtype,2020-copyright,2020-copyright,print-run
 subtype,no-rarity,no-rarity,print-run
 subtype,no-e-reader,no-e-reader,print-run
 subtype,blue-border,blue-border,print-run
@@ -19,6 +22,7 @@ subtype,evolution-box-error,evolution-box-error,error
 subtype,japanese-back,japanese-back,error
 subtype,missing-hp,missing-hp,error
 subtype,missing-retreat-cost,missing-retreat-cost,error
+subtype,nintedo-error,nintedo-error,error
 subtype,no-holo-error,no-holo-error,error
 subtype,phanphy-error,phanphy-error,error
 subtype,rarity-error,rarity-error,error
@@ -34,6 +38,7 @@ type,lenticular,lenticular,card-stock
 foil,cosmos,cosmos-foil,foil-pattern
 foil,cracked-ice,cracked-ice-foil,foil-pattern
 foil,galaxy,galaxy-foil,foil-pattern
+foil,glitter,glitter-foil,foil-pattern
 foil,gold,gold-foil,foil-pattern
 foil,rainbow,rainbow-foil,foil-pattern
 foil,mirror,mirror-foil,foil-pattern

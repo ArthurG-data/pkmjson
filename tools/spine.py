@@ -271,9 +271,8 @@ def language_integrity_errors(
         if not any(tcgdex._has_lang(v, "zh-cn") for v in views):
             for field in tcgdex.phantom_zh_cn_set_fields(tcg_meta):
                 errors.append(f"sets/sets.json: {key}: phantom zh-cn tcgdex.{field} copied verbatim from zh-tw")
-        for view in views:
-            if bad := tcgdex.colliding_languages(view, species, te, extra_species):
-                errors.append(f"data/cards/{key}.json: {view['id']}: colliding language(s) {', '.join(bad)}")
+        for card_id, bad in sorted(tcgdex.set_colliding_languages(views, species, te, extra_species).items()):
+            errors.append(f"data/cards/{key}.json: {card_id}: colliding language(s) {', '.join(bad)}")
     return errors
 
 

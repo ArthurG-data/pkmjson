@@ -223,9 +223,12 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]])
             supplements.append((region, card))
             continue
         if not card["languages"]:
-            review.append({"region": region, "card": card["id"],
-                           "reason": "named in no language its set is published in"})
-            continue
+            fallback = [lang for lang, val in (card.get("name") or {}).items() if val]
+            if not fallback:
+                review.append({"region": region, "card": card["id"],
+                               "reason": "named in no language its set is published in"})
+                continue
+            card = {**card, "languages": fallback}
         if (region, card["id"]) in home_cards:
             review.append({"region": region, "card": card["id"], "reason": "card id listed twice"})
             continue
@@ -268,16 +271,18 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]])
     species_names = tcgdex.load_species_names()
     te_names = tcgdex.load_trainer_energy_names()
     extra_species = tcgdex.build_extra_species_names(home_cards.values())
-    for region, card_id in sorted(home_cards):
-        if region != "asia":
-            continue
-        card = home_cards[region, card_id]
-        if bad_langs := tcgdex.colliding_languages(card, species_names, te_names, extra_species):
-            for lang in bad_langs:
-                card = tcgdex.strip_language(card, lang)
-            home_cards[region, card_id] = card
-            review.append({"region": region, "card": card_id, "languages": bad_langs,
-                           "reason": "quarantined colliding language(s) naming a different card"})
+    for _set_id, card_keys in sorted(asia_by_set.items()):
+        bad_by_id = tcgdex.set_colliding_languages(
+            (home_cards[k] for k in card_keys), species_names, te_names, extra_species,
+        )
+        for region, card_id in card_keys:
+            if bad_langs := bad_by_id.get(card_id):
+                card = home_cards[region, card_id]
+                for lang in bad_langs:
+                    card = tcgdex.strip_language(card, lang)
+                home_cards[region, card_id] = card
+                review.append({"region": region, "card": card_id, "languages": bad_langs,
+                               "reason": "quarantined colliding language(s) naming a different card"})
     files: dict[tuple[str, str], dict] = {}
     seen = set(home_cards)
     for (region, _), card in sorted(home_cards.items()):
