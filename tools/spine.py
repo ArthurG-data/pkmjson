@@ -11,6 +11,7 @@ from collections import Counter
 from jsonschema import Draft202012Validator, FormatChecker
 
 import legality
+import mechanics
 import uuids
 from pkmjson import POCKET_SERIE, ROOT, flatten, pool_of, printings, read_json
 
@@ -528,7 +529,7 @@ def _merge_localized(items: list[dict], field: str) -> dict[str, str]:
     return merged
 
 
-_NON_EVOLVING_STAGES = frozenset({"Basic", "Baby", "V-UNION", "RESTORED"})
+_NON_EVOLVING_STAGES = frozenset({"Basic", "Baby", "V-UNION"})
 
 
 def _fallback_field_allowed(field: str, category: str, stage: str | None, energy_type: str | None) -> bool:
@@ -552,12 +553,19 @@ def all_oracles(
     spine: uuids.Spine,
     legalities_by_oracle: dict[str, dict[str, str]] | None = None,
     rules: dict | None = None,
+    mechanics_by_oracle: dict[str, tuple[list[str], bool]] | None = None,
 ) -> dict[str, dict]:
     """AllOracles: one record per oracleId (Scryfall oracle_cards equivalent) with canonical gameplay fields,
-    oracle-level legalities, the canonical representative card key, and the sorted AllCards keys of its prints."""
+    oracle-level mechanics/ruleBox and legalities, the canonical representative card key, and the sorted AllCards
+    keys of its prints."""
     cfg = legality.load_formats() if rules is None else rules
     ntl = legality.compile_ntl(cfg)
-    by_legality = legality.oracle_legalities(spine, cfg) if legalities_by_oracle is None else legalities_by_oracle
+    by_mech = mechanics.oracle_mechanics(spine) if mechanics_by_oracle is None else mechanics_by_oracle
+    by_legality = (
+        legality.oracle_legalities(spine, cfg, by_mech)
+        if legalities_by_oracle is None
+        else legalities_by_oracle
+    )
     grouped: dict[str, list[tuple[str, dict, dict, bool]]] = {}
     for key, body in spine.cards.items():
         set_entry = spine.sets[key]
@@ -589,11 +597,14 @@ def all_oracles(
         name = _merge_localized(ordered_cards, "name") or dict(canon_card.get("name") or {})
         category = canon_card["category"]
         stage = canon_card.get("stage")
+        mechs, rule_box = by_mech.get(oid, ([], False))
         record: dict = {
             "oracleId": oid,
             "game": canon_set.get("game", "tcg"),
             "category": category,
             "name": name,
+            "ruleBox": rule_box,
+            **({"mechanics": list(mechs)} if mechs else {}),
             "legalities": dict(by_legality[oid]),
             "canonicalCard": canon_key,
             "cards": sorted(e[0] for e in entries),
@@ -653,13 +664,21 @@ def all_cards_and_printings(
     spine: uuids.Spine,
     legalities_by_oracle: dict[str, dict[str, str]] | None = None,
     rules: dict | None = None,
+    mechanics_by_oracle: dict[str, tuple[list[str], bool]] | None = None,
+    multi_cards_by_card: dict[str, dict] | None = None,
 ) -> tuple[dict[str, dict], dict[str, dict]]:
     """AllCards, keyed `<region>/<card id>`, and AllPrintings, keyed `<region>/<printing id>`. A card lists its
-    printings by key and carries oracle-level `legalities`; a printing names its card, set and oracle by UUID and
-    carries `tournamentLegal` and its image link."""
+    printings by key and carries oracle-level `ruleBox`, `mechanics`, `legalities`, and optional `multiCard`; a
+    printing names its card, set and oracle by UUID and carries `tournamentLegal` and its image link."""
     cfg = legality.load_formats() if rules is None else rules
     ntl = legality.compile_ntl(cfg)
-    by_legality = legality.oracle_legalities(spine, cfg) if legalities_by_oracle is None else legalities_by_oracle
+    by_mech = mechanics.oracle_mechanics(spine) if mechanics_by_oracle is None else mechanics_by_oracle
+    by_multi = mechanics.card_multi_cards(spine) if multi_cards_by_card is None else multi_cards_by_card
+    by_legality = (
+        legality.oracle_legalities(spine, cfg, by_mech)
+        if legalities_by_oracle is None
+        else legalities_by_oracle
+    )
     cards, prints = {}, {}
     for body in spine.cards.values():
         region, set_id = body["region"], body["set"]
@@ -669,8 +688,13 @@ def all_cards_and_printings(
             card_key = f"{region}/{card['id']}"
             flat = [p for p in printings(card)]
             record = {k: v for k, v in card.items() if k not in ("versions", "imageLanguages")}
+            mechs, rule_box = by_mech.get(card["oracleId"], ([], False))
+            multi = by_multi.get(card_key)
             record = {"uuid": card["uuid"], "id": card["id"], "region": region, "set": set_id, "setUuid": s["uuid"],
                       **{k: v for k, v in record.items() if k not in ("uuid", "id")},
+                      "ruleBox": rule_box,
+                      **({"mechanics": list(mechs)} if mechs else {}),
+                      **({"multiCard": dict(multi)} if multi is not None else {}),
                       "legalities": dict(by_legality[card["oracleId"]]),
                       "printings": [f"{region}/{p['id']}" for p in flat]}
             cards[card_key] = record
@@ -702,11 +726,14 @@ def all_products(spine: uuids.Spine) -> dict[str, dict]:
 def release_records(spine: uuids.Spine) -> dict[str, dict]:
     """{release file: its records} of the release record files: AllSets, AllOracles, AllCards, AllPrintings and AllProducts."""
     cfg = legality.load_formats()
-    by_legality = legality.oracle_legalities(spine, cfg)
-    cards, prints = all_cards_and_printings(spine, by_legality, cfg)
+    mech_cfg = mechanics.load_mechanics()
+    by_mech = mechanics.oracle_mechanics(spine, mech_cfg)
+    by_multi = mechanics.card_multi_cards(spine, mech_cfg)
+    by_legality = legality.oracle_legalities(spine, cfg, by_mech)
+    cards, prints = all_cards_and_printings(spine, by_legality, cfg, by_mech, by_multi)
     return {
         "AllSets": all_sets(spine),
-        "AllOracles": all_oracles(spine, by_legality, cfg),
+        "AllOracles": all_oracles(spine, by_legality, cfg, by_mech),
         "AllCards": cards,
         "AllPrintings": prints,
         "AllProducts": all_products(spine),

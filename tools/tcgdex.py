@@ -1418,3 +1418,277 @@ def card_data_status(card_count: int, official_count: int | None) -> str:
     if card_count < official_count:
         return "partial"
     return "complete"
+
+
+# --- gameplay normalization ---------------------------------------------------------------------------------------
+
+
+# Curated fixes for upstream TCGdex card-level mistakes (wrong category, wrong stage, misplaced attack cost/effect).
+CARD_FIXES: Mapping[str, Mapping[str, object]] = MappingProxyType({
+    # Asian Trainer cards mislabeled category="Energy" upstream.
+    "asia/S5a-065": {"category": "Trainer"},
+    "asia/SVAL-011": {"category": "Trainer"},
+    "asia/SVAL-012": {"category": "Trainer"},
+    "asia/SVAW-019": {"category": "Trainer"},
+    "asia/SV7s-205": {"category": "Trainer", "trainerType": "Supporter"},
+    "asia/SV7s-206": {"category": "Trainer", "trainerType": "Supporter"},
+    "asia/SV7s-207": {"category": "Trainer", "trainerType": "Supporter"},
+    "asia/SV7s-208": {"category": "Trainer", "trainerType": "Supporter"},
+    "asia/SV7s-209": {"category": "Trainer", "trainerType": "Supporter"},
+    "asia/SV7s-210": {"category": "Trainer", "trainerType": "Supporter"},
+    "asia/SV7s-211": {"category": "Trainer", "trainerType": "Supporter"},
+    "asia/SV7s-212": {"category": "Trainer", "trainerType": "Supporter"},
+    "asia/SV7s-221": {"category": "Trainer", "trainerType": "Supporter"},
+    "asia/SV7s-222": {"category": "Trainer", "trainerType": "Supporter"},
+    "asia/SV7s-223": {"category": "Trainer", "trainerType": "Supporter"},
+    # EX Dragon evolving Pokémon-ex mislabeled stage="Basic" upstream.
+    "international/ex3-89": {"stage": "Stage2"},
+    "international/ex3-90": {"stage": "Stage2"},
+    "international/ex3-91": {"stage": "Stage2"},
+    "international/ex3-92": {"stage": "Stage2"},
+    "international/ex3-95": {"stage": "Stage1"},
+    "international/ex3-96": {"stage": "Stage1"},
+    # Celebrations Zacian LV.X mislabeled stage="BREAK", and plain XY65 Latios mislabeled suffix="EX".
+    "international/swshp-SWSH135": {"stage": "LEVEL-UP"},
+    "international/xyp-XY65": {"suffix": None},
+})
+
+_NON_VALUE_DAMAGES = frozenset({"", "n/a"})
+
+
+def _clean_localized(value: object, *, strip_missing_effect: bool = False) -> dict[str, str] | None:
+    """Drop empty strings (and optionally copyright/missing-token junk) from a ``{lang: text}`` dict.
+    Returns ``None`` when nothing remains."""
+    if not isinstance(value, dict):
+        return None
+    out: dict[str, str] = {}
+    for lang, raw in value.items():
+        if not isinstance(raw, str) or not raw:
+            continue
+        if strip_missing_effect and _is_missing_effect(norm(raw)):
+            continue
+        out[lang] = raw
+    return out or None
+
+
+def normalize_damage(value: object) -> str | None:
+    """Normalize an attack's ``damage`` to a canonical string (e.g. ``'40'``, ``'20+'``, ``'30×'``, ``'240-'``, ``'?'``),
+    or ``None`` when empty / ``'n/a'``."""
+    if value is None or isinstance(value, bool):
+        return None
+    raw = unicodedata.normalize("NFKC", str(value)).strip()
+    if raw.lower() in _NON_VALUE_DAMAGES:
+        return None
+    return raw.replace("x", "×").replace("X", "×").replace("\u2212", "-").replace("－", "-").replace("＋", "+")
+
+
+def normalize_weakness_value(value: object) -> str:
+    """Normalize a weakness's ``value``: canonical ``'×2'`` when omitted/empty/``'x2'``, NFKC ASCII ``'+'`` for
+    additive weaknesses, and ``'+20'`` for bare digit typos such as DP3 Weavile's ``'20'``."""
+    if value is None or not isinstance(value, str) or not value.strip():
+        return "×2"
+    raw = unicodedata.normalize("NFKC", value).strip()
+    raw = raw.replace("x", "×").replace("X", "×").replace("＋", "+")
+    if raw.isdigit():
+        return f"+{raw}"
+    return raw
+
+
+def normalize_resistance_value(value: object) -> str | None:
+    """Normalize a resistance's ``value`` to ASCII ``'-<N>'``, or ``None`` when missing/empty."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    raw = unicodedata.normalize("NFKC", value).strip()
+    return raw.replace("\u2212", "-").replace("－", "-").replace("₋", "-")
+
+
+def normalize_card_gameplay(card: dict, region: str) -> dict:
+    """Return a copy of ``card`` with gameplay fields strictly normalized and upstream TCGdex junk removed.
+
+    Idempotent: running twice produces an identical dict.
+    """
+    out = dict(card)
+    card_key = f"{region}/{out['id']}"
+
+    if fixes := CARD_FIXES.get(card_key):
+        for k, v in fixes.items():
+            if v is None:
+                out.pop(k, None)
+            else:
+                out[k] = v
+
+    # Specific misplaced attack data fixes on 3 legacy cards.
+    if card_key == "international/xya-28a" and isinstance(out.get("attacks"), list) and len(out["attacks"]) >= 2:
+        attacks = [dict(a) for a in out["attacks"]]
+        if attacks[1].get("damage") == "{L}{C}{C}" and not attacks[1].get("cost"):
+            attacks[1]["cost"] = ["Lightning", "Colorless", "Colorless"]
+            attacks[1]["damage"] = "70"
+        out["attacks"] = attacks
+    elif card_key == "international/dp5-65":
+        out.pop("effect", None)
+    elif card_key == "international/dpp-DP13" and isinstance(out.get("effect"), dict):
+        en_eff = out["effect"].get("en")
+        if en_eff and isinstance(out.get("attacks"), list) and out["attacks"]:
+            attacks = [dict(a) for a in out["attacks"]]
+            first_eff = dict(attacks[0].get("effect") or {})
+            first_eff.setdefault("en", en_eff)
+            attacks[0]["effect"] = first_eff
+            out["attacks"] = attacks
+        out.pop("effect", None)
+
+    cat = out.get("category")
+
+    # Regulation mark: single uppercase ASCII letter, else drop ('None' typos, lowercase 'j').
+    if "regulationMark" in out:
+        raw_mark = out["regulationMark"]
+        stripped = raw_mark.strip().upper() if isinstance(raw_mark, str) else ""
+        if len(stripped) == 1 and "A" <= stripped <= "Z":
+            out["regulationMark"] = stripped
+        else:
+            out.pop("regulationMark")
+
+    # Illustrator: drop empty strings.
+    if "illustrator" in out:
+        ill = out["illustrator"].strip() if isinstance(out["illustrator"], str) else ""
+        if ill:
+            out["illustrator"] = ill
+        else:
+            out.pop("illustrator")
+
+    # HP: drop bogus non-positive values (45 HGSS Trainers & Energies with hp=0).
+    if "hp" in out:
+        hp = out["hp"]
+        if not isinstance(hp, int) or isinstance(hp, bool) or hp <= 0:
+            out.pop("hp")
+
+    # Pokédex numbers: coerce upstream float typos (384.1 -> 384) and drop empty lists.
+    for dex_field in ("dexId", "cameoDexIds"):
+        if dex_field in out:
+            cleaned_dex = [int(x) for x in (out[dex_field] or []) if isinstance(x, (int, float)) and not isinstance(x, bool) and int(x) >= 1]
+            if cleaned_dex:
+                out[dex_field] = cleaned_dex
+            else:
+                out.pop(dex_field)
+
+    # Category-scoped cross-category field cleanup.
+    if cat == "Pokemon":
+        out.pop("trainerType", None)
+        out.pop("energyType", None)
+        if out.get("stage") == "Basic":
+            out.pop("evolveFrom", None)
+    elif cat == "Trainer":
+        out.pop("energyType", None)
+        out.pop("retreat", None)
+        out.pop("suffix", None)
+        out.pop("types", None)
+    elif cat == "Energy":
+        out.pop("trainerType", None)
+        out.pop("stage", None)
+        out.pop("retreat", None)
+        out.pop("suffix", None)
+        out.pop("types", None)
+
+    # Dedupe and drop empty lists for types and boosters.
+    for list_field in ("types", "boosters"):
+        if list_field in out:
+            deduped = list(dict.fromkeys(x for x in (out[list_field] or []) if isinstance(x, str) and x))
+            if deduped:
+                out[list_field] = deduped
+            else:
+                out.pop(list_field)
+
+    # Localized top-level text fields.
+    if "name" in out and isinstance(out["name"], dict):
+        if cleaned := _clean_localized(out["name"]):
+            out["name"] = cleaned
+    for text_field in ("effect", "description", "evolveFrom"):
+        if text_field in out:
+            cleaned = _clean_localized(out[text_field], strip_missing_effect=(text_field == "effect"))
+            if cleaned:
+                out[text_field] = cleaned
+            else:
+                out.pop(text_field)
+
+    # Held item.
+    if "item" in out:
+        raw_item = out["item"]
+        if isinstance(raw_item, dict):
+            item_out = {}
+            for sub in ("name", "effect"):
+                if sub in raw_item:
+                    if cleaned := _clean_localized(raw_item[sub]):
+                        item_out[sub] = cleaned
+            if item_out:
+                out["item"] = item_out
+            else:
+                out.pop("item")
+        else:
+            out.pop("item")
+
+    # Attacks.
+    if "attacks" in out:
+        norm_attacks = []
+        for a in out["attacks"] or []:
+            if not isinstance(a, dict):
+                continue
+            entry: dict = {}
+            if cost := [c for c in (a.get("cost") or []) if isinstance(c, str) and c and c != "Void"]:
+                entry["cost"] = cost
+            if name := _clean_localized(a.get("name")):
+                entry["name"] = name
+            if (dmg := normalize_damage(a.get("damage"))) is not None:
+                entry["damage"] = dmg
+            if eff := _clean_localized(a.get("effect")):
+                entry["effect"] = eff
+            if entry:
+                norm_attacks.append(entry)
+        if norm_attacks:
+            out["attacks"] = norm_attacks
+        else:
+            out.pop("attacks")
+
+    # Abilities.
+    if "abilities" in out:
+        norm_abilities = []
+        for ab in out["abilities"] or []:
+            if not isinstance(ab, dict):
+                continue
+            entry = {}
+            if isinstance(ab.get("type"), str) and ab["type"]:
+                entry["type"] = ab["type"]
+            if name := _clean_localized(ab.get("name")):
+                entry["name"] = name
+            if eff := _clean_localized(ab.get("effect")):
+                entry["effect"] = eff
+            if entry:
+                norm_abilities.append(entry)
+        if norm_abilities:
+            out["abilities"] = norm_abilities
+        else:
+            out.pop("abilities")
+
+    # Weaknesses.
+    if "weaknesses" in out:
+        norm_weak = []
+        for w in out["weaknesses"] or []:
+            if isinstance(w, dict) and isinstance(w.get("type"), str) and w["type"]:
+                norm_weak.append({"type": w["type"], "value": normalize_weakness_value(w.get("value"))})
+        if norm_weak:
+            out["weaknesses"] = norm_weak
+        else:
+            out.pop("weaknesses")
+
+    # Resistances.
+    if "resistances" in out:
+        norm_res = []
+        for r in out["resistances"] or []:
+            if isinstance(r, dict) and isinstance(r.get("type"), str) and r["type"]:
+                if (val := normalize_resistance_value(r.get("value"))) is not None:
+                    norm_res.append({"type": r["type"], "value": val})
+        if norm_res:
+            out["resistances"] = norm_res
+        else:
+            out.pop("resistances")
+
+    return out
+

@@ -29,6 +29,163 @@
     }
   },
   "$defs": {
+    "language": {
+      "description": "Canonical BCP-47 language code.",
+      "enum": [
+        "en",
+        "fr",
+        "es",
+        "es-mx",
+        "it",
+        "pt",
+        "de",
+        "nl",
+        "pl",
+        "ru",
+        "ja",
+        "ko",
+        "zh-tw",
+        "zh-cn",
+        "id",
+        "th"
+      ]
+    },
+    "localizedText": {
+      "description": "Non-empty text per canonical BCP-47 language code.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/language"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "pokemonType": {
+      "description": "A Pokémon TCG energy/card type.",
+      "enum": [
+        "Colorless",
+        "Darkness",
+        "Dragon",
+        "Fairy",
+        "Fighting",
+        "Fire",
+        "Grass",
+        "Lightning",
+        "Metal",
+        "Psychic",
+        "Water"
+      ]
+    },
+    "heldItem": {
+      "description": "A held item printed on a DP/Pt-era Pokémon card.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "effect"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "effect": {
+          "$ref": "#/$defs/localizedText"
+        }
+      }
+    },
+    "attack": {
+      "description": "An attack printed on a card.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "cost": {
+          "description": "Energy symbols required to use the attack. Omitted for 0-cost attacks.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/pokemonType"
+          }
+        },
+        "name": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "damage": {
+          "description": "Normalized printed attack damage (digits with optional '+', '×', or '-' modifier, or '?').",
+          "type": "string",
+          "pattern": "^(?:[0-9]+[+×-]?|\\?)$"
+        },
+        "effect": {
+          "$ref": "#/$defs/localizedText"
+        }
+      }
+    },
+    "ability": {
+      "description": "An Ability, Poké-POWER, Poké-BODY, Pokémon Power, or Ancient Trait printed on a card.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "effect"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "Ability",
+            "Poke-BODY",
+            "Poke-POWER",
+            "Pokemon Power",
+            "Ancient Trait"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "effect": {
+          "$ref": "#/$defs/localizedText"
+        }
+      }
+    },
+    "weakness": {
+      "description": "A Pokémon's printed Weakness with normalized multiplier or additive value.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/pokemonType"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^(?:×[0-9]+|\\+[0-9]+)$"
+        }
+      }
+    },
+    "resistance": {
+      "description": "A Pokémon's printed Resistance with normalized ASCII negative value.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/pokemonType"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^-[0-9]+$"
+        }
+      }
+    },
     "card": {
       "type": "object",
       "additionalProperties": false,
@@ -70,54 +227,166 @@
           ]
         },
         "name": {
-          "description": "Text per language.",
-          "type": "object",
-          "propertyNames": {
-            "enum": [
-              "en",
-              "fr",
-              "es",
-              "es-mx",
-              "it",
-              "pt",
-              "de",
-              "nl",
-              "pl",
-              "ru",
-              "ja",
-              "ko",
-              "zh-tw",
-              "zh-cn",
-              "id",
-              "th"
-            ]
-          },
-          "additionalProperties": {
-            "type": "string"
+          "$ref": "#/$defs/localizedText"
+        },
+        "rarity": {
+          "description": "TCGdex English rarity label.",
+          "type": "string",
+          "minLength": 1
+        },
+        "illustrator": {
+          "description": "Printed card illustrator name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "regulationMark": {
+          "description": "Printed regulation mark (single uppercase ASCII letter, e.g. 'G', 'H', 'I', 'J').",
+          "type": "string",
+          "pattern": "^[A-Z]$"
+        },
+        "hp": {
+          "description": "Printed Hit Points (positive integer).",
+          "type": "integer",
+          "minimum": 1
+        },
+        "types": {
+          "description": "The Pokémon's type(s).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/pokemonType"
+          }
+        },
+        "stage": {
+          "description": "Evolution stage or special Pokémon stage.",
+          "enum": [
+            "Basic",
+            "Stage1",
+            "Stage2",
+            "VMAX",
+            "VSTAR",
+            "MEGA",
+            "LEVEL-UP",
+            "BREAK",
+            "Baby",
+            "V-UNION",
+            "RESTORED"
+          ]
+        },
+        "suffix": {
+          "description": "Special Pokémon rule suffix as recorded by TCGdex.",
+          "enum": [
+            "EX",
+            "V",
+            "ex",
+            "GX",
+            "TAG TEAM-GX",
+            "SP",
+            "Prime",
+            "Legend"
+          ]
+        },
+        "evolveFrom": {
+          "description": "Name of the Pokémon (or Fossil for Restored Pokémon) this card evolves from, per language.",
+          "$ref": "#/$defs/localizedText"
+        },
+        "retreat": {
+          "description": "Retreat Cost in Colorless energy.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "trainerType": {
+          "description": "Trainer subtype.",
+          "enum": [
+            "Supporter",
+            "Item",
+            "Tool",
+            "Stadium",
+            "Rocket's Secret Machine",
+            "Technical Machine"
+          ]
+        },
+        "energyType": {
+          "description": "Energy subtype ('Normal' for Basic Energy, 'Special' for Special Energy).",
+          "enum": [
+            "Normal",
+            "Special"
+          ]
+        },
+        "dexId": {
+          "description": "National Pokédex number(s) of the featured Pokémon.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "cameoDexIds": {
+          "description": "National Pokédex number(s) of Pokémon appearing in the artwork as cameos.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "effect": {
+          "description": "Card-level rules text (Trainers and Special Energies), per language.",
+          "$ref": "#/$defs/localizedText"
+        },
+        "description": {
+          "description": "Pokédex flavor text or subtitle, per language.",
+          "$ref": "#/$defs/localizedText"
+        },
+        "item": {
+          "$ref": "#/$defs/heldItem"
+        },
+        "attacks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/attack"
+          }
+        },
+        "abilities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ability"
+          }
+        },
+        "weaknesses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/weakness"
+          }
+        },
+        "resistances": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/resistance"
+          }
+        },
+        "boosters": {
+          "description": "TCG Pocket booster pack identifiers this card can be pulled from.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "imageLanguages": {
           "description": "The canonical languages TCGdex has an image of the card in, at https://assets.tcgdex.net/<asset_language>/<serie>/<set>/<number> (where <asset_language> is pt-br for Pocket serie tcgp when language is pt, and <language> otherwise).",
           "type": "array",
           "items": {
-            "enum": [
-              "en",
-              "fr",
-              "es",
-              "es-mx",
-              "it",
-              "pt",
-              "de",
-              "nl",
-              "pl",
-              "ru",
-              "ja",
-              "ko",
-              "zh-tw",
-              "zh-cn",
-              "id",
-              "th"
-            ]
+            "$ref": "#/$defs/language"
           }
         },
         "versions": {
@@ -126,11 +395,6 @@
           "items": {
             "$ref": "#/$defs/version"
           }
-        }
-      },
-      "patternProperties": {
-        "^(rarity|illustrator|regulationMark|hp|types|stage|suffix|evolveFrom|retreat|trainerType|energyType|dexId|cameoDexIds|effect|description|item|attacks|abilities|weaknesses|resistances|boosters)$": {
-          "description": "As TCGdex states it."
         }
       }
     },

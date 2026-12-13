@@ -10,7 +10,7 @@ sell it. The sealed products come from TCGplayer's product text, pokemon-card.co
 are what no other source publishes: the booster packs in a booster box, the packs, promo cards and accessories in an
 Elite Trainer Box, and so on.
 
-The data holds 571 sets in 39 series, and 42672 cards: 24012 international and 18660 Asian. They are 18652 oracles
+The data holds 571 sets in 39 series, and 42672 cards: 24012 international and 18660 Asian. They are 18633 oracles
 and 171671 printings. 31295 printings carry a TCGplayer product and 140681 a Cardmarket product.
 
 The data also holds 3189 product families in 4445 language releases. 2905 families are international and
@@ -25,8 +25,8 @@ Each release attaches eight files to a GitHub release, each with its JSON schema
 | File | Keyed by | Holds |
 |---|---|---|
 | `AllSets.json` | `<region>/<set>` (`international/sv08`) | the set's `id` (its key) and UUID, its series (id, UUID, `game`, names), first-class taxonomy (`game`: `tcg`/`pocket`, `setType`, `market`: `international`/`global`/`jp`/`cn`/`tw`/`sea`), optional `parentSet`/`parentSetUuid` for subsets and symmetric cross-region `correspondingSets`/`correspondingSetUuids`, canonical `releaseDate`, `cardDataStatus` (`complete`/`partial`/`unknown`/`empty`), TCGplayer group and Cardmarket expansion ids, raw TCGdex metadata (`tcgdex`), and per-language `languages` (the canonical lookup for localized set name, `releaseDate`, and logo with source attribution) |
-| `AllOracles.json` | `<oracle UUID>` | one gameplay card across all reprints (Scryfall `oracle_cards` equivalent): `oracleId` (its key), `game`, `category`, `name`, `canonicalCard`, canonical gameplay stats and merged per-language text, computed `legalities` (`legal`/`banned`/`not_legal` across `standard`, `expanded`, `glc`, `standardJp`, `extraJp`, or `pocket`), and the sorted `AllCards` keys of its `cards` |
-| `AllCards.json` | `<region>/<card id>` (`international/sv08-001`) | the card's UUID, its oracle id, its set and set UUID, its number, its gameplay facts and text in every language, its oracle-level `legalities`, and the keys of its printings |
+| `AllOracles.json` | `<oracle UUID>` | one gameplay card across all reprints (Scryfall `oracle_cards` equivalent): `oracleId` (its key), `game`, `category`, `name`, `canonicalCard`, strictly typed canonical gameplay stats and merged per-language text, `ruleBox` (`true`/`false`), optional `mechanics` tags (e.g. `ex`, `ex-bw-xy`, `mega`, `tera`, `ancient`, `future`, `ace-spec`, `ultra-beast`, `owners-pokemon`), computed `legalities` (`legal`/`banned`/`not_legal` across `standard`, `expanded`, `glc`, `standardJp`, `extraJp`, or `pocket`), and the sorted `AllCards` keys of its `cards` |
+| `AllCards.json` | `<region>/<card id>` (`international/sv08-001`) | the card's UUID, its oracle id, its set and set UUID, its number, its strictly typed normalized gameplay facts and text in every language, its oracle-level `ruleBox`, optional `mechanics`, optional `multiCard` links (for 2-card LEGEND pairs and 4-card V-UNION sets), `legalities`, and the keys of its printings |
 | `AllPrintings.json` | `<region>/<printing id>` (`international/sv08-001~fr`) | one card in one language and version: its UUID, its card's and oracle's UUIDs, `tournamentLegal` (`true`/`false`), its finishes, promo types, image, TCGdex variant ids, the TCGplayer and Cardmarket product and the CardTrader id of each finish |
 | `AllProducts.json` | `<family id>:<language>` (`sv08-etb:fr`) | one sealed product in one language: its `id` (its key), its UUID, its family's UUID, its contents (each card with its printing's UUID, each pool set with its UUID) and the sources that state them |
 | `Uuids.json` | kind, then UUID | every UUID pkmjson ever gave: the key of its record, the ids it had before, and for a UUID no record holds any more, what replaced it (§ Resolving a UUID). Its schema is `dataset_uuids.schema.json` |
@@ -35,9 +35,9 @@ Each release attaches eight files to a GitHub release, each with its JSON schema
 
 Every file is `{"meta": {"version", "date", "sources"}, "data": {...}}`, and `Uuids.json` adds `meta.uuidsVersion`.
 All eight come from one build, so a reader that downloads them separately can check that the versions agree.
-`version` has no leading `v`. `date` is the UTC day the data last changed (the last commit to `sets/`, `data/` or
-`mappings/formats.json`), so one commit always builds the same bytes. `sources.tcgdex` is the TCGdex commit the cards
-come from.
+`version` has no leading `v`. `date` is the UTC day the data last changed (the last commit to `sets/`, `data/`,
+`mappings/formats.json`, or `mappings/mechanics.json`), so one commit always builds the same bytes. `sources.tcgdex` is
+the TCGdex commit the cards come from.
 
 Format `legalities` on `AllOracles.json` and `AllCards.json` are computed at the oracle level from
 `mappings/formats.json` (no future tournament-legal-date gating; JP Standard's print-level restriction on unmarked

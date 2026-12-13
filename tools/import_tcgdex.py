@@ -122,8 +122,8 @@ def grouped_versions(card: dict, region: str, promo_map: dict, stats: Counter,
 
 
 def card_record(card: dict, region: str, promo_map: dict, stats: Counter, set_stamp: str | None = None) -> dict:
+    card = tcgdex.normalize_card_gameplay(card, region)
     record = {"id": card["id"], "localId": card["localId"]}
-    # Kept exactly as TCGdex has them, an empty list included: the oracle fingerprint reads them.
     record.update({k: card[k] for k in CARD_FIELDS if k in card})
     # The languages TCGdex has an image in. The image is https://assets.tcgdex.net/<language>/<serie>/<set>/<number>.
     if images := [lang for lang in card["languages"] if lang in (card.get("images") or {})]:
@@ -304,6 +304,8 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
                         tcg.pop(field)
             review.append({"region": region, "set": set_id, "language": "zh-cn", "cards": stripped,
                            "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"})
+    for k in list(home_cards):
+        home_cards[k] = tcgdex.normalize_card_gameplay(home_cards[k], k[0])
     species_names = tcgdex.load_species_names()
     te_names = tcgdex.load_trainer_energy_names()
     extra_species = tcgdex.build_extra_species_names(home_cards.values())

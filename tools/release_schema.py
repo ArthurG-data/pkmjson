@@ -170,8 +170,54 @@ def schemas() -> dict[str, dict]:
     }
     cards = _source("cards.schema.json")
     card_defs = cards["$defs"]
+    mechanics_schema = _source("mechanics.schema.json")
+    shared_card_defs = {
+        name: copy.deepcopy(card_defs[name])
+        for name in ("language", "localizedText", "pokemonType", "heldItem", "attack", "ability", "weakness", "resistance")
+    }
+    mechanic_def = copy.deepcopy(mechanics_schema["$defs"]["mechanic"])
+    mechanics_prop = {
+        "description": "Sorted canonical all-lowercase kebab-case Pokémon TCG mechanics carried by this card/oracle.",
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": True,
+        "items": {"$ref": "#/$defs/mechanic"},
+    }
+    rule_box_prop = {
+        "description": "Whether this card/oracle carries a Rule Box (EX, ex, MEGA, GX, V, VMAX, VSTAR, V-UNION, "
+                       "BREAK, LV.X, LEGEND, Radiant, or Prism Star).",
+        "type": "boolean",
+    }
     card = copy.deepcopy(card_defs["card"])
     uuid = family["uuid"]
+    natural = {"type": "string", "pattern": "^(international|asia)/"}
+    multi_card_def = {
+        "description": "Multi-card linkage for complete 2-card LEGEND pairs and 4-card V-UNION sets.",
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["type", "part", "totalParts", "parts", "partUuids"],
+        "properties": {
+            "type": {"enum": ["legend", "v-union"]},
+            "part": {"type": "integer", "minimum": 1, "maximum": 4},
+            "totalParts": {"enum": [2, 4]},
+            "parts": {
+                "description": "Ordered AllCards keys of every card in this multi-card group.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "uniqueItems": True,
+                "items": natural,
+            },
+            "partUuids": {
+                "description": "Card UUIDs of parts, in the same order.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 4,
+                "uniqueItems": True,
+                "items": uuid,
+            },
+        },
+    }
     legality_val = {"enum": ["legal", "banned", "not_legal"]}
     legalities = {
         "description": "Oracle-level format legalities (Scryfall-style). Paper TCG carries the five paper formats; "
@@ -194,11 +240,14 @@ def schemas() -> dict[str, dict]:
     card["properties"].pop("versions")
     card["properties"].pop("imageLanguages")
     card["properties"].update(region=family["region"], set=family["set"], setUuid=uuid,
+                              ruleBox=rule_box_prop,
+                              mechanics=mechanics_prop,
+                              multiCard={"$ref": "#/$defs/multiCard"},
                               legalities={"$ref": "#/$defs/legalities"},
                               printings={"description": "The AllPrintings keys of the card's printings.",
                                          "type": "array", "items": {"type": "string"}})
     card["required"] = ["uuid", "id", "region", "set", "setUuid", "oracleId", "localId", "category", "name",
-                        "legalities", "printings"]
+                        "ruleBox", "legalities", "printings"]
     version = card_defs["version"]["properties"]
     printing = {
         "type": "object", "additionalProperties": False,
@@ -219,27 +268,28 @@ def schemas() -> dict[str, dict]:
         },
     }
     keys = {"region": "^(international|asia)/"}
-    natural = {"type": "string", "pattern": "^(international|asia)/"}
+    oracle_gameplay_fields = (
+        "hp", "types", "stage", "suffix", "evolveFrom", "retreat", "trainerType", "energyType",
+        "dexId", "effect", "item", "attacks", "abilities", "weaknesses", "resistances",
+    )
     oracle = {
-        "description": "One gameplay card (oracleId): canonical gameplay fields, oracle-level legalities, and its "
-                       "AllCards keys.",
+        "description": "One gameplay card (oracleId): canonical gameplay fields, mechanics/ruleBox, oracle-level "
+                       "legalities, and its AllCards keys.",
         "type": "object",
         "additionalProperties": False,
-        "required": ["oracleId", "game", "category", "name", "legalities", "canonicalCard", "cards"],
+        "required": ["oracleId", "game", "category", "name", "ruleBox", "legalities", "canonicalCard", "cards"],
         "properties": {
             "oracleId": uuid,
             "game": {"enum": ["tcg", "pocket"]},
             "category": copy.deepcopy(card_defs["card"]["properties"]["category"]),
             "name": copy.deepcopy(card_defs["card"]["properties"]["name"]),
+            "ruleBox": rule_box_prop,
+            "mechanics": mechanics_prop,
             "legalities": {"$ref": "#/$defs/legalities"},
             "canonicalCard": {**natural, "description": "The AllCards key of the canonical representative print."},
             "cards": {"description": "Sorted AllCards keys of every print sharing this oracleId.", "type": "array",
                       "minItems": 1, "uniqueItems": True, "items": natural},
-        },
-        "patternProperties": {
-            "^(hp|types|stage|suffix|evolveFrom|retreat|trainerType|energyType|dexId|effect|item|attacks|abilities|weaknesses|resistances)$": {
-                "description": "Canonical gameplay field from the representative print (with localised text merged across prints)."
-            }
+            **{f: copy.deepcopy(card_defs["card"]["properties"][f]) for f in oracle_gameplay_fields},
         },
     }
     pair = {"type": "array", "prefixItems": [natural, uuid], "items": False, "minItems": 2}
@@ -271,15 +321,17 @@ def schemas() -> dict[str, dict]:
                                 "for each English enum value", translations["additionalProperties"], {},
                                 translations["propertyNames"]["pattern"])
     all_translations["properties"]["data"]["propertyNames"] = copy.deepcopy(translations["propertyNames"])
+    oracle_defs = {**shared_card_defs, "mechanic": mechanic_def, "legalities": legalities}
+    card_release_defs = {**shared_card_defs, "mechanic": mechanic_def, "multiCard": multi_card_def, "legalities": legalities}
     all_oracles = _release("AllOracles", "pkmjson AllOracles: every gameplay card (oracleId) with canonical "
-                           "gameplay fields, format legalities, and print keys", oracle, {"legalities": legalities},
+                           "gameplay fields, mechanics, format legalities, and print keys", oracle, oracle_defs,
                            uuid["pattern"])
     return {
         "AllUuids": uuids_doc,
         "AllTranslations": all_translations,
         "AllOracles": all_oracles,
-        "AllCards": _file("pkmjson AllCards: every TCGdex card, with its oracle id and legalities",
-                          _record("cardRecord", card), {"legalities": legalities}, keys["region"]),
+        "AllCards": _file("pkmjson AllCards: every TCGdex card, with its oracle id, mechanics and legalities",
+                          _record("cardRecord", card), card_release_defs, keys["region"]),
         "AllPrintings": _file("pkmjson AllPrintings: every card in every language and version",
                               _record("printingRecord", printing), {}, keys["region"]),
         "AllProducts": _file("pkmjson AllProducts: every product in every language",
