@@ -8,7 +8,7 @@ It writes:
 - sets/sets.json: in every set's entry, the keys this tool owns (`serie`, `identifiers` and `tcgdex`). The other
   keys are kept: `languages` is import_sets.py's, `uuid` is uuids.py's. A TCGdex set sets.json lacks is added.
 - data/cards/<region>/<set>.json: the set's cards, each with its printings (see tools/tcgdex.py for the rules);
-- data/translations.json: TCGdex's meta/translations, the word its API shows for each English enum value.
+- data/translations.json: TCGdex's meta/translations merged with mappings/translations.json (upstream wins on key conflict), giving localised enum labels across all 12 active card languages.
 
 Every UUID is kept or given by tools/uuids.py before anything is written. The repository's placeholders do not
 make it in, and review/tcgdex.json says why: a set file that declares another file's set id, and the cards filed

@@ -3025,28 +3025,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S10D",
     "logo": "https://www.pokemon-card.com/products/2022/images/s10d.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "時間觀察者",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S10D",
     "logo": "https://www.pokemon-card.com/products/2022/images/s10d.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Pengamat Waktu",
     "source": "https://api.tcgdex.net/v2/id/sets/S10D",
     "logo": "https://www.pokemon-card.com/products/2022/images/s10d.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "เจ้าแห่งกาลเวลา",
     "source": "https://api.tcgdex.net/v2/th/sets/S10D",
     "logo": "https://www.pokemon-card.com/products/2022/images/s10d.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3094,28 +3098,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S10P",
     "logo": "https://www.pokemon-card.com/products/2022/images/s10p.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "空間魔術師",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S10P",
     "logo": "https://www.pokemon-card.com/products/2022/images/s10p.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Penyulap Ruang",
     "source": "https://api.tcgdex.net/v2/id/sets/S10P",
     "logo": "https://www.pokemon-card.com/products/2022/images/s10p.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "จอมมายาผ่ามิติ",
     "source": "https://api.tcgdex.net/v2/th/sets/S10P",
     "logo": "https://www.pokemon-card.com/products/2022/images/s10p.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3163,28 +3171,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S10a",
     "logo": "https://www.pokemon-card.com/products/2022/images/s10a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "黑暗亡靈",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S10a",
     "logo": "https://www.pokemon-card.com/products/2022/images/s10a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Fantom Kegelapan",
     "source": "https://api.tcgdex.net/v2/id/sets/S10a",
     "logo": "https://www.pokemon-card.com/products/2022/images/s10a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "อันธการลวงตา",
     "source": "https://api.tcgdex.net/v2/th/sets/S10a",
     "logo": "https://www.pokemon-card.com/products/2022/images/s10a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3232,28 +3244,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S10b",
     "logo": "https://www.pokemon-card.com/products/2022/images/S10b.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "Pokémon GO",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S10b",
     "logo": "https://www.pokemon-card.com/products/2022/images/S10b.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Pokémon GO",
     "source": "https://api.tcgdex.net/v2/id/sets/S10b",
     "logo": "https://www.pokemon-card.com/products/2022/images/S10b.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "Pokémon GO",
     "source": "https://api.tcgdex.net/v2/th/sets/S10b",
     "logo": "https://www.pokemon-card.com/products/2022/images/S10b.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3301,28 +3317,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S11",
     "logo": "https://www.pokemon-card.com/products/2022/images/s11_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "三連音爆",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S11",
     "logo": "https://www.pokemon-card.com/products/2022/images/s11_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Hantaman Triplet",
     "source": "https://api.tcgdex.net/v2/id/sets/S11",
     "logo": "https://www.pokemon-card.com/products/2022/images/s11_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "ทริปเปิลบีต",
     "source": "https://api.tcgdex.net/v2/th/sets/S11",
     "logo": "https://www.pokemon-card.com/products/2022/images/s11_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3371,28 +3391,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S11a",
     "logo": "https://www.pokemon-card.com/products/2022/images/S11a_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "白熱奧祕",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S11a",
     "logo": "https://www.pokemon-card.com/products/2022/images/S11a_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Arkana Memuncak",
     "source": "https://api.tcgdex.net/v2/id/sets/S11a",
     "logo": "https://www.pokemon-card.com/products/2022/images/S11a_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "อาร์คานาแห่งประกายแสง",
     "source": "https://api.tcgdex.net/v2/th/sets/S11a",
     "logo": "https://www.pokemon-card.com/products/2022/images/S11a_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3440,28 +3464,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S12",
     "logo": "https://www.pokemon-card.com/products/2022/images/s12.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "思維激盪",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S12",
     "logo": "https://www.pokemon-card.com/products/2022/images/s12.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Pemicu Paradigma",
     "source": "https://api.tcgdex.net/v2/id/sets/S12",
     "logo": "https://www.pokemon-card.com/products/2022/images/s12.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "ปฐมบทแห่งยุคใหม่",
     "source": "https://api.tcgdex.net/v2/th/sets/S12",
     "logo": "https://www.pokemon-card.com/products/2022/images/s12.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3508,28 +3536,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S12a",
     "logo": "https://www.pokemon-card.com/products/2024/images/e0f19eab30e9e1fb52c62c520a3c12813f8e2f0f.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "天地萬物VSTAR",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S12a",
     "logo": "https://www.pokemon-card.com/products/2024/images/e0f19eab30e9e1fb52c62c520a3c12813f8e2f0f.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "VSTAR Semesta",
     "source": "https://api.tcgdex.net/v2/id/sets/S12a",
     "logo": "https://www.pokemon-card.com/products/2024/images/e0f19eab30e9e1fb52c62c520a3c12813f8e2f0f.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "จักรวาลแห่งVSTAR",
     "source": "https://api.tcgdex.net/v2/th/sets/S12a",
     "logo": "https://www.pokemon-card.com/products/2024/images/e0f19eab30e9e1fb52c62c520a3c12813f8e2f0f.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3569,7 +3601,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S1H",
     "logo": "https://www.pokemon-card.com/products/2019/images/1402_S1h_pillow_img.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3609,7 +3642,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S1W",
     "logo": "https://www.pokemon-card.com/products/2019/images/1401_S1w_pillow_img.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3649,7 +3683,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S1a",
     "logo": "https://www.pokemon-card.com/products/2020/images/1405_S1a_pillow_img.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3689,7 +3724,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S2",
     "logo": "https://www.pokemon-card.com/products/2020/images/1406_S2_pillow_img.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3731,7 +3767,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S2a",
     "logo": "https://www.pokemon-card.com/products/2020/images/1409_S2a_pillow_img.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3771,7 +3808,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S3",
     "logo": "https://www.pokemon-card.com/products/2020/images/1410_S3_pillow_img-.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3811,7 +3849,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S3a",
     "logo": "https://www.pokemon-card.com/products/2020/images/1411_S3a_pillow_img.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3855,14 +3894,16 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S4",
     "logo": "https://www.pokemon-card.com/products/2020/images/S4_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "驚天伏特攻擊",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S4",
     "logo": "https://www.pokemon-card.com/products/2020/images/S4_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3906,14 +3947,16 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S4a",
     "logo": "https://www.pokemon-card.com/products/2020/images/S4a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "閃色明星V",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S4a",
     "logo": "https://www.pokemon-card.com/products/2020/images/S4a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -3961,28 +4004,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S5I",
     "logo": "https://www.pokemon-card.com/products/2020/images/ichigeki.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "一撃大師",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S5I",
     "logo": "https://www.pokemon-card.com/products/2020/images/ichigeki.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Master Serangan Tunggal",
     "source": "https://api.tcgdex.net/v2/id/sets/S5I",
     "logo": "https://www.pokemon-card.com/products/2020/images/ichigeki.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "มาสเตอร์จู่โจมครั้งเดียว",
     "source": "https://api.tcgdex.net/v2/th/sets/S5I",
     "logo": "https://www.pokemon-card.com/products/2020/images/ichigeki.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -4030,28 +4077,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S5R",
     "logo": "https://www.pokemon-card.com/products/2020/images/rengeki.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "連撃大師",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S5R",
     "logo": "https://www.pokemon-card.com/products/2020/images/rengeki.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Master Serangan Beruntun",
     "source": "https://api.tcgdex.net/v2/id/sets/S5R",
     "logo": "https://www.pokemon-card.com/products/2020/images/rengeki.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "มาสเตอร์จู่โจมต่อเนื่อง",
     "source": "https://api.tcgdex.net/v2/th/sets/S5R",
     "logo": "https://www.pokemon-card.com/products/2020/images/rengeki.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -4099,28 +4150,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S5a",
     "logo": "https://www.pokemon-card.com/products/2021/images/S5aPKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "雙璧戰士",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S5a",
     "logo": "https://www.pokemon-card.com/products/2021/images/S5aPKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Dua Pilar Petarung",
     "source": "https://api.tcgdex.net/v2/id/sets/S5a",
     "logo": "https://www.pokemon-card.com/products/2021/images/S5aPKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "สองยอดนักสู้",
     "source": "https://api.tcgdex.net/v2/th/sets/S5a",
     "logo": "https://www.pokemon-card.com/products/2021/images/S5aPKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -4168,28 +4223,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S6H",
     "logo": "https://www.pokemon-card.com/products/2021/images/S6H.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "銀白戰槍",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S6H",
     "logo": "https://www.pokemon-card.com/products/2021/images/S6H.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Ganjur Salju Perak",
     "source": "https://api.tcgdex.net/v2/id/sets/S6H",
     "logo": "https://www.pokemon-card.com/products/2021/images/S6H.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "หอกหิมะขาว",
     "source": "https://api.tcgdex.net/v2/th/sets/S6H",
     "logo": "https://www.pokemon-card.com/products/2021/images/S6H.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -4234,28 +4293,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S6K",
     "logo": "https://www.pokemon-card.com/products/2021/images/362afbef4852407bc55344983ff59e6c74e16ac2.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "漆黑幽魂",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S6K",
     "logo": "https://www.pokemon-card.com/products/2021/images/362afbef4852407bc55344983ff59e6c74e16ac2.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Astral Gelap Gulita",
     "source": "https://api.tcgdex.net/v2/id/sets/S6K",
     "logo": "https://www.pokemon-card.com/products/2021/images/362afbef4852407bc55344983ff59e6c74e16ac2.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "ภูตทมิฬ",
     "source": "https://api.tcgdex.net/v2/th/sets/S6K",
     "logo": "https://www.pokemon-card.com/products/2021/images/362afbef4852407bc55344983ff59e6c74e16ac2.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -4300,28 +4363,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S6a",
     "logo": "https://www.pokemon-card.com/products/2021/images/S6a_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "伊布英雄",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S6a",
     "logo": "https://www.pokemon-card.com/products/2021/images/S6a_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Para Eevee Pahlawan",
     "source": "https://api.tcgdex.net/v2/id/sets/S6a",
     "logo": "https://www.pokemon-card.com/products/2021/images/S6a_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "อีวุยฮีโร",
     "source": "https://api.tcgdex.net/v2/th/sets/S6a",
     "logo": "https://www.pokemon-card.com/products/2021/images/S6a_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -4366,28 +4433,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S7D",
     "logo": "https://www.pokemon-card.com/products/2021/images/S7D.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "摩天巔峰",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S7D",
     "logo": "https://www.pokemon-card.com/products/2021/images/S7D.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Pencakar Langit Sempurna",
     "source": "https://api.tcgdex.net/v2/id/sets/S7D",
     "logo": "https://www.pokemon-card.com/products/2021/images/S7D.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "เพอร์เฟคระฟ้า",
     "source": "https://api.tcgdex.net/v2/th/sets/S7D",
     "logo": "https://www.pokemon-card.com/products/2021/images/S7D.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -4435,28 +4506,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S7R",
     "logo": "https://www.pokemon-card.com/products/2021/images/S7R.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "蒼空烈流",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S7R",
     "logo": "https://www.pokemon-card.com/products/2021/images/S7R.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Arus Langit Biru",
     "source": "https://api.tcgdex.net/v2/id/sets/S7R",
     "logo": "https://www.pokemon-card.com/products/2021/images/S7R.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "สายน้ำแห่งนภา",
     "source": "https://api.tcgdex.net/v2/th/sets/S7R",
     "logo": "https://www.pokemon-card.com/products/2021/images/S7R.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -4504,28 +4579,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S8",
     "logo": "https://www.pokemon-card.com/products/2021/images/S8.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "匯流藝術",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S8",
     "logo": "https://www.pokemon-card.com/products/2021/images/S8.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Teknik Fusion",
     "source": "https://api.tcgdex.net/v2/id/sets/S8",
     "logo": "https://www.pokemon-card.com/products/2021/images/S8.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "ฟิวชันอาร์ต",
     "source": "https://api.tcgdex.net/v2/th/sets/S8",
     "logo": "https://www.pokemon-card.com/products/2021/images/S8.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -4628,28 +4707,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S8b",
     "logo": "https://www.pokemon-card.com/products/2021/images/S8b_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "VMAX絕群壓軸",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S8b",
     "logo": "https://www.pokemon-card.com/products/2021/images/S8b_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "VMAX Klimaks",
     "source": "https://api.tcgdex.net/v2/id/sets/S8b",
     "logo": "https://www.pokemon-card.com/products/2021/images/S8b_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "VMAX ไคลแมกซ์",
     "source": "https://api.tcgdex.net/v2/th/sets/S8b",
     "logo": "https://www.pokemon-card.com/products/2021/images/S8b_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -4697,28 +4780,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S9",
     "logo": "https://www.pokemon-card.com/products/2021/images/S9_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "星星誕生",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S9",
     "logo": "https://www.pokemon-card.com/products/2021/images/S9_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Star Birth",
     "source": "https://api.tcgdex.net/v2/id/sets/S9",
     "logo": "https://www.pokemon-card.com/products/2021/images/S9_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "สตาร์เบิร์ท",
     "source": "https://api.tcgdex.net/v2/th/sets/S9",
     "logo": "https://www.pokemon-card.com/products/2021/images/S9_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -4766,28 +4853,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/S9a",
     "logo": "https://www.pokemon-card.com/products/2022/images/S9a_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "對戰地區",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/S9a",
     "logo": "https://www.pokemon-card.com/products/2022/images/S9a_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Pertarungan Daerah",
     "source": "https://api.tcgdex.net/v2/id/sets/S9a",
     "logo": "https://www.pokemon-card.com/products/2022/images/S9a_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "พสุธามหายุทธ",
     "source": "https://api.tcgdex.net/v2/th/sets/S9a",
     "logo": "https://www.pokemon-card.com/products/2022/images/S9a_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5407,7 +5498,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM10",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1342_SM10_pillow_img.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5447,7 +5539,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM10a",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/632ed8b3357418fb5b1823ae354644471618f7fb.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5487,7 +5580,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM10b",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1346_SM10b_pillow_img.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5527,7 +5621,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM11",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/be167855d1a4dd1e833138b2ff62d298f6820cde.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5567,7 +5662,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM11a",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1351_SM11a_pillow_img_sq.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5607,7 +5703,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM11b",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM11b_pillow_img.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5647,7 +5744,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM12",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM12_pillow_img.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5687,7 +5785,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM12a",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1355_SM12a_img.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5724,7 +5823,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM1M",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/sm1-m.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5761,7 +5861,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM1S",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/sm1-s.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5821,7 +5922,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM2K",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM2K_pillow_large.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5858,7 +5960,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM2L",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM2L_pillow_large.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5943,7 +6046,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM3H",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM3H_piro_img_170227.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -5980,7 +6084,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM3N",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM3N_piro_img_170227.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6017,7 +6122,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM3p",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/hikaru-densetsu-pillow-large.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6071,7 +6177,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM4A",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1318_SM4a_pillow_img_1280.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6108,7 +6215,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM4S",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1317_SM4s_pillow_img_1280.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6193,7 +6301,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM5M",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1322_SM5m_pillow_img.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6230,7 +6339,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM5S",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1321_SM5s_pillow_img.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6298,7 +6408,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM6",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1325_SM6_pillow_img.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6335,7 +6446,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM6a",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM6apillow.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6372,7 +6484,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM6b",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM6bpillow.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6409,7 +6522,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM7",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/5bab0c4e39a6c1e7411d7ddeb35634a22eb64b9c.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6446,7 +6560,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM7a",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1330_SM7a_pillow_img.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6483,7 +6598,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM7b",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM7b_pillow_img.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6523,7 +6639,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM8",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1332_SM8_pillow_img.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6563,7 +6680,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM8a",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM8a_pillow_img.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6603,7 +6721,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM8b",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1335_SM8b_pillow_img%20%282%29.png",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6643,7 +6762,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM9",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1339_SM9_pillow_img.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6683,7 +6803,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM9a",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1340_SM9a_pillow_img.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6723,7 +6844,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SM9b",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM9b_pillow_img.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6763,7 +6885,8 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SMP2",
     "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1350_SMP2_pillow_img.jpeg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6922,21 +7045,24 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV-P",
     "logo": "https://www.pokemon-card.com/products/2024/images/SVJP.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Kartu Promo",
     "source": "https://api.tcgdex.net/v2/id/sets/SV-P",
     "logo": "https://www.pokemon-card.com/products/2024/images/SVJP.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "การ์ดโปรโม สการ์เล็ต แอนด์ ไวโอเล็ต",
     "source": "https://api.tcgdex.net/v2/th/sets/SV-P",
     "logo": "https://www.pokemon-card.com/products/2024/images/SVJP.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -6976,7 +7102,8 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV10",
     "logo": "https://www.pokemon-card.com/products/2025/images/sv10.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7089,28 +7216,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV1S",
     "logo": "https://www.pokemon-card.com/products/2022/images/sv1s_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "朱ex",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV1S",
     "logo": "https://www.pokemon-card.com/products/2022/images/sv1s_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Scarlet ex",
     "source": "https://api.tcgdex.net/v2/id/sets/SV1S",
     "logo": "https://www.pokemon-card.com/products/2022/images/sv1s_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "สการ์เล็ต ex",
     "source": "https://api.tcgdex.net/v2/th/sets/SV1S",
     "logo": "https://www.pokemon-card.com/products/2022/images/sv1s_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7158,28 +7289,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV1V",
     "logo": "https://www.pokemon-card.com/products/2022/images/sv1v_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "紫ex",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV1V",
     "logo": "https://www.pokemon-card.com/products/2022/images/sv1v_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Violet ex",
     "source": "https://api.tcgdex.net/v2/id/sets/SV1V",
     "logo": "https://www.pokemon-card.com/products/2022/images/sv1v_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "ไวโอเล็ต ex",
     "source": "https://api.tcgdex.net/v2/th/sets/SV1V",
     "logo": "https://www.pokemon-card.com/products/2022/images/sv1v_pillow.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7227,28 +7362,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV1a",
     "logo": "https://www.pokemon-card.com/products/2023/images/SV1a_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "三連音爆",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV1a",
     "logo": "https://www.pokemon-card.com/products/2023/images/SV1a_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Hantaman Triplet",
     "source": "https://api.tcgdex.net/v2/id/sets/SV1a",
     "logo": "https://www.pokemon-card.com/products/2023/images/SV1a_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "ทริปเปิลบีต",
     "source": "https://api.tcgdex.net/v2/th/sets/SV1a",
     "logo": "https://www.pokemon-card.com/products/2023/images/SV1a_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7296,28 +7435,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV2D",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv2d.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "碟旋暴擊",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV2D",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv2d.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Letusan Tanah",
     "source": "https://api.tcgdex.net/v2/id/sets/SV2D",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv2d.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "เคลย์เบิสต์",
     "source": "https://api.tcgdex.net/v2/th/sets/SV2D",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv2d.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7365,28 +7508,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV2P",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv2p.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "冰雪險境",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV2P",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv2p.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Mara Bahaya Salju",
     "source": "https://api.tcgdex.net/v2/id/sets/SV2P",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv2p.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "สโนว์ฮาซาร์ด",
     "source": "https://api.tcgdex.net/v2/th/sets/SV2P",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv2p.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7434,28 +7581,32 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV2a",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv2a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "寶可夢卡牌151",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV2a",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv2a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Kartu Pokémon 151",
     "source": "https://api.tcgdex.net/v2/id/sets/SV2a",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv2a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "โปเกมอนการ์ด 151",
     "source": "https://api.tcgdex.net/v2/th/sets/SV2a",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv2a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7501,21 +7652,24 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV3",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv3.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "黯焰支配者",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV3",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv3.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "ราชาแห่งเพลิงกาฬ",
     "source": "https://api.tcgdex.net/v2/th/sets/SV3",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv3.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7562,21 +7716,24 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV3a",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv3_pkg_2.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "激狂駭浪",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV3a",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv3_pkg_2.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "คลื่นพิโรธ",
     "source": "https://api.tcgdex.net/v2/th/sets/SV3a",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv3_pkg_2.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7637,21 +7794,24 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV4K",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv4k_pkg.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "古代咆哮",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV4K",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv4k_pkg.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "เสียงคำรามจากอดีต",
     "source": "https://api.tcgdex.net/v2/th/sets/SV4K",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv4k_pkg.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7696,21 +7856,24 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV4M",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv4m_pkg.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "未來閃光",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV4M",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv4m_pkg.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "ประกายแสงจากอนาคต",
     "source": "https://api.tcgdex.net/v2/th/sets/SV4M",
     "logo": "https://www.pokemon-card.com/products/2023/images/sv4m_pkg.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7826,21 +7989,24 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV5K",
     "logo": "https://www.pokemon-card.com/products/2023/images/SV5_21.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "狂野之力",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV5K",
     "logo": "https://www.pokemon-card.com/products/2023/images/SV5_21.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "อำนาจอนารยะ",
     "source": "https://api.tcgdex.net/v2/th/sets/SV5K",
     "logo": "https://www.pokemon-card.com/products/2023/images/SV5_21.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7886,21 +8052,24 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV5M",
     "logo": "https://www.pokemon-card.com/products/2023/images/SV5_20.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "異度審判",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV5M",
     "logo": "https://www.pokemon-card.com/products/2023/images/SV5_20.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "ตุลาการไซเบอร์",
     "source": "https://api.tcgdex.net/v2/th/sets/SV5M",
     "logo": "https://www.pokemon-card.com/products/2023/images/SV5_20.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -7947,21 +8116,24 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV5a",
     "logo": "https://www.pokemon-card.com/products/2024/images/sv5a_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "緋紅薄霧",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV5a",
     "logo": "https://www.pokemon-card.com/products/2024/images/sv5a_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "หมอกสีชาด",
     "source": "https://api.tcgdex.net/v2/th/sets/SV5a",
     "logo": "https://www.pokemon-card.com/products/2024/images/sv5a_PKG.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8021,21 +8193,24 @@
     "source": "https://api.tcgdex.net/v2/ko/sets/SV6",
     "logo": "https://www.pokemon-card.com/products/2024/images/SV6.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "zh-tw": {
     "name": "變幻假面",
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV6",
     "logo": "https://www.pokemon-card.com/products/2024/images/SV6.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "หน้ากากจอมลวงตา",
     "source": "https://api.tcgdex.net/v2/th/sets/SV6",
     "logo": "https://www.pokemon-card.com/products/2024/images/SV6.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8078,7 +8253,8 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV6a",
     "logo": "https://www.pokemon-card.com/products/2024/images/sv6a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8139,7 +8315,8 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV7",
     "logo": "https://www.pokemon-card.com/products/2024/images/pakku_suteramirakuru.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8182,7 +8359,8 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV7a",
     "logo": "https://www.pokemon-card.com/products/2024/images/sv7a_pillow_thumbnail.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8245,7 +8423,8 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV8",
     "logo": "https://www.pokemon-card.com/products/2024/images/pakku_choudenbureika.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8289,21 +8468,24 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV8a",
     "logo": "https://www.pokemon-card.com/products/2024/images/sv8a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Festival Terastal ex",
     "source": "https://api.tcgdex.net/v2/id/sets/SV8a",
     "logo": "https://www.pokemon-card.com/products/2024/images/sv8a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "th": {
     "name": "เทศกาลเทรัสตัลex",
     "source": "https://api.tcgdex.net/v2/th/sets/SV8a",
     "logo": "https://www.pokemon-card.com/products/2024/images/sv8a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8366,7 +8548,8 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV9",
     "logo": "https://www.pokemon-card.com/products/2024/images/sv9.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8409,7 +8592,8 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SV9a",
     "logo": "https://www.pokemon-card.com/products/2025/images/sv9a.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8468,14 +8652,16 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SVAL",
     "logo": "https://www.pokemon-card.com/products/2023/images/SVAL.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Sprigatito & Lucario ex",
     "source": "https://api.tcgdex.net/v2/id/sets/SVAL",
     "logo": "https://www.pokemon-card.com/products/2023/images/SVAL.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8514,14 +8700,16 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SVAM",
     "logo": "https://www.pokemon-card.com/products/2023/images/SVAM.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Fuecoco & Ampharos ex",
     "source": "https://api.tcgdex.net/v2/id/sets/SVAM",
     "logo": "https://www.pokemon-card.com/products/2023/images/SVAM.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8560,14 +8748,16 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SVAW",
     "logo": "https://www.pokemon-card.com/products/2023/images/SVAW.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    },
    "id": {
     "name": "Quaxly & Mimikyu ex",
     "source": "https://api.tcgdex.net/v2/id/sets/SVAW",
     "logo": "https://www.pokemon-card.com/products/2023/images/SVAW.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8631,7 +8821,8 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SVC",
     "logo": "https://www.pokemon-card.com/products/2023/images/SVC.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8667,7 +8858,8 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SVD",
     "logo": "https://www.pokemon-card.com/products/2023/images/HONO.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8748,7 +8940,8 @@
     "source": "https://api.tcgdex.net/v2/zh-tw/sets/SVEM",
     "logo": "https://www.pokemon-card.com/products/2023/images/SVEM_thumbnail.jpg",
     "logoSource": "pokemon-card.com",
-    "logoLanguage": "ja"
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },

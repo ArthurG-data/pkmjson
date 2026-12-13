@@ -32,7 +32,21 @@ def test_a_sets_own_pack_is_not_its_3_card_pack():
 
 
 def test_tcgdex_languages_cover_all_canonical_languages_and_block_phantom_zh_cn():
-    assert TCGDEX_LANGUAGES == {"international": INTERNATIONAL_LANGUAGES, "asia": ASIA_LANGUAGES}
-    assert is_phantom_zh_cn_brief("SV8", {"name": "超電突破"}, {"name": "超電突破"}, None)
-    assert is_phantom_zh_cn_brief("SV8", {"name": "超电突破"}, {"name": "超電突破"}, {"tcgdex": {"name": {"ja": "超電ブレイカー"}}})
-    assert not is_phantom_zh_cn_brief("CSMPiC", {"name": "皮卡丘"}, {}, {"tcgdex": {"name": {"zh-cn": "皮卡丘"}}})
+    assert set(TCGDEX_LANGUAGES["international"]) | set(TCGDEX_LANGUAGES["asia"]) == (
+        set(INTERNATIONAL_LANGUAGES) | set(ASIA_LANGUAGES)
+    )
+    assert is_phantom_zh_cn_brief({"name": "超電突破"}, {"name": "超電突破"}, None)
+    assert is_phantom_zh_cn_brief({"name": "超电突破"}, {"name": "超電突破"}, {"tcgdex": {"name": {"ja": "超電ブレイカー"}}})
+    assert not is_phantom_zh_cn_brief({"name": "皮卡丘"}, {}, {"tcgdex": {"name": {"zh-cn": "皮卡丘"}}})
+
+
+def test_borrowed_logos_preserve_donor_logo_kind():
+    from pkmjson import SETS, read_json
+
+    for key, entry in read_json(SETS).items():
+        langs = entry.get("languages") or {}
+        for lang, info in langs.items():
+            if donor_lang := info.get("logoLanguage"):
+                donor = langs.get(donor_lang) or {}
+                assert info.get("logoKind") == donor.get("logoKind"), f"{key}:{lang} logoKind drifted from {donor_lang}"
+

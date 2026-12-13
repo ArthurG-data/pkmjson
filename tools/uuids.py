@@ -300,10 +300,9 @@ def release_entries(families: list[dict]) -> dict[str, Entry]:
     for f in families:
         for r in f["releases"]:
             lang = r["language"]
-            aliases = [f"id:{f['id']}:{lang}", *(f"tcgplayer:{p}" for p in _tcgplayer(r))]
-            for old_lang in OLD_LANGUAGE_ALIASES.get(lang, ()):
-                aliases.append(f"{f['uuid']}:{old_lang}")
-            out[f"{f['id']}:{lang}"] = Entry(f"{f['uuid']}:{lang}", aliases, [(r, "uuid", "language")])
+            out[f"{f['id']}:{lang}"] = Entry(f"{f['uuid']}:{lang}",
+                                             [f"id:{f['id']}:{lang}", *(f"tcgplayer:{p}" for p in _tcgplayer(r))],
+                                             [(r, "uuid", "language")])
     return out
 
 

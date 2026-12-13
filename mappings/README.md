@@ -60,4 +60,12 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   separates Asian Basic Energies from Special *Darkness Energy* / *Metal Energy* even when TCGdex mislabels
   `energyType`; cards where any language fails to resolve or languages disagree (upstream multi-language card
   corruptions) stay unlinked. Used only for oracle grouping; never written onto card files. Checked by `tools/validate.py`.
+- `translations.json`: curated official Pokémon TCG enum labels for the 7 active card languages that TCGdex's upstream
+  `meta/translations` omits (`es-mx`, `id`, `ja`, `ko`, `th`, `zh-cn`, `zh-tw`). Covers the core card and variant
+  enums (`abilityType`, `category`, `energyType`, `rarity`, `stage`, `suffix`, `trainerType`, `types`, `variantSize`,
+  `variantType`), verified against official card text in the repository (e.g. `es-mx` `Partidario`/`Pelea`, `th`
+  `ร่าง1`/`ร่าง2`, Asian `SR` vs `UR` rarity tiers). Merged into `data/translations.json` by `tools/tcgdex.py`
+  (`load_translations`), where upstream TCGdex entries always win per key; unmapped keys (such as promo-specific
+  `variantStamp`, `variantFoil`, `variantSubtype`) fall back to English. Checked against `schema/translations.schema.json`
+  by `tools/validate.py`.
 

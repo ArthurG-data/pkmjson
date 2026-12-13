@@ -1396,19 +1396,52 @@ def test_pt_br_normalizes_to_pt_preserves_uuids_recovers_b2a_and_keeps_pocket_im
 def test_language_integrity_checks_aliases_and_game_scoped_regions(tmp_path):
     bad_card = {
         "id": "zz1-1", "localId": "1", "category": "Pokemon",
-        "name": {"en": "Pikachu", "pt-br": "Pikachu", "ko": "피카츄"},
-        "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}, "pt-br": {}, "ko": {}}}],
+        "name": {"en": "Pikachu", "ko": "피카츄"},
+        "attacks": [{"name": {"en": "Spark", "pt-br": "Faísca"}}],
+        "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}, "ko": {}}}],
     }
     sp = write_spine(tmp_path, [bad_card])
+    sp.series["international/zz"]["name"]["pt-br"] = "Zz"
+    sp.sets["international/zz1"]["languages"] = {"pt-br": {"name": "Zz"}, "ko": {"name": "Zz"}}
+    sp.sets["international/zz1"]["tcgdex"] = {"name": {"en": "Zz", "pt-br": "Zz"}}
     errs = spine_module.language_integrity_errors(sp)
+    assert "sets/series.json: international/zz: non-canonical language pt-br" in errs
+    assert "sets/sets.json: international/zz1: non-canonical language pt-br in languages" in errs
+    assert "sets/sets.json: international/zz1: language ko not allowed for international/tcg in languages" in errs
+    assert "sets/sets.json: international/zz1: non-canonical language pt-br in tcgdex.name" in errs
     assert "data/cards/international/zz1.json: zz1-1: non-canonical language pt-br" in errs
     assert "data/cards/international/zz1.json: zz1-1: language ko not allowed for international/tcg" in errs
 
-    # Under Pocket (serie == tcgp), Korean is valid in international once pt-br is normalised away.
+    # Under Pocket (serie == tcgp), Korean is valid in international once pt-br aliases are removed.
     sp.sets["international/zz1"]["serie"] = "tcgp"
-    bad_card["name"].pop("pt-br")
-    bad_card["versions"][0]["printings"].pop("pt-br")
+    sp.series["international/zz"]["name"].pop("pt-br")
+    sp.sets["international/zz1"]["languages"].pop("pt-br")
+    sp.sets["international/zz1"]["tcgdex"]["name"].pop("pt-br")
+    bad_card["attacks"][0]["name"].pop("pt-br")
     assert spine_module.language_integrity_errors(sp) == []
+
+    # Asian set with phantom zh-cn copied verbatim from zh-tw in sets.json languages is caught.
+    asia_sp = uuids.Spine(
+        families=[],
+        series={"asia/SV": {"region": "asia", "serie": "SV", "name": {"ja": "SV"}}},
+        sets={"asia/SV8": {
+            "region": "asia", "set": "SV8", "serie": "SV",
+            "languages": {
+                "ja": {"name": "超電ブレイカー", "logo": "https://example.com/ja.png", "logoSource": "pokemon-card.com"},
+                "zh-tw": {"name": "超電突破", "logo": "https://example.com/ja.png", "logoSource": "pokemon-card.com", "logoLanguage": "ja"},
+                "zh-cn": {"name": "超電突破", "logo": "https://example.com/ja.png", "logoSource": "pokemon-card.com", "logoLanguage": "ja"},
+            },
+        }},
+        cards={"asia/SV8": {"region": "asia", "set": "SV8", "cards": [
+            {"id": "SV8-001", "localId": "001", "category": "Pokemon", "name": {"ja": "ピカチュウ", "zh-tw": "皮卡丘"},
+             "versions": [{"finishes": ["nonfoil"], "printings": {"ja": {}, "zh-tw": {}}}]},
+        ]}},
+        registry_path=tmp_path / "asia" / "uuids",
+        sealed_path=tmp_path / "asia" / "sealed",
+    )
+    assert "sets/sets.json: asia/SV8: phantom zh-cn languages entry copied verbatim from zh-tw" in (
+        spine_module.language_integrity_errors(asia_sp)
+    )
 
 
 def test_load_translations_merges_curated_languages_and_prefers_upstream(tmp_path):
@@ -1429,6 +1462,26 @@ def test_load_translations_merges_curated_languages_and_prefers_upstream(tmp_pat
     assert merged["ja"]["category"]["Energy"] == "エネルギー"
     assert merged["ko"]["category"]["Trainer"] == "트레이너스"
 
-    # Committed data/translations.json covers all 12 active card languages.
+    # Committed data/translations.json covers all 12 active card languages, and every curated key is a known enum key.
     committed = json.loads((tcgdex.ROOT / "data" / "translations.json").read_text(encoding="utf-8"))
+    curated = json.loads((tcgdex.MAPPINGS / "translations.json").read_text(encoding="utf-8"))
     assert {"de", "es", "es-mx", "fr", "id", "it", "ja", "ko", "pt", "th", "zh-cn", "zh-tw"} <= set(committed)
+    upstream_keys = {sec: set(committed["fr"].get(sec, ())) for sec in committed["fr"]}
+    # Asian/modern card rarities present on cards even if upstream fr meta/translations lacks them:
+    card_rarities = {
+        c["rarity"]
+        for p in (tcgdex.ROOT / "data" / "cards").glob("*/*.json")
+        for c in json.loads(p.read_text(encoding="utf-8"))["cards"]
+        if c.get("rarity")
+    }
+    upstream_keys["rarity"] |= card_rarities
+    for lang, sections in curated.items():
+        for sec, vals in sections.items():
+            assert sec in upstream_keys, f"{lang}: unknown section {sec}"
+            unknown = set(vals) - upstream_keys[sec]
+            assert not unknown, f"{lang}.{sec}: unknown keys {sorted(unknown)}"
+    # Asian TCGdex Ultra Rare maps to the SR tier (not UR).
+    assert committed["ja"]["rarity"]["Ultra Rare"] == "スーパーレア"
+    assert committed["ko"]["rarity"]["Ultra Rare"] == "슈퍼 레어"
+    assert committed["th"]["rarity"]["Ultra Rare"] == "ซูเปอร์แรร์"
+

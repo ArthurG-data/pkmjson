@@ -114,7 +114,7 @@ def japanese_names(families: list[Family]) -> dict[str, dict]:
     return names
 
 
-def is_phantom_zh_cn_brief(set_id: str, brief: dict, zh_tw_brief: dict, previous_entry: dict | None) -> bool:
+def is_phantom_zh_cn_brief(brief: dict, zh_tw_brief: dict, previous_entry: dict | None) -> bool:
     """True when TCGdex's zh-cn set summary is phantom (copied verbatim from zh-tw with no logo, or already stripped
     from ``previous_entry['tcgdex']['name']``)."""
     if not brief:
@@ -160,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:
             value = dict((official.get(set_id) or {}).get(lang) or {}) if region == "international" else {}
             brief = tcgdex[lang].get(set_id) or {}
             if region == "asia" and lang == "zh-cn" and is_phantom_zh_cn_brief(
-                set_id, brief, tcgdex.get("zh-tw", {}).get(set_id) or {}, previous.get(key),
+                brief, tcgdex.get("zh-tw", {}).get(set_id) or {}, previous.get(key),
             ):
                 brief = {}
             if region == "asia" and lang == "ja" and set_id in japanese:
@@ -187,6 +187,8 @@ def main(argv: list[str] | None = None) -> int:
             if donors:
                 donor_lang = next(k for k, v in entry.items() if v is donors[0])
                 value.update(logo=donors[0]["logo"], logoSource=donors[0]["logoSource"], logoLanguage=donor_lang)
+                if "logoKind" in donors[0]:
+                    value["logoKind"] = donors[0]["logoKind"]
             elif symbol:
                 value.update(logo=symbol + ".png", logoSource="tcgdex", logoKind="symbol")
             else:

@@ -78,9 +78,10 @@ for (const folder of FOLDERS) {
 		const languages = matched.length || (dirSet && dirSet.id !== set.id)
 			? matched
 			: Object.keys(card.name).filter((lang) => Boolean(card.name[lang]))
+		const assetLang = (lang: string) => (set.serie.id === 'tcgp' && normLang(lang) === 'pt' ? 'pt-br' : lang)
 		const images = Object.fromEntries(languages
-			.filter((lang) => assets[lang]?.[set.serie.id]?.[set.id]?.[localId])
-			.map((lang) => [lang, `https://assets.tcgdex.net/${lang}/${set.serie.id}/${set.id}/${localId}`]))
+			.filter((lang) => assets[assetLang(lang)]?.[set.serie.id]?.[set.id]?.[localId])
+			.map((lang) => [lang, `https://assets.tcgdex.net/${assetLang(lang)}/${set.serie.id}/${set.id}/${localId}`]))
 		const id = `${set.id}-${localId}`
 		const banned = bannedIn(id)
 		cards.push({

@@ -11,7 +11,7 @@ from collections import Counter
 from jsonschema import Draft202012Validator, FormatChecker
 
 import uuids
-from pkmjson import ROOT, flatten, pool_of, printings, read_json
+from pkmjson import POCKET_SERIE, ROOT, flatten, pool_of, printings, read_json
 
 ASSETS = "https://assets.tcgdex.net"
 
@@ -264,8 +264,12 @@ def language_integrity_errors(
         for lang in sorted(set(s.get("name") or ()) & set(LANGUAGE_ALIASES)):
             errors.append(f"sets/series.json: {key}: non-canonical language {lang}")
     for key, s in sorted(spine.sets.items()):
+        game = "pocket" if s.get("serie") == tcgdex.POCKET_SERIE else "tcg"
+        allowed = allowed_languages(s["region"], game)
         for lang in sorted(set(s.get("languages") or ()) & set(LANGUAGE_ALIASES)):
             errors.append(f"sets/sets.json: {key}: non-canonical language {lang} in languages")
+        for lang in sorted((set(s.get("languages") or ()) - set(LANGUAGE_ALIASES)) - allowed):
+            errors.append(f"sets/sets.json: {key}: language {lang} not allowed for {s['region']}/{game} in languages")
         tcg = s.get("tcgdex") or {}
         for field in ("name", "releaseDate", "logos"):
             val = tcg.get(field)
@@ -278,14 +282,13 @@ def language_integrity_errors(
         game = "pocket" if serie == tcgdex.POCKET_SERIE else "tcg"
         allowed = allowed_languages(body["region"], game)
         for card in body["cards"]:
-            bad_aliases = sorted(
-                (set(card.get("name") or ()) | set(card.get("imageLanguages") or ())
-                 | {lang for v in card["versions"] for lang in v["printings"]})
-                & set(LANGUAGE_ALIASES)
-            )
+            text_langs = {lang for d in tcgdex._localized_dicts(card) for lang in d}
+            image_langs = set(card.get("imageLanguages") or ())
+            printing_langs = {lang for v in card["versions"] for lang in v["printings"]}
+            bad_aliases = sorted((text_langs | image_langs | printing_langs) & set(LANGUAGE_ALIASES))
             for lang in bad_aliases:
                 errors.append(f"data/cards/{key}.json: {card['id']}: non-canonical language {lang}")
-            for lang in sorted({lang for v in card["versions"] for lang in v["printings"]} - allowed):
+            for lang in sorted(((printing_langs | image_langs) - set(LANGUAGE_ALIASES)) - allowed):
                 errors.append(f"data/cards/{key}.json: {card['id']}: language {lang} not allowed for "
                               f"{body['region']}/{game}")
     extra_species = tcgdex.build_extra_species_names(v for vs in views_by_set.values() for v in vs)
@@ -322,7 +325,7 @@ def errors(spine: uuids.Spine, registry: dict) -> list[str]:
 
 def asset_language(region_serie: str, lang: str) -> str:
     """Language path segment on assets.tcgdex.net (TCG Pocket Portuguese images live under pt-br)."""
-    return "pt-br" if region_serie == "tcgp" and lang == "pt" else lang
+    return "pt-br" if region_serie == POCKET_SERIE and lang == "pt" else lang
 
 
 def image(region_serie: str, set_id: str, local_id: str, lang: str) -> str:
