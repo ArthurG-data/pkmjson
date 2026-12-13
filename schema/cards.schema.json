@@ -126,22 +126,10 @@
           "items": {
             "$ref": "#/$defs/version"
           }
-        },
-        "banned": {
-          "description": "The formats that ban the card by name, as TCGdex's meta/legals.ts lists them. A card not listed is not banned; whether it is legal is `legal`.",
-          "type": "array",
-          "minItems": 1,
-          "uniqueItems": true,
-          "items": {
-            "enum": [
-              "standard",
-              "expanded"
-            ]
-          }
         }
       },
       "patternProperties": {
-        "^(rarity|illustrator|regulationMark|hp|types|stage|suffix|evolveFrom|retreat|trainerType|energyType|dexId|cameoDexIds|effect|description|item|attacks|abilities|weaknesses|resistances|boosters|legal)$": {
+        "^(rarity|illustrator|regulationMark|hp|types|stage|suffix|evolveFrom|retreat|trainerType|energyType|dexId|cameoDexIds|effect|description|item|attacks|abilities|weaknesses|resistances|boosters)$": {
           "description": "As TCGdex states it."
         }
       }

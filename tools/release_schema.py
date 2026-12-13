@@ -172,29 +172,76 @@ def schemas() -> dict[str, dict]:
     card_defs = cards["$defs"]
     card = copy.deepcopy(card_defs["card"])
     uuid = family["uuid"]
+    legality_val = {"enum": ["legal", "banned", "not_legal"]}
+    legalities = {
+        "description": "Oracle-level format legalities (Scryfall-style). Paper TCG carries the five paper formats; "
+                       "Pokémon TCG Pocket carries only 'pocket'.",
+        "oneOf": [
+            {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["standard", "expanded", "glc", "standardJp", "extraJp"],
+                "properties": {f: legality_val for f in ("standard", "expanded", "glc", "standardJp", "extraJp")},
+            },
+            {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["pocket"],
+                "properties": {"pocket": legality_val},
+            },
+        ],
+    }
     card["properties"].pop("versions")
     card["properties"].pop("imageLanguages")
     card["properties"].update(region=family["region"], set=family["set"], setUuid=uuid,
+                              legalities={"$ref": "#/$defs/legalities"},
                               printings={"description": "The AllPrintings keys of the card's printings.",
                                          "type": "array", "items": {"type": "string"}})
     card["required"] = ["uuid", "id", "region", "set", "setUuid", "oracleId", "localId", "category", "name",
-                        "printings"]
+                        "legalities", "printings"]
     version = card_defs["version"]["properties"]
     printing = {
         "type": "object", "additionalProperties": False,
         "required": ["uuid", "id", "cardUuid", "oracleId", "card", "region", "set", "setUuid", "localId", "language",
-                     "versionKey", "finishes"],
+                     "versionKey", "finishes", "tournamentLegal"],
         "properties": {
             "uuid": uuid, "id": {"description": "<card id>~<language>[~<promo types>]", "type": "string"},
             "cardUuid": uuid, "oracleId": uuid, "card": {"description": "The AllCards key of the card.", "type": "string"},
             "region": family["region"], "set": family["set"], "setUuid": uuid, "localId": {"type": "string"},
             "language": copy.deepcopy(version["printings"]["propertyNames"]), "versionKey": {"type": "string"},
             "promoTypes": version["promoTypes"], "oversized": version["oversized"], "finishes": version["finishes"],
-            "identifiers": version["identifiers"], "image": {"type": "string", "format": "uri"},
+            "identifiers": version["identifiers"],
+            "tournamentLegal": {"type": "boolean",
+                                "description": "Whether this printing is legal for sanctioned tournament play "
+                                               "(false for oversized, Worlds decks, Classic Collection, My First Battle, "
+                                               "metal, Ancient Mew, etc.)."},
+            "image": {"type": "string", "format": "uri"},
         },
     }
     keys = {"region": "^(international|asia)/"}
     natural = {"type": "string", "pattern": "^(international|asia)/"}
+    oracle = {
+        "description": "One gameplay card (oracleId): canonical gameplay fields, oracle-level legalities, and its "
+                       "AllCards keys.",
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["oracleId", "game", "category", "name", "legalities", "canonicalCard", "cards"],
+        "properties": {
+            "oracleId": uuid,
+            "game": {"enum": ["tcg", "pocket"]},
+            "category": copy.deepcopy(card_defs["card"]["properties"]["category"]),
+            "name": copy.deepcopy(card_defs["card"]["properties"]["name"]),
+            "legalities": {"$ref": "#/$defs/legalities"},
+            "canonicalCard": {**natural, "description": "The AllCards key of the canonical representative print."},
+            "cards": {"description": "Sorted AllCards keys of every print sharing this oracleId.", "type": "array",
+                      "minItems": 1, "uniqueItems": True, "items": natural},
+        },
+        "patternProperties": {
+            "^(hp|types|stage|suffix|evolveFrom|retreat|trainerType|energyType|dexId|effect|item|attacks|abilities|weaknesses|resistances)$": {
+                "description": "Canonical gameplay field from the representative print (with localised text merged across prints)."
+            }
+        },
+    }
     pair = {"type": "array", "prefixItems": [natural, uuid], "items": False, "minItems": 2}
     by_uuid = {"type": "object", "propertyNames": {"format": "uuid"}}
     uuids_doc = {
@@ -224,11 +271,15 @@ def schemas() -> dict[str, dict]:
                                 "for each English enum value", translations["additionalProperties"], {},
                                 translations["propertyNames"]["pattern"])
     all_translations["properties"]["data"]["propertyNames"] = copy.deepcopy(translations["propertyNames"])
+    all_oracles = _release("AllOracles", "pkmjson AllOracles: every gameplay card (oracleId) with canonical "
+                           "gameplay fields, format legalities, and print keys", oracle, {"legalities": legalities},
+                           uuid["pattern"])
     return {
         "AllUuids": uuids_doc,
         "AllTranslations": all_translations,
-        "AllCards": _file("pkmjson AllCards: every TCGdex card, with its oracle id",
-                          _record("cardRecord", card), {}, keys["region"]),
+        "AllOracles": all_oracles,
+        "AllCards": _file("pkmjson AllCards: every TCGdex card, with its oracle id and legalities",
+                          _record("cardRecord", card), {"legalities": legalities}, keys["region"]),
         "AllPrintings": _file("pkmjson AllPrintings: every card in every language and version",
                               _record("printingRecord", printing), {}, keys["region"]),
         "AllProducts": _file("pkmjson AllProducts: every product in every language",
@@ -239,9 +290,9 @@ def schemas() -> dict[str, dict]:
 
 
 def id_errors(records: dict[str, dict]) -> list[str]:
-    """Each record of the four record files whose id is not its key. JSON Schema cannot compare the two. A card's
-    and a printing's id is still TCGdex's, without the region its key has (pkmjson issue 15), so for them it is the
-    key without the region."""
+    """Each record of the release record files whose id (or oracleId for AllOracles) is not its key. JSON Schema
+    cannot compare the two. A card's and a printing's id is still TCGdex's, without the region its key has
+    (pkmjson issue 15), so for them it is the key without the region."""
     out = []
     for name in RECORD_FILES:
         found = []
@@ -251,4 +302,12 @@ def id_errors(records: dict[str, dict]) -> list[str]:
                 found.append(f"{name}.json: {key}: " + (f"id is {record['id']}, not {want}" if "id" in record
                                                         else "has no id"))
         out += found[:MAX_ERRORS] + ([f"{name}.json: and {len(found) - MAX_ERRORS} more"] if len(found) > MAX_ERRORS else [])
+    if "AllOracles" in records:
+        found = []
+        for key, record in records["AllOracles"].items():
+            if record.get("oracleId") != key:
+                found.append(f"AllOracles.json: {key}: " + (f"oracleId is {record['oracleId']}, not {key}"
+                                                            if "oracleId" in record else "has no oracleId"))
+        out += found[:MAX_ERRORS] + ([f"AllOracles.json: and {len(found) - MAX_ERRORS} more"]
+                                     if len(found) > MAX_ERRORS else [])
     return out
