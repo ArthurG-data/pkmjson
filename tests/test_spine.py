@@ -480,6 +480,46 @@ def test_pokemon_missing_dex_id_link_via_species_names_without_mutating_cards():
     assert stats["ambiguous"] == 1
 
 
+def test_illustrator_breaks_ambiguous_neutral_ties_conservatively():
+    en_one = card("zz1-1", illustrator="Mitsuhiro Arita", weaknesses=[{"type": "Fighting", "value": "×2"}], retreat=1)
+    # Second English oracle omits weaknesses (core candidate) and has a different illustrator.
+    en_two = card("zz1-2", attack="Quick Attack", illustrator="Ken Sugimori", retreat=1)
+    ja_one = _japanese_card("ZZ1-1", illustrator="mitsuhiro  arita",
+                            weaknesses=[{"type": "Fighting", "value": "×2"}], retreat=1)
+    ja_two = _japanese_card("ZZ1-2", illustrator="Ken Sugimori",
+                            weaknesses=[{"type": "Fighting", "value": "×2"}], retreat=1)
+    ja_other = _japanese_card("ZZ1-3", illustrator="Sui",
+                              weaknesses=[{"type": "Fighting", "value": "×2"}], retreat=1)
+    ja_none = _japanese_card("ZZ1-4", weaknesses=[{"type": "Fighting", "value": "×2"}], retreat=1)
+    keys, stats = tcgdex.group_cards([uuids.card_view(en_one, "international", "zz"),
+                                      uuids.card_view(en_two, "international", "zz"),
+                                      uuids.card_view(ja_one, "asia", "ZZ"),
+                                      uuids.card_view(ja_two, "asia", "ZZ"),
+                                      uuids.card_view(ja_other, "asia", "ZZ"),
+                                      uuids.card_view(ja_none, "asia", "ZZ")])
+    assert keys["asia", "ZZ1-1"] == keys["international", "zz1-1"]
+    assert keys["asia", "ZZ1-2"] == keys["international", "zz1-2"]
+    assert keys["asia", "ZZ1-3"] not in {keys["international", "zz1-1"], keys["international", "zz1-2"]}
+    assert keys["asia", "ZZ1-4"] not in {keys["international", "zz1-1"], keys["international", "zz1-2"]}
+    assert stats["linked_illustrator"] == 2 and stats["ambiguous"] == 2
+
+    # If both English candidates share the illustrator, the card stays ambiguous.
+    en_same = card("zz1-3", attack="Tail Whip", illustrator="Mitsuhiro Arita", retreat=1)
+    keys, stats = tcgdex.group_cards([uuids.card_view(en_one, "international", "zz"),
+                                      uuids.card_view(en_same, "international", "zz"),
+                                      uuids.card_view(ja_one, "asia", "ZZ")])
+    assert keys["asia", "ZZ1-1"] not in {keys["international", "zz1-1"], keys["international", "zz1-3"]}
+    assert stats["ambiguous"] == 1
+
+    # If any competing English oracle has no known illustrator, stay conservative and do not break the tie.
+    en_unknown = card("zz1-4", attack="Tail Whip", retreat=1)
+    keys, stats = tcgdex.group_cards([uuids.card_view(en_one, "international", "zz"),
+                                      uuids.card_view(en_unknown, "international", "zz"),
+                                      uuids.card_view(ja_one, "asia", "ZZ")])
+    assert keys["asia", "ZZ1-1"] not in {keys["international", "zz1-1"], keys["international", "zz1-4"]}
+    assert stats["ambiguous"] == 1
+
+
 # --- UUIDs --------------------------------------------------------------------------------------------------------
 
 

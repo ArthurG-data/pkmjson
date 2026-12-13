@@ -442,8 +442,9 @@ def group_cards(cards: list[dict],
        Pikachu with other attacks) and a TCG Pocket card and its paper namesake stay apart.
     3. Any other card (Asia-only, French-only...): the one English oracle of the same game matching its
        language-free fingerprint (using ``guess_dex`` from mappings/species_names.csv when TCGdex omits ``dexId``,
-       full or core without optional-field conflicts; ambiguous when multiple English oracles fit), else the
-       fingerprint in its own canonical language, joined like 2 within that language.
+       full or core without optional-field conflicts; when multiple English oracles fit and every candidate has a
+       known illustrator, a unique matching illustrator breaks the tie; otherwise ambiguous), else the fingerprint
+       in its own canonical language, joined like 2 within that language.
     """
     keys: dict[tuple[str, str], str] = {}
     stats: Counter = Counter()
@@ -454,9 +455,12 @@ def group_cards(cards: list[dict],
     stats["joined reprints"] += _merge_reprints(english, keys, "en")
     full: dict[str, set[str]] = defaultdict(set)
     core: dict[str, dict[str, dict]] = defaultdict(dict)
+    illustrators: dict[str, set[str]] = defaultdict(set)
     for c in english:
+        fp = keys[c["region"], c["id"]]
+        if ill := norm(_clean(c.get("illustrator"))):
+            illustrators[fp].add(ill)
         if nf := neutral_fingerprint(c, species_names=species):
-            fp = keys[c["region"], c["id"]]
             full[nf].add(fp)
             by_fp = core[neutral_fingerprint(c, core=True, species_names=species)]
             values = _optional_values(c)
@@ -478,6 +482,11 @@ def group_cards(cards: list[dict],
                 stats["core_conflict"] += 1
             candidates = full_candidates | core_candidates
             how = "linked" if candidates and candidates == full_candidates else "linked_core"
+            if (len(candidates) > 1 and (ill := norm(_clean(c.get("illustrator"))))
+                    and all(illustrators[fp] for fp in candidates)):
+                by_illustrator = {fp for fp in candidates if ill in illustrators[fp]}
+                if len(by_illustrator) == 1:
+                    candidates, how = by_illustrator, "linked_illustrator"
         if len(candidates) == 1:
             keys[c["region"], c["id"]] = next(iter(candidates))
             stats[how] += 1
