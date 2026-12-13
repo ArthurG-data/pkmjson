@@ -1311,8 +1311,10 @@ def test_canonical_language_enums_match_across_all_schemas_and_tools():
     set_meta = json.loads((pkmjson.ROOT / "schema" / "set_metadata.schema.json").read_text(encoding="utf-8"))
     release = release_schema.schemas()
 
-    assert cards["$defs"]["card"]["properties"]["name"]["propertyNames"]["enum"] == expected
-    assert cards["$defs"]["card"]["properties"]["imageLanguages"]["items"]["enum"] == expected
+    assert cards["$defs"]["language"]["enum"] == expected
+    assert cards["$defs"]["localizedText"]["propertyNames"]["$ref"] == "#/$defs/language"
+    assert cards["$defs"]["card"]["properties"]["name"]["$ref"] == "#/$defs/localizedText"
+    assert cards["$defs"]["card"]["properties"]["imageLanguages"]["items"]["$ref"] == "#/$defs/language"
     assert cards["$defs"]["version"]["properties"]["printings"]["propertyNames"]["enum"] == expected
     assert sets["$defs"]["set"]["properties"]["tcgdex"]["properties"]["name"]["propertyNames"]["enum"] == expected
     assert sets["$defs"]["set"]["properties"]["tcgdex"]["properties"]["releaseDate"]["anyOf"][1]["propertyNames"]["enum"] == expected
@@ -1323,6 +1325,8 @@ def test_canonical_language_enums_match_across_all_schemas_and_tools():
     assert product["$defs"]["release"]["properties"]["language"]["enum"] == expected
     assert translations["propertyNames"]["enum"] == expected
     assert set_meta["$defs"]["language"]["enum"] == expected
+    assert release["AllCards"]["$defs"]["language"]["enum"] == expected
+    assert release["AllOracles"]["$defs"]["language"]["enum"] == expected
     assert release["AllPrintings"]["$defs"]["record"]["properties"]["language"]["enum"] == expected
     assert release["AllTranslations"]["properties"]["data"]["propertyNames"]["enum"] == expected
     assert "pt-br" not in expected and "pt-pt" not in expected

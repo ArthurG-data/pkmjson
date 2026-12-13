@@ -17,11 +17,11 @@ least one ``tournamentLegal`` printing and meets the format's region, market, se
 """
 from __future__ import annotations
 
-import re
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
+import mechanics
 import uuids
 from pkmjson import MAPPINGS, printings, read_json
 
@@ -29,10 +29,6 @@ FORMATS_PATH = MAPPINGS / "formats.json"
 TCG_FORMATS = ("standard", "expanded", "glc", "standardJp", "extraJp")
 POCKET_FORMATS = ("pocket",)
 LEGALITY_VALUES = ("legal", "banned", "not_legal")
-
-RULE_BOX_SUFFIXES = frozenset({"EX", "GX", "TAG TEAM-GX", "V", "ex"})
-RULE_BOX_STAGES = frozenset({"MEGA", "BREAK", "VMAX", "VSTAR", "V-UNION"})
-_RULE_BOX_NAME_RE = re.compile(r"(?:\s|-)(?:EX|GX|ex|V|VMAX|VSTAR|V-UNION|BREAK)$")
 
 
 @dataclass(frozen=True)
@@ -96,29 +92,10 @@ def is_tournament_legal(card: dict, set_entry: dict, printing: dict, rules: dict
     return True
 
 
-def has_rule_box(card: dict) -> bool:
+def has_rule_box(card: dict, set_entry: dict | None = None) -> bool:
     """Whether ``card`` carries a Rule Box (excluded in Gym Leader Challenge): EX, GX, TAG TEAM-GX, V, VMAX, VSTAR,
-    V-UNION, ex, BREAK, Radiant Pokémon, and Prism Star (Pokémon, Trainer, and Energy)."""
-    if card.get("suffix") in RULE_BOX_SUFFIXES:
-        return True
-    if card.get("stage") in RULE_BOX_STAGES:
-        return True
-    if card.get("rarity") == "Radiant Rare":
-        return True
-    names = card.get("name") if isinstance(card.get("name"), dict) else {}
-    for val in names.values():
-        if isinstance(val, str) and "◇" in val:
-            return True
-    en = names.get("en")
-    if isinstance(en, str):
-        if en.startswith("Radiant "):
-            return True
-        if card.get("category") == "Pokemon" and _RULE_BOX_NAME_RE.search(en):
-            return True
-    ja = names.get("ja")
-    if isinstance(ja, str) and card.get("category") == "Pokemon" and ja.startswith("かがやく"):
-        return True
-    return False
+    V-UNION, ex, MEGA, BREAK, LV.X, LEGEND, Radiant Pokémon, and Prism Star (Pokémon, Trainer, and Energy)."""
+    return mechanics.has_rule_box(card, set_entry)
 
 
 def is_ace_spec(card: dict, ace_spec_oracles: set[str]) -> bool:
@@ -166,11 +143,16 @@ def _card_matches_format(
     return True
 
 
-def oracle_legalities(spine: uuids.Spine, rules: dict | None = None) -> dict[str, dict[str, str]]:
+def oracle_legalities(
+    spine: uuids.Spine,
+    rules: dict | None = None,
+    mechanics_by_oracle: dict[str, tuple[list[str], bool]] | None = None,
+) -> dict[str, dict[str, str]]:
     """Compute ``{oracleId: {format: "legal" | "banned" | "not_legal"}}`` for every oracle in ``spine``."""
     cfg = load_formats() if rules is None else rules
     ntl = compile_ntl(cfg)
     key_to_oracle = _card_key_to_oracle(spine)
+    by_mech = mechanics.oracle_mechanics(spine) if mechanics_by_oracle is None else mechanics_by_oracle
     ace_spec_oracles = {key_to_oracle[k] for k in cfg.get("aceSpecCards") or () if k in key_to_oracle}
 
     # Pre-resolve per-format banned and evergreen oracle sets.
@@ -196,8 +178,8 @@ def oracle_legalities(spine: uuids.Spine, rules: dict | None = None) -> dict[str
     for oid, entries in sorted(by_oracle.items()):
         game = entries[0][1].get("game", "tcg")
         fmt_names = POCKET_FORMATS if game == "pocket" else TCG_FORMATS
-        oracle_rule_box = any(has_rule_box(card) for card, _, _ in entries)
-        oracle_ace_spec = any(is_ace_spec(card, ace_spec_oracles) for card, _, _ in entries)
+        mechs, oracle_rule_box = by_mech.get(oid, ([], False))
+        oracle_ace_spec = "ace-spec" in mechs or oid in ace_spec_oracles
         oracle_reg_marks = {
             m for card, _, has_tl in entries if has_tl and (m := _normalized_reg_mark(card)) is not None
         }

@@ -20,7 +20,7 @@ def card(card_id, *, name="Pikachu", attack="Thunder Shock", effect="Flip a coin
     """A card as data/cards holds it, without UUIDs: by default one plain version printed in English."""
     return {"id": card_id, "localId": card_id.rsplit("-", 1)[1], "category": "Pokemon", "name": {"en": name},
             "hp": 60, "types": ["Lightning"], "stage": "Basic", "dexId": [25],
-            "attacks": [{"cost": ["Lightning"], "name": {"en": attack}, "effect": {"en": effect}, "damage": 10}],
+            "attacks": [{"cost": ["Lightning"], "name": {"en": attack}, "effect": {"en": effect}, "damage": "10"}],
             **facts,
             "versions": versions or [{"finishes": ["nonfoil"], "identifiers": {"tcgdexVariantIds": {"nonfoil": "v1"}},
                                       "printings": {"en": {}}}]}

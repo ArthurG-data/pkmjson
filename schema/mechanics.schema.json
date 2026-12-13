@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ArthurG-data/pkmjson/schema/mechanics.schema.json",
+  "title": "pkmjson curated Pokémon TCG mechanics and multi-card groups",
+  "description": "mappings/mechanics.json: curated seed card keys for frame/badge Pokémon TCG mechanics that TCGdex does not expose structurally (Tera, Ancient, Future, Single/Rapid/Fusion Strike, Team Plasma, BW ACE SPEC, TAG TEAM Supporters, and rare upstream omissions), plus LEGEND and V-UNION multi-card groups.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asOf",
+    "sources",
+    "oracleMechanics",
+    "multiCard"
+  ],
+  "properties": {
+    "asOf": {
+      "description": "ISO date when these curated mechanics and multi-card groups were last verified.",
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "description": "Authoritative references used to curate mechanics and multi-card groupings.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "url"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "oracleMechanics": {
+      "description": "Map of canonical mechanic tag to seed card keys (<region>/<card id>). Each seed card resolves to its oracleId so all reprints and cross-region prints inherit the mechanic.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/mechanic"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "$ref": "#/$defs/cardKey"
+        }
+      }
+    },
+    "multiCard": {
+      "description": "Complete multi-card sets printed in the same set: 2-card LEGEND pairs (top, bottom) and 4-card V-UNION sets.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/multiCardGroup"
+      }
+    }
+  },
+  "$defs": {
+    "cardKey": {
+      "type": "string",
+      "pattern": "^(international|asia)/[A-Za-z0-9.+-]+-[A-Za-z0-9._!?-]+$"
+    },
+    "mechanic": {
+      "description": "Canonical all-lowercase kebab-case Pokémon TCG mechanic tag.",
+      "enum": [
+        "ace-spec",
+        "ancient",
+        "ancient-trait",
+        "break",
+        "delta-species",
+        "ex",
+        "ex-bw-xy",
+        "fusion-strike",
+        "future",
+        "gold-star",
+        "gx",
+        "legend",
+        "lv-x",
+        "mega",
+        "owners-pokemon",
+        "prime",
+        "prism-star",
+        "radiant",
+        "rapid-strike",
+        "restored",
+        "shining",
+        "single-strike",
+        "sp",
+        "tag-team",
+        "team-plasma",
+        "tera",
+        "ultra-beast",
+        "v",
+        "v-union",
+        "vmax",
+        "vstar"
+      ]
+    },
+    "multiCardGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "parts"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "legend",
+            "v-union"
+          ]
+        },
+        "parts": {
+          "description": "Ordered card keys (<region>/<card id>) forming the complete multi-card set (2 for LEGEND, 4 for V-UNION).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/cardKey"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "legend"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parts": {
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "v-union"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parts": {
+                "minItems": 4,
+                "maxItems": 4
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
