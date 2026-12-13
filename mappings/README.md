@@ -81,11 +81,21 @@ Lookup tables the import tools read. Each row is a fact another source states; n
     `CBB1C`) whose upstream TCGdex `.ts` file accidentally declares a sibling set's `id`, giving each its true file name
     as set id (forward-compatible when TCGdex fixes the upstream typo).
   - `setTypes` overrides `setType` for sets not covered by deterministic series/id rules (`special`, `subset`,
-    `starter_deck`, `energy`, `memorabilia`, and non-`*-P` `promo` sets).
+    `starter_deck`, `energy`, `memorabilia`, and non-`*-P` `promo` sets). In Asia, High Class Packs, Concept Packs
+    (`CP*`), themed special packs (`SV2a`, `S10b`, `SM3p`, `SMP2`, `M2a`, `M6a`, `CBB*C`, etc.) are `special`, while
+    standard Japanese Enhanced Expansion Packs (強化拡張パック, e.g. `SV1a`, `SV5a`, `SV6a`, `SM6a`) remain
+    `expansion`.
   - `markets` overrides `market` for sets whose code prefix does not uniquely identify their market (`asia/SDL`,
-    `asia/SDM`, `asia/SDP` -> `tw`).
+    `asia/SDM`, `asia/SDP` -> `tw`). `jp` denotes a Japan-line set code (including Japan-launched decks whose TCGdex
+    metadata only carries `zh-tw`/`th`/`id` names, and sets also localized to Korean — check `languages["ko"]` for
+    Korean availability); `cn` includes the 15 empty TCGdex `CS*` placeholder files whose upstream template copied
+    `SV1a`.
   - `parentSets` maps each subset (`setType: "subset"`) to its parent set (`international/swsh9tg` ->
-    `international/swsh9`, etc.), verified against `mappings/pack_pools.json` `extraSets`.
+    `international/swsh9`, etc.); only `subset` sets may carry `parentSet`, and the 9 `mappings/pack_pools.json`
+    `extraSets` subsets are cross-checked against it (`rc` has no booster-pack extraSets entry and `30th-c` has its own
+    pack pool).
   - `setCorrespondences` maps international sets to their canonical Japanese (`market: "jp"`) counterpart set(s)
     (`international/sv01` -> `["asia/SV1S", "asia/SV1V"]`), expanded symmetrically onto both sides in `sets/sets.json`.
+    Open-ended promo lines (`svp`/`SV-P`, `swshp`/`S-P`, `mep`/`M-P`) and non-JP Asian markets (`sea`/`cn`/`tw`) are
+    deliberately excluded.
 

@@ -96,6 +96,8 @@ def card_errors(spine: uuids.Spine) -> list[str]:
         parent = s.get("parentSet")
         if st == "subset" and not parent:
             errors.append(f"sets/sets.json: {key}: subset is missing parentSet")
+        if parent is not None and st != "subset":
+            errors.append(f"sets/sets.json: {key}: non-subset (setType={st!r}) must not carry parentSet")
         if parent is not None:
             if parent == key:
                 errors.append(f"sets/sets.json: {key}: parentSet cannot reference itself")
@@ -400,6 +402,9 @@ def set_metadata_errors(
     for child, parent in sorted(parent_sets.items()):
         if child not in spine.sets:
             errors.append(f"{meta_path}: parentSets names missing child set {child}")
+        elif spine.sets[child].get("setType") != "subset":
+            errors.append(f"{meta_path}: parentSets child {child} has setType {spine.sets[child].get('setType')!r}, "
+                          f"expected 'subset'")
         if parent not in spine.sets:
             errors.append(f"{meta_path}: parentSets names missing parent set {parent}")
     raw_corr = meta.get("setCorrespondences") or {}

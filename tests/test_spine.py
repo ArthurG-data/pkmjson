@@ -1734,15 +1734,45 @@ def test_spine_taxonomy_validation_and_all_sets_uuids(tmp_path):
     sp.sets["asia/ZZ1"]["market"] = "sea"
     assert any("expected 'jp'" in e for e in spine_module.set_metadata_errors(sp, meta_path, pools_path))
     sp.sets["asia/ZZ1"]["market"] = "jp"
+    # pack_pools.json mismatch with parentSet is caught.
+    bad_pools = tmp_path / "bad_pools.json"
+    bad_pools.write_text(json.dumps({"extraSets": {"international/zz1": ["zz1"]}}), encoding="utf-8")
+    assert any("extraSets[international/zz1] child international/zz1" in e
+               for e in spine_module.set_metadata_errors(sp, meta_path, bad_pools))
 
-    # card_errors catches broken taxonomy invariants.
-    sp.sets["international/zz1sub"].pop("parentSet")
+    # card_errors catches broken taxonomy invariants: non-subset parentSet, self-parent, subset-as-parent,
+    # missing subset parent, asymmetric/same-region/unsorted correspondences, and Pocket type/market mismatches.
+    sp.sets["international/zz1"]["parentSet"] = "international/zz1"
+    sp.sets["international/zz1sub"]["parentSet"] = "international/zz1sub"
+    sp.sets["international/zz1"]["correspondingSets"] = ["international/zz1sub", "asia/ZZ1"]
     sp.sets["asia/ZZ1"].pop("correspondingSets")
     sp.sets["international/zz1"]["market"] = "jp"
     sp.series["asia/ZZ"]["game"] = "pocket"
+    sp.sets["international/p1"] = {
+        "region": "international", "set": "p1", "serie": "tcgp",
+        "game": "pocket", "setType": "expansion", "market": "international",
+        "releaseDate": "2024-10-30", "cardDataStatus": "empty", "languages": {},
+    }
+    sp.series["international/tcgp"] = {"region": "international", "serie": "tcgp", "game": "pocket", "name": {"en": "P"}}
     errs = spine_module.card_errors(sp)
     assert "sets/series.json: asia/ZZ: game is 'pocket', not 'tcg'" in errs
-    assert "sets/sets.json: international/zz1sub: subset is missing parentSet" in errs
+    assert "sets/sets.json: international/zz1: non-subset (setType='expansion') must not carry parentSet" in errs
+    assert "sets/sets.json: international/zz1: parentSet cannot reference itself" in errs
+    assert "sets/sets.json: international/zz1sub: parentSet cannot reference itself" in errs
+    assert "sets/sets.json: international/zz1: correspondingSets must be non-empty, unique, and sorted" in errs
+    assert "sets/sets.json: international/zz1: correspondingSet international/zz1sub is in the same region" in errs
     assert "sets/sets.json: international/zz1: correspondingSet asia/ZZ1 does not link back to international/zz1" in errs
     assert "sets/sets.json: international/zz1: international TCG set must have market 'international', not 'jp'" in errs
+    assert "sets/sets.json: international/p1: setType 'expansion' does not match game 'pocket'" in errs
+    assert "sets/sets.json: international/p1: Pocket set must have market 'global', not 'international'" in errs
+    sp.sets["international/zz1sub"].pop("parentSet")
+    assert "sets/sets.json: international/zz1sub: subset is missing parentSet" in spine_module.card_errors(sp)
+    sp.sets["international/zz1sub2"] = {
+        "region": "international", "set": "zz1sub2", "serie": "zz",
+        "game": "tcg", "setType": "subset", "market": "international",
+        "parentSet": "international/zz1sub",
+        "releaseDate": "2024-01-01", "cardDataStatus": "empty", "languages": {},
+    }
+    assert ("sets/sets.json: international/zz1sub2: parentSet international/zz1sub cannot itself be a subset"
+            in spine_module.card_errors(sp))
 

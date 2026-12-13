@@ -1643,6 +1643,9 @@
   "game": "tcg",
   "setType": "special",
   "market": "jp",
+  "correspondingSets": [
+   "international/xy8"
+  ],
   "releaseDate": "2015-07-18",
   "cardDataStatus": "complete",
   "identifiers": {
@@ -3759,7 +3762,8 @@
   "setType": "expansion",
   "market": "jp",
   "correspondingSets": [
-   "international/dp4"
+   "international/dp4",
+   "international/dp5"
   ],
   "releaseDate": "2007-10-26",
   "cardDataStatus": "empty",
@@ -3789,6 +3793,7 @@
   "setType": "expansion",
   "market": "jp",
   "correspondingSets": [
+   "international/dp4",
    "international/dp5"
   ],
   "releaseDate": "2007-10-26",
@@ -4994,7 +4999,8 @@
   "setType": "expansion",
   "market": "jp",
   "correspondingSets": [
-   "international/ex10"
+   "international/ex10",
+   "international/exu"
   ],
   "releaseDate": "2005-04-08",
   "cardDataStatus": "complete",
@@ -5614,7 +5620,8 @@
   "setType": "expansion",
   "market": "jp",
   "correspondingSets": [
-   "international/swsh10"
+   "international/swsh10",
+   "international/swsh11"
   ],
   "releaseDate": "2022-04-08",
   "cardDataStatus": "complete",
@@ -5699,7 +5706,8 @@
   "setType": "expansion",
   "market": "jp",
   "correspondingSets": [
-   "international/swsh10"
+   "international/swsh10",
+   "international/swsh11"
   ],
   "releaseDate": "2022-04-08",
   "cardDataStatus": "complete",
@@ -5955,7 +5963,8 @@
   "setType": "expansion",
   "market": "jp",
   "correspondingSets": [
-   "international/swsh11"
+   "international/swsh11",
+   "international/swsh12"
   ],
   "releaseDate": "2022-07-15",
   "cardDataStatus": "complete",
@@ -6041,6 +6050,7 @@
   "market": "jp",
   "correspondingSets": [
    "international/swsh12",
+   "international/swsh12.5",
    "international/swsh12tg"
   ],
   "releaseDate": "2022-09-02",
@@ -6128,7 +6138,8 @@
   "setType": "expansion",
   "market": "jp",
   "correspondingSets": [
-   "international/swsh12"
+   "international/swsh12",
+   "international/swsh12.5"
   ],
   "releaseDate": "2022-10-21",
   "cardDataStatus": "complete",
@@ -6952,7 +6963,8 @@
   "setType": "expansion",
   "market": "jp",
   "correspondingSets": [
-   "international/swsh6"
+   "international/swsh6",
+   "international/swsh7"
   ],
   "releaseDate": "2021-03-19",
   "cardDataStatus": "complete",
@@ -7204,7 +7216,8 @@
   "setType": "expansion",
   "market": "jp",
   "correspondingSets": [
-   "international/swsh7"
+   "international/swsh7",
+   "international/swsh8"
   ],
   "releaseDate": "2021-05-28",
   "cardDataStatus": "complete",
@@ -7286,7 +7299,8 @@
   "setType": "expansion",
   "market": "jp",
   "correspondingSets": [
-   "international/swsh7"
+   "international/swsh7",
+   "international/swsh8"
   ],
   "releaseDate": "2021-07-09",
   "cardDataStatus": "complete",
@@ -7368,7 +7382,8 @@
   "setType": "expansion",
   "market": "jp",
   "correspondingSets": [
-   "international/swsh7"
+   "international/swsh7",
+   "international/swsh8"
   ],
   "releaseDate": "2021-07-09",
   "cardDataStatus": "complete",
@@ -7779,7 +7794,8 @@
   "market": "jp",
   "correspondingSets": [
    "international/swsh10",
-   "international/swsh10tg"
+   "international/swsh10tg",
+   "international/swsh11"
   ],
   "releaseDate": "2022-02-25",
   "cardDataStatus": "complete",
@@ -8749,7 +8765,7 @@
   "uuid": "f31c1da9-2c57-5598-b3fd-42672bde7be5",
   "serie": "SM",
   "game": "tcg",
-  "setType": "starter_deck",
+  "setType": "special",
   "market": "jp",
   "releaseDate": "2016-11-18",
   "cardDataStatus": "empty",
@@ -8786,6 +8802,9 @@
   "game": "tcg",
   "setType": "expansion",
   "market": "jp",
+  "correspondingSets": [
+   "international/sm2"
+  ],
   "releaseDate": "2017-01-27",
   "cardDataStatus": "empty",
   "identifiers": {
@@ -9501,6 +9520,9 @@
   "game": "tcg",
   "setType": "special",
   "market": "jp",
+  "correspondingSets": [
+   "international/sm3.5"
+  ],
   "releaseDate": "2017-07-15",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -9678,6 +9700,9 @@
   "game": "tcg",
   "setType": "special",
   "market": "jp",
+  "correspondingSets": [
+   "international/sm5"
+  ],
   "releaseDate": "2017-10-20",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -9847,6 +9872,9 @@
   "game": "tcg",
   "setType": "expansion",
   "market": "jp",
+  "correspondingSets": [
+   "international/sm6"
+  ],
   "releaseDate": "2018-01-19",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -14689,6 +14717,9 @@
   "game": "tcg",
   "setType": "expansion",
   "market": "jp",
+  "correspondingSets": [
+   "international/sm3"
+  ],
   "releaseDate": "2017-04-21",
   "cardDataStatus": "empty",
   "tcgdex": {
@@ -19066,7 +19097,8 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
-   "asia/DP4a"
+   "asia/DP4a",
+   "asia/DP4b"
   ],
   "releaseDate": "2008-02-01",
   "cardDataStatus": "complete",
@@ -19148,6 +19180,7 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
+   "asia/DP4a",
    "asia/DP4b"
   ],
   "releaseDate": "2008-05-01",
@@ -21040,6 +21073,9 @@
   "setType": "subset",
   "market": "international",
   "parentSet": "international/ex10",
+  "correspondingSets": [
+   "asia/PCG4"
+  ],
   "releaseDate": "2005-08-22",
   "cardDataStatus": "complete",
   "tcgdex": {
@@ -24589,6 +24625,7 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
+   "asia/SM1+",
    "asia/SM1p",
    "asia/SM2K",
    "asia/SM2L"
@@ -24684,7 +24721,8 @@
   "correspondingSets": [
    "asia/SM2p",
    "asia/SM3H",
-   "asia/SM3N"
+   "asia/SM3N",
+   "asia/sm2+"
   ],
   "releaseDate": "2017-08-04",
   "cardDataStatus": "complete",
@@ -24775,6 +24813,7 @@
   "setType": "special",
   "market": "international",
   "correspondingSets": [
+   "asia/SM3+",
    "asia/SM3p"
   ],
   "releaseDate": "2017-10-06",
@@ -24956,6 +24995,7 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
+   "asia/SM4+",
    "asia/SM4p",
    "asia/SM5M",
    "asia/SM5S"
@@ -25049,6 +25089,7 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
+   "asia/SM5+",
    "asia/SM5p",
    "asia/SM6"
   ],
@@ -27699,8 +27740,11 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
+   "asia/S10D",
+   "asia/S10P",
    "asia/S10a",
-   "asia/S11"
+   "asia/S11",
+   "asia/S9a"
   ],
   "releaseDate": "2022-09-09",
   "cardDataStatus": "complete",
@@ -27864,6 +27908,7 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
+   "asia/S11",
    "asia/S11a",
    "asia/S12"
   ],
@@ -27958,6 +28003,8 @@
   "setType": "special",
   "market": "international",
   "correspondingSets": [
+   "asia/S11a",
+   "asia/S12",
    "asia/S12a"
   ],
   "releaseDate": "2023-01-20",
@@ -28923,6 +28970,7 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
+   "asia/S5a",
    "asia/S6a",
    "asia/S7D",
    "asia/S7R"
@@ -29019,6 +29067,9 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
+   "asia/S6a",
+   "asia/S7D",
+   "asia/S7R",
    "asia/S8"
   ],
   "releaseDate": "2021-11-12",
@@ -31779,6 +31830,7 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
+   "asia/CP2",
    "asia/XY8a",
    "asia/XY8b"
   ],
