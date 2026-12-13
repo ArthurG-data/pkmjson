@@ -109,6 +109,8 @@
     "international/ecard1-139": "Item"
   },
   "enNameOverrides": {
+    "asia/E1-051": "Power Charge",
+    "asia/PCG1-081": "EXP. ALL",
     "asia/SM8-092": "Lusamine ◇"
   }
 }

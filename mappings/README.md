@@ -49,15 +49,15 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   *Boss's Orders*, with Basic vs Special Energy separated automatically by rules text). `trainerTypeFixes` overrides
   upstream TCGdex `trainerType` typos (`international/ecard1-139` *Dual Ball*, `asia/M1S-061`–`062`, `asia/SV3s-155`,
   `asia/SVF-024`) for oracle grouping only without mutating card files. `enNameOverrides` supplies the canonical
-  English name for individual non-English cards whose TCGdex name drops a disambiguating symbol (`asia/SM8-092`
-  *Lusamine ◇*, where TCGdex omits `◇`).
+  English name for individual non-English cards whose TCGdex name is ambiguous or omits a symbol (`asia/SM8-092`
+  *Lusamine ◇*, where TCGdex omits `◇`; `asia/E1-051` *Power Charge*; `asia/PCG1-081` *EXP. ALL*).
 - `trainer_energy_names.csv`: non-English Trainer and Energy card name (`category`, `lang`, `name`) → canonical
-  English card name (`en_name`) across `ja`, `zh-tw`, `zh-cn`, `id`, `th`, and `ko` (2,350 rows). Built from
+  English card name (`en_name`) across `ja`, `zh-tw`, `zh-cn`, `id`, `th`, and `ko` (2,349 rows). Built from
   Pokémon-verified 1:1 aligned TCGplayer Pokémon Japan set catalogues (category 85 via `mappings/tcgplayer_groups.json`),
   Bulbapedia TCG card pages (`jname` and `{{Langtable}}` templates), multi-language propagation across non-promo
   Asian sets, and curated verified entries (Basic Energies, Prism Star cards, vintage `PMCG`–`PCG` names, and recent
   Mega/SV energies). Basic Energy rows retain the `Basic <Type> Energy` prefix so `tools/tcgdex.py` (`guess_en_te_name`)
   separates Asian Basic Energies from Special *Darkness Energy* / *Metal Energy* even when TCGdex mislabels
-  `energyType`; cards whose languages disagree on the mapped English card (upstream multi-language card corruptions)
-  stay unlinked. Used only for oracle grouping; never written onto card files. Checked by `tools/validate.py`.
+  `energyType`; cards where any language fails to resolve or languages disagree (upstream multi-language card
+  corruptions) stay unlinked. Used only for oracle grouping; never written onto card files. Checked by `tools/validate.py`.
 

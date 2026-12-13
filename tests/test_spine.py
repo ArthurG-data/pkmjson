@@ -741,8 +741,14 @@ def test_non_english_trainers_and_energies_link_by_name_with_splits_fixes_and_co
         _trainer("SV-P-224", "パソコン通信", trainer_type="Item", effect="山札から選ぶ。", lang="ja", region="asia"),
         _trainer("SM8-092", "ルザミーネ", trainer_type="Supporter", lang="ja", region="asia"),
         _trainer("M1S-061", "ミステリーガーデン", trainer_type="Item", lang="ja", region="asia"),
-        # Upstream multi-language corruption (ja = Switch, ko = Ultra Ball) must stay unlinked.
+        # Upstream multi-language corruptions: conflicting Trainer names (SV4K-060) and Trainer/Energy fused with an
+        # unmapped Pokémon in another language (SV-P-043) must both stay unlinked.
         _multi_trainer("SV4K-060", {"ja": "ポケモンいれかえ", "ko": "하이퍼볼"}),
+        uuids.card_view({
+            "id": "SV-P-043", "localId": "043", "category": "Energy", "energyType": "Normal",
+            "name": {"ja": "基本悪エネルギー", "zh-tw": "狠辣椒ex"},
+            "versions": [{"finishes": ["nonfoil"], "printings": {"ja": {}, "zh-tw": {}}}],
+        }, "asia", "SV"),
         # Basic Darkness Energy with scraped copyright footer in ja, and zh-tw mislabeled energyType="Special".
         _energy("SV-P-181", "基本悪エネルギー", energy_type="Normal",
                 effect="&copy;Pokémon/Nintendo/Creatures/GAME FREAK.", lang="ja", region="asia"),
@@ -780,10 +786,11 @@ def test_non_english_trainers_and_energies_link_by_name_with_splits_fixes_and_co
     assert keys["asia", "SM8-092"] == keys["international", "sm8-182"] != keys["international", "sm4-96"]
     assert keys["asia", "M1S-061"] == keys["international", "me01-125"]
     assert keys["asia", "SV4K-060"] not in {keys["international", "sv1-194"], keys["international", "sv1-196"]}
+    assert keys["asia", "SV-P-043"] != keys["international", "bw1-111"]
     assert keys["asia", "SV-P-181"] == keys["international", "bw1-111"]
     assert keys["asia", "SVB-DAR"] == keys["international", "bw1-111"]
     assert keys["asia", "neo1-094"] == keys["international", "neo1-104"] != keys["international", "col1-86"]
-    assert stats["linked_name"] == 7 and stats["unmatched"] == 1
+    assert stats["linked_name"] == 7 and stats["unmatched"] == 2
 
 
 def test_trainer_energy_names_and_non_english_split_validation(tmp_path):
@@ -802,6 +809,11 @@ def test_trainer_energy_names_and_non_english_split_validation(tmp_path):
     with pytest.raises(ValueError, match="invalid category"):
         tcgdex.load_trainer_energy_names(bad_cat)
 
+    bad_hdr = tmp_path / "hdr.csv"
+    bad_hdr.write_text("cat,lang,name\nTrainer,ja,マサキ\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="missing required columns"):
+        tcgdex.load_trainer_energy_names(bad_hdr)
+
     # Spine checks validate trainer_energy_names targets and non-English splits / enNameOverrides.
     en_bill = {"id": "zz1-1", "localId": "1", "category": "Trainer", "name": {"en": "Bill"},
                "versions": [{"finishes": ["nonfoil"], "printings": {"en": {}}}]}
@@ -809,11 +821,13 @@ def test_trainer_energy_names_and_non_english_split_validation(tmp_path):
                "versions": [{"finishes": ["nonfoil"], "printings": {"ja": {}}}]}
     sp = write_spine(tmp_path / "sp", [en_bill])
     sp.sets["asia/ZZ1"] = {"region": "asia", "set": "ZZ1", "serie": "ZZ", "languages": {}}
+    ja_bill["oracleId"] = sp.cards["international/zz1"]["cards"][0]["oracleId"]
     sp.cards["asia/ZZ1"] = {"region": "asia", "set": "ZZ1", "cards": [ja_bill]}
 
     good_csv = tmp_path / "good.csv"
     good_csv.write_text("category,lang,name,en_name\nTrainer,ja,マサキ,Bill\n", encoding="utf-8")
     assert spine_module.trainer_energy_name_errors(sp, good_csv) == []
+    assert any("missing required columns" in e for e in spine_module.trainer_energy_name_errors(sp, bad_hdr))
 
     bad_csv = tmp_path / "bad.csv"
     bad_csv.write_text(
@@ -835,6 +849,11 @@ def test_trainer_energy_names_and_non_english_split_validation(tmp_path):
         "enNameOverrides": {"asia/ZZ1-1": "Bill"},
     }))
     assert spine_module.oracle_split_errors(sp, good_splits, good_csv) == []
+
+    # Catch a non-English split member that failed to land on the split group's English oracle.
+    ja_bill["oracleId"] = "00000000-0000-0000-0000-000000000000"
+    assert any("span 2 oracles" in e for e in spine_module.oracle_split_errors(sp, good_splits, good_csv))
+    ja_bill["oracleId"] = sp.cards["international/zz1"]["cards"][0]["oracleId"]
 
     bad_override = tmp_path / "bad_override.json"
     bad_override.write_text(json.dumps({

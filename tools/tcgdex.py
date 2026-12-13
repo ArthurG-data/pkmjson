@@ -434,15 +434,19 @@ def load_trainer_energy_names(
     Preserves the ``basic <type> energy`` prefix on Basic Energy rows so ``guess_en_te_name`` can tell an Asian
     Basic Energy apart from a Special Darkness/Metal Energy even when TCGdex mislabels ``energyType``.
     """
+    required = {"category", "lang", "name", "en_name"}
     index: dict[str, dict[tuple[str, str], str]] = {"Trainer": {}, "Energy": {}}
     with path.open(newline="", encoding="utf-8") as fh:
-        for row in csv.DictReader(fh):
+        reader = csv.DictReader(fh)
+        if not required.issubset(set(reader.fieldnames or ())):
+            raise ValueError(f"{path}: missing required columns {sorted(required - set(reader.fieldnames or ()))}")
+        for row in reader:
             cat = row["category"]
             if cat not in index:
                 raise ValueError(f"{path}: invalid category {cat!r}")
-            lang = row["lang"].strip()
-            name_key = norm(_clean(row["name"]))
-            en_name = norm(_clean(row["en_name"]))
+            lang = (row["lang"] or "").strip()
+            name_key = norm(_clean(row["name"] or ""))
+            en_name = norm(_clean(row["en_name"] or ""))
             if not lang or not name_key or not en_name:
                 raise ValueError(f"{path}: empty field in row {row!r}")
             pair = (lang, name_key)
@@ -460,8 +464,9 @@ def guess_en_te_name(
     """Resolve a non-English Trainer/Energy card's canonical English name and optional forced energy kind.
 
     Returns ``(canonical_en_name, forced_energy_kind)`` iff either an explicit ``enNameOverrides`` entry exists or
-    every matched language on the card agrees on one canonical English card; returns ``None`` on Pokémon, unmapped
-    cards, or upstream multi-language card corruptions whose languages name different cards.
+    every non-empty language name on the card resolves in ``trainer_energy_names`` and agrees on one canonical English
+    card; returns ``None`` on Pokémon, unmapped cards, or upstream multi-language card corruptions whose languages name
+    different cards (including a Trainer/Energy fused with a Pokémon in another language).
     """
     cat = card.get("category")
     if cat not in ("Trainer", "Energy"):
@@ -480,9 +485,10 @@ def guess_en_te_name(
         if not raw:
             continue
         hit = lookup.get((lang, norm(_clean(raw))))
-        if hit is not None:
-            forced = "basic" if (cat == "Energy" and hit.startswith("basic ") and hit[6:] in BASIC_ENERGY_NAMES) else None
-            found.add((_canonical_te_name(cat, hit, forced), forced))
+        if hit is None:
+            return None
+        forced = "basic" if (cat == "Energy" and hit.startswith("basic ") and hit[6:] in BASIC_ENERGY_NAMES) else None
+        found.add((_canonical_te_name(cat, hit, forced), forced))
     return next(iter(found)) if len(found) == 1 else None
 
 

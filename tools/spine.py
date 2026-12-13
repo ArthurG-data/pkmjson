@@ -133,6 +133,7 @@ def oracle_split_errors(spine: uuids.Spine, path=None, te_names_path=None) -> li
                         by_te_name.setdefault((tcgdex.game(view), view["category"], name), []).append((key, view))
     errors = []
     by_group: dict[str, set[tuple[str, str, str]]] = {}
+    group_oracles: dict[str, set[str | None]] = {}
     for card_key, group in sorted(overrides.splits.items()):
         view = views.get(card_key)
         if view is None:
@@ -141,6 +142,7 @@ def oracle_split_errors(spine: uuids.Spine, path=None, te_names_path=None) -> li
         if view["category"] not in ("Trainer", "Energy"):
             errors.append(f"{splits_path}: split {group!r} card {card_key} is not a Trainer/Energy")
             continue
+        group_oracles.setdefault(group, set()).add(view.get("oracleId"))
         if tcgdex.canonical_language(view["languages"]) == "en":
             ek = tcgdex._energy_kind(view, "en") if view["category"] == "Energy" else None
             cname = tcgdex._canonical_te_name(view["category"], tcgdex.text(view.get("name"), "en") or "", ek)
@@ -158,6 +160,9 @@ def oracle_split_errors(spine: uuids.Spine, path=None, te_names_path=None) -> li
     for group, identities in sorted(by_group.items()):
         if len(identities) > 1:
             errors.append(f"{splits_path}: split {group!r} spans multiple cards {sorted(identities)}")
+    for group, oracles in sorted(group_oracles.items()):
+        if len(oracles) > 1:
+            errors.append(f"{splits_path}: split {group!r} cards span {len(oracles)} oracles")
     for card_key, fixed in sorted(overrides.trainer_type_fixes.items()):
         view = views.get(card_key)
         if view is None:
