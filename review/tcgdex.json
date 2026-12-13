@@ -1,48 +1,6 @@
 [
  {
   "region": "asia",
-  "set": "AC1a",
-  "file": "AC1D",
-  "reason": "declares the id of AC1a"
- },
- {
-  "region": "asia",
-  "set": "AC1a",
-  "file": "AC1b",
-  "reason": "declares the id of AC1a"
- },
- {
-  "region": "asia",
-  "set": "AC3a",
-  "file": "AC3D",
-  "reason": "declares the id of AC3a"
- },
- {
-  "region": "asia",
-  "set": "AC3a",
-  "file": "AC3b",
-  "reason": "declares the id of AC3a"
- },
- {
-  "region": "asia",
-  "set": "AS5a",
-  "file": "AS5b",
-  "reason": "declares the id of AS5a"
- },
- {
-  "region": "asia",
-  "set": "AS6b",
-  "file": "AS6D",
-  "reason": "declares the id of AS6b"
- },
- {
-  "region": "asia",
-  "set": "CSV1C",
-  "file": "CBB1C",
-  "reason": "declares the id of CSV1C"
- },
- {
-  "region": "asia",
   "set": "SV10",
   "language": "zh-cn",
   "cards": 98,
@@ -88,6 +46,13 @@
   "set": "SV9a",
   "language": "zh-cn",
   "cards": 92,
+  "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"
+ },
+ {
+  "region": "international",
+  "set": "A4a",
+  "language": "zh-cn",
+  "cards": 0,
   "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"
  },
  {

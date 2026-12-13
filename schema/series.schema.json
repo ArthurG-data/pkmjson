@@ -34,6 +34,7 @@
       "name": {
         "description": "Text per language.",
         "type": "object",
+        "minProperties": 1,
         "propertyNames": {
           "enum": [
             "en",
@@ -55,7 +56,8 @@
           ]
         },
         "additionalProperties": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         }
       }
     }

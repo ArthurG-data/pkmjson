@@ -68,4 +68,13 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   (`load_translations`), where upstream TCGdex entries always win per key; unmapped keys (such as promo-specific
   `variantStamp`, `variantFoil`, `variantSubtype`) fall back to English. Checked against `schema/translations.schema.json`
   by `tools/validate.py`.
+- `set_metadata.json`: curated upstream-gap overrides read by `tools/import_tcgdex.py` and `tools/import_sets.py`,
+  checked against `schema/set_metadata.schema.json` by `tools/validate.py`. `seriesNames` backfills empty upstream
+  TCGdex series names (`asia/DP`, `asia/DPt`; upstream always wins per language). `setNames` supplies a fallback
+  regional name when upstream lacks one: `asia/miscp` (whose only card is Japanese *Ancient Mew*, `エンシェントミュウ`)
+  is named only `en: "Miscellaneous Promos"` in pinned upstream `data-asia/Miscellaneous/Miscellaneous Promos.ts`, so
+  `その他プロモ` is a pkmjson-curated Japanese translation matching sibling series `asia/misc` (`その他`).
+  `duplicateSetIdOverrides` rescues the 7 distinct Asian sets (`AC1D`, `AC1b`, `AC3D`, `AC3b`, `AS5b`, `AS6D`, `CBB1C`)
+  whose upstream TCGdex `.ts` file accidentally declares a sibling set's `id`, giving each its true file name as set id
+  (forward-compatible when TCGdex fixes the upstream typo).
 

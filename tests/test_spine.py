@@ -1308,6 +1308,7 @@ def test_canonical_language_enums_match_across_all_schemas_and_tools():
     series = json.loads((pkmjson.ROOT / "schema" / "series.schema.json").read_text(encoding="utf-8"))
     product = json.loads((pkmjson.ROOT / "schema" / "product.schema.json").read_text(encoding="utf-8"))
     translations = json.loads((pkmjson.ROOT / "schema" / "translations.schema.json").read_text(encoding="utf-8"))
+    set_meta = json.loads((pkmjson.ROOT / "schema" / "set_metadata.schema.json").read_text(encoding="utf-8"))
     release = release_schema.schemas()
 
     assert cards["$defs"]["card"]["properties"]["name"]["propertyNames"]["enum"] == expected
@@ -1321,6 +1322,7 @@ def test_canonical_language_enums_match_across_all_schemas_and_tools():
     assert series["additionalProperties"]["properties"]["name"]["propertyNames"]["enum"] == expected
     assert product["$defs"]["release"]["properties"]["language"]["enum"] == expected
     assert translations["propertyNames"]["enum"] == expected
+    assert set_meta["$defs"]["language"]["enum"] == expected
     assert release["AllPrintings"]["$defs"]["record"]["properties"]["language"]["enum"] == expected
     assert release["AllTranslations"]["properties"]["data"]["propertyNames"]["enum"] == expected
     assert "pt-br" not in expected and "pt-pt" not in expected
@@ -1485,3 +1487,108 @@ def test_load_translations_merges_curated_languages_and_prefers_upstream(tmp_pat
     assert committed["ko"]["rarity"]["Ultra Rare"] == "슈퍼 레어"
     assert committed["th"]["rarity"]["Ultra Rare"] == "ซูเปอร์แรร์"
 
+
+def test_canonical_release_date_and_card_data_status():
+    assert tcgdex.canonical_release_date("2024-11-08", "international") == "2024-11-08"
+    assert tcgdex.canonical_release_date("", "international") is None
+    assert tcgdex.canonical_release_date({"ja": "2024-10-18", "zh-tw": "2024-11-01"}, "asia") == "2024-10-18"
+    assert tcgdex.canonical_release_date({"ja": "", "zh-tw": "2024-11-01"}, "asia") == "2024-11-01"
+    assert tcgdex.canonical_release_date({"id": "2019-08-09", "th": "2019-02-01"}, "asia") == "2019-02-01"
+    assert tcgdex.canonical_release_date({"ja": ""}, "asia") is None
+    assert tcgdex.canonical_release_date(None, "international") is None
+
+    assert tcgdex.card_data_status(0, 150) == "empty"
+    assert tcgdex.card_data_status(0, 0) == "empty"
+    assert tcgdex.card_data_status(47, 48) == "partial"
+    assert tcgdex.card_data_status(48, 48) == "complete"
+    assert tcgdex.card_data_status(55, 48) == "complete"
+    assert tcgdex.card_data_status(10, 0) == "unknown"
+    assert tcgdex.card_data_status(10, None) == "unknown"
+
+
+def test_set_metadata_overrides_backfill_series_rescue_duplicate_ids_and_stamp_status(tmp_path, monkeypatch):
+    monkeypatch.setattr(import_tcgdex.tcgdex, "load_set_stamps", lambda: {})
+    series = [
+        {"id": "DP", "folder": "data-asia", "name": {}},
+        {"id": "SM", "folder": "data-asia", "name": {"ja": "サン＆ムーン"}},
+        {"id": "tcgp", "folder": "data", "name": {"en": "Pokémon TCG Pocket"}},
+    ]
+    sets = [
+        {"id": "AC1a", "file": "AC1a", "folder": "data-asia", "serie": "SM",
+         "name": {"zh-tw": "SET A"}, "releaseDate": {"zh-tw": "2019-10-09"}, "cardCount": {"official": 2}},
+        # Duplicate-id sibling file copy-pasted from AC1a (with a card filed under it)
+        {"id": "AC1a", "file": "AC1b", "folder": "data-asia", "serie": "SM",
+         "name": {"zh-tw": "SET B"}, "releaseDate": "2019-10-09", "cardCount": {"official": 2}},
+        # Duplicate-id sibling file with no cards yet
+        {"id": "AC1a", "file": "AC1D", "folder": "data-asia", "serie": "SM",
+         "name": {"zh-tw": "DECK"}, "releaseDate": "2019-10-09", "cardCount": {"official": 60}},
+        # Open-ended promo set (official == 0) + phantom zh-cn on international Pocket set
+        {"id": "A4a", "file": "A4a", "folder": "data", "serie": "tcgp",
+         "name": {"en": "Secluded Springs", "zh-tw": "未知水域", "zh-cn": "未知水域"},
+         "releaseDate": "2025-08-28", "cardCount": {"official": 0}},
+    ]
+    raw_cards = [
+        {"id": "AC1a-001", "localId": "001", "set": "AC1a", "setFile": "AC1a", "folder": "data-asia", "serie": "SM",
+         "category": "Pokemon", "dexId": [25], "languages": ["zh-tw"], "images": {},
+         "name": {"zh-tw": "皮卡丘"}, "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v1"}]},
+        # Card filed under rescued duplicate-id set AC1b: remapped from AC1a-001 -> AC1b-001
+        {"id": "AC1a-001", "localId": "001", "set": "AC1a", "setFile": "AC1b", "folder": "data-asia", "serie": "SM",
+         "category": "Pokemon", "dexId": [133], "languages": ["zh-tw"], "images": {},
+         "name": {"zh-tw": "伊布"}, "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v2"}]},
+        {"id": "A4a-001", "localId": "001", "set": "A4a", "setFile": "A4a", "folder": "data", "serie": "tcgp",
+         "category": "Pokemon", "dexId": [25], "languages": ["en", "zh-tw"], "images": {},
+         "name": {"en": "Pikachu", "zh-tw": "皮卡丘"},
+         "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v3"}]},
+    ]
+    dump, sets_path = _write_dump(tmp_path, series, sets, raw_cards)
+    meta = {
+        "seriesNames": {"asia/DP": {"ja": "DP"}, "asia/SM": {"ja": "ShouldNotOverwrite"}},
+        "setNames": {},
+        "duplicateSetIdOverrides": {"asia/AC1b": "AC1a", "asia/AC1D": "AC1a"},
+    }
+    out_series, out_sets, files, review, _ = import_tcgdex.build(dump, sets_path, {}, set_metadata=meta)
+    assert out_series["asia/DP"]["name"] == {"ja": "DP"}
+    assert out_series["asia/SM"]["name"] == {"ja": "サン＆ムーン"}
+    assert {"asia/AC1a", "asia/AC1b", "asia/AC1D"} <= set(out_sets)
+    assert [c["id"] for c in files[("asia", "AC1b")]["cards"]] == ["AC1b-001"]
+    assert not any("declares the id of" in r.get("reason", "") for r in review)
+    assert out_sets["asia/AC1a"]["releaseDate"] == "2019-10-09"
+    assert out_sets["asia/AC1a"]["cardDataStatus"] == "partial"
+    assert out_sets["asia/AC1b"]["cardDataStatus"] == "partial"
+    assert out_sets["asia/AC1D"]["cardDataStatus"] == "empty"
+    assert out_sets["international/A4a"]["cardDataStatus"] == "unknown"
+    assert "zh-cn" not in out_sets["international/A4a"]["tcgdex"]["name"]
+    assert any(r.get("region") == "international" and r.get("set") == "A4a" and r.get("language") == "zh-cn"
+               for r in review)
+
+
+def test_spine_card_errors_checks_series_names_release_date_and_card_data_status(tmp_path):
+    sp = write_spine(tmp_path, [card("zz1-1")])
+    sp.series["international/zz"]["name"] = {"en": ""}
+    sp.sets["international/zz1"]["tcgdex"] = {"name": {"en": "Zz"}, "releaseDate": "2024-01-01",
+                                              "cardCount": {"official": 2}}
+    sp.sets["international/zz1"]["releaseDate"] = "2023-12-31"
+    sp.sets["international/zz1"]["cardDataStatus"] = "complete"
+    errs = spine_module.card_errors(sp)
+    assert "sets/series.json: international/zz: empty name" in errs
+    assert "sets/sets.json: international/zz1: releaseDate is '2023-12-31', not '2024-01-01'" in errs
+    assert "sets/sets.json: international/zz1: cardDataStatus is 'complete', not 'partial'" in errs
+
+    # Phantom zh-cn on an international Pocket set is caught by language_integrity_errors.
+    sp.sets["international/zz1"]["serie"] = "tcgp"
+    sp.sets["international/zz1"]["tcgdex"]["name"] = {"en": "Secluded Springs", "zh-tw": "未知水域", "zh-cn": "未知水域"}
+    sp.sets["international/zz1"]["languages"] = {
+        "en": {"name": "Secluded Springs", "source": "https://example.com/en"},
+        "zh-tw": {"name": "未知水域", "source": "https://example.com/tw"},
+        "zh-cn": {"name": "未知水域", "source": "https://example.com/cn"},
+    }
+    lang_errs = spine_module.language_integrity_errors(sp)
+    assert "sets/sets.json: international/zz1: phantom zh-cn tcgdex.name copied verbatim from zh-tw" in lang_errs
+    assert "sets/sets.json: international/zz1: phantom zh-cn languages entry copied verbatim from zh-tw" in lang_errs
+
+    # Committed sets/series.json and sets/sets.json have no empty series names, no empty set languages,
+    # and every set carries releaseDate and cardDataStatus.
+    committed_series = json.loads((tcgdex.ROOT / "sets" / "series.json").read_text(encoding="utf-8"))
+    committed_sets = json.loads((tcgdex.ROOT / "sets" / "sets.json").read_text(encoding="utf-8"))
+    assert all(any(v for v in (s.get("name") or {}).values()) for s in committed_series.values())
+    assert all(s.get("languages") and s.get("releaseDate") and s.get("cardDataStatus") for s in committed_sets.values())

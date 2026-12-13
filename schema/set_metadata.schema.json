@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ArthurG-data/pkmjson/schema/set_metadata.schema.json",
+  "title": "pkmjson set metadata overrides",
+  "description": "mappings/set_metadata.json: curated upstream-gap overrides for series names, set names, and duplicate-ID set files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seriesNames",
+    "setNames",
+    "duplicateSetIdOverrides"
+  ],
+  "properties": {
+    "seriesNames": {
+      "description": "Fallback localised names for series whose upstream TCGdex name is empty (<region>/<serie> -> {lang: name}). Upstream wins per language.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(international|asia)/[A-Za-z0-9.+-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": {
+          "$ref": "#/$defs/language"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "setNames": {
+      "description": "Fallback localised names for sets that lack a valid regional name upstream (<region>/<set> -> {lang: {name, source}}).",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(international|asia)/[A-Za-z0-9.+-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": {
+          "$ref": "#/$defs/language"
+        },
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "source"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      }
+    },
+    "duplicateSetIdOverrides": {
+      "description": "Set files whose upstream TCGdex .ts file accidentally declares a sibling set's id (<region>/<file> -> declared_id). Rescued under <file> when declared_id matches.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(international|asia)/[A-Za-z0-9.+-]+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "language": {
+      "enum": [
+        "en",
+        "fr",
+        "es",
+        "es-mx",
+        "it",
+        "pt",
+        "de",
+        "nl",
+        "pl",
+        "ru",
+        "ja",
+        "ko",
+        "zh-tw",
+        "zh-cn",
+        "id",
+        "th"
+      ]
+    }
+  }
+}

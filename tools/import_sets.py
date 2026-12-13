@@ -1,14 +1,17 @@
-"""Write sets/sets.json (each set's official name and logo per language) and name booster packs after their set.
+"""Write sets/sets.json (each set's localized name, release date, and logo per language) and name booster packs after
+their set.
 
 Sources, best first:
 - The names printed on the packs (en, de, it, es, fr) that sets.json already holds from pokemon.com's expansion
   pages, with their release dates and logos. pokemon.com's terms forbid downloading its content in bulk, so they are
   kept as recorded and not fetched again.
 - pokemon-card.com, for Japanese: the name in 「…」 of a booster pack release import_pokemon_card_jp.py named.
-- TCGdex, for any language the above leave out: its set name. Each value records where it came from.
+- TCGdex REST API, then the pinned TCGdex cards-database dump (`tcgdex.name` / `tcgdex.logos` / `tcgdex.releaseDate`,
+  citing the pinned commit in `mappings/sources.json`), then curated fallbacks in `mappings/set_metadata.json`.
 
 Logos are links, never copies: TCGdex's logo for the language first, then the recorded pokemon.com logo, then (for
-Japanese) the image of the pokemon-card.com product the set was named from.
+Japanese) the image of the pokemon-card.com product the set was named from. Languages without a logo of their own
+borrow a sibling language's logo (home language first), else fall back to the set symbol when one exists.
 
 Every set's plain booster pack then gets, in each language with an official name, a release named after the set, as
 printed on the pack ("Karmesin & Purpur – Stürmische Funken"), citing the expansion page.
@@ -22,6 +25,7 @@ import datetime as dt
 import re
 import sys
 import urllib.parse
+from collections.abc import Callable
 from pathlib import Path
 
 import uuids
@@ -30,6 +34,9 @@ from net import Fetcher
 from pkmjson import (
     ASIA_LANGUAGES,
     INTERNATIONAL_LANGUAGES,
+    LANGUAGES,
+    MAPPINGS,
+    POCKET_SERIE,
     REVIEW,
     ROOT,
     SEALED,
@@ -43,10 +50,17 @@ from pkmjson import (
     write_family,
     write_json,
 )
+from tcgdex import load_set_metadata
 
 POKEMON_COM = "https://www.pokemon.com"
 TCGDEX_LANGUAGES = {"international": INTERNATIONAL_LANGUAGES, "asia": ASIA_LANGUAGES}
 DATE_WINDOW_DAYS = 45
+
+
+def tcgdex_dump_source(path: Path = MAPPINGS / "sources.json") -> str:
+    """Pinned GitHub tree URL for the TCGdex cards-database commit that populated ``tcgdex.*`` fields."""
+    info = read_json(path)["tcgdex"]
+    return f"{info['repository'].rstrip('/')}/tree/{info['commit']}"
 
 
 def recorded_official(sets: dict) -> dict[str, dict]:
@@ -125,6 +139,84 @@ def is_phantom_zh_cn_brief(brief: dict, zh_tw_brief: dict, previous_entry: dict 
     return isinstance(tcg_names, dict) and "zh-cn" not in tcg_names
 
 
+def build_set_languages(
+    region: str,
+    set_id: str,
+    prev: dict,
+    *,
+    tcgdex: dict[str, dict[str, dict]],
+    official: dict[str, dict],
+    japanese: dict[str, dict],
+    images: dict[str, str],
+    curated_set_names: dict[str, dict],
+    dump_source: str,
+    fetch_symbol: Callable[[], str | None] | None = None,
+) -> tuple[dict, list[str]]:
+    """Build the ``languages`` map for one set and return ``(languages, missing_logo_keys)``."""
+    key = f"{region}/{set_id}"
+    tcg = prev.get("tcgdex") or {}
+    tcg_names = tcg.get("name") or {}
+    tcg_logos = tcg.get("logos") or {}
+    tcg_rd = tcg.get("releaseDate")
+    curated = curated_set_names.get(key) or {}
+    langs = LANGUAGES if prev.get("serie") == POCKET_SERIE else TCGDEX_LANGUAGES[region]
+    entry: dict[str, dict] = {}
+    for lang in langs:
+        value = dict((official.get(set_id) or {}).get(lang) or {}) if region == "international" else {}
+        brief = (tcgdex.get(lang) or {}).get(set_id) or {}
+        if lang == "zh-cn" and is_phantom_zh_cn_brief(
+            brief, (tcgdex.get("zh-tw") or {}).get(set_id) or {}, prev,
+        ):
+            brief = {}
+        if region == "asia" and lang == "ja" and set_id in japanese:
+            value = dict(japanese[set_id])
+        if not value.get("name") and brief.get("name"):
+            value = {"name": brief["name"], "source": f"{TCGDEX_API}/{lang}/sets/{set_id}"}
+        tcg_name = tcg_names.get(lang)
+        if lang == "zh-cn" and tcg_name and tcg_name == tcg_names.get("zh-tw") and not tcg_logos.get("zh-cn"):
+            tcg_name = None
+        if not value.get("name") and tcg_name:
+            value = {"name": tcg_name, "source": dump_source}
+        if not value.get("name") and (override := curated.get(lang)):
+            value = {"name": override["name"], "source": override["source"]}
+        if brief.get("logo"):
+            value.update(logo=brief["logo"] + ".png", logoSource="tcgdex")
+        elif tcg_logos.get(lang):
+            value.update(logo=tcg_logos[lang] + ".png", logoSource="tcgdex")
+        elif value.get("logo"):
+            value["logoSource"] = "pokemon.com"
+        elif region == "asia" and lang == "ja" and set_id in images:
+            value.update(logo=images[set_id], logoSource="pokemon-card.com", logoKind="product image")
+        if value and "releaseDate" not in value:
+            lang_rd = tcg_rd.get(lang) if isinstance(tcg_rd, dict) else tcg_rd
+            if isinstance(lang_rd, str) and lang_rd:
+                value["releaseDate"] = lang_rd
+        if value:
+            entry[lang] = value
+    # A language without a logo of its own borrows a sibling language's (home language first), else falls back to the
+    # set symbol when one exists; sets with neither are recorded in review/sets.json.
+    home_lang = "en" if region == "international" else "ja"
+    donors = sorted((v for v in entry.values() if v.get("logo") and "logoLanguage" not in v),
+                    key=lambda v: v is not entry.get(home_lang))
+    symbol = tcg.get("symbol")
+    if not donors and not symbol and region == "international" and fetch_symbol is not None:
+        symbol = fetch_symbol()
+    missing_logo: list[str] = []
+    for lang, value in entry.items():
+        if value.get("logo"):
+            continue
+        if donors:
+            donor_lang = next(k for k, v in entry.items() if v is donors[0])
+            value.update(logo=donors[0]["logo"], logoSource=donors[0]["logoSource"], logoLanguage=donor_lang)
+            if "logoKind" in donors[0]:
+                value["logoKind"] = donors[0]["logoKind"]
+        elif symbol:
+            value.update(logo=symbol + ".png", logoSource="tcgdex", logoKind="symbol")
+        else:
+            missing_logo.append(f"{region}/{set_id}:{lang}")
+    return entry, missing_logo
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data", default=SEALED, type=Path)
@@ -151,51 +243,27 @@ def main(argv: list[str] | None = None) -> int:
         detail = fetcher.get(f"{TCGDEX_API}/ja/sets/{set_id}") or {}
         ja_sets[set_id] = {"name": brief["name"], "releaseDate": detail.get("releaseDate")}
     images = japanese_images(Fetcher(args.cache, pause=1.0, refresh=args.refresh), families, ja_sets)
-    # import_tcgdex.py owns the other keys of an entry, and the sets no family is filed under: they are kept.
+    set_metadata = load_set_metadata()
+    curated_set_names = set_metadata.get("setNames") or {}
+    dump_source = tcgdex_dump_source()
+    # import_tcgdex.py owns the other keys of an entry (`serie`, `releaseDate`, `cardDataStatus`, `identifiers`,
+    # `tcgdex`); this tool populates `languages` for every set in sets.json and every set a product family names.
     sets, missing_logo = dict(previous), []
-    for region, set_id in sorted(by_set):
+    all_sets = sorted(set(by_set) | {(s["region"], s["set"]) for s in previous.values()})
+    for region, set_id in all_sets:
         key = f"{region}/{set_id}"
-        entry = {}
-        for lang in TCGDEX_LANGUAGES[region]:
-            value = dict((official.get(set_id) or {}).get(lang) or {}) if region == "international" else {}
-            brief = tcgdex[lang].get(set_id) or {}
-            if region == "asia" and lang == "zh-cn" and is_phantom_zh_cn_brief(
-                brief, tcgdex.get("zh-tw", {}).get(set_id) or {}, previous.get(key),
-            ):
-                brief = {}
-            if region == "asia" and lang == "ja" and set_id in japanese:
-                value = dict(japanese[set_id])
-            if not value.get("name") and brief.get("name"):
-                value = {"name": brief["name"], "source": f"{TCGDEX_API}/{lang}/sets/{set_id}"}
-            if brief.get("logo"):
-                value.update(logo=brief["logo"] + ".png", logoSource="tcgdex")
-            elif value.get("logo"):
-                value["logoSource"] = "pokemon.com"
-            elif region == "asia" and lang == "ja" and set_id in images:
-                value.update(logo=images[set_id], logoSource="pokemon-card.com", logoKind="product image")
-            if value:
-                entry[lang] = value
-        # A language without a logo of its own shows another language's (home language first), then the set symbol, so
-        # every set has one to display.
-        home_lang = "en" if region == "international" else "ja"
-        donors = sorted((v for v in entry.values() if v.get("logo") and "logoLanguage" not in v),
-                        key=lambda v: v is not entry.get(home_lang))
-        symbol = (fetcher.get(f"{TCGDEX_API}/en/sets/{set_id}") or {}).get("symbol") if region == "international" else None
-        for lang, value in entry.items():
-            if value.get("logo"):
-                continue
-            if donors:
-                donor_lang = next(k for k, v in entry.items() if v is donors[0])
-                value.update(logo=donors[0]["logo"], logoSource=donors[0]["logoSource"], logoLanguage=donor_lang)
-                if "logoKind" in donors[0]:
-                    value["logoKind"] = donors[0]["logoKind"]
-            elif symbol:
-                value.update(logo=symbol + ".png", logoSource="tcgdex", logoKind="symbol")
-            else:
-                missing_logo.append(f"{region}/{set_id}:{lang}")
+        prev = previous.get(key) or {}
+        entry, missing = build_set_languages(
+            region, set_id, prev,
+            tcgdex=tcgdex, official=official, japanese=japanese, images=images,
+            curated_set_names=curated_set_names, dump_source=dump_source,
+            fetch_symbol=lambda sid=set_id: (fetcher.get(f"{TCGDEX_API}/en/sets/{sid}") or {}).get("symbol"),
+        )
+        missing_logo.extend(missing)
         # A set no source names (one TCGplayer files products under that TCGdex does not list) is still listed, so
         # every family's set is in this file.
-        sets[key] = {**(previous.get(key) or {"region": region, "set": set_id}), "languages": entry}
+        sets[key] = {**(previous.get(key) or {"region": region, "set": set_id, "cardDataStatus": "empty"}),
+                     "languages": entry}
     sets = dict(sorted(sets.items()))
 
     # Each set's plain booster pack takes the set's official name, as printed on the pack.

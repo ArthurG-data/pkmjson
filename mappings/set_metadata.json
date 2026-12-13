@@ -1,0 +1,27 @@
+{
+ "seriesNames": {
+  "asia/DP": {
+   "ja": "DP"
+  },
+  "asia/DPt": {
+   "ja": "DPt"
+  }
+ },
+ "setNames": {
+  "asia/miscp": {
+   "ja": {
+    "name": "その他プロモ",
+    "source": "https://github.com/tcgdex/cards-database/blob/110917524aefd6eee70d40e008e73bf629c227ff/data-asia/Miscellaneous/Miscellaneous%20Promos.ts"
+   }
+  }
+ },
+ "duplicateSetIdOverrides": {
+  "asia/AC1D": "AC1a",
+  "asia/AC1b": "AC1a",
+  "asia/AC3D": "AC3a",
+  "asia/AC3b": "AC3a",
+  "asia/AS5b": "AS5a",
+  "asia/AS6D": "AS6b",
+  "asia/CBB1C": "CSV1C"
+ }
+}
