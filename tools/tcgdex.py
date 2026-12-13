@@ -16,13 +16,16 @@ These functions take and give plain dicts, with no I/O but `load_dump`.
 from __future__ import annotations
 
 import csv
+import difflib
+import functools
 import hashlib
 import json
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from pathlib import Path
+from types import MappingProxyType
 
 from pkmjson import MAPPINGS, ROOT
 
@@ -113,8 +116,12 @@ def _clean(value):
 
 
 def _neutral_fields(card: dict, fields: list[str]) -> dict:
-    """``gameplay_fields`` of a cleaned copy of the card: empty lists become None and fullwidth signs become ASCII."""
-    return gameplay_fields({f: _clean(card.get(f)) for f in fields}, fields)
+    """``gameplay_fields`` of a cleaned copy of the card: empty lists become None, fullwidth signs become ASCII,
+    and valueless resistances (upstream TCGdex junk like ``[{"type": "Colorless"}]``) are ignored."""
+    payload = gameplay_fields({f: _clean(card.get(f)) for f in fields}, fields)
+    if payload.get("resistances"):
+        payload["resistances"] = [r for r in payload["resistances"] if r.get("value")] or None
+    return payload
 
 
 def _optional_values(card: dict) -> dict:
@@ -123,9 +130,110 @@ def _optional_values(card: dict) -> dict:
 
 
 def _conflicts(one: dict, other: dict) -> bool:
-    """True when both sides specify an optional neutral field and their values differ."""
-    return any(one[f] not in (None, "") and other[f] not in (None, "") and one[f] != other[f]
-               for f in OPTIONAL_NEUTRAL_FIELDS)
+    """True when both sides specify an optional neutral field and their values differ.
+
+    When a card specifies ``weaknesses``, an empty/omitted ``resistances`` means "explicitly no resistance" rather
+    than "unknown" (unlike legacy sets that omit both weaknesses and resistances), so it conflicts with a card that
+    does have a resistance."""
+    for f in OPTIONAL_NEUTRAL_FIELDS:
+        a, b = one[f], other[f]
+        if f == "resistances":
+            if a in (None, "") and one["weaknesses"] not in (None, ""):
+                a = []
+            if b in (None, "") and other["weaknesses"] not in (None, ""):
+                b = []
+        if a not in (None, "") and b not in (None, "") and a != b:
+            return True
+    return False
+
+
+# Card language -> PokéAPI species-name lookup language(s) in mappings/species_names.csv.
+# Indonesian cards print English species names; zh-cn / zh-tw entries in TCGdex occasionally cross scripts.
+SPECIES_LOOKUP_LANGS: dict[str, tuple[str, ...]] = {
+    "ja": ("ja",),
+    "zh-tw": ("zh-tw", "zh-cn"),
+    "zh-cn": ("zh-cn", "zh-tw"),
+    "ko": ("ko",),
+    "en": ("en",),
+    "id": ("en",),
+    "fr": ("fr",),
+    "de": ("de",),
+    "es": ("es",),
+    "es-mx": ("es",),
+    "it": ("it",),
+}
+
+_OWNER_TAG = re.compile(r"<[^>]+>")
+_SPECIES_SUFFIX = re.compile(r"(v-union|vmax|vstar|lv\.x|break|ex|gx|v|☆|◇|δ|★)$", re.IGNORECASE)
+_SPECIES_PREFIX = re.compile(
+    r"^(メガ|超級|超级|ガラル|アローラ|ヒスイ|パルデア|かがやく|ひかる|ブラック|ホワイト|"
+    r"伽勒爾|阿羅拉|洗翠|帕底亞|光輝|閃亮|一擊|連擊|白馬|黑馬|衝浪|飛翔|闇黑|純白|加熱|清洗|結冰|旋轉|切割|"
+    r"伽勒尔|阿罗拉|洗翠|帕底亚|光辉|闪亮|一击|连击|白马|黑马|冲浪|飞翔|暗黑|纯白|"
+    r"메가|가라르|알로라|히스이|팔데아|찬란한|"
+    r"mega|alolan|galarian|hisuian|paldean|radiant|shining|dark|light|surfing|flying|"
+    r"bloodmoon|black|white|heat|wash|frost|fan|mow|singlestrike|rapidstrike|icerider|shadowrider|"
+    r".{1,6}の|.{1,6}的|.{1,20}'s)",
+    re.IGNORECASE,
+)
+_FORM_SUFFIX = re.compile(
+    r"(アカツキ|みどりのめん|かまどのめん|いどのめん|いしずえのめん|"
+    r"赫月|碧草面具|火灶面具|水井面具|礎石面具|础石面具|"
+    r"topengteal|topengtungku|topengsumur|topengfondasi|bulanmerah|panas|pemotong|kipas|"
+    r"wujudmatahari|wujudhujan|wujudsalju|hitam|putih)$",
+    re.IGNORECASE,
+)
+
+
+def normalize_species_name(name: str) -> str:
+    """Normalise a species or card name for PokéAPI lookup: NFKC, no spaces/zero-width chars, ASCII apostrophe."""
+    cleaned = unicodedata.normalize("NFKC", name)
+    return re.sub(r"[\s\u200b-\u200d\ufeff]+", "", cleaned).replace("’", "'").casefold()
+
+
+@functools.lru_cache(maxsize=4)
+def load_species_names(path: Path = MAPPINGS / "species_names.csv") -> Mapping[str, Mapping[str, int]]:
+    """Read-only ``{lang: {normalised species name: dex_id}}`` from mappings/species_names.csv."""
+    index: dict[str, dict[str, int]] = defaultdict(dict)
+    with path.open(newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            lang, key, dex_id = row["lang"], normalize_species_name(row["name"]), int(row["dex_id"])
+            if (existing := index[lang].get(key)) is not None and existing != dex_id:
+                raise ValueError(f"{path}: {lang} name {row['name']!r} collides on dex_id {existing} and {dex_id}")
+            index[lang][key] = dex_id
+    return MappingProxyType({lang: MappingProxyType(names) for lang, names in index.items()})
+
+
+def guess_dex(card: dict, species_names: Mapping[str, Mapping[str, int]] | None = None) -> list[int] | None:
+    """Infer a single Pokédex number from a Pokémon card's localised name(s) when TCGdex omits ``dexId``.
+
+    Used only inside ``neutral_fingerprint`` (never written onto the card). Returns ``[dex_id]`` iff every matching
+    language agrees on one species; returns ``None`` on Trainers/Energies, multi-species cards, or language conflicts.
+    """
+    if card.get("category") != "Pokemon":
+        return None
+    names = card.get("name")
+    if not isinstance(names, dict):
+        return None
+    lookup = load_species_names() if species_names is None else species_names
+    found: set[int] = set()
+    for lang, raw in names.items():
+        if not raw or lang not in SPECIES_LOOKUP_LANGS:
+            continue
+        n = normalize_species_name(raw)
+        s0 = _OWNER_TAG.sub("", n)
+        p0 = _SPECIES_PREFIX.sub("", s0)
+        s1 = _SPECIES_SUFFIX.sub("", s0)
+        s2 = _FORM_SUFFIX.sub("", s1)
+        s3 = _SPECIES_PREFIX.sub("", s2)
+        for cand in (n, s0, p0, s1, s2, s3):
+            if not cand:
+                continue
+            hit = next((lookup[lk][cand] for lk in SPECIES_LOOKUP_LANGS[lang]
+                        if lk in lookup and cand in lookup[lk]), None)
+            if hit is not None:
+                found.add(hit)
+                break
+    return [next(iter(found))] if len(found) == 1 else None
 
 
 def _item_payload(card: dict, lang: str) -> dict | None:
@@ -171,17 +279,23 @@ def _sorted_cost(cost):
     return sorted(cleaned) if isinstance(cleaned, list) else cleaned
 
 
-def neutral_fingerprint(card: dict, core: bool = False) -> str | None:
+def neutral_fingerprint(card: dict, core: bool = False,
+                        species_names: Mapping[str, Mapping[str, int]] | None = None) -> str | None:
     """A language-free identity (numbers, types, costs, game) to link cards with no English text. With core, the
-    fields data-asia often leaves empty are ignored. None for anything but a Pokémon with a Pokédex number.
+    fields data-asia often leaves empty are ignored. None for anything but a Pokémon with a Pokédex number (or a
+    species name that ``guess_dex`` resolves unambiguously).
 
     Computed on a cleaned copy of the card (``_clean``) with sorted attack costs so empty lists, fullwidth signs, and
     attack-cost order differences match across trees without disturbing the exact ``fingerprint``.
     """
-    if card["category"] != "Pokemon" or not card.get("dexId"):
+    if card["category"] != "Pokemon":
         return None
+    dex = card.get("dexId") or guess_dex(card, species_names)
+    if not dex:
+        return None
+    card_for_fp = card if card.get("dexId") else {**card, "dexId": dex}
     fields = [f for f in GAMEPLAY_FIELDS if not (core and f in OPTIONAL_NEUTRAL_FIELDS)]
-    payload = _neutral_fields(card, fields)
+    payload = _neutral_fields(card_for_fp, fields)
     payload["attacks"] = [{"cost": _sorted_cost(a.get("cost")), "damage": norm(_clean(a.get("damage")))}
                           for a in card.get("attacks") or []]
     payload["n_abilities"] = len(card.get("abilities") or [])
@@ -231,10 +345,14 @@ def _words(value) -> str:
 
 
 def _similar(a, b) -> bool:
-    """Two texts say the same thing: equal once punctuation is gone, or close enough to be a rewording."""
-    import difflib
+    """Two texts say the same thing: equal once punctuation is gone, or close enough to be a rewording.
+
+    Symmetric in (a, b): ``difflib.SequenceMatcher.ratio()`` can differ slightly by argument order."""
     a, b = _words(a), _words(b)
-    return a == b or difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= SIMILAR
+    if a == b:
+        return True
+    return max(difflib.SequenceMatcher(None, a, b, autojunk=False).ratio(),
+               difflib.SequenceMatcher(None, b, a, autojunk=False).ratio()) >= SIMILAR
 
 
 def _fields_compatible(one: dict, other: dict, lang: str) -> bool:
@@ -313,7 +431,8 @@ def _merge_reprints(cards: list[dict], keys: dict[tuple[str, str], str], lang: s
     return joined
 
 
-def group_cards(cards: list[dict]) -> tuple[dict[tuple[str, str], str], Counter]:
+def group_cards(cards: list[dict],
+                species_names: Mapping[str, Mapping[str, int]] | None = None) -> tuple[dict[tuple[str, str], str], Counter]:
     """{(region, card id): oracle fingerprint} for every card, and how each was grouped. An oracle is one gameplay
     card, whatever its reprints: MTG's oracle id.
 
@@ -322,11 +441,13 @@ def group_cards(cards: list[dict]) -> tuple[dict[tuple[str, str], str], Counter]
        field TCGdex left empty on one of them are joined (_merge_reprints). Different cards of one name (two
        Pikachu with other attacks) and a TCG Pocket card and its paper namesake stay apart.
     3. Any other card (Asia-only, French-only...): the one English oracle of the same game matching its
-       language-free fingerprint (full or core without optional-field conflicts; ambiguous when multiple English
-       oracles fit), else the fingerprint in its own canonical language, joined like 2 within that language.
+       language-free fingerprint (using ``guess_dex`` from mappings/species_names.csv when TCGdex omits ``dexId``,
+       full or core without optional-field conflicts; ambiguous when multiple English oracles fit), else the
+       fingerprint in its own canonical language, joined like 2 within that language.
     """
     keys: dict[tuple[str, str], str] = {}
     stats: Counter = Counter()
+    species = load_species_names() if species_names is None else species_names
     english = [c for c in cards if canonical_language(c["languages"]) == "en"]
     for c in english:
         keys[c["region"], c["id"]] = fingerprint(c, "en")
@@ -334,10 +455,10 @@ def group_cards(cards: list[dict]) -> tuple[dict[tuple[str, str], str], Counter]
     full: dict[str, set[str]] = defaultdict(set)
     core: dict[str, dict[str, dict]] = defaultdict(dict)
     for c in english:
-        if nf := neutral_fingerprint(c):
+        if nf := neutral_fingerprint(c, species_names=species):
             fp = keys[c["region"], c["id"]]
             full[nf].add(fp)
-            by_fp = core[neutral_fingerprint(c, core=True)]
+            by_fp = core[neutral_fingerprint(c, core=True, species_names=species)]
             values = _optional_values(c)
             if fp not in by_fp:
                 by_fp[fp] = values
@@ -348,12 +469,12 @@ def group_cards(cards: list[dict]) -> tuple[dict[tuple[str, str], str], Counter]
         if canonical_language(c["languages"]) == "en":
             continue
         candidates, how = set(), "unmatched"
-        if nf := neutral_fingerprint(c):
+        if nf := neutral_fingerprint(c, species_names=species):
             full_candidates = full.get(nf, set())
             own = _optional_values(c)
-            core_map = core.get(neutral_fingerprint(c, core=True), {})
+            core_map = core.get(neutral_fingerprint(c, core=True, species_names=species), {})
             core_candidates = {fp for fp, values in core_map.items() if not _conflicts(own, values)}
-            if len(core_candidates) < len(core_map):
+            if not full_candidates and len(core_candidates) < len(core_map):
                 stats["core_conflict"] += 1
             candidates = full_candidates | core_candidates
             how = "linked" if candidates and candidates == full_candidates else "linked_core"

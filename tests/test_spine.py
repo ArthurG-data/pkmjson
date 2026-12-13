@@ -360,6 +360,126 @@ def test_reprint_merging_handles_case_differing_suffix_and_ambiguous_bridges():
     assert a == b == c
 
 
+def test_resistance_absent_with_weakness_present_conflicts_with_resistance():
+    # Two English cards with identical stats and weaknesses, one with a resistance and one without.
+    en_no_res = card("zz1-1", weaknesses=[{"type": "Fighting", "value": "×2"}], retreat=1)
+    en_with_res = card("zz1-2", attack="Quick Attack", weaknesses=[{"type": "Fighting", "value": "×2"}],
+                       resistances=[{"type": "Metal", "value": "-20"}], retreat=1)
+    ja_no_res = _japanese_card("ZZ1-1", weaknesses=[{"type": "Fighting", "value": "×2"}], retreat=1)
+    # A valueless resistance (upstream junk like S9-083 [{"type": "Colorless"}]) is treated as absent.
+    ja_junk_res = _japanese_card("ZZ1-3", weaknesses=[{"type": "Fighting", "value": "×2"}],
+                                 resistances=[{"type": "Colorless"}], retreat=1)
+    # A legacy Japanese card omitting both weaknesses and resistances still treats resistance as unknown.
+    ja_legacy = _japanese_card("ZZ1-2", retreat=1)
+    keys, stats = tcgdex.group_cards([uuids.card_view(en_no_res, "international", "zz"),
+                                      uuids.card_view(en_with_res, "international", "zz"),
+                                      uuids.card_view(ja_no_res, "asia", "ZZ"),
+                                      uuids.card_view(ja_junk_res, "asia", "ZZ"),
+                                      uuids.card_view(ja_legacy, "asia", "ZZ")])
+    assert keys["asia", "ZZ1-1"] == keys["international", "zz1-1"]
+    assert keys["asia", "ZZ1-3"] == keys["international", "zz1-1"]
+    assert stats["linked"] == 2 and stats["core_conflict"] == 0
+    # Legacy card with no weaknesses is ambiguous between the two English cards rather than wrongly picking one.
+    assert keys["asia", "ZZ1-2"] not in {keys["international", "zz1-1"], keys["international", "zz1-2"]}
+    assert stats["ambiguous"] == 1
+
+
+def test_similar_is_symmetric():
+    import difflib
+    # Real Strength Charm pair (ex15-81 vs ex4-74) whose SequenceMatcher ratios straddle 0.85 (0.8503 vs 0.8477).
+    a = ("Attach Strength Charm to 1 of your Pokémon that doesn't already have a Pokémon Tool attached to it. "
+         "If that Pokémon is Knocked Out, discard this card. Whenever an attack from the Pokémon that Strength Charm "
+         "is attached to does damage to the Active Pokémon, this attack does 10 more damage (before applying Weakness "
+         "and Resistance). Discard Strength Charm at the end of the turn in which this Pokémon attacks.")
+    b = ("Attach Strength Charm to 1 of your Pokémon that doesn't already have a Pokémon Tool attached to it. "
+         "If that Pokémon is Knocked Out, discard this card. Whenever an attack from the Pokémon that Strength Charm "
+         "is attached to does damage to the Active Pokémon (after applying Weakness and Resistance), the attack does "
+         "10 more damage. At the end of the turn in which this happens, discard Strength Charm.")
+    wa, wb = tcgdex._words(a), tcgdex._words(b)
+    assert difflib.SequenceMatcher(None, wa, wb, autojunk=False).ratio() >= tcgdex.SIMILAR
+    assert difflib.SequenceMatcher(None, wb, wa, autojunk=False).ratio() < tcgdex.SIMILAR
+    assert tcgdex._similar(a, b) is True and tcgdex._similar(b, a) is True
+
+
+def test_guess_dex_resolves_localised_names_forms_and_rejects_conflicts(tmp_path):
+    species = tcgdex.load_species_names()
+    expected_langs = {"de", "en", "es", "fr", "it", "ja", "ko", "zh-cn", "zh-tw"}
+    assert set(species) == expected_langs
+    assert all(len(species[lang]) == 1025 for lang in expected_langs)
+    with pytest.raises(TypeError):
+        species["en"]["pikachu"] = 999  # cached index is read-only
+
+    # A corrupted CSV with two different dex_ids colliding on a normalised name must fail fast.
+    bad = tmp_path / "bad_species.csv"
+    bad.write_text("dex_id,lang,name\n25,en,Pikachu\n26,en,pikachu\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="collides"):
+        tcgdex.load_species_names(bad)
+
+    def poke(names, category="Pokemon"):
+        return {"category": category, "name": names}
+
+    assert tcgdex.guess_dex(poke({"ja": "ピカチュウ"}), species) == [25]
+    assert tcgdex.guess_dex(poke({"zh-tw": "光輝妙蛙花"}), species) == [3]
+    assert tcgdex.guess_dex(poke({"zh-tw": "超能豔鴕"}), species) == [956]
+    assert tcgdex.guess_dex(poke({"ja": "メガユキノオーex"}), species) == [460]
+    assert tcgdex.guess_dex(poke({"ja": "かがやくリザードン"}), species) == [6]
+    assert tcgdex.guess_dex(poke({"ja": "ガチグマ アカツキex"}), species) == [901]
+    assert tcgdex.guess_dex(poke({"ja": "オーガポン みどりのめんex"}), species) == [1017]
+    assert tcgdex.guess_dex(poke({"zh-tw": "阿羅拉 椰蛋樹V"}), species) == [103]
+    assert tcgdex.guess_dex(poke({"ko": "카디나르마 ex"}), species) == [936]
+    # Indonesian uses English species names, sometimes with <Trainer> tags or zero-width chars.
+    assert tcgdex.guess_dex(poke({"id": "Bellibolt <Mistika> ex"}), species) == [939]
+    assert tcgdex.guess_dex(poke({"id": "Munkidori\u200c ex"}), species) == [1015]
+    assert tcgdex.guess_dex(poke({"id": "Farfetch'd"}), species) == [83]
+    assert tcgdex.guess_dex(poke({"id": "Ogerpon Topeng Teal ex"}), species) == [1017]
+    # Prefixed species whose names naturally end in "ex" or "v" must not lose their final letters.
+    assert tcgdex.guess_dex(poke({"en": "Ice Rider Calyrex"}), species) == [898]
+    assert tcgdex.guess_dex(poke({"en": "Alolan Smoliv"}), species) == [928]
+    assert tcgdex.guess_dex(poke({"en": "Heat Rotom ex"}), species) == [479]
+    # Trainers, multi-species Tag Teams, and conflicting language entries stay None.
+    assert tcgdex.guess_dex(poke({"en": "Pikachu"}, category="Trainer"), species) is None
+    assert tcgdex.guess_dex(poke({"en": "Pikachu & Zekrom GX"}), species) is None
+    assert tcgdex.guess_dex(poke({"ja": "ピカチュウ", "zh-tw": "拉帝亞斯"}), species) is None
+
+
+def test_pokemon_missing_dex_id_link_via_species_names_without_mutating_cards():
+    english = card("zz1-1")
+    zh_no_dex = _japanese_card("ZZ1-1")
+    del zh_no_dex["dexId"]
+    zh_no_dex["name"] = {"zh-tw": "皮卡丘"}
+    zh_no_dex["versions"] = [{"finishes": ["nonfoil"], "printings": {"zh-tw": {}}}]
+
+    id_no_dex = _japanese_card("ZZ1-2")
+    del id_no_dex["dexId"]
+    id_no_dex["name"] = {"id": "Pikachu <Red>"}
+    id_no_dex["versions"] = [{"finishes": ["nonfoil"], "printings": {"id": {}}}]
+
+    views = [uuids.card_view(english, "international", "zz"),
+             uuids.card_view(zh_no_dex, "asia", "ZZ"),
+             uuids.card_view(id_no_dex, "asia", "ZZ")]
+    keys, stats = tcgdex.group_cards(views)
+    assert keys["asia", "ZZ1-1"] == keys["international", "zz1-1"]
+    assert keys["asia", "ZZ1-2"] == keys["international", "zz1-1"]
+    assert stats["linked"] == 2
+    assert "dexId" not in zh_no_dex and "dexId" not in id_no_dex
+
+    # An English card omitting dexId also enters the neutral index: links its Asian print when unique...
+    en_no_dex = card("zz1-2", attack="Quick Attack")
+    del en_no_dex["dexId"]
+    ja_match = _japanese_card("ZZ1-3")
+    keys, stats = tcgdex.group_cards([uuids.card_view(en_no_dex, "international", "zz"),
+                                      uuids.card_view(ja_match, "asia", "ZZ")])
+    assert keys["asia", "ZZ1-3"] == keys["international", "zz1-2"] and stats["linked"] == 1
+    assert "dexId" not in en_no_dex
+
+    # ...and turns an Asian card ambiguous when it shares neutral stats with another English oracle.
+    keys, stats = tcgdex.group_cards([uuids.card_view(english, "international", "zz"),
+                                      uuids.card_view(en_no_dex, "international", "zz"),
+                                      uuids.card_view(ja_match, "asia", "ZZ")])
+    assert keys["asia", "ZZ1-3"] not in {keys["international", "zz1-1"], keys["international", "zz1-2"]}
+    assert stats["ambiguous"] == 1
+
+
 # --- UUIDs --------------------------------------------------------------------------------------------------------
 
 
