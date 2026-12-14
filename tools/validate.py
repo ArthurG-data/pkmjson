@@ -12,6 +12,7 @@ import argparse
 import sys
 from pathlib import Path
 
+import illustrations
 import legality
 import mechanics
 import release_schema
@@ -38,7 +39,9 @@ def main(argv: list[str] | None = None) -> int:
     if not errors:
         errors += (spine.oracle_split_errors(whole) + spine.trainer_energy_name_errors(whole)
                    + spine.language_integrity_errors(whole) + spine.set_metadata_errors(whole)
-                   + legality.format_errors(whole) + mechanics.mechanics_errors(whole))
+                   + spine.variant_hygiene_errors(whole)
+                   + legality.format_errors(whole) + mechanics.mechanics_errors(whole)
+                   + illustrations.illustration_errors(whole))
     if not errors:
         errors += release_schema.id_errors(spine.release_records(whole))
     if args.since:
@@ -48,7 +51,11 @@ def main(argv: list[str] | None = None) -> int:
     for error in errors:
         print(error, file=sys.stderr)
     cards = sum(len(b["cards"]) for b in whole.cards.values())
-    print(f"{len(whole.sets)} sets, {cards} cards, {len(whole.families)} products, {len(errors)} problems")
+    vc = spine.variant_completeness_stats(whole)
+    by_reg = ", ".join(f"{r}: {d['null']}" for r, d in sorted(vc["byRegion"].items()))
+    print(f"{len(whole.sets)} sets, {cards} cards, {len(whole.families)} products, "
+          f"{vc['nullFinishVersions']}/{vc['totalVersions']} versions with finishes=null "
+          f"({vc['setsWithNullFinishes']} sets; {by_reg}), {len(errors)} problems")
     return 1 if errors else 0
 
 

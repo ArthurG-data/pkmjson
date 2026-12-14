@@ -11,7 +11,7 @@ are what no other source publishes: the booster packs in a booster box, the pack
 Elite Trainer Box, and so on.
 
 The data holds 571 sets in 39 series, and 42672 cards: 24012 international and 18660 Asian. They are 18631 oracles
-and 171671 printings. 31295 printings carry a TCGplayer product and 140681 a Cardmarket product.
+and 171671 printings. 31295 printings carry a TCGplayer product and 140684 a Cardmarket product.
 
 The data also holds 3189 product families in 4445 language releases. 2905 families are international and
 284 are Japanese. By language, the releases are 2905 English, 553 French, 284 Japanese, 249 German, 230 Italian and
@@ -26,17 +26,17 @@ Each release attaches eight files to a GitHub release, each with its JSON schema
 |---|---|---|
 | `AllSets.json` | `<region>/<set>` (`international/sv08`) | the set's `id` (its key) and UUID, its series (id, UUID, `game`, names), first-class taxonomy (`game`: `tcg`/`pocket`, `setType`, `market`: `international`/`global`/`jp`/`cn`/`tw`/`sea`), optional `parentSet`/`parentSetUuid` for subsets and symmetric cross-region `correspondingSets`/`correspondingSetUuids`, canonical `releaseDate`, `cardDataStatus` (`complete`/`partial`/`unknown`/`empty`), TCGplayer group and Cardmarket expansion ids, raw TCGdex metadata (`tcgdex`), and per-language `languages` (the canonical lookup for localized set name, `releaseDate`, and logo with source attribution) |
 | `AllOracles.json` | `<oracle UUID>` | one gameplay card across all reprints (Scryfall `oracle_cards` equivalent): `oracleId` (its key), `game`, `category`, `name`, `canonicalCard`, strictly typed canonical gameplay stats and merged per-language text, `ruleBox` (`true`/`false`), optional `mechanics` tags (e.g. `ex`, `ex-bw-xy`, `mega`, `tera`, `ancient`, `future`, `ace-spec`, `ultra-beast`, `owners-pokemon`), computed `legalities` (`legal`/`banned`/`not_legal` across `standard`, `expanded`, `glc`, `standardJp`, `extraJp`, or `pocket`), and the sorted `AllCards` keys of its `cards` |
-| `AllCards.json` | `<region>/<card id>` (`international/sv08-001`) | the card's UUID, its oracle id, its set and set UUID, its number, its strictly typed normalized gameplay facts and text in every language, its oracle-level `ruleBox`, optional `mechanics`, optional `multiCard` links (for 2-card LEGEND pairs and 4-card V-UNION sets), `legalities`, and the keys of its printings |
-| `AllPrintings.json` | `<region>/<printing id>` (`international/sv08-001~fr`) | one card in one language and version: its UUID, its card's and oracle's UUIDs, `tournamentLegal` (`true`/`false`), its finishes, promo types, image, TCGdex variant ids, the TCGplayer and Cardmarket product and the CardTrader id of each finish |
+| `AllCards.json` | `<region>/<card id>` (`international/sv08-001`) | the card's UUID, its oracle id and `illustrationId`, its set and set UUID, its number, its strictly typed normalized gameplay facts and text in every language, its oracle-level `ruleBox`, optional `mechanics`, optional `multiCard` links (for 2-card LEGEND pairs and 4-card V-UNION sets), `legalities`, and the keys of its printings |
+| `AllPrintings.json` | `<region>/<printing id>` (`international/sv08-001~fr`) | one card in one language and version: its UUID, its card's, oracle's and illustration's UUIDs (`cardUuid`, `oracleId`, `illustrationId`), `tournamentLegal` (`true`/`false`), its finishes, promo types, image, TCGdex variant ids, the TCGplayer and Cardmarket product and the CardTrader id of each finish |
 | `AllProducts.json` | `<family id>:<language>` (`sv08-etb:fr`) | one sealed product in one language: its `id` (its key), its UUID, its family's UUID, its contents (each card with its printing's UUID, each pool set with its UUID) and the sources that state them |
 | `Uuids.json` | kind, then UUID | every UUID pkmjson ever gave: the key of its record, the ids it had before, and for a UUID no record holds any more, what replaced it (§ Resolving a UUID). Its schema is `dataset_uuids.schema.json` |
-| `AllUuids.json` | kind, then UUID | every UUID and the natural key of its record: a set's or series' `<region>/<code>`, a card's key and oracle id, a printing's card key, language and version key, an oracle's cards, a product release's key and family UUID. It is 19 MB, for a reader that only needs to match its own rows to pkmjson's UUIDs. It keeps this shape until its readers have moved to `Uuids.json` |
+| `AllUuids.json` | kind, then UUID | every UUID and the natural key of its record: a set's or series' `<region>/<code>`, a card's key and oracle id, a printing's card key, language and version key, an oracle's cards, an illustration's cards, a product release's key and family UUID. It is 19 MB, for a reader that only needs to match its own rows to pkmjson's UUIDs. It keeps this shape until its readers have moved to `Uuids.json` |
 | `AllTranslations.json` | language, then enum | localised labels for TCGdex's English enum keys across 12 languages (`de`, `es`, `fr`, `it`, `pt` from TCGdex, plus curated official Pokémon TCG terms for `es-mx`, `id`, `ja`, `ko`, `th`, `zh-cn`, `zh-tw`). Cards and printings state their category, rarity, stage, types, finishes and so on as English keys; any key a language lacks is shown in English |
 
 Every file is `{"meta": {"version", "date", "sources"}, "data": {...}}`, and `Uuids.json` adds `meta.uuidsVersion`.
 All eight come from one build, so a reader that downloads them separately can check that the versions agree.
 `version` has no leading `v`. `date` is the UTC day the data last changed (the last commit to `sets/`, `data/`,
-`mappings/formats.json`, or `mappings/mechanics.json`), so one commit always builds the same bytes. `sources.tcgdex` is
+`mappings/formats.json`, `mappings/mechanics.json`, or `mappings/illustrations.json`), so one commit always builds the same bytes. `sources.tcgdex` is
 the TCGdex commit the cards come from.
 
 Format `legalities` on `AllOracles.json` and `AllCards.json` are computed at the oracle level from
@@ -62,8 +62,8 @@ it to `Draft202012Validator(..., registry=...)`. `AllOracles.schema.json` is sta
 ### Resolving a UUID
 
 `Uuids.json` holds every UUID pkmjson ever gave, by kind: `printings`, `oracles`, `sets` and `products` (one product
-in one language, a record of AllProducts), which the four datasets share, and pkmjson's own `cards`, `series` and
-`productFamilies`. A UUID is in one kind only.
+in one language, a record of AllProducts), which the four datasets share, and pkmjson's own `cards`, `illustrations`,
+`series` and `productFamilies`. A UUID is in one kind only.
 
 ```json
 {"printings": {
@@ -71,13 +71,15 @@ in one language, a record of AllProducts), which the four datasets share, and pk
    "<uuid>": {"status": "retired", "successors": ["<uuid>"], "id": "international/base3-17~en~galaxy-foil", "oracleId": "<uuid>"},
    "<uuid>": {"id": "international/30th-009~pt", "oracleId": "<uuid>", "aliases": ["international/30th-009~pt~30th-anniversary"]}},
  "oracles": {"<uuid>": {"id": "<sha1 of its rules text>"}},
+ "illustrations": {"<uuid>": {"id": "art:<sha1 of oracleId, illustrator and art style>"}},
  "sets": {"<uuid>": {"id": "international/sv08"}},
  "products": {"<uuid>": {"id": "sv08-etb:fr"}}}
 ```
 
 - A live entry's `id` is its record's key in AllPrintings, AllSets, AllProducts, AllCards, the series' key, or the
-  family's id. An oracle's `Uuids.json` entry keeps its fingerprint as `id`, which a reader should not parse (`AllOracles.json` is keyed by the oracle UUID itself). A printing
-  also has its `oracleId`.
+  family's id. An oracle's `Uuids.json` entry keeps its fingerprint as `id`, and an illustration's keeps its grouping
+  key (`art:…`, `group:…`, or `card:…`), neither of which a reader should parse (`AllOracles.json` is keyed by the
+  oracle UUID itself). A printing also has its `oracleId`.
 - `aliases` are the ids the record had before, in the same form: a printing re-keyed when its version key changed,
   or its card's set renamed. A reader that stored an old id finds the UUID there. An id a live record has now is
   never another's alias.
@@ -93,21 +95,29 @@ TCGdex keeps two trees, and so does pkmjson. `international` holds the sets sold
 languages. `asia` holds the sets sold in Japanese, Korean, Chinese, Thai and Indonesian. The trees reuse ids (both
 have a `neo1`), so a set or card is always named with its region. TCG Pocket is international in every language.
 
-### Cards, printings and oracles
+### Cards, printings, oracles and illustrations
 
 - A **card** is one TCGdex card id in one tree: `international/sv08-001`. It is the same card in every language.
 - A **printing** is a card in one language and one version. Its id is `<card id>~<language>`. A version other than
   the plain one adds its promo types and size: `international/svp-159~en~pokemon-center`, `…~oversized`. A version
   is what TCGdex's variants of the card carry besides their finish: a stamp, a foil pattern, an edition, a metal or
-  lenticular card. `mappings/promo_types.csv` names each of them (AutoMana's table). A version is what tells a
+  lenticular card. `mappings/promo_types.csv` names each of them (AutoMana's table); every promo type has an explicit
+  category (no `"uncategorized"` entries). A version is what tells a
   card's printings apart, so a stamp that a whole set carries (`mappings/set_stamps.json`: the McDonald's sets, 30th
   Celebration) is one of its printings' promo types but not part of their key: `international/30th-001~en`.
   A printing lists its finishes (`nonfoil`, `holo`, `reverse-holo`), or `null` when TCGdex knows no variant of the
   card. It also carries the TCGdex
-  variant, TCGplayer product, Cardmarket product and CardTrader id of each finish. TCGdex knows CardTrader ids
-  for a few sets only. A TCGplayer id goes only on the home language's
-  printing: English for international, Japanese for Asian. The card-level TCGdex id names the regular printing, so
-  it is never given to a stamped version.
+  variant, TCGplayer product, Cardmarket product and CardTrader id of each finish, scoped to each marketplace's
+  catalog model:
+  - **`tcgplayerProductIds`**: home language only — `en` for `international`, `ja` for `asia` (TCGplayer lists
+    English and Japanese products separately by SKU, not across European languages).
+  - **`cardmarketProductIds`** and **`cardtraderIds`**: shared across all printings of the version in that expansion
+    (Cardmarket and CardTrader use a single product ID per expansion card and treat language as a listing-level
+    attribute), except Simplified Chinese (`zh-cn`), which has separate mainland-China products. TCGdex knows
+    CardTrader ids for a few sets only.
+  - The card-level TCGdex id names the regular printing, so it is never given to a stamped version. When TCGdex
+    emits two variants with the same version key and finish, pkmjson merges non-conflicting marketplace ids and logs
+    the collision in `review/tcgdex.json`.
 - An **oracle** is one gameplay card, whatever its reprints: MTG's oracle id, `oracleId` on a card and a printing.
   `tools/tcgdex.py` groups the cards:
   1. A card with English text starts from a fingerprint of its English rules text.
@@ -123,6 +133,14 @@ have a `neo1`), so a set or card is always named with its region. TCG Pocket is 
   Two Pikachu with other attacks are two oracles, and a TCG Pocket card is never its paper namesake's oracle.
   A Japanese Trainer card has no numbers to match on, so it joins the English oracle only when TCGdex gives it
   English text.
+- An **illustration** (`illustrationId`, Scryfall's `illustration_id` equivalent) groups cards sharing the same
+  artwork across sets and regions without ever fetching images during CI. `tools/illustrations.py` computes it
+  deterministically from `(oracleId, normalized illustrator, art style)` (handling full-art/IR/SIR/hyper-rare/shiny
+  tiers, TG/GG subsets, `multiCard` halves/quadrants, and within-set alternate arts) and applies curated overrides
+  from `mappings/illustrations.json` for same-illustrator alternate arts or cross-language splits/merges. Cards with
+  no illustrator credit get a card-scoped `illustrationId` unless explicitly grouped in `mappings/illustrations.json`.
+  An optional offline CLI (`python tools/illustrations.py --oracle <id> --phash`) can help maintainers review
+  candidates for `mappings/illustrations.json`.
 
 In `data/cards/<region>/<set>.json` a card holds its `versions`. Each version states its promo types, finishes and
 ids once, and holds one printing per language: its UUID, its TCGplayer ids, and whatever that language's printing has
@@ -140,7 +158,8 @@ of its own. `AllPrintings` lays them out one printing per entry.
 - `data/sealed/<region>/<set>/<id>.json` holds one product family.
 - `data/uuids/<kind>.json` is the UUID registry.
 - `mappings/` holds the hand-kept inputs: the TCGdex commit (`sources.json`), the promo types (`promo_types.csv`), the
-  ids TCGdex renamed (`tcgdex_renames.json`), the format legality rules and banlists (`formats.json`), and the TCGplayer
+  ids TCGdex renamed (`tcgdex_renames.json`), the format legality rules and banlists (`formats.json`), the mechanics
+  and multi-card overrides (`mechanics.json`), the curated artwork groups (`illustrations.json`), and the TCGplayer
   and Cardmarket mappings and pack pools.
 - `review/` lists what the tools could not decide.
 - `schema/` holds a JSON Schema (draft 2020-12) for every one of these files, and `schema/release/` the copies of
@@ -205,12 +224,13 @@ matched to the record it replaces through its aliases, and takes that record's U
 | card | `<region>/<card id>` | `set:<set UUID>/<number>`: a card whose set was renamed |
 | printing | `<card UUID>:<language>:<version key>` | its TCGdex variants: a printing whose promo types were renamed |
 | oracle | `fingerprint:<sha1 of its rules text>` | its cards' UUIDs: an oracle whose text TCGdex fixed |
+| illustration | `group:<id>`, `card:<region>/<card id>`, or `art:<sha1 of oracleId, illustrator and art style>` | its cards' UUIDs: an illustration whose grouping or override changed |
 | product family | `tcgplayer:<lowest TCGplayer product id>`, else `id:<family id>` | its id, TCGplayer and Cardmarket products |
 | product release | `<family UUID>:<language>` | its id, TCGplayer products |
 
 The registry's `keys` only grows. A record that leaves keeps its key, so it gets its UUID back if it returns, and no
 other record can take that UUID. Series, sets and products keep their aliases in the registry (`bridges`). Cards,
-printings and oracles take them from the files as they were before the run, to keep the registry small. So one of
+printings, oracles and illustrations take them from the files as they were before the run, to keep the registry small. So one of
 those re-keyed from one run to the next keeps its UUID, but one that leaves for a run and comes back under another
 key does not.
 

@@ -1,0 +1,34 @@
+{
+  "groups": {
+    "charizard-ex-sv03-full-art": {
+      "cards": [
+        "asia/SV3-125",
+        "asia/SV3s-203",
+        "international/sv03-215"
+      ],
+      "note": "Obsidian Flames / Ruler of the Black Flame Full Art SR Charizard ex (5ban Graphics); TCGdex omits rarity on SV3-125 and SV3s-203."
+    },
+    "charizard-ex-sv03-hyper-rare": {
+      "cards": [
+        "asia/SV3-139",
+        "international/sv03-228"
+      ],
+      "note": "Obsidian Flames / Ruler of the Black Flame Gold Hyper Rare UR Charizard ex (5ban Graphics); TCGdex omits rarity on SV3-139."
+    },
+    "charizard-ex-sv03-sar": {
+      "cards": [
+        "asia/SV3-134",
+        "asia/SV3s-220",
+        "international/sv03-223"
+      ],
+      "note": "Obsidian Flames / Ruler of the Black Flame Special Illustration Rare Charizard ex (AKIRA EGAWA), distinct from the Paldean Fates Shiny SAR."
+    },
+    "charizard-ex-sv045-sar": {
+      "cards": [
+        "asia/SV4a-349",
+        "international/sv04.5-234"
+      ],
+      "note": "Paldean Fates / Shiny Treasure ex Shiny Special Illustration Rare Charizard ex (AKIRA EGAWA), distinct from the Obsidian Flames SAR."
+    }
+  }
+}

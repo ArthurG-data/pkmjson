@@ -1934,5 +1934,897 @@
    "ko"
   ],
   "reason": "quarantined colliding language(s) naming a different card"
+ },
+ {
+  "region": "asia",
+  "card": "E2-002",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-002",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-010",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-010",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-013",
+  "versionKey": "",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-013",
+  "versionKey": "1st-edition",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-018",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-018",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-021",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-021",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-026",
+  "versionKey": "",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-026",
+  "versionKey": "1st-edition",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-029",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-029",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-034",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-034",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-036",
+  "versionKey": "",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-036",
+  "versionKey": "1st-edition",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-038",
+  "versionKey": "",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-038",
+  "versionKey": "1st-edition",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-042",
+  "versionKey": "",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-042",
+  "versionKey": "1st-edition",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-044",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-044",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-046",
+  "versionKey": "",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-046",
+  "versionKey": "1st-edition",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-047",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-047",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-051",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-051",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-053",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-053",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-055",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-055",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-057",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-057",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-059",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-059",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-062",
+  "versionKey": "",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-062",
+  "versionKey": "1st-edition",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-068",
+  "versionKey": "",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-068",
+  "versionKey": "1st-edition",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-072",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-072",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-079",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E2-079",
+  "versionKey": "1st-edition",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-003",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-009",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-011",
+  "versionKey": "unlimited",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-012",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-021",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-024",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-025",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-028",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-035",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-036",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-038",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-040",
+  "versionKey": "unlimited",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-043",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-049",
+  "versionKey": "unlimited",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-055",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-056",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-059",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-060",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-061",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-062",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-064",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-067",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-069",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-073",
+  "versionKey": "unlimited",
+  "finish": "holo",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-084",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-085",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "asia",
+  "card": "E3-087",
+  "versionKey": "unlimited",
+  "finish": "nonfoil",
+  "languages": [
+   "ja"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "international",
+  "card": "ex14-73",
+  "versionKey": "akira-miyazaki",
+  "finish": "nonfoil",
+  "languages": [
+   "de",
+   "en",
+   "fr"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "international",
+  "card": "ex15-89",
+  "versionKey": "dylan-lefavour",
+  "finish": "nonfoil",
+  "languages": [
+   "de",
+   "en",
+   "fr"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "international",
+  "card": "ex2-93",
+  "versionKey": "chris-fulop",
+  "finish": "nonfoil",
+  "languages": [
+   "de",
+   "en",
+   "fr"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "international",
+  "card": "ex5-9",
+  "versionKey": "national-championships",
+  "finish": "nonfoil",
+  "languages": [
+   "en",
+   "fr"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "international",
+  "card": "ex5-9",
+  "versionKey": "national-championships+staff",
+  "finish": "nonfoil",
+  "languages": [
+   "en",
+   "fr"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "international",
+  "card": "gym2-75",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "en"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "international",
+  "card": "gym2-76",
+  "versionKey": "",
+  "finish": "nonfoil",
+  "languages": [
+   "en"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex"
+ },
+ {
+  "region": "international",
+  "card": "hgss2-82",
+  "versionKey": "ross-cawthorn",
+  "finish": "nonfoil",
+  "languages": [
+   "de",
+   "en",
+   "fr"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex; merged non-conflicting thirdParty IDs",
+  "mergedThirdParty": {
+   "cardmarket": 868187
+  }
+ },
+ {
+  "region": "international",
+  "card": "sv03-125",
+  "versionKey": "player-rewards-program",
+  "finish": "holo",
+  "languages": [
+   "de",
+   "en",
+   "es",
+   "fr",
+   "it",
+   "pt"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex; conflicting thirdParty IDs (kept first)",
+  "conflictingThirdParty": {
+   "cardmarket": [
+    756342,
+    782239,
+    811099
+   ]
+  }
+ },
+ {
+  "region": "international",
+  "card": "sv10-096",
+  "versionKey": "",
+  "finish": "holo",
+  "languages": [
+   "de",
+   "en",
+   "es",
+   "es-mx",
+   "fr",
+   "it",
+   "pt"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex; conflicting thirdParty IDs (kept first)",
+  "conflictingThirdParty": {
+   "cardmarket": [
+    825969,
+    828209
+   ]
+  }
+ },
+ {
+  "region": "international",
+  "card": "sv10.5b-034",
+  "versionKey": "player-rewards-program",
+  "finish": "holo",
+  "languages": [
+   "de",
+   "en",
+   "es",
+   "fr",
+   "it",
+   "pt"
+  ],
+  "reason": "duplicate (versionKey, finish) variant in TCGdex; conflicting thirdParty IDs (kept first)",
+  "conflictingThirdParty": {
+   "cardmarket": [
+    864406,
+    894193
+   ],
+   "tcgplayer": [
+    704471,
+    671743
+   ]
+  }
  }
 ]

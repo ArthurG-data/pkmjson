@@ -271,16 +271,17 @@ def schemas() -> dict[str, dict]:
                               legalities={"$ref": "#/$defs/legalities"},
                               printings={"description": "The AllPrintings keys of the card's printings.",
                                          "type": "array", "items": {"type": "string"}})
-    card["required"] = ["uuid", "id", "region", "set", "setUuid", "oracleId", "localId", "category", "name",
-                        "ruleBox", "legalities", "printings"]
+    card["required"] = ["uuid", "id", "region", "set", "setUuid", "oracleId", "illustrationId", "localId", "category",
+                        "name", "ruleBox", "legalities", "printings"]
     version = card_defs["version"]["properties"]
     printing = {
         "type": "object", "additionalProperties": False,
-        "required": ["uuid", "id", "cardUuid", "oracleId", "card", "region", "set", "setUuid", "localId", "language",
-                     "versionKey", "finishes", "tournamentLegal"],
+        "required": ["uuid", "id", "cardUuid", "oracleId", "illustrationId", "card", "region", "set", "setUuid",
+                     "localId", "language", "versionKey", "finishes", "tournamentLegal"],
         "properties": {
             "uuid": uuid, "id": {"description": "<card id>~<language>[~<promo types>]", "type": "string"},
-            "cardUuid": uuid, "oracleId": uuid, "card": {"description": "The AllCards key of the card.", "type": "string"},
+            "cardUuid": uuid, "oracleId": uuid, "illustrationId": uuid,
+            "card": {"description": "The AllCards key of the card.", "type": "string"},
             "region": family["region"], "set": family["set"], "setUuid": uuid, "localId": {"type": "string"},
             "language": copy.deepcopy(version["printings"]["propertyNames"]), "versionKey": {"type": "string"},
             "promoTypes": version["promoTypes"], "oversized": version["oversized"], "finishes": version["finishes"],
@@ -326,7 +327,7 @@ def schemas() -> dict[str, dict]:
         "properties": {
             "meta": _release("AllUuids", "", {}, {}, "")["properties"]["meta"],
             "data": {"type": "object", "additionalProperties": False,
-                     "required": ["series", "sets", "cards", "printings", "oracles", "productReleases"],
+                     "required": ["series", "sets", "cards", "printings", "oracles", "illustrations", "productReleases"],
                      "properties": {
                          "series": {**by_uuid, "additionalProperties": natural},
                          "sets": {**by_uuid, "additionalProperties": natural},
@@ -336,6 +337,8 @@ def schemas() -> dict[str, dict]:
                              "items": False, "minItems": 3}},
                          "oracles": {**by_uuid, "additionalProperties": {"type": "array", "minItems": 1,
                                                                           "items": natural}},
+                         "illustrations": {**by_uuid, "additionalProperties": {"type": "array", "minItems": 1,
+                                                                                "items": natural}},
                          "productReleases": {**by_uuid, "additionalProperties": {
                              "type": "array", "prefixItems": [{"type": "string", "pattern": ":"}, uuid],
                              "items": False, "minItems": 2}}}},

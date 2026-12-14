@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ArthurG-data/pkmjson/schema/illustrations.schema.json",
+  "title": "pkmjson curated illustration overrides",
+  "description": "mappings/illustrations.json: curated artwork groups for splitting same-illustrator distinct artworks or linking identical artworks across missing/mismatched rarity or illustrator metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "groups"
+  ],
+  "properties": {
+    "groups": {
+      "description": "Curated artwork group id -> cards that share one illustrationId.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cards"
+        ],
+        "properties": {
+          "cards": {
+            "description": "Sorted AllCards keys (<region>/<card id>) that share this artwork.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^(international|asia)/[^/]+$"
+            }
+          },
+          "note": {
+            "description": "Short rationale or source note for this curated override.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -59,11 +59,13 @@ def test_the_committed_data_builds_release_files_their_schemas_describe():
     assert printing["tournamentLegal"] is True
     card = files["AllCards.json"]["data"]["international/svp-159"]
     assert printing["cardUuid"] == card["uuid"] and printing["oracleId"] == card["oracleId"]
+    assert printing["illustrationId"] == card["illustrationId"]
     assert "international/svp-159~fr" in card["printings"]
     ids = files["AllUuids.json"]["data"]
     assert ids["printings"][printing["uuid"]] == ["international/svp-159", "fr", ""]
     assert ids["cards"][card["uuid"]] == ["international/svp-159", card["oracleId"]]
     assert "international/svp-159" in ids["oracles"][card["oracleId"]]
+    assert "international/svp-159" in ids["illustrations"][card["illustrationId"]]
     assert ids["productReleases"][product["uuid"]] == ["sv08-etb:fr", product["familyUuid"]]
     # Uuids.json, the registry the four datasets share: each record by its key, and what replaced a retired UUID.
     shared = files["Uuids.json"]["data"]
@@ -71,6 +73,7 @@ def test_the_committed_data_builds_release_files_their_schemas_describe():
     assert shared["products"][product["uuid"]] == {"id": "sv08-etb:fr"}
     assert shared["productFamilies"][product["familyUuid"]] == {"id": "sv08-etb"}
     assert shared["cards"][card["uuid"]] == {"id": "international/svp-159"}
+    assert card["illustrationId"] in shared["illustrations"]
     galaxy = next(e for e in shared["printings"].values() if e.get("id") == "international/base3-17~en~galaxy-foil")
     assert galaxy["status"] == "retired" and shared["printings"][galaxy["successors"][0]]["id"] == "international/base3-17~en"
     # Oracle-level legalities, AllOracles.json, tournamentLegal flags, CardTrader ids, and enum translations.
@@ -115,7 +118,7 @@ def test_invalid_data_stops_the_build_before_any_file_is_written(tmp_path):
 def test_the_build_is_dated_by_the_data_not_the_day():
     assert build.data_date() == subprocess.run(
         ["git", "log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%d", "--", "sets", "data",
-         "mappings/formats.json"], cwd=ROOT,
+         "mappings/formats.json", "mappings/mechanics.json", "mappings/illustrations.json"], cwd=ROOT,
         capture_output=True, text=True, env={**os.environ, "TZ": "UTC"}).stdout.strip()
 
 

@@ -91,6 +91,10 @@ stamp,quarter-finalist,quarter-finalist,placement
 stamp,top-eight,top-eight,placement
 stamp,top-sixteen,top-sixteen,placement
 stamp,top-thirty-two,top-thirty-two,placement
+stamp,1st-place,1st-place,placement
+stamp,2nd-place,2nd-place,placement
+stamp,3rd-place,3rd-place,placement
+stamp,4th-place,4th-place,placement
 stamp,pre-release,pre-release,event
 stamp,staff,staff,event
 stamp,pokemon-day,pokemon-day,event
@@ -119,6 +123,7 @@ stamp,destiny-deoxys,destiny-deoxys,event
 stamp,poketour-99,poketour-99,event
 stamp,platinum,platinum,event
 stamp,pokemon-together,pokemon-together,event
+stamp,game-on,game-on,event
 stamp,horizons,horizons,media
 stamp,scrye,scrye,media
 stamp,inquest-gamer,inquest-gamer,media
@@ -126,6 +131,8 @@ stamp,pokemon-center,pokemon-center,retail
 stamp,pokemon-center-ny,pokemon-center-ny,retail
 stamp,gamestop,gamestop,retail
 stamp,eb-games,eb-games,retail
+stamp,build-a-bear,build-a-bear,retail
+stamp,toys-r-us,toys-r-us,retail
 stamp,mcdonalds,mcdonalds,retail
 stamp,kraze-club,kraze-club,retail
 stamp,countdown-calendar,countdown-calendar,retail

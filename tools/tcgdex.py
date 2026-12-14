@@ -847,9 +847,14 @@ def version_key(promos: Iterable[str], oversized: bool) -> str:
 
 
 def versions(card: dict, lang: str, promo_map: dict, stats: Counter | None = None,
-             set_stamp: str | None = None) -> dict[str, dict]:
-    """{version key: {"promos", "keyed", "oversized", "finishes": {finish: first TCGdex variant with it}}} of the card
+             set_stamp: str | None = None, collisions: list[dict] | None = None) -> dict[str, dict]:
+    """{version key: {"promos", "keyed", "oversized", "finishes": {finish: merged TCGdex variant}}} of the card
     in one language. A variant that names its languages is only in those.
+
+    When multiple TCGdex variants of a card map to the same ``(version_key, finish)``, non-conflicting ``thirdParty``
+    marketplace IDs are merged into the kept variant, conflicting IDs keep the first variant's value, and every
+    collision is appended to ``collisions`` (when provided) so ``tools/import_tcgdex.py`` surfaces it in
+    ``review/tcgdex.json`` instead of discarding it silently.
 
     ``set_stamp`` is the promo type every card of the card's set carries (mappings/set_stamps.json). It tells no two
     printings apart, so it is one of the version's promo types but not part of its key: ``keyed`` holds the promo
@@ -872,12 +877,49 @@ def versions(card: dict, lang: str, promo_map: dict, stats: Counter | None = Non
             raise ValueError(f"{card['id']}: a variant with and one without {set_stamp}, the stamp mappings/"
                              f"set_stamps.json gives its whole set, would share the version key {key!r}")
         version = out.setdefault(key, {"promos": found, "keyed": keyed, "oversized": oversized, "finishes": {}})
-        version["finishes"].setdefault(FINISH[v["type"]], v)
+        finish = FINISH[v["type"]]
+        if finish not in version["finishes"]:
+            version["finishes"][finish] = v
+            continue
+        if stats is not None:
+            stats["duplicate variants"] += 1
+        existing = version["finishes"][finish]
+        existing_tp = dict(existing.get("thirdParty") or {})
+        incoming_tp = v.get("thirdParty") or {}
+        merged_added: dict[str, int] = {}
+        conflicts: dict[str, list[int]] = {}
+        for source, val in sorted(incoming_tp.items()):
+            if not val:
+                continue
+            if not existing_tp.get(source):
+                existing_tp[source] = val
+                merged_added[source] = val
+            elif existing_tp[source] != val:
+                conflicts[source] = [existing_tp[source], val]
+        if merged_added:
+            version["finishes"][finish] = {**existing, "thirdParty": existing_tp}
+        if collisions is not None:
+            entry: dict = {
+                "versionKey": key,
+                "finish": finish,
+                "keptVariantId": existing.get("variantId"),
+                "duplicateVariantId": v.get("variantId"),
+            }
+            if merged_added:
+                entry["mergedThirdParty"] = merged_added
+            if conflicts:
+                entry["conflictingThirdParty"] = conflicts
+            collisions.append(entry)
     return out
 
 
-# TCGdex's thirdParty key and the identifiers key it becomes. A CardTrader id names the card in every finish,
-# and TCGdex repeats it on each variant.
+# TCGdex's thirdParty key and the identifiers key it becomes.
+# Marketplace scoping contract:
+# - tcgplayerProductIds: home language only (en for international, ja for asia), since TCGplayer uses separate
+#   product IDs per language track.
+# - cardmarketProductIds / cardtraderIds: single product ID shared across all languages of an expansion release
+#   (language is a listing-level attribute on Cardmarket and CardTrader), excluding Simplified Chinese (zh-cn)
+#   which follows separate Mainland China set releases.
 MARKETPLACES = (("tcgplayer", "tcgplayerProductIds"), ("cardmarket", "cardmarketProductIds"),
                 ("cardtrader", "cardtraderIds"))
 
@@ -886,12 +928,16 @@ def marketplace_ids(card: dict, region: str, lang: str, version: dict) -> dict[s
     """{"tcgplayerProductIds" | "cardmarketProductIds" | "cardtraderIds": {finish: id}} for one printing. A finish of "unknown"
     stands for a printing whose finishes TCGdex does not know.
 
-    A TCGplayer id goes only on the home language's printing. The card-level id names the regular printing, so it
-    is never lent to a stamped or special version. A stamp its whole set carries does not make a version special.
+    A TCGplayer id goes only on the home language's printing (``en`` for international, ``ja`` for asia). Cardmarket
+    and CardTrader use a single product id shared across all languages of an expansion (language is a listing-level
+    attribute), except ``zh-cn`` (separate Mainland China releases). The card-level id names the regular printing, so
+    it is never lent to a stamped or special version. A stamp its whole set carries does not make a version special.
     """
     out: dict[str, dict[str, int]] = {}
     for source, key in MARKETPLACES:
         if source == "tcgplayer" and lang != HOME_LANGUAGE[region]:
+            continue
+        if source in ("cardmarket", "cardtrader") and lang == "zh-cn":
             continue
         fallback = (card.get("thirdParty") or {}).get(source) if not version.get("keyed", version["promos"]) else None
         if not version["finishes"]:

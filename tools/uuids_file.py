@@ -12,6 +12,7 @@ DATASET_UUID_CONTRACT.md, registry format version 1), built from the release rec
 | `cards` | cards | the AllCards key, `<region>/<card id>` |
 | `series` | series | `<region>/<serie>`, as AllSets names a set's series |
 | `productFamilies` | products | the family id: AllProducts' `familyId` |
+| `illustrations` | illustrations | the artwork identity key (`art:<sha1>`, `card:<region>/<id>`, or `group:<name>`) |
 
 The first four are the contract's, the others pkmjson's own. A live printing also has its `oracleId`.
 
@@ -43,15 +44,17 @@ from pkmjson import printing_id
 VERSION = 1
 # {Uuids.json kind: data/uuids/ kind}
 KINDS = {"printings": "printings", "oracles": "oracles", "sets": "sets", "products": "productReleases",
-         "cards": "cards", "series": "series", "productFamilies": "products"}
-OWN_KINDS = ("cards", "series", "productFamilies")
+         "cards": "cards", "series": "series", "productFamilies": "products", "illustrations": "illustrations"}
+OWN_KINDS = ("cards", "series", "productFamilies", "illustrations")
 NATURAL = re.compile(r"^(international|asia)/")
 MAX_ERRORS = release_schema.MAX_ERRORS
 
 
-def live(records: dict[str, dict], series: dict, families: list[dict], oracles: dict[str, str]) -> dict[str, dict]:
+def live(records: dict[str, dict], series: dict, families: list[dict], oracles: dict[str, str],
+         illustrations: dict[str, str] | None = None) -> dict[str, dict]:
     """{kind: {UUID: live entry}}. `records` are the release files' data ({"AllSets": ..., ...}), `series` is
-    sets/series.json, `families` the product families and `oracles` {oracle UUID: its fingerprint}."""
+    sets/series.json, `families` the product families, `oracles` {oracle UUID: its fingerprint}, and `illustrations`
+    {illustration UUID: its identity key}."""
     return {
         "printings": {p["uuid"]: {"id": key, "oracleId": p["oracleId"]} for key, p in records["AllPrintings"].items()},
         "oracles": {u: {"id": fingerprint} for u, fingerprint in oracles.items()},
@@ -60,12 +63,18 @@ def live(records: dict[str, dict], series: dict, families: list[dict], oracles: 
         "cards": {c["uuid"]: {"id": key} for key, c in records["AllCards"].items()},
         "series": {s["uuid"]: {"id": key} for key, s in series.items()},
         "productFamilies": {f["uuid"]: {"id": f["id"]} for f in families},
+        "illustrations": {u: {"id": key} for u, key in (illustrations or {}).items()},
     }
 
 
 def oracle_fingerprints(entries: dict) -> dict[str, str]:
     """{oracle UUID: fingerprint} from uuids.Spine.live()["oracles"], which is keyed by fingerprint."""
     return {e.targets[0][0]["oracleId"]: fingerprint for fingerprint, e in entries.items()}
+
+
+def illustration_identities(entries: dict) -> dict[str, str]:
+    """{illustration UUID: identity key} from uuids.Spine.live()["illustrations"]."""
+    return {e.targets[0][0]["illustrationId"]: ident for ident, e in entries.items()}
 
 
 def _reverse(part: dict[str, str], prefix: str = "") -> dict[str, list[str]]:
@@ -86,6 +95,8 @@ def claims(kind: str, registry: dict) -> tuple[list[tuple[str, str]], list[tuple
         return list(keys.items()), [(a, u) for a, u in bridges.items() if NATURAL.match(a)]
     if kind == "oracles":
         return [(k.removeprefix("fingerprint:"), u) for k, u in keys.items() if k.startswith("fingerprint:")], []
+    if kind == "illustrations":
+        return list(keys.items()), []
     if kind == "printings":
         card_keys = _reverse(registry["cards"]["keys"])
         out = []
@@ -153,7 +164,9 @@ def document(now: dict[str, dict], registry: dict, meta: dict, card_oracles: dic
 
 def build(whole: uuids.Spine, records: dict[str, dict], registry: dict, meta: dict) -> tuple[dict, dict]:
     """(Uuids.json, live()) for the spine, its release records (spine.release_records) and its registry."""
-    now = live(records, whole.series, [f.data for f in whole.families], oracle_fingerprints(whole.live()["oracles"]))
+    live_spine = whole.live()
+    now = live(records, whole.series, [f.data for f in whole.families], oracle_fingerprints(live_spine["oracles"]),
+               illustration_identities(live_spine["illustrations"]))
     cards = records["AllCards"]
     doc = document(now, registry, meta, {c["uuid"]: c["oracleId"] for c in cards.values()},
                    {c["uuid"]: key for key, c in cards.items()})
