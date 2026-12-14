@@ -193,6 +193,7 @@
         "id",
         "uuid",
         "oracleId",
+        "illustrationId",
         "localId",
         "category",
         "name",
@@ -213,6 +214,11 @@
           "type": "string",
           "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
           "description": "Shared by every reprint of one gameplay card (tools/tcgdex.py group_cards), as MTG's oracle id."
+        },
+        "illustrationId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "description": "Shared by cards featuring the same artwork across reprints, languages, and regions (tools/illustrations.py), as Scryfall's illustration_id."
         },
         "localId": {
           "description": "The card's number in its set.",
@@ -426,7 +432,12 @@
                 "type": "string"
               },
               "category": {
-                "type": "string"
+                "description": "Curated promo type category from mappings/promo_types.csv (never 'uncategorized').",
+                "type": "string",
+                "minLength": 1,
+                "not": {
+                  "const": "uncategorized"
+                }
               }
             }
           }
@@ -473,6 +484,7 @@
               }
             },
             "tcgplayerProductIds": {
+              "description": "TCGplayer product IDs per finish. Scoped strictly to each region's home language (en for international, ja for asia), because TCGplayer assigns separate product IDs per language track.",
               "type": "object",
               "propertyNames": {
                 "enum": [
@@ -488,6 +500,7 @@
               }
             },
             "cardmarketProductIds": {
+              "description": "Cardmarket product IDs per finish. Cardmarket uses a single product ID shared across an expansion's languages (language is a listing-level attribute), excluding zh-cn.",
               "type": "object",
               "propertyNames": {
                 "enum": [
@@ -503,6 +516,7 @@
               }
             },
             "cardtraderIds": {
+              "description": "CardTrader blueprint IDs per finish. Like Cardmarket, CardTrader uses a single product ID shared across an expansion's languages (language is a listing-level attribute), excluding zh-cn.",
               "type": "object",
               "propertyNames": {
                 "enum": [

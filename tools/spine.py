@@ -450,6 +450,77 @@ def set_metadata_errors(
     return errors
 
 
+def variant_completeness_stats(spine: uuids.Spine) -> dict:
+    """Count total versions and ``finishes: null`` versions across the spine, by region and by set."""
+    by_region: dict[str, dict[str, int]] = {}
+    by_set: dict[str, dict[str, int]] = {}
+    total = 0
+    null_total = 0
+    for key, body in sorted(spine.cards.items()):
+        region = body["region"]
+        reg_bucket = by_region.setdefault(region, {"total": 0, "null": 0, "setsWithNull": 0})
+        set_total = 0
+        set_null = 0
+        for card in body["cards"]:
+            for version in card["versions"]:
+                set_total += 1
+                if version.get("finishes") is None:
+                    set_null += 1
+        total += set_total
+        null_total += set_null
+        reg_bucket["total"] += set_total
+        reg_bucket["null"] += set_null
+        if set_null:
+            reg_bucket["setsWithNull"] += 1
+            by_set[key] = {"total": set_total, "null": set_null}
+    return {
+        "totalVersions": total,
+        "knownFinishVersions": total - null_total,
+        "nullFinishVersions": null_total,
+        "setsWithNullFinishes": len(by_set),
+        "byRegion": by_region,
+        "bySet": by_set,
+    }
+
+
+def variant_hygiene_errors(spine: uuids.Spine, promo_map_path=None) -> list[str]:
+    """Check variant and marketplace hygiene across the spine:
+    - no ``promoTypes`` entry uses category ``uncategorized``, and every ``(name, category)`` matches
+      ``mappings/promo_types.csv``;
+    - ``tcgplayerProductIds`` appears only on each region's home language (``en`` / ``ja``);
+    - ``zh-cn`` printings never carry ``cardmarketProductIds`` or ``cardtraderIds``.
+    """
+    import tcgdex
+    from pkmjson import MAPPINGS
+
+    path = MAPPINGS / "promo_types.csv" if promo_map_path is None else promo_map_path
+    promo_map = tcgdex.load_promo_map(path)
+    allowed_pairs = set(promo_map.values())
+    errors: list[str] = []
+    for key, body in sorted(spine.cards.items()):
+        region = body["region"]
+        home = HOME[region]
+        where = f"data/cards/{key}.json"
+        for card in body["cards"]:
+            for version in card["versions"]:
+                for pt in version.get("promoTypes") or ():
+                    name, cat = pt.get("name"), pt.get("category")
+                    if cat == "uncategorized":
+                        errors.append(f"{where}: {card['id']}: uncategorized promoType {name!r}")
+                    elif (name, cat) not in allowed_pairs:
+                        errors.append(f"{where}: {card['id']}: promoType ({name!r}, {cat!r}) is not in {path.name}")
+            for p in printings(card):
+                ids = p.get("identifiers") or {}
+                lang = p["language"]
+                if "tcgplayerProductIds" in ids and lang != home:
+                    errors.append(f"{where}: {p['id']}: tcgplayerProductIds on non-home language {lang!r}")
+                if lang == "zh-cn":
+                    for mkt in ("cardmarketProductIds", "cardtraderIds"):
+                        if mkt in ids:
+                            errors.append(f"{where}: {p['id']}: {mkt} must not appear on zh-cn printing")
+    return errors
+
+
 def errors(spine: uuids.Spine, registry: dict) -> list[str]:
     """Everything wrong with the spine, its links and its UUIDs."""
     found = card_errors(spine)
@@ -701,6 +772,7 @@ def all_cards_and_printings(
             images = set(card.get("imageLanguages", []))
             for p in flat:
                 printing = {"uuid": p["uuid"], "id": p["id"], "cardUuid": card["uuid"], "oracleId": card["oracleId"],
+                            "illustrationId": card["illustrationId"],
                             "card": card_key, "region": region, "set": set_id, "setUuid": s["uuid"],
                             "localId": card["localId"], **{k: v for k, v in p.items() if k not in ("uuid", "id")},
                             "tournamentLegal": legality.is_tournament_legal(card, s, p, ntl)}
@@ -748,16 +820,20 @@ def all_uuids(sets: dict, cards: dict, prints: dict, products: dict, series: dic
     - cards: `[<region>/<card id>, <oracle id>]`;
     - printings: `[<region>/<card id>, <language>, <version key>]`;
     - oracles: the AllCards keys of their cards;
+    - illustrations: the AllCards keys of their cards;
     - productReleases: `[<family id>:<language>, <family uuid>]`.
     """
     oracles: dict[str, list[str]] = {}
+    illustrations: dict[str, list[str]] = {}
     for key, c in cards.items():
         oracles.setdefault(c["oracleId"], []).append(key)
+        illustrations.setdefault(c["illustrationId"], []).append(key)
     return {
         "series": {s["uuid"]: key for key, s in sorted(series.items())},
         "sets": {s["uuid"]: key for key, s in sorted(sets.items())},
         "cards": {c["uuid"]: [key, c["oracleId"]] for key, c in sorted(cards.items())},
         "printings": {p["uuid"]: [p["card"], p["language"], p["versionKey"]] for _, p in sorted(prints.items())},
         "oracles": {u: sorted(keys) for u, keys in sorted(oracles.items())},
+        "illustrations": {u: sorted(keys) for u, keys in sorted(illustrations.items())},
         "productReleases": {e["uuid"]: [key, e["familyUuid"]] for key, e in sorted(products.items())},
     }

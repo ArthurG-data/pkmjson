@@ -44,6 +44,8 @@ def test_each_record_is_live_under_its_kind_with_its_key_as_id(tmp_path):
     assert data["productFamilies"] == {family["uuid"]: {"id": "zz1-pack"}}
     fingerprint, = data["oracles"][c["oracleId"]].values()
     assert len(fingerprint) == 40
+    illustration_key, = data["illustrations"][c["illustrationId"]].values()
+    assert illustration_key.startswith(("art:", "card:", "group:"))
 
 
 def test_a_retired_printing_keeps_its_id_and_oracle_and_names_its_successor(tmp_path):

@@ -61,8 +61,50 @@ def kept_sets(sets: list[dict], id_overrides: dict[str, str] | None = None) -> t
     return kept, review
 
 
+def _append_collision_reviews(region: str, card_id: str,
+                              per_lang: list[tuple[str, dict]], review: list[dict]) -> None:
+    """Aggregate per-language duplicate (versionKey, finish) collisions on one card into review/tcgdex.json entries."""
+    grouped: dict[tuple[str, str], dict] = {}
+    for lang, col in per_lang:
+        bucket = grouped.setdefault((col["versionKey"], col["finish"]), {
+            "languages": set(),
+            "merged": {},
+            "conflicts": defaultdict(list),
+        })
+        bucket["languages"].add(lang)
+        for src, val in (col.get("mergedThirdParty") or {}).items():
+            bucket["merged"][src] = val
+        for src, pair in (col.get("conflictingThirdParty") or {}).items():
+            seen = bucket["conflicts"][src]
+            for val in pair:
+                if val not in seen:
+                    seen.append(val)
+    for (vkey, finish), info in sorted(grouped.items()):
+        merged = dict(sorted(info["merged"].items()))
+        conflicts = {src: vals for src, vals in sorted(info["conflicts"].items())}
+        if conflicts:
+            reason = "duplicate (versionKey, finish) variant in TCGdex; conflicting thirdParty IDs (kept first)"
+        elif merged:
+            reason = "duplicate (versionKey, finish) variant in TCGdex; merged non-conflicting thirdParty IDs"
+        else:
+            reason = "duplicate (versionKey, finish) variant in TCGdex"
+        entry: dict = {
+            "region": region,
+            "card": card_id,
+            "versionKey": vkey,
+            "finish": finish,
+            "languages": sorted(info["languages"]),
+            "reason": reason,
+        }
+        if merged:
+            entry["mergedThirdParty"] = merged
+        if conflicts:
+            entry["conflictingThirdParty"] = conflicts
+        review.append(entry)
+
+
 def grouped_versions(card: dict, region: str, promo_map: dict, stats: Counter,
-                     set_stamp: str | None = None) -> list[dict]:
+                     set_stamp: str | None = None, review: list[dict] | None = None) -> list[dict]:
     """The card's versions, each with its printings by language.
 
     A version holds what its printings share: promo types, oversize, finishes and the TCGdex, Cardmarket and
@@ -71,8 +113,12 @@ def grouped_versions(card: dict, region: str, promo_map: dict, stats: Counter,
     one printing per language and version again.
     """
     per_key: dict[str, dict[str, dict]] = {}
+    per_lang_collisions: list[tuple[str, dict]] = []
     for lang in card["languages"]:
-        found = tcgdex.versions(card, lang, promo_map, stats, set_stamp)
+        lang_collisions: list[dict] = []
+        found = tcgdex.versions(card, lang, promo_map, stats, set_stamp, lang_collisions)
+        for col in lang_collisions:
+            per_lang_collisions.append((lang, col))
         known = bool(found)
         if not found:
             found = {"": {"promos": set(), "oversized": False, "finishes": {}}}
@@ -88,6 +134,8 @@ def grouped_versions(card: dict, region: str, promo_map: dict, stats: Counter,
             facts["own"] = {k: v for k, v in ids.items() if k == "tcgplayerProductIds"}
             facts["version"] = version
             per_key.setdefault(key, {})[lang] = facts
+    if review is not None and per_lang_collisions:
+        _append_collision_reviews(region, card["id"], per_lang_collisions, review)
     out = []
     for key, langs in sorted(per_key.items()):
         # What most of the languages have is the version's; the others say how they differ.
@@ -121,14 +169,15 @@ def grouped_versions(card: dict, region: str, promo_map: dict, stats: Counter,
     return out
 
 
-def card_record(card: dict, region: str, promo_map: dict, stats: Counter, set_stamp: str | None = None) -> dict:
+def card_record(card: dict, region: str, promo_map: dict, stats: Counter,
+                set_stamp: str | None = None, review: list[dict] | None = None) -> dict:
     card = tcgdex.normalize_card_gameplay(card, region)
     record = {"id": card["id"], "localId": card["localId"]}
     record.update({k: card[k] for k in CARD_FIELDS if k in card})
     # The languages TCGdex has an image in. The image is https://assets.tcgdex.net/<language>/<serie>/<set>/<number>.
     if images := [lang for lang in card["languages"] if lang in (card.get("images") or {})]:
         record["imageLanguages"] = images
-    record["versions"] = grouped_versions(card, region, promo_map, stats, set_stamp)
+    record["versions"] = grouped_versions(card, region, promo_map, stats, set_stamp, review)
     return record
 
 
@@ -327,7 +376,7 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
     seen = set(home_cards)
     for (region, _), card in sorted(home_cards.items()):
         body = files.setdefault((region, card["set"]), {"region": region, "set": card["set"], "cards": []})
-        body["cards"].append(card_record(card, region, promo_map, stats, set_stamps.get((region, card["set"]))))
+        body["cards"].append(card_record(card, region, promo_map, stats, set_stamps.get((region, card["set"])), review))
     for body in files.values():
         body["cards"].sort(key=lambda c: natural(c["localId"]))
     # Stamp taxonomy, canonical releaseDate, and cardDataStatus on every set after phantom-language cleanup.
@@ -364,6 +413,10 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
             reordered.update(stamped)
         sets[key] = reordered
     stats["cards"] = len(seen)
+    stats["versions"] = sum(len(c["versions"]) for b in files.values() for c in b["cards"])
+    stats["null_finish_versions"] = sum(
+        v.get("finishes") is None for b in files.values() for c in b["cards"] for v in c["versions"]
+    )
     stats["printings"] = sum(len(v["printings"]) for b in files.values() for c in b["cards"] for v in c["versions"])
     return series, sets, files, review, stats
 
@@ -395,6 +448,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     series, sets, files, review, stats = build(args.dump, args.sets, mapped_groups())
     print(f"{len(series)} series, {len(sets)} sets, {stats['cards']} cards, {stats['printings']} printings, "
+          f"{stats['null_finish_versions']}/{stats['versions']} versions with finishes=null, "
           f"{len(review)} to review")
     if args.dry_run:
         return 0

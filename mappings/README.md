@@ -141,4 +141,13 @@ Lookup tables the import tools read. Each row is a fact another source states; n
     `partUuids`). `incompleteMultiCard` explicitly waives the 4 partial single-card Asian V-UNION entries
     (`asia/S8a-025`, `SP5-001/005/009`), which carry `v-union` and `ruleBox: true` without fabricating missing partner
     keys; `mechanics_errors()` rejects any other ungrouped `legend` or `v-union` card.
+- `illustrations.json`: curated artwork grouping overrides read by `tools/illustrations.py` and checked against
+  `schema/illustrations.schema.json` and the spine by `tools/validate.py`. `groups` maps a kebab-case group id to the
+  sorted `<region>/<card id>` keys that share one `illustrationId` (`group:<id>`), letting curators split distinct
+  artworks drawn by the same illustrator at the same rarity tier (e.g. Obsidian Flames vs Paldean Fates *Charizard ex*
+  SAR by AKIRA EGAWA) or link identical artworks where upstream TCGdex omits rarity or illustrator metadata. All other
+  credited cards group deterministically by `(oracleId, normalized illustrator, art style)` with within-set
+  disambiguation, while uncredited cards stay card-scoped (`card:<region>/<id>`). Optional offline perceptual-hash
+  comparison is available via `uv run --with pillow python tools/illustrations.py --oracle <card key> --phash` (never
+  invoked in CI).
 

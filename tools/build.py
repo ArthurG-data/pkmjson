@@ -58,11 +58,12 @@ class Invalid(Exception):
 
 
 def data_date(root: Path = ROOT) -> str:
-    """The UTC day of the last commit that changed sets/, data/, mappings/formats.json or mappings/mechanics.json;
-    today when git cannot say. A commit made at 20:40 -05:00 on 2 December is dated 3 December."""
+    """The UTC day of the last commit that changed sets/, data/, mappings/formats.json, mappings/mechanics.json, or
+    mappings/illustrations.json; today when git cannot say. A commit made at 20:40 -05:00 on 2 December is dated 3 December."""
     try:
         shown = subprocess.run(
-            ["git", "log", "-1", "--format=%ct", "--", "sets", "data", "mappings/formats.json", "mappings/mechanics.json"],
+            ["git", "log", "-1", "--format=%ct", "--", "sets", "data", "mappings/formats.json",
+             "mappings/mechanics.json", "mappings/illustrations.json"],
             cwd=root, capture_output=True, text=True, check=True,
         ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):

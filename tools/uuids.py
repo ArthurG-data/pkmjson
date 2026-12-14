@@ -13,6 +13,7 @@ ever seen to its UUID, per kind:
 | `cards` | `<region>/<card id>` | its id | `set:<set UUID>/<number>`: a card keeps its UUID when its set is renamed |
 | `printings` | `<region>/<printing id>` | `<card UUID>:<language>:<version key>` | `variant:<card UUID>:<language>:<TCGdex variant id>`: a printing keeps its UUID when mappings/promo_types.csv changes its version key |
 | `oracles` | the fingerprint of its rules text | `fingerprint:<sha1>` | `card:<card UUID>` of each card it holds: an oracle keeps its UUID when TCGdex fixes a typo in its text |
+| `illustrations` | its artwork identity key (`art:<sha1>`, `card:<region>/<id>`, or `group:<name>`) | its id | `card:<card UUID>` of each card it holds: an illustration keeps its UUID when curated overrides or metadata refine its key |
 | `products` | `<family id>` | `tcgplayer:<lowest TCGplayer product id>`, else `id:<family id>` | its id, its TCGplayer and Cardmarket products |
 | `productReleases` | `<family id>:<language>` | `<family UUID>:<language>` | its id, its TCGplayer products |
 
@@ -72,7 +73,7 @@ from pkmjson import (
 )
 
 NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/ArthurG-data/pkmjson")
-KINDS = ("series", "sets", "cards", "printings", "oracles", "products", "productReleases")
+KINDS = ("series", "sets", "cards", "printings", "oracles", "illustrations", "products", "productReleases")
 # The registry before it was split per kind.
 LEGACY_REGISTRY = ROOT / "data" / "uuids.json"
 RENAMES = MAPPINGS / "tcgdex_renames.json"
@@ -84,7 +85,7 @@ OLD_LANGUAGE_ALIASES: dict[str, tuple[str, ...]] = {
 # Kinds with hundreds of thousands of records keep no bridges in the registry: their aliases are read from the files
 # as they were before the run instead. A record re-keyed from one run to the next keeps its UUID; one that left for
 # a run and came back under another key does not.
-TRANSIENT = {"cards", "printings", "oracles"}
+TRANSIENT = {"cards", "printings", "oracles", "illustrations"}
 # Kinds whose identity starts with another record's UUID, saved grouped by it to keep the file small.
 NESTED = {"printings"}
 
@@ -392,8 +393,18 @@ def spine_entries(series: dict, sets: dict, cards: dict[str, dict]):
         return {fp: Entry(f"fingerprint:{fp}", sorted(f"card:{c['uuid']}" for c in group),
                           [(c, "oracleId", "uuid") for c in group]) for fp, group in members.items()}
 
+    def illustration_entries(_):
+        import illustrations
+        identities = illustrations.illustration_keys(cards, sets)
+        members: dict[str, list[dict]] = collections.defaultdict(list)
+        for body in cards.values():
+            for c in body["cards"]:
+                members[identities[body["region"], c["id"]]].append(c)
+        return {ident: Entry(ident, sorted(f"card:{c['uuid']}" for c in group),
+                             [(c, "illustrationId", "oracleId") for c in group]) for ident, group in members.items()}
+
     return [("series", series_entries), ("sets", set_entries), ("cards", card_entries),
-            ("printings", printing_entries), ("oracles", oracle_entries)]
+            ("printings", printing_entries), ("oracles", oracle_entries), ("illustrations", illustration_entries)]
 
 
 @dataclass
@@ -414,7 +425,7 @@ class Spine:
 
     def stamp(self, previous: Spine | None = None) -> None:
         """Stamp every record, in place, and save the registry. `previous` is the spine as the files held it before
-        the run: its records' aliases bridge a re-keyed card, printing or oracle to its UUID."""
+        the run: its records' aliases bridge a re-keyed card, printing, oracle or illustration to its UUID."""
         registry = load_registry(self.registry_path)
         before = (previous or self).aliases()
         for kind, entries in spine_entries(self.series, self.sets, self.cards):
@@ -426,15 +437,18 @@ class Spine:
 
     def aliases(self) -> dict[str, dict[str, str]]:
         """{kind: {alias: the UUID its record holds}} of the TRANSIENT kinds, for records that already have one. An
-        oracle's alias `card:<card UUID>` names the oracle that card holds, whichever group the card falls in now."""
+        oracle's or illustration's alias `card:<card UUID>` names the UUID that card holds, whichever group it falls
+        in now."""
         try:
             live = self.live()
         except KeyError:   # records without UUIDs yet: nothing to bridge from
             return {}
         out = {kind: {a: u for e in live[kind].values() if (u := _uuid_of(e.targets[0])) for a in e.aliases}
-               for kind in TRANSIENT - {"oracles"}}
+               for kind in TRANSIENT - {"oracles", "illustrations"}}
         out["oracles"] = {f"card:{c['uuid']}": c["oracleId"] for body in self.cards.values() for c in body["cards"]
                           if c.get("uuid") and c.get("oracleId")}
+        out["illustrations"] = {f"card:{c['uuid']}": c["illustrationId"] for body in self.cards.values()
+                                for c in body["cards"] if c.get("uuid") and c.get("illustrationId")}
         return out
 
     def live(self) -> dict[str, dict[str, Entry]]:

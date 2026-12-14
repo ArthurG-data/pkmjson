@@ -181,6 +181,7 @@ def test_strict_cards_schema_rejects_untyped_or_unnormalized_gameplay_fields():
         "id": "zz1-1",
         "uuid": "00000000-0000-5000-8000-000000000001",
         "oracleId": "00000000-0000-5000-8000-000000000002",
+        "illustrationId": "00000000-0000-5000-8000-000000000004",
         "localId": "1",
         "category": "Pokemon",
         "name": {"en": "Pikachu"},
