@@ -427,7 +427,9 @@ class Spine:
         """Stamp every record, in place, and save the registry. `previous` is the spine as the files held it before
         the run: its records' aliases bridge a re-keyed card, printing, oracle or illustration to its UUID."""
         registry = load_registry(self.registry_path)
-        before = (previous or self).aliases()
+        before = previous.aliases() if previous is not None else {}
+        for kind, vals in self.aliases().items():
+            before.setdefault(kind, {}).update(vals)
         for kind, entries in spine_entries(self.series, self.sets, self.cards):
             assign_kind(registry, kind, entries(registry), before.get(kind))
         if previous is not None:
@@ -479,14 +481,14 @@ def errors(spine: Spine, registry: dict) -> list[str]:
     try:
         live = spine.live()
     except KeyError as error:   # a record a later kind's identity needs has no UUID yet
-        return [f"a record has no {error.args[0]}: run tools/uuids.py"]
+        return [f"a record has no {error.args[0]}: run the import chain, then tools/uuids.py"]
     for kind, entries in live.items():
         keys = registry[kind]["keys"]
         held: collections.Counter = collections.Counter()
         for rid, entry in sorted(entries.items()):
             values = {_uuid_of(t) for t in entry.targets}
             if None in values:
-                found.append(f"{kind} {rid} has no uuid: run tools/uuids.py")
+                found.append(f"{kind} {rid} has no uuid: run the import chain, then tools/uuids.py")
                 continue
             if len(values) > 1 or keys.get(entry.identity) not in values:
                 found.append(f"{kind} {rid}: uuid {sorted(values)[0]} is not {keys.get(entry.identity)}, the one "
@@ -548,43 +550,57 @@ def successors_since(spine: Spine, registry: dict, before: Spine, prior: dict) -
         record_successors(registry[kind], found, set(out.values()))
 
 
-# --- for the import tools -----------------------------------------------------------------------------------------
-
-
-def stamp(families: Iterable[Family], path: Path = UUIDS) -> None:
-    """Stamp the product families and releases a tool is about to write, and save the registry."""
-    registry = load_registry(path)
-    assign((f.data for f in families), registry)
-    save_registry(registry, path)
+def _has_git_ref(ref: str) -> bool:
+    return subprocess.run(["git", "rev-parse", "--verify", "--quiet", ref], cwd=ROOT,
+                          capture_output=True).returncode == 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--data", default=SEALED, type=Path)
+    parser.add_argument("--cards", default=CARDS, type=Path)
+    parser.add_argument("--sets", default=SETS, type=Path)
+    parser.add_argument("--series", default=SERIES, type=Path)
+    parser.add_argument("--registry", default=UUIDS, type=Path)
+    parser.add_argument("--previous-ref", metavar="REF", default=None,
+                        help="git ref of the previous stamped spine for transient aliases and redescribed printing "
+                             "successors (defaults to HEAD on repository paths; pass '' to disable)")
     parser.add_argument("--successors-since", metavar="REF", action="append", default=[],
                         help="also record the successors of the UUIDs that left since git REF (repeatable)")
     args = parser.parse_args(argv)
-    spine = Spine.load()
+    default_paths = (args.data, args.series, args.sets, args.cards, args.registry) == (SEALED, SERIES, SETS, CARDS, UUIDS)
+    if args.previous_ref is None:
+        previous_ref = "HEAD" if (default_paths and _has_git_ref("HEAD")) else None
+    else:
+        previous_ref = args.previous_ref or None
+    spine = Spine.load(args.data, args.series, args.sets, args.cards, args.registry)
     before = json.dumps([spine.series, spine.sets, spine.cards, [f.data for f in spine.families]])
     try:
-        spine.stamp()
+        if previous_ref is not None:
+            with tempfile.TemporaryDirectory() as tmp:
+                spine.stamp(spine_at(previous_ref, Path(tmp)))
+        else:
+            spine.stamp()
     except Conflict as error:
         print(error, file=sys.stderr)
         return 1
     if json.dumps([spine.series, spine.sets, spine.cards, [f.data for f in spine.families]]) != before:
-        write_json(SERIES, spine.series, indent=1)
-        write_json(SETS, spine.sets, indent=1)
+        if spine.series or args.series.exists():
+            write_json(args.series, spine.series, indent=1)
+        if spine.sets or args.sets.exists():
+            write_json(args.sets, spine.sets, indent=1)
         for key, body in spine.cards.items():
-            write_cards(CARDS / f"{key}.json", body)
+            write_cards(args.cards / f"{key}.json", body)
         for family in spine.families:
             write_family(family)
-    if LEGACY_REGISTRY.exists():
+    if default_paths and LEGACY_REGISTRY.exists():
         LEGACY_REGISTRY.unlink()
-    registry = load_registry()
+    registry = load_registry(args.registry)
     if args.successors_since:
         for ref in args.successors_since:
             with tempfile.TemporaryDirectory() as tmp:
                 successors_since(spine, registry, spine_at(ref, Path(tmp)), registry_at(ref))
-        save_registry(registry)
+        save_registry(registry, args.registry)
     live = spine.live()
     print("uuids: " + ", ".join(
         f"{len(live[k])} {k} ({len(set(registry[k]['keys'].values()) - {_uuid_of(e.targets[0]) for e in live[k].values()})} retired, "

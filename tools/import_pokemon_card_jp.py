@@ -28,7 +28,6 @@ import urllib.parse
 from collections import defaultdict
 from pathlib import Path
 
-import uuids
 from net import Fetcher
 from pkmjson import REVIEW, ROOT, SEALED, TCGDEX_API, Family, fold, load, validate, write_family, write_json
 
@@ -248,11 +247,10 @@ def main(argv: list[str] | None = None) -> int:
           f"{len(review)} official products to review")
     if args.dry_run:
         return 0
-    uuids.stamp(families)
     for family in changed.values():
         write_family(family)
     write_json(args.review / "pokemon-card-jp.json", review, indent=1)
-    errors = validate(load(args.data), args.data)
+    errors = validate(load(args.data), args.data, require_uuids=False)
     if errors:
         print("\n".join(errors[:50]), file=sys.stderr)
         return 1

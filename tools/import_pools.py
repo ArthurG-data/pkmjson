@@ -18,7 +18,6 @@ import argparse
 import sys
 from pathlib import Path
 
-import uuids
 from net import Fetcher
 from pkmjson import (
     MAPPINGS,
@@ -121,11 +120,10 @@ def main(argv: list[str] | None = None) -> int:
           f"{len(changed)} files changed")
     if args.dry_run:
         return 0
-    uuids.stamp([*(f for f in families if f.path not in {c.path for c in changed}), *changed])
     for family in changed:
         write_family(family)
     write_json(args.review / "pack-pools.json", {"skipped": sorted(review, key=lambda r: r["family"])}, indent=1)
-    errors = validate(load(args.data), args.data)
+    errors = validate(load(args.data), args.data, require_uuids=False)
     if errors:
         print("\n".join(errors[:50]), file=sys.stderr)
         return 1
