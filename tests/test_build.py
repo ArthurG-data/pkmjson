@@ -60,6 +60,12 @@ def test_the_committed_data_builds_release_files_their_schemas_describe():
     card = files["AllCards.json"]["data"]["international/svp-159"]
     assert printing["cardUuid"] == card["uuid"] and printing["oracleId"] == card["oracleId"]
     assert printing["illustrationId"] == card["illustrationId"]
+    assert card["id"] == "international/svp-159" and printing["id"] == "international/svp-159~fr"
+    # Contract version 2 is a mark on the four shared record files; standalone files keep their meta.
+    assert {files[f"{n}.json"]["meta"].get("contractVersion") for n in release_schema.RECORD_FILES} == {2}
+    assert "contractVersion" not in files["AllOracles.json"]["meta"]
+    assert "contractVersion" not in files["AllUuids.json"]["meta"]
+    assert "contractVersion" not in files["AllTranslations.json"]["meta"]
     assert "international/svp-159~fr" in card["printings"]
     ids = files["AllUuids.json"]["data"]
     assert ids["printings"][printing["uuid"]] == ["international/svp-159", "fr", ""]
@@ -164,14 +170,17 @@ def test_the_record_files_meet_the_shared_release_schema(tmp_path):
     assert files["AllOracles.json"]["meta"] == META
     assert files["AllUuids.schema.json"]["$id"].endswith("/AllUuids.schema.json")
     assert files["AllUuids.json"]["meta"] == META
+    assert files["AllCards.json"]["meta"] == {**META, "contractVersion": 2}
 
 
-def test_a_set_or_product_whose_id_is_not_its_key_is_refused():
-    records = {"AllSets": {"international/zz1": {"id": "international/zz2"}}, "AllCards": {},
+def test_a_record_whose_id_is_not_its_key_is_refused():
+    records = {"AllSets": {"international/zz1": {"id": "international/zz2"}},
+               "AllCards": {"international/zz1-1": {"id": "international/zz1-1"}},
                "AllPrintings": {"international/zz1-1~en": {"id": "zz1-1~en"}}, "AllProducts": {"zz1-box:en": {}},
                "AllOracles": {"11111111-1111-5111-8111-111111111111": {"oracleId": "22222222-2222-5222-8222-222222222222"}}}
     assert release_schema.id_errors(records) == [
-        "AllSets.json: international/zz1: id is international/zz2, not international/zz1",
+        "AllSets.json: international/zz1: id is international/zz2, not its key",
+        "AllPrintings.json: international/zz1-1~en: id is zz1-1~en, not its key",
         "AllProducts.json: zz1-box:en: has no id",
         "AllOracles.json: 11111111-1111-5111-8111-111111111111: oracleId is 22222222-2222-5222-8222-222222222222, "
         "not 11111111-1111-5111-8111-111111111111"]

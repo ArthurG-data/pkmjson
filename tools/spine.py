@@ -738,9 +738,10 @@ def all_cards_and_printings(
     mechanics_by_oracle: dict[str, tuple[list[str], bool]] | None = None,
     multi_cards_by_card: dict[str, dict] | None = None,
 ) -> tuple[dict[str, dict], dict[str, dict]]:
-    """AllCards, keyed `<region>/<card id>`, and AllPrintings, keyed `<region>/<printing id>`. A card lists its
-    printings by key and carries oracle-level `ruleBox`, `mechanics`, `legalities`, and optional `multiCard`; a
-    printing names its card, set and oracle by UUID and carries `tournamentLegal` and its image link."""
+    """AllCards, keyed `<region>/<card id>`, and AllPrintings, keyed `<region>/<printing id>`, each record with its
+    key as id. A card lists its printings by key and carries oracle-level `ruleBox`, `mechanics`, `legalities`, and
+    optional `multiCard`; a printing names its card, set and oracle by UUID and carries `tournamentLegal` and its image
+    link."""
     cfg = legality.load_formats() if rules is None else rules
     ntl = legality.compile_ntl(cfg)
     by_mech = mechanics.oracle_mechanics(spine) if mechanics_by_oracle is None else mechanics_by_oracle
@@ -761,7 +762,7 @@ def all_cards_and_printings(
             record = {k: v for k, v in card.items() if k not in ("versions", "imageLanguages")}
             mechs, rule_box = by_mech.get(card["oracleId"], ([], False))
             multi = by_multi.get(card_key)
-            record = {"uuid": card["uuid"], "id": card["id"], "region": region, "set": set_id, "setUuid": s["uuid"],
+            record = {"uuid": card["uuid"], "id": card_key, "region": region, "set": set_id, "setUuid": s["uuid"],
                       **{k: v for k, v in record.items() if k not in ("uuid", "id")},
                       "ruleBox": rule_box,
                       **({"mechanics": list(mechs)} if mechs else {}),
@@ -771,14 +772,15 @@ def all_cards_and_printings(
             cards[card_key] = record
             images = set(card.get("imageLanguages", []))
             for p in flat:
-                printing = {"uuid": p["uuid"], "id": p["id"], "cardUuid": card["uuid"], "oracleId": card["oracleId"],
+                key = f"{region}/{p['id']}"
+                printing = {"uuid": p["uuid"], "id": key, "cardUuid": card["uuid"], "oracleId": card["oracleId"],
                             "illustrationId": card["illustrationId"],
                             "card": card_key, "region": region, "set": set_id, "setUuid": s["uuid"],
                             "localId": card["localId"], **{k: v for k, v in p.items() if k not in ("uuid", "id")},
                             "tournamentLegal": legality.is_tournament_legal(card, s, p, ntl)}
                 if p["language"] in images and serie:
                     printing["image"] = image(serie, set_id, card["localId"], p["language"])
-                prints[f"{region}/{p['id']}"] = printing
+                prints[key] = printing
     return cards, prints
 
 

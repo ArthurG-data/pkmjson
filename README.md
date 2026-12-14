@@ -33,11 +33,12 @@ Each release attaches eight files to a GitHub release, each with its JSON schema
 | `AllUuids.json` | kind, then UUID | every UUID and the natural key of its record: a set's or series' `<region>/<code>`, a card's key and oracle id, a printing's card key, language and version key, an oracle's cards, an illustration's cards, a product release's key and family UUID. It is 19 MB, for a reader that only needs to match its own rows to pkmjson's UUIDs. It keeps this shape until its readers have moved to `Uuids.json` |
 | `AllTranslations.json` | language, then enum | localised labels for TCGdex's English enum keys across 12 languages (`de`, `es`, `fr`, `it`, `pt` from TCGdex, plus curated official Pokémon TCG terms for `es-mx`, `id`, `ja`, `ko`, `th`, `zh-cn`, `zh-tw`). Cards and printings state their category, rarity, stage, types, finishes and so on as English keys; any key a language lacks is shown in English |
 
-Every file is `{"meta": {"version", "date", "sources"}, "data": {...}}`, and `Uuids.json` adds `meta.uuidsVersion`.
-All eight come from one build, so a reader that downloads them separately can check that the versions agree.
-`version` has no leading `v`. `date` is the UTC day the data last changed (the last commit to `sets/`, `data/`,
-`mappings/formats.json`, `mappings/mechanics.json`, or `mappings/illustrations.json`), so one commit always builds the same bytes. `sources.tcgdex` is
-the TCGdex commit the cards come from.
+Every file is `{"meta": {"version", "date", "sources"}, "data": {...}}`. The four shared record files (`AllSets`,
+`AllCards`, `AllPrintings`, `AllProducts`) add `meta.contractVersion` (below), and `Uuids.json` adds
+`meta.uuidsVersion`. All eight come from one build, so a reader that downloads them separately can check that the
+versions agree. `version` has no leading `v`. `date` is the UTC day the data last changed (the last commit to `sets/`,
+`data/`, `mappings/formats.json`, `mappings/mechanics.json`, or `mappings/illustrations.json`), so one commit always
+builds the same bytes. `sources.tcgdex` is the TCGdex commit the cards come from.
 
 Format `legalities` on `AllOracles.json` and `AllCards.json` are computed at the oracle level from
 `mappings/formats.json` (no future tournament-legal-date gating; JP Standard's print-level restriction on unmarked
@@ -50,14 +51,14 @@ A release also attaches `dataset_release.schema.json` and `dataset_uuids.schema.
 download). AllPrintings is 95 MB and 9 MB gzipped.
 
 pkmjson, opjson, rbjson and ygjson share a release contract (`docs/architecture/DATASET_UUID_CONTRACT.md` in
-AutoMana), so one reader handles their identity and their files the same way. Every record of the four shared record
-files (`AllSets`, `AllCards`, `AllPrintings`, `AllProducts`) has an `id`, and a set's and a product's is its key. A
-card's and a printing's `id` is still TCGdex's, without the region its key has: it gains the region in a minor release,
-once AutoMana reads both forms. The two shared schemas are AutoMana's, copied unchanged. `AllSets.schema.json` and the
-other three shared record schemas extend `dataset_release.schema.json`. They have no `$id`, so a validator finds the
-shared schema by its file name: in Python, put both copies in a `referencing.Registry` under their file names and pass
-it to `Draft202012Validator(..., registry=...)`. `AllOracles.schema.json` is standalone like `AllUuids.schema.json` and
-`AllTranslations.schema.json`.
+AutoMana), so one reader handles their identity and their files the same way. pkmjson meets its version 2, which
+`meta.contractVersion` says in the four shared record files (`AllSets`, `AllCards`, `AllPrintings`, `AllProducts`).
+Every record of those files has an `id`, its key, region included. A card's TCGdex id is its `id` without the region:
+earlier releases gave a card and a printing TCGdex's id alone (`svp-159`, `svp-159~en`). The two shared schemas are
+AutoMana's, copied unchanged. `AllSets.schema.json` and the other three shared record schemas extend
+`dataset_release.schema.json`. They have no `$id`, so a validator finds the shared schema by its file name: in Python,
+put both copies in a `referencing.Registry` under their file names and pass it to `Draft202012Validator(...,
+registry=...)`. `AllOracles.schema.json` is standalone like `AllUuids.schema.json` and `AllTranslations.schema.json`.
 
 ### Resolving a UUID
 
