@@ -184,8 +184,9 @@ def schemas() -> dict[str, dict]:
         "items": {"$ref": "#/$defs/mechanic"},
     }
     rule_box_prop = {
-        "description": "Whether this card/oracle carries a Rule Box (EX, ex, MEGA, GX, V, VMAX, VSTAR, V-UNION, "
-                       "BREAK, LV.X, LEGEND, Radiant, or Prism Star).",
+        "description": "Whether this card/oracle carries a Rule Box (EX, ex — including Pokémon TCG Pocket ex — MEGA, "
+                       "GX, V, VMAX, VSTAR, V-UNION, BREAK, LV.X, LEGEND, Radiant, or Prism Star). GLC exclusion "
+                       "applies only to paper TCG.",
         "type": "boolean",
     }
     card = copy.deepcopy(card_defs["card"])
@@ -217,6 +218,30 @@ def schemas() -> dict[str, dict]:
                 "items": uuid,
             },
         },
+        "allOf": [
+            {
+                "if": {"properties": {"type": {"const": "legend"}}},
+                "then": {
+                    "properties": {
+                        "part": {"maximum": 2},
+                        "totalParts": {"const": 2},
+                        "parts": {"minItems": 2, "maxItems": 2},
+                        "partUuids": {"minItems": 2, "maxItems": 2},
+                    },
+                },
+            },
+            {
+                "if": {"properties": {"type": {"const": "v-union"}}},
+                "then": {
+                    "properties": {
+                        "part": {"maximum": 4},
+                        "totalParts": {"const": 4},
+                        "parts": {"minItems": 4, "maxItems": 4},
+                        "partUuids": {"minItems": 4, "maxItems": 4},
+                    },
+                },
+            },
+        ],
     }
     legality_val = {"enum": ["legal", "banned", "not_legal"]}
     legalities = {

@@ -84,9 +84,11 @@ _JA_NON_OWNER_PREFIXES = frozenset({
     "トウホク",
     "ヒロシマ",
     "フクオカ",
+    "ホロン",
     "救助隊DX",
     "トーチ",
     "レイカザ",
+    "日当たり",
     "未定",
     "雨",
 })
@@ -102,6 +104,7 @@ _RE_BREAK = re.compile(r"(?:\s|-|(?<=[^\x00-\x7f]))BREAK$")
 _RE_LVX = re.compile(r"(?:\s|-)LV\.X$", re.IGNORECASE)
 _RE_LEGEND = re.compile(r"(?:\s|-|(?<=[^\x00-\x7f]))LEGEND$")
 _RE_SP_EN = re.compile(r"\s(?:G|GL|E4|4|C|FB)(?:\s+LV\.X)?$")
+_RE_SP_JA = re.compile(r"(?:\s|(?<=[^\x00-\x7f]))(?:GL|FB|G|C|4|四天王)(?:\s*LV\.X)?$")
 _RE_MEGA_XY_EN = re.compile(r"^M\s+.+(?:\s|-)EX$")
 _RE_MEGA_ME_EN = re.compile(r"^Mega\s+.+\s+ex$")
 _RE_GOLD_STAR_EN = re.compile(r"(?:[☆★]|\sStar)(?:\s+δ)?$")
@@ -172,11 +175,11 @@ def card_mechanics(card: dict, set_entry: dict | None = None) -> set[str]:
     ):
         mechs.add("gold-star")
 
-    # V-family stages/suffixes (exclude Unown V from DP6).
-    if stage == "VMAX" or any(_RE_VMAX.search(v) for v in primary):
-        mechs.add("vmax")
-    elif stage == "VSTAR" or any(_RE_VSTAR.search(v) for v in primary):
+    # V-family stages/suffixes (check VSTAR before VMAX as defense in depth; exclude Unown V from DP6).
+    if stage == "VSTAR" or any(_RE_VSTAR.search(v) for v in primary):
         mechs.add("vstar")
+    elif stage == "VMAX" or any(_RE_VMAX.search(v) for v in primary):
+        mechs.add("vmax")
     elif stage == "V-UNION" or any(_RE_VUNION.search(v) for v in primary):
         mechs.add("v-union")
     elif (suffix == "V" or any(_RE_V.search(v) for v in primary)) and not en.startswith("Unown "):
@@ -194,7 +197,11 @@ def card_mechanics(card: dict, set_entry: dict | None = None) -> set[str]:
     if suffix == "Prime":
         mechs.add("prime")
 
-    if suffix == "SP" or (en and _RE_SP_EN.search(en) and not en.startswith("Unown ")):
+    if (
+        suffix == "SP"
+        or (en and _RE_SP_EN.search(en) and not en.startswith("Unown "))
+        or (not en and ja and _RE_SP_JA.search(ja) and not ja.startswith("アンノーン"))
+    ):
         mechs.add("sp")
 
     is_gx = suffix in ("GX", "TAG TEAM-GX") or any(_RE_GX.search(v) for v in primary)
@@ -234,8 +241,9 @@ def card_mechanics(card: dict, set_entry: dict | None = None) -> set[str]:
         mechs.add("ultra-beast")
 
     # Owner's Pokémon (e.g. Brock's Onix, Rocket's Mewtwo, Iono's Bellibolt ex, Team Rocket's Mewtwo ex).
+    # Holon is a region ("Holon's Magneton"), not a Trainer.
     if en:
-        if "'s " in en or "\u2019s " in en:
+        if ("'s " in en or "\u2019s " in en) and not en.startswith(("Holon's ", "Holon\u2019s ")):
             mechs.add("owners-pokemon")
     elif ja and "の" in ja and not ja.endswith("の星"):
         prefix = ja.split("の", 1)[0]
@@ -317,7 +325,8 @@ def mechanics_errors(
     formats_path: Path | None = None,
 ) -> list[str]:
     """Validate ``mappings/mechanics.json`` cross-references against ``spine``, multi-card group invariants,
-    ``tcgdex.CARD_FIXES`` targets, and consistency with ``mappings/formats.json`` ``aceSpecCards``."""
+    stage-vs-name consistency, ``tcgdex.CARD_FIXES`` targets, and consistency with ``mappings/formats.json``
+    ``aceSpecCards``."""
     mech_path = MECHANICS_PATH if path is None else path
     cfg = load_mechanics(mech_path)
     key_to_oracle = _card_key_to_oracle(spine)
@@ -348,6 +357,22 @@ def mechanics_errors(
         if "ex" in mechs and "ex-bw-xy" in mechs:
             errors.append(f"oracle {oid}: carries both 'ex' and 'ex-bw-xy' mechanics")
 
+    # Stage-vs-name invariant: VSTAR, VMAX, and V-UNION Pokémon must have matching stage and name suffix.
+    stage_checks = ((_RE_VSTAR, "VSTAR"), (_RE_VMAX, "VMAX"), (_RE_VUNION, "V-UNION"))
+    for body in spine.cards.values():
+        reg = body["region"]
+        for card in body["cards"]:
+            if card.get("category") != "Pokemon":
+                continue
+            primary = _primary_names(card)
+            stage = card.get("stage")
+            for rx, want in stage_checks:
+                name_matches = any(rx.search(v) for v in primary)
+                if name_matches and stage != want:
+                    errors.append(f"{reg}/{card['id']}: name ends in {want} but stage is {stage!r}")
+                elif stage == want and not name_matches:
+                    errors.append(f"{reg}/{card['id']}: stage is {want!r} but primary name {primary!r} does not end in {want}")
+
     expected_parts = {"legend": 2, "v-union": 4}
     seen_multi: dict[str, int] = {}
     for idx, group in enumerate(cfg.get("multiCard") or ()):
@@ -375,6 +400,27 @@ def mechanics_errors(
                 errors.append(f"{mech_path}: multiCard[{idx}] member {ck} does not carry mechanic {mtype!r}")
         if len(sets_in_group) > 1:
             errors.append(f"{mech_path}: multiCard[{idx}] spans multiple sets {sorted(sets_in_group)}")
+
+    # Every LEGEND or V-UNION card must either belong to a multiCard group or be explicitly waived in incompleteMultiCard.
+    incomplete_multi: set[str] = set()
+    for ck in cfg.get("incompleteMultiCard") or ():
+        oid = key_to_oracle.get(ck)
+        if oid is None:
+            errors.append(f"{mech_path}: incompleteMultiCard names missing card {ck}")
+            continue
+        if ck in seen_multi:
+            errors.append(f"{mech_path}: incompleteMultiCard lists {ck} which is already in multiCard[{seen_multi[ck]}]")
+            continue
+        mechs, _ = by_oracle[oid]
+        if "legend" not in mechs and "v-union" not in mechs:
+            errors.append(f"{mech_path}: incompleteMultiCard entry {ck} does not carry 'legend' or 'v-union'")
+            continue
+        incomplete_multi.add(ck)
+
+    for ck, oid in sorted(key_to_oracle.items()):
+        mechs, _ = by_oracle[oid]
+        if ("legend" in mechs or "v-union" in mechs) and ck not in seen_multi and ck not in incomplete_multi:
+            errors.append(f"{mech_path}: {ck} carries legend/v-union but is in neither multiCard nor incompleteMultiCard")
 
     # Ensure every curated upstream fix in tools/tcgdex.py still targets an existing card.
     if path is None:

@@ -62,6 +62,14 @@
       "items": {
         "$ref": "#/$defs/multiCardGroup"
       }
+    },
+    "incompleteMultiCard": {
+      "description": "Explicit waiver list of LEGEND or V-UNION card keys whose partner cards are missing upstream in TCGdex.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/cardKey"
+      }
     }
   },
   "$defs": {
