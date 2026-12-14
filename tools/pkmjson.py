@@ -202,8 +202,14 @@ def _where(f: Family, data_dir: Path) -> Path:
     return f.path.relative_to(data_dir)
 
 
-def _schema_errors(families: list[Family], data_dir: Path) -> list[str]:
-    schema = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+def _schema_errors(families: list[Family], data_dir: Path, require_uuids: bool = True) -> list[str]:
+    schema_doc = SCHEMA
+    if not require_uuids:
+        schema_doc = json.loads(json.dumps(SCHEMA))
+        schema_doc["required"] = [k for k in schema_doc["required"] if k != "uuid"]
+        rel = schema_doc["$defs"]["release"]
+        rel["required"] = [k for k in rel["required"] if k != "uuid"]
+    schema = Draft202012Validator(schema_doc, format_checker=FormatChecker())
     return [f"{_where(f, data_dir)}: {'/'.join(map(str, e.path)) or '(root)'}: {e.message}"
             for f in families for e in schema.iter_errors(f.data)]
 
@@ -274,11 +280,12 @@ def _owner_errors(by_id: dict[str, Family], data_dir: Path) -> list[str]:
             for (site, pid), fids in sorted(owners.items()) if len(fids) > 1]
 
 
-def validate(families: Iterable[Family], data_dir: Path, sets: dict | None = None) -> list[str]:
+def validate(families: Iterable[Family], data_dir: Path, sets: dict | None = None, *,
+             require_uuids: bool = True) -> list[str]:
     """Every problem of the product families found offline, as 'path: message'. Empty when they are valid. With
     `sets` (sets/sets.json), each family's set must be in it. The UUIDs are tools/uuids.py's to check."""
     families = list(families)
-    errors = _schema_errors(families, data_dir)
+    errors = _schema_errors(families, data_dir, require_uuids=require_uuids)
     if errors:
         return errors
     by_id: dict[str, Family] = {}

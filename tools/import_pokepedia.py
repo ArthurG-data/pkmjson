@@ -17,7 +17,6 @@ import sys
 import urllib.parse
 from pathlib import Path
 
-import uuids
 from import_tcgplayer import NUMBER_WORDS
 from net import Fetcher
 from pkmjson import (
@@ -311,12 +310,11 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(titles)} Poképédia pages, {len(added)} French releases added, {len(review)} to review")
     if args.dry_run:
         return 0
-    uuids.stamp(families)
     for family in catalog.families:
         if family.path in changed_paths:
             write_family(family)
     write_json(args.review / "pokepedia.json", review, indent=1)
-    errors = validate(load(args.data), args.data)
+    errors = validate(load(args.data), args.data, require_uuids=False)
     if errors:
         print("\n".join(errors[:50]), file=sys.stderr)
         return 1

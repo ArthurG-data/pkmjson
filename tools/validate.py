@@ -20,6 +20,13 @@ import spine
 import uuids
 from pkmjson import CARDS, SEALED, SERIES, SETS, UUIDS, file_errors, validate, validate_cards
 
+MISSING_UUID_MARKERS = (
+    "'uuid' is a required property",
+    "'oracleId' is a required property",
+    "'illustrationId' is a required property",
+    "has no uuid",
+)
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -48,6 +55,9 @@ def main(argv: list[str] | None = None) -> int:
         errors += uuids.history_errors(uuids.registry_at(args.since), uuids.load_registry(args.registry))
     if not errors and args.online:
         errors = validate_cards(whole.families, args.data)
+    if any(any(m in err for m in MISSING_UUID_MARKERS) for err in errors):
+        if not any("tools/uuids.py" in err and "import chain" in err for err in errors):
+            errors.append("records are missing UUIDs: run the import chain (tools/refresh.py), then tools/uuids.py")
     for error in errors:
         print(error, file=sys.stderr)
     cards = sum(len(b["cards"]) for b in whole.cards.values())

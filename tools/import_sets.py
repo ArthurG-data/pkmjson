@@ -28,7 +28,6 @@ import urllib.parse
 from collections.abc import Callable
 from pathlib import Path
 
-import uuids
 from import_pokemon_card_jp import clean_title, key, official_products, pack_name, release_day
 from net import Fetcher
 from pkmjson import (
@@ -293,11 +292,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         return 0
     write_json(args.out, sets, indent=1)
-    uuids.stamp(families)
     for family in changed.values():
         write_family(family)
     write_json(args.review / "sets.json", {"missing_logo": missing_logo}, indent=1)
-    errors = validate(load(args.data), args.data)
+    errors = validate(load(args.data), args.data, require_uuids=False)
     if errors:
         print("\n".join(errors[:50]), file=sys.stderr)
         return 1

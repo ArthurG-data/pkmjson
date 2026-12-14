@@ -242,8 +242,9 @@ and it is that one's nearest too. `tools/uuids.py --successors-since <ref>` appl
 at a git ref and now, for UUIDs that left before successors were recorded.
 
 `validate.py --since <ref>` refuses a registry that dropped or changed a UUID the registry at `<ref>` gave. CI runs
-it on every pull request and push. Every import tool stamps the UUIDs before it writes. After a hand edit, run
-`tools/uuids.py`.
+it on every pull request and push. Import tools write unstamped records; `tools/uuids.py` stamps every record once at
+the end of the import chain (so later tools can attach bridging ids before a UUID is assigned). After running any
+importer or making a hand edit, run `tools/uuids.py`.
 
 ## Where the data comes from
 

@@ -170,3 +170,92 @@ def test_a_registry_saved_before_successors_were_recorded_loads_with_none(tmp_pa
     del saved["successors"]
     (tmp_path / "products.json").write_text(json.dumps(saved))
     assert uuids.load_registry(tmp_path) == registry
+
+
+def test_stamping_once_at_end_of_chain_gives_bridged_uuid(tmp_path):
+    """Issue #22: when an early importer writes a new/renamed record without stamping and a later importer attaches
+    the bridging id, stamping once via tools/uuids.py at the end bridges the record to its existing UUID."""
+    from pkmjson import ROOT, load, write_family, write_json
+
+    sealed, reg = tmp_path / "sealed", tmp_path / "uuids"
+    sets_path, series_path, cards_dir = tmp_path / "sets.json", tmp_path / "series.json", tmp_path / "cards"
+    cards_dir.mkdir()
+    write_json(series_path, {})
+    write_json(sets_path, {"international/zz1": {"region": "international", "set": "zz1", "game": "tcg",
+                                                 "setType": "expansion", "market": "international",
+                                                 "cardDataStatus": "empty", "languages": {}}})
+    old_path = sealed / "international" / "zz1" / "zz1-old-box.json"
+    write_family(Family(old_path, _family("zz1-old-box", languages=("en",), cardmarket=784949)))
+    cli = ["--data", str(sealed), "--cards", str(cards_dir), "--sets", str(sets_path),
+           "--series", str(series_path), "--registry", str(reg)]
+    assert uuids.main(cli) == 0
+    old_uuid = load(sealed)[0].data["uuid"]
+
+    # Step 1 (early importer): replaces the family under a new id & TCGplayer id, without stamping yet.
+    old_path.unlink()
+    new_path = sealed / "international" / "zz1" / "zz1-new-box.json"
+    write_family(Family(new_path, _family("zz1-new-box", 999999, languages=("en",))))
+    # Step 2 (later importer): attaches the Cardmarket id that bridges to the existing UUID.
+    later = json.loads(new_path.read_text(encoding="utf-8"))
+    later["identifiers"] = {"cardmarketProductId": 784949}
+    write_family(Family(new_path, later))
+    # Step 3 (end of chain): tools/uuids.py stamps once and bridges to old_uuid.
+    assert uuids.main(cli) == 0
+    stamped = load(sealed)[0].data
+    assert stamped["uuid"] == old_uuid
+    assert stamped["releases"][0]["uuid"]
+
+    # Running tools/uuids.py a second time changes nothing.
+    before_bytes = {p: p.read_bytes() for p in sorted(tmp_path.rglob("*.json"))}
+    assert uuids.main(cli) == 0
+    assert {p: p.read_bytes() for p in sorted(tmp_path.rglob("*.json"))} == before_bytes
+    assert not hasattr(uuids, "stamp"), "importers must not have a mid-chain uuids.stamp() helper"
+    assert (ROOT / "tools" / "uuids.py").exists()
+
+
+def test_no_import_tool_stamps_uuids():
+    """No tools/import_*.py may import uuids or call .stamp(); only tools/uuids.py stamps."""
+    import ast
+
+    from pkmjson import ROOT
+
+    for path in sorted((ROOT / "tools").glob("import_*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                assert all(alias.name != "uuids" for alias in node.names), f"{path.name} must not import uuids"
+            elif isinstance(node, ast.ImportFrom):
+                assert node.module != "uuids", f"{path.name} must not import from uuids"
+            elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+                assert node.func.attr != "stamp", f"{path.name} must not call .stamp()"
+
+
+def test_validate_names_chain_and_uuids_when_records_lack_uuids(tmp_path, capsys):
+    """validate.py tells the user to run the import chain, then tools/uuids.py when any record has no UUID."""
+    import validate as validate_mod
+    from conftest import card, write_spine
+    from pkmjson import write_family, write_json
+
+    whole = write_spine(tmp_path, [card("zz1-1")], [_family("zz1-box", 7)])
+    # Remove UUID from the product family to simulate a standalone importer run before tools/uuids.py.
+    fam = whole.families[0]
+    fam_no_uuid = copy.deepcopy(fam.data)
+    fam_no_uuid.pop("uuid")
+    write_family(Family(fam.path, fam_no_uuid))
+    cli = ["--data", str(tmp_path / "data" / "sealed"), "--cards", str(tmp_path / "data" / "cards"),
+           "--sets", str(tmp_path / "sets" / "sets.json"), "--series", str(tmp_path / "sets" / "series.json"),
+           "--registry", str(tmp_path / "data" / "uuids")]
+    assert validate_mod.main(cli) == 1
+    err = capsys.readouterr().err
+    assert "tools/uuids.py" in err and "import chain" in err
+
+    # Also verify missing UUID on sets/sets.json triggers the same fix hint.
+    write_family(fam)
+    sets_path = tmp_path / "sets" / "sets.json"
+    sets_doc = json.loads(sets_path.read_text(encoding="utf-8"))
+    sets_doc["international/zz1"].pop("uuid")
+    write_json(sets_path, sets_doc, indent=1)
+    assert validate_mod.main(cli) == 1
+    err = capsys.readouterr().err
+    assert "tools/uuids.py" in err and "import chain" in err
+

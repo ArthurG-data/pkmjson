@@ -11,7 +11,7 @@ It writes:
 - data/cards/<region>/<set>.json: the set's cards, each with its printings (see tools/tcgdex.py for the rules);
 - data/translations.json: TCGdex's meta/translations merged with mappings/translations.json (upstream wins on key conflict), giving localised enum labels across all 12 active card languages.
 
-Every UUID is kept or given by tools/uuids.py before anything is written. The repository's placeholders do not
+Run tools/uuids.py after the import chain to stamp every UUID. The repository's placeholders do not
 make it in, and review/tcgdex.json says why: a set file that declares another file's set id, and the cards filed
 under it.
 
@@ -26,7 +26,6 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import tcgdex
-import uuids
 from pkmjson import CARDS, MAPPINGS, REVIEW, SERIES, SETS, TRANSLATIONS, read_json, write_cards, write_json
 
 # The card fields kept as TCGdex states them, in this order. A card's set, number and variants become the record's
@@ -452,20 +451,11 @@ def main(argv: list[str] | None = None) -> int:
           f"{len(review)} to review")
     if args.dry_run:
         return 0
-    previous = uuids.Spine.load()
-    spine = uuids.Spine.load()
-    spine.series, spine.sets = series, sets
-    spine.cards = {f"{r}/{s}": body for (r, s), body in files.items()}
-    try:
-        spine.stamp(previous)
-    except uuids.Conflict as error:
-        print(error, file=sys.stderr)
-        return 1
-    write_json(args.series, spine.series, indent=1)
-    write_json(args.sets, spine.sets, indent=1)
+    write_json(args.series, series, indent=1)
+    write_json(args.sets, sets, indent=1)
     stale = {p for p in args.cards.rglob("*.json")}
-    for key, body in spine.cards.items():
-        path = args.cards / f"{key}.json"
+    for (region, set_id), body in files.items():
+        path = args.cards / f"{region}/{set_id}.json"
         write_cards(path, body)
         stale.discard(path)
     for path in stale:

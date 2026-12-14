@@ -29,7 +29,6 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import uuids
 from net import Fetcher
 from pkmjson import (
     MAPPINGS,
@@ -990,12 +989,6 @@ def main(argv: list[str] | None = None) -> int:
           f"{complete} complete, {len(review)} to review")
     if args.dry_run:
         return 0
-    written = {f.data["id"] for _, f in moves}
-    try:
-        uuids.stamp([*(f for f in existing if f.data["id"] not in written), *(f for _, f in moves)])
-    except uuids.Conflict as error:
-        print(error, file=sys.stderr)
-        return 1
     for old, family in moves:
         write_family(family)
         if old != family.path and old.exists():
@@ -1004,7 +997,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.group and review_path.exists():
         review = merge_review(read_json(review_path), review, {d.product["productId"] for d in matcher.drafts})
     write_json(review_path, review, indent=1)
-    errors = validate(load(args.data), args.data)
+    errors = validate(load(args.data), args.data, require_uuids=False)
     if errors:
         print("\n".join(errors[:50]), file=sys.stderr)
         return 1

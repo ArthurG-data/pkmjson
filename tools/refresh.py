@@ -10,11 +10,11 @@ The importers share data/ and sets/, so the order matters:
 3. import_pokepedia adds French releases, naming their booster packs from sets/sets.json.
 4. import_sets writes sets/sets.json from the names those releases hold, and names each set's booster pack.
 5. import_pools gives the booster packs their pools.
-6. uuids stamps anything left without a UUID.
+6. uuids stamps every record once, after the whole import chain.
 7. validate checks the result.
 
-Running one importer alone leaves the data half rebuilt; this runs them all. --refresh fetches every source again
-instead of reading .cache/. It stops at the first step that fails.
+Running one importer alone leaves the data half rebuilt and without newly stamped UUIDs; this runs them all. --refresh
+fetches every source again instead of reading .cache/. It stops at the first step that fails.
 """
 from __future__ import annotations
 
