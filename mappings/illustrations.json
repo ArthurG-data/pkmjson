@@ -165,6 +165,13 @@
       ],
       "note": "Terastal Festival ex / SVP 177 Box Promo Bloodmoon Ursaluna ex (aky CG Works), distinct from Twilight Masquerade sv06-141."
     },
+    "brandon-swsh12-full-art": {
+      "cards": [
+        "asia/S12-112",
+        "international/swsh12-188"
+      ],
+      "note": "Silver Tempest / Paradigm Trigger Full Art Brandon (JP S12-112 has missing rarity)"
+    },
     "brandon-swsh12-rainbow": {
       "cards": [
         "asia/S12-120",
@@ -215,12 +222,6 @@
       ],
       "note": "Distinct pop8 artwork for Carnivine (Kouki Saitou), separated from dp1-21."
     },
-    "celebi-np-29": {
-      "cards": [
-        "international/np-29"
-      ],
-      "note": "Nintendo Black Star Promo NP-29 Celebi (Hajime Kusajima), distinct from WOTC Black Star Promo basep-50."
-    },
     "charizard-ex-sv03-full-art": {
       "cards": [
         "asia/SV3-125",
@@ -270,6 +271,13 @@
       ],
       "note": "Brilliant Stars / Star Birth Full Art Cheren's Care (Ryuta Fuse); TCGdex omits rarity on S9-115."
     },
+    "cherens-care-swsh9-rainbow": {
+      "cards": [
+        "asia/S9-123",
+        "international/swsh9-177"
+      ],
+      "note": "Brilliant Stars / Star Birth Rainbow Rare Cheren's Care (JP S9-123 has missing rarity)"
+    },
     "cherish-ball-sm11-gold": {
       "cards": [
         "asia/SM11-113",
@@ -286,6 +294,7 @@
     "cherubi-swsh125-011": {
       "cards": [
         "asia/S-P-067",
+        "asia/S-P-158",
         "international/swsh12.5-011"
       ],
       "note": "Crown Zenith / S-P-067 Cherubi (Lee HyunJung)."
@@ -308,6 +317,13 @@
         "international/sv02-234"
       ],
       "note": "Paldea Evolved / Clay Burst Full Art Chi-Yu ex (PLANETA Yamashita); TCGdex omits rarity on SV2D-085."
+    },
+    "chien-pao-ex-sv02-full-art": {
+      "cards": [
+        "asia/SV2P-085",
+        "international/sv02-236"
+      ],
+      "note": "Paldea Evolved / Snow Hazard Full Art Chien-Pao ex (JP SV2P-085 has missing rarity)"
     },
     "chien-pao-ex-sv02-hyper-rare": {
       "cards": [
@@ -430,6 +446,13 @@
       ],
       "note": "Brilliant Stars / Star Birth Full Art Cynthia's Ambition (Megumi Mizutani); TCGdex omits rarity on S9-114."
     },
+    "cynthias-ambition-swsh9-rainbow": {
+      "cards": [
+        "asia/S9-122",
+        "international/swsh9-178"
+      ],
+      "note": "Brilliant Stars / Star Birth Rainbow Rare Cynthia's Ambition (JP S9-122 has missing rarity)"
+    },
     "darkrai-ex-bwp-bw46": {
       "cards": [
         "international/bwp-BW46"
@@ -463,6 +486,7 @@
     },
     "dhelmise-v-swsh1": {
       "cards": [
+        "asia/SC1b-019",
         "international/swsh1-9",
         "international/swsh4.5-9"
       ],
@@ -580,6 +604,7 @@
     "exp-share-sv01": {
       "cards": [
         "asia/SV1S-072",
+        "asia/SVDs-151",
         "international/sv01-174"
       ],
       "note": "Scarlet & Violet era Exp. Share (Toyste Beach), distinct from XY, SM, and SWSH artworks."
@@ -712,9 +737,17 @@
     "garchomp-ex-sv04-full-art": {
       "cards": [
         "asia/SV3a-076",
+        "asia/SV3s-197",
         "international/sv04-219"
       ],
       "note": "Paradox Rift / Raging Surf Full Art Garchomp ex (5ban Graphics); TCGdex omits rarity on SV3a-076."
+    },
+    "garchomp-ex-sv04-hyper-rare": {
+      "cards": [
+        "asia/SV3a-090",
+        "international/sv04-260"
+      ],
+      "note": "Paradox Rift / Raging Surf Gold Hyper Rare Garchomp ex (JP SV3a-090 has missing rarity)"
     },
     "gengar-swshp-241": {
       "cards": [
@@ -739,6 +772,7 @@
     "glimmora-ex-sv03-full-art": {
       "cards": [
         "asia/SV3-124",
+        "asia/SV3s-202",
         "international/sv03-213"
       ],
       "note": "Obsidian Flames / Ruler of the Black Flame Full Art Glimmora ex (5ban Graphics); TCGdex omits rarity on SV3-124."
@@ -824,6 +858,7 @@
     },
     "indeedee-v-swsh45-alt": {
       "cards": [
+        "asia/S4a-084",
         "international/swsh4.5-39"
       ],
       "note": "Shining Fates alt-art Indeedee V (5ban Graphics), distinct from Sword & Shield Base swsh1-91."
@@ -882,6 +917,7 @@
     "iron-valiant-ex-sv04-full-art": {
       "cards": [
         "asia/SV4M-080",
+        "asia/SV4s-162",
         "international/sv04-225"
       ],
       "note": "Paradox Rift / Future Flash Full Art Iron Valiant ex (aky CG Works); TCGdex omits rarity on SV4M-080."
@@ -1332,6 +1368,7 @@
     "nest-ball-sm1": {
       "cards": [
         "asia/SM1M-055",
+        "asia/SM4p-092",
         "asia/SM5S-056",
         "international/sm1-123"
       ],
@@ -1464,6 +1501,7 @@
     "pidgeot-ex-sv03-full-art": {
       "cards": [
         "asia/SV3-128",
+        "asia/SV3s-207",
         "international/sv03-217"
       ],
       "note": "Obsidian Flames / Ruler of the Black Flame Full Art Pidgeot ex (takuyoa); TCGdex omits rarity on SV3-128."
@@ -1558,16 +1596,14 @@
       ],
       "note": "XY era Poké Ball (5ban Graphics) including uncredited XY Trainer Kit reprints."
     },
-    "pokemon-catcher-bw-xy-5ban": {
+    "pokemon-catcher-xy-5ban": {
       "cards": [
-        "international/bw10-83",
-        "international/bw2-95",
         "international/tk-xy-n-14",
         "international/tk-xy-sy-23",
         "international/xy0-36",
         "international/xy9-105"
       ],
-      "note": "BW/XY era Pokémon Catcher (5ban Graphics) including uncredited XY Trainer Kit reprints."
+      "note": "XY-era Poké Ball Pokémon Catcher artwork by 5ban Graphics (and uncredited XY Trainer Kit reprints), distinct from BW2/BW10 artwork"
     },
     "pokemon-fan-club-pop4": {
       "cards": [
@@ -1636,6 +1672,12 @@
       "cards": [
         "asia/SV1S-076",
         "asia/SV4a-176",
+        "asia/SVAM-023",
+        "asia/SVAW-023",
+        "asia/SVD-135",
+        "asia/SVEL-018",
+        "asia/SVF-030",
+        "asia/SVHK-021",
         "asia/SVK-035",
         "asia/SVLN-021",
         "international/sv01-189",
@@ -1654,6 +1696,13 @@
       "cards": [
         "asia/SV1V-075",
         "asia/SV4a-177",
+        "asia/SVAL-021",
+        "asia/SVB-007",
+        "asia/SVC-021",
+        "asia/SVD-136",
+        "asia/SVEM-019",
+        "asia/SVF-031",
+        "asia/SVHM-020",
         "asia/SVK-036",
         "asia/SVLS-021",
         "international/sv01-190",
@@ -1676,6 +1725,7 @@
     },
     "professors-research-sv105b-juniper": {
       "cards": [
+        "asia/SV11B-084",
         "international/sv10.5b-085"
       ],
       "note": "Black Bolt Professor Juniper artwork (Professor's Research), distinct from Journey Together Professor Sada sv09-155."
@@ -1821,6 +1871,7 @@
     "roaring-moon-ex-sv04-full-art": {
       "cards": [
         "asia/SV4K-084",
+        "asia/SV4s-165",
         "international/sv04-229"
       ],
       "note": "Paradox Rift / Ancient Roar Full Art Roaring Moon ex (takuyoa); TCGdex omits rarity on SV4K-084."
@@ -1846,6 +1897,13 @@
       ],
       "note": "Brilliant Stars / Star Birth Full Art Roseanne's Backup (kirisAki); TCGdex omits rarity on S9-116."
     },
+    "roseannes-backup-swsh9-rainbow": {
+      "cards": [
+        "asia/S9-124",
+        "international/swsh9-180"
+      ],
+      "note": "Brilliant Stars / Star Birth Rainbow Rare Roseanne's Backup (JP S9-124 has missing rarity)"
+    },
     "rotom-v-swshp-257": {
       "cards": [
         "asia/SP6-001",
@@ -1860,6 +1918,13 @@
       ],
       "note": "Astral Radiance / Battle Region Full Art Roxanne (Sanosuke Sakuma); TCGdex omits rarity on S9a-081."
     },
+    "roxanne-swsh10-rainbow": {
+      "cards": [
+        "asia/S9a-089",
+        "international/swsh10-206"
+      ],
+      "note": "Astral Radiance / Battle Region Rainbow Rare Roxanne (JP S9a-089 has missing rarity)"
+    },
     "salamence-gx-smp-139": {
       "cards": [
         "asia/SM6b-072",
@@ -1870,6 +1935,7 @@
     "scream-tail-svp-065": {
       "cards": [
         "asia/SV4K-071",
+        "asia/SV4s-144",
         "international/svp-065"
       ],
       "note": "SVP 065 / Ancient Roar AR Scream Tail (GIDORA)."
@@ -1977,6 +2043,13 @@
       ],
       "note": "Astral Radiance / Battle Region regular Starmie V (Eske Yoshinob); swsh10-030 is mislabeled Ultra Rare in TCGdex (distinct from Full Art S9a-075)."
     },
+    "starmie-v-swsh10-full-art": {
+      "cards": [
+        "asia/S9a-075",
+        "international/swsh10-166"
+      ],
+      "note": "Astral Radiance / Battle Region Full Art Starmie V (JP S9a-075 has missing rarity)"
+    },
     "stevens-beldum-svp-207": {
       "cards": [
         "asia/SV9s-155",
@@ -2040,6 +2113,13 @@
         "international/g1-73a"
       ],
       "note": "Generations Full Art Team Flare Grunt and Yellow-A reprint g1-73a (Yusuke Ohmura), distinct from XY Base xy1-129."
+    },
+    "terapagos-ex-sv07-hyper-rare": {
+      "cards": [
+        "asia/SV7-133",
+        "international/sv07-173"
+      ],
+      "note": "Stellar Crown / Stellar Miracle Gold Hyper Rare Terapagos ex (JP SV7-133 has missing rarity)"
     },
     "terapagos-ex-sv085-hyper-rare": {
       "cards": [
@@ -2110,6 +2190,8 @@
     },
     "tool-scrapper-sv105w": {
       "cards": [
+        "asia/M2a-151",
+        "asia/SV11W-080",
         "international/me02.5-212",
         "international/sv10.5w-085"
       ],

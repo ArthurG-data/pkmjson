@@ -6,16 +6,19 @@ across reprints/languages/regions), and printing UUID (specific language and fin
 How `illustration_keys()` assigns each card a stable identity key (mapped to a UUIDv5 in `data/uuids/illustrations.json`):
 1. Curated overrides in `mappings/illustrations.json` take precedence (`group:<group id>`), letting curators split
    distinct artworks by the same illustrator at the same rarity tier (e.g. Obsidian Flames vs Paldean Fates Charizard
-   ex SAR by AKIRA EGAWA) or link identical artworks across missing/mismatched rarity or illustrator credits.
-2. Cards without an `illustrator` (and not in a curated group) receive a card-scoped identity (`card:<region>/<id>`) so
-   uncredited Basic Energies, Trainers, and Asian sets never falsely merge.
+   ex SAR by AKIRA EGAWA) or link identical artworks across missing/mismatched rarity or illustrator credits. Overridden
+   credited cards still participate in bucket style inference and within-set ranking so adding an override never alters
+   how remaining non-overridden cards are grouped.
+2. Cards without an `illustrator` (and not in a curated group) receive a Trainer Kit key (`tk:<region>/<set>:<oracleId>`)
+   within `trainer_kit` sets (where uncredited duplicates share artwork) or a card-scoped identity
+   (`card:<region>/<id>`) elsewhere so uncredited Basic Energies, Trainers, and Asian sets never falsely merge.
 3. Credited cards group by `(oracleId, normalized illustrator, art style)`, where `art style` separates regular
    standard-frame prints from Illustration Rares / Character Rares, Special Illustration Rares / Character Super Rares,
-   Full Art Ultra Rares, Secret / Hyper / Crown Rares, Shiny Rares, Shiny Ultra Rares, RGB Rares (`B`/`G`/`R`), and
-   multi-card parts (LEGEND / V-UNION). Cards with missing or `"None"` rarity inherit an unambiguous style within their
-   `(oracleId, illustrator)` bucket using set official card counts, and within-set collisions outside Trainer Kits are
-   disambiguated by set numbering order (so Regular vs Full Art GX or Rainbow vs Gold Secret Rares stay distinct and
-   align across regions).
+   Full Art Ultra Rares, Secret / Hyper / Crown Rares, Black & Gold Secret Rares, Japanese SM Trainer Rares, Shiny
+   Rares, Shiny Ultra Rares, RGB Rares (`B`/`G`/`R`), and multi-card parts (LEGEND / V-UNION). Cards with missing or
+   `"None"` rarity inherit an unambiguous style within their `(oracleId, illustrator)` bucket using set official card
+   counts, and within-set collisions outside Trainer Kits and classic WOTC Holo/Non-Holo twins are disambiguated by set
+   numbering order (so Regular vs Full Art GX or Rainbow vs Gold Secret Rares stay distinct and align across regions).
 
 The offline CLI (`uv run python tools/illustrations.py`) is strictly for local curation (listing candidate multi-art
 groups or comparing perceptual hashes of card images from `assets.tcgdex.net` when Pillow is installed); it is never
@@ -27,9 +30,12 @@ import argparse
 import collections
 import functools
 import hashlib
+import io
 import json
 import re
+import subprocess
 import sys
+import tarfile
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -238,6 +244,18 @@ def _art_key(oracle_id: str, illustrator: str, style: str) -> str:
     return f"art:{digest}"
 
 
+def _is_wotc_holo_twin_group(region: str, set_id: str, set_members: list[tuple[str, dict, dict]]) -> bool:
+    if region != "international" or set_id not in WOTC_HOLO_TWIN_SETS:
+        return False
+    # Gym Heroes Trainer leaders (Brock, Erika, Lt. Surge, Misty) have distinct Holo vs Non-Holo artwork.
+    if set_id == "gym1" and set_members[0][2].get("category") == "Trainer":
+        return False
+    # Jungle Electrode #18 (Non-Holo) was misprinted with Base Set's artwork, distinct from #2 (Holo).
+    if set_id == "base2" and {c["localId"] for _, _, c in set_members} == {"2", "18"}:
+        return False
+    return True
+
+
 def illustration_keys(
     cards: Mapping[str, dict],
     sets: Mapping[str, dict],
@@ -247,8 +265,9 @@ def illustration_keys(
     """{(region, card id): illustration identity key} for every card in ``cards``.
 
     Requires ``card["oracleId"]`` to be populated on every card (called right after ``oracles`` in ``uuids.py``).
-    Identity keys use one of three self-describing prefixes:
+    Identity keys use one of four self-describing prefixes:
     - ``group:<name>``: curated override in ``mappings/illustrations.json``;
+    - ``tk:<region>/<set>:<oracleId>``: uncredited duplicates within a ``trainer_kit`` set;
     - ``card:<region>/<card id>``: card-scoped identity (missing illustrator or ambiguous promo/secret);
     - ``art:<sha1>``: deterministic hash of ``(oracleId, normalized illustrator, resolved art style)``.
     """
@@ -265,14 +284,15 @@ def illustration_keys(
             card_key = f"{region}/{card['id']}"
             if group_id := eff_overrides.card_to_group.get(card_key):
                 out[region, card["id"]] = f"group:{group_id}"
-                continue
             ill = normalize_illustrator(card.get("illustrator"))
             if ill is None:
-                if set_entry.get("setType") == "trainer_kit":
-                    out[region, card["id"]] = f"tk:{skey}:{card['oracleId']}"
-                else:
-                    out[region, card["id"]] = f"card:{card_key}"
+                if (region, card["id"]) not in out:
+                    if set_entry.get("setType") == "trainer_kit":
+                        out[region, card["id"]] = f"tk:{skey}:{card['oracleId']}"
+                    else:
+                        out[region, card["id"]] = f"card:{card_key}"
                 continue
+            # Keep overridden credited cards in buckets so style inference and within-set ranking stay invariant.
             style = _base_style(card, set_entry, official, multi_parts.get(card_key))
             buckets[(card["oracleId"], ill)].append((region, skey, set_entry, official, card, style))
 
@@ -311,7 +331,7 @@ def illustration_keys(
                     resolved = only
             else:
                 if card.get("rarity") == "Promo" or set_entry.get("setType") in ("promo", "pocket_promo"):
-                    out[region, card["id"]] = f"card:{card_key}"
+                    out.setdefault((region, card["id"]), f"card:{card_key}")
                     continue
                 if sec is False and "standard" in known_styles:
                     resolved = "standard"
@@ -320,10 +340,10 @@ def illustration_keys(
                     if len(non_std) == 1:
                         resolved = next(iter(non_std))
                     else:
-                        out[region, card["id"]] = f"card:{card_key}"
+                        out.setdefault((region, card["id"]), f"card:{card_key}")
                         continue
                 else:
-                    out[region, card["id"]] = f"card:{card_key}"
+                    out.setdefault((region, card["id"]), f"card:{card_key}")
                     continue
             provisional[resolved].append((region, skey, set_entry, card))
 
@@ -338,17 +358,17 @@ def illustration_keys(
                 set_id = set_members[0][1].get("set")
                 reg = set_members[0][0]
                 if (len(set_members) == 1 or set_type == "trainer_kit"
-                        or (reg == "international" and set_id in WOTC_HOLO_TWIN_SETS)):
+                        or _is_wotc_holo_twin_group(reg, set_id, set_members)):
                     for region, _, card in set_members:
-                        out[region, card["id"]] = _art_key(oracle_id, ill, resolved_style)
+                        out.setdefault((region, card["id"]), _art_key(oracle_id, ill, resolved_style))
                 elif set_type in ("promo", "pocket_promo"):
                     for region, _, card in set_members:
-                        out[region, card["id"]] = f"card:{region}/{card['id']}"
+                        out.setdefault((region, card["id"]), f"card:{region}/{card['id']}")
                 else:
                     ordered = sorted(set_members, key=lambda item: (_natural(item[2]["localId"]), item[2]["id"]))
                     for rank, (region, _, card) in enumerate(ordered):
                         final_style = resolved_style if rank == 0 else f"{resolved_style}#{rank + 1}"
-                        out[region, card["id"]] = _art_key(oracle_id, ill, final_style)
+                        out.setdefault((region, card["id"]), _art_key(oracle_id, ill, final_style))
 
     return out
 
@@ -400,14 +420,63 @@ def illustration_errors(spine, path: Path | None = None) -> list[str]:
     return errors
 
 
+def disjoint_illustration_uuid_errors(
+    before_cards: Mapping[str, dict],
+    after_cards: Mapping[str, dict],
+) -> list[str]:
+    """Flag any surviving ``illustrationId`` UUID whose card set became completely disjoint between two snapshots.
+
+    A UUID surviving with zero overlapping cards would silently point consumers at different artwork without retiring
+    the old UUID or recording a successor.
+    """
+    before_by_uuid: dict[str, set[str]] = collections.defaultdict(set)
+    for body in before_cards.values():
+        region = body["region"]
+        for card in body["cards"]:
+            if uid := card.get("illustrationId"):
+                before_by_uuid[uid].add(f"{region}/{card['id']}")
+    after_by_uuid: dict[str, set[str]] = collections.defaultdict(set)
+    for body in after_cards.values():
+        region = body["region"]
+        for card in body["cards"]:
+            if uid := card.get("illustrationId"):
+                after_by_uuid[uid].add(f"{region}/{card['id']}")
+
+    errors: list[str] = []
+    for uid in sorted(before_by_uuid.keys() & after_by_uuid.keys()):
+        if before_by_uuid[uid].isdisjoint(after_by_uuid[uid]):
+            was = ", ".join(sorted(before_by_uuid[uid])[:4])
+            now = ", ".join(sorted(after_by_uuid[uid])[:4])
+            errors.append(
+                f"illustrationId {uid} survived with a disjoint card set (was [{was}], now [{now}])"
+            )
+    return errors
+
+
+def disjoint_uuid_errors_since(ref: str, after_cards: Mapping[str, dict]) -> list[str]:
+    """Run ``disjoint_illustration_uuid_errors`` against ``data/cards`` at git ref ``ref``."""
+    archive = subprocess.run(["git", "archive", ref, "data/cards"], cwd=ROOT, capture_output=True)
+    if archive.returncode != 0:
+        return []
+    before_cards: dict[str, dict] = {}
+    with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as tar:
+        for member in tar.getmembers():
+            if not member.isfile() or not member.name.endswith(".json"):
+                continue
+            handle = tar.extractfile(member)
+            if handle is None:
+                continue
+            body = json.load(handle)
+            before_cards[f"{body['region']}/{body['set']}"] = body
+    return disjoint_illustration_uuid_errors(before_cards, after_cards)
+
+
 # --- optional offline pHash curation helper (never invoked in CI or validate.py) ----------------------------------
 
 
 def _dhash(image_bytes: bytes, hash_size: int = 8) -> int:
     """64-bit difference hash (dHash) of the artwork crop (top ~55% of a Pokémon card image)."""
     try:
-        import io
-
         from PIL import Image
     except ImportError as exc:
         raise SystemExit("Pillow is required for --phash (run with `uv run --with pillow python tools/illustrations.py ...`)") from exc
