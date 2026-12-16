@@ -261,6 +261,7 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
     metadata = tcgdex.load_set_metadata() if set_metadata is None else set_metadata
     series_overrides = metadata.get("seriesNames") or {}
     id_overrides = metadata.get("duplicateSetIdOverrides") or {}
+    excluded_empty = metadata.get("excludedEmptySets") or {}
     type_overrides = metadata.get("setTypes") or {}
     market_overrides = metadata.get("markets") or {}
     parent_sets = metadata.get("parentSets") or {}
@@ -274,6 +275,21 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
         name = {**(series_overrides.get(key) or {}), **(s.get("name") or {})}
         series[key] = {"region": region, "serie": sid, "game": tcgdex.set_game(sid), "name": name}
     kept_raw, review = kept_sets(raw_sets, id_overrides)
+    if excluded_empty:
+        excluded_card_counts: Counter[str] = Counter()
+        for raw_card in raw_cards:
+            region = tcgdex.region_of(raw_card["folder"])
+            set_id = raw_card["setFile"] if id_overrides.get(f"{region}/{raw_card['setFile']}") == raw_card["set"] else raw_card["set"]
+            skey = f"{region}/{set_id}"
+            if skey in excluded_empty:
+                excluded_card_counts[skey] += 1
+        if excluded_card_counts:
+            errors = [
+                f"mappings/set_metadata.json excludes {skey}, which now has {n} card(s) in TCGdex"
+                for skey, n in sorted(excluded_card_counts.items())
+            ]
+            raise SystemExit("\n".join(errors))
+        kept_raw = {k: v for k, v in kept_raw.items() if f"{k[0]}/{k[1]}" not in excluded_empty}
     # Track canonical languages a set gained from an alias (e.g. Pocket's pt-br -> pt) so cards in that set whose
     # name already used the canonical code (such as B2a's 103 pt cards) are published consistently with dump_tcgdex.ts.
     aliased_set_langs: dict[tuple[str, str], set[str]] = {}
@@ -287,7 +303,18 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
     if errors := set_stamp_errors(set_stamps, kept, promo_map):
         raise SystemExit("\n".join(errors))
     previous = read_json(sets_path) if sets_path.exists() else {}
-    sets = dict(previous)
+    # Preserve non-TCGdex sealed-only sets from previous sets.json, while pruning deleted/excluded TCGdex sets.
+    kept_keys = {f"{region}/{set_id}" for region, set_id in kept}
+    sets = {}
+    for key, entry in sorted(previous.items()):
+        if key in excluded_empty:
+            continue
+        if "tcgdex" in entry:
+            if key not in kept_keys:
+                review.append({"region": entry["region"], "set": entry["set"],
+                               "reason": "pruned TCGdex set absent from upstream dump"})
+            continue
+        sets[key] = entry
     for (region, set_id), s in kept.items():
         key = f"{region}/{set_id}"
         sets[key] = set_entry(previous.get(key), s, region, groups.get((region, set_id), []))

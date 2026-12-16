@@ -1869,57 +1869,6 @@
    }
   }
  },
- "asia/CS1.5": {
-  "region": "asia",
-  "set": "CS1.5",
-  "uuid": "da27762f-b804-54ab-90aa-b8e140ea20c6",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS1.5",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS1.5",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS1.5",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS1.5",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS1.5",
-    "releaseDate": "2024-04-26"
-   }
-  }
- },
  "asia/CS1.5C": {
   "region": "asia",
   "set": "CS1.5C",
@@ -1944,57 +1893,6 @@
     "name": "极巨攻防",
     "source": "https://api.tcgdex.net/v2/zh-cn/sets/CS1.5C",
     "releaseDate": "2023-06-28"
-   }
-  }
- },
- "asia/CS1a": {
-  "region": "asia",
-  "set": "CS1a",
-  "uuid": "95486997-3234-5023-b993-5596673f2568",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS1a",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS1a",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS1a",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS1a",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS1a",
-    "releaseDate": "2024-04-26"
    }
   }
  },
@@ -2025,57 +1923,6 @@
    }
   }
  },
- "asia/CS1b": {
-  "region": "asia",
-  "set": "CS1b",
-  "uuid": "d7567cf3-b802-53b3-9622-700956c6fa9e",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS1b",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS1b",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS1b",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS1b",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS1b",
-    "releaseDate": "2024-04-26"
-   }
-  }
- },
  "asia/CS1bC": {
   "region": "asia",
   "set": "CS1bC",
@@ -2100,57 +1947,6 @@
     "name": "极巨争锋 焰",
     "source": "https://api.tcgdex.net/v2/zh-cn/sets/CS1bC",
     "releaseDate": "2023-05-19"
-   }
-  }
- },
- "asia/CS2.5": {
-  "region": "asia",
-  "set": "CS2.5",
-  "uuid": "6658e537-f29c-5b3e-9921-3513de5f7806",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS2.5",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS2.5",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS2.5",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS2.5",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS2.5",
-    "releaseDate": "2024-04-26"
    }
   }
  },
@@ -2181,57 +1977,6 @@
    }
   }
  },
- "asia/CS2a": {
-  "region": "asia",
-  "set": "CS2a",
-  "uuid": "582e042c-4b0c-5954-90e7-995969fb8352",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS2a",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS2a",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS2a",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS2a",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS2a",
-    "releaseDate": "2024-04-26"
-   }
-  }
- },
  "asia/CS2aC": {
   "region": "asia",
   "set": "CS2aC",
@@ -2256,57 +2001,6 @@
     "name": "浓墨重彩 黎",
     "source": "https://api.tcgdex.net/v2/zh-cn/sets/CS2aC",
     "releaseDate": "2023-08-18"
-   }
-  }
- },
- "asia/CS2b": {
-  "region": "asia",
-  "set": "CS2b",
-  "uuid": "d1d13167-0875-5f87-b248-788f178976bb",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS2b",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS2b",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS2b",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS2b",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS2b",
-    "releaseDate": "2024-04-26"
    }
   }
  },
@@ -2337,57 +2031,6 @@
    }
   }
  },
- "asia/CS3.5": {
-  "region": "asia",
-  "set": "CS3.5",
-  "uuid": "996da57f-0d38-538d-a6ab-6f19a6c3f51a",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS3.5",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS3.5",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS3.5",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS3.5",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS3.5",
-    "releaseDate": "2024-04-26"
-   }
-  }
- },
  "asia/CS3.5C": {
   "region": "asia",
   "set": "CS3.5C",
@@ -2412,108 +2055,6 @@
     "name": "怒炎灼天",
     "source": "https://api.tcgdex.net/v2/zh-cn/sets/CS3.5C",
     "releaseDate": "2024-01-05"
-   }
-  }
- },
- "asia/CS3D": {
-  "region": "asia",
-  "set": "CS3D",
-  "uuid": "ebb3093a-6113-55ac-be3a-8968ead187fd",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "starter_deck",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS3D",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS3D",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS3D",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS3D",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS3D",
-    "releaseDate": "2024-04-26"
-   }
-  }
- },
- "asia/CS3a": {
-  "region": "asia",
-  "set": "CS3a",
-  "uuid": "b7be0c9e-b90f-56db-aa3b-fcf612925071",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS3a",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS3a",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS3a",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS3a",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS3a",
-    "releaseDate": "2024-04-26"
    }
   }
  },
@@ -2544,57 +2085,6 @@
    }
   }
  },
- "asia/CS3b": {
-  "region": "asia",
-  "set": "CS3b",
-  "uuid": "d773d4d5-9979-56c0-a282-79cc2a398fdb",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS3b",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS3b",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS3b",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS3b",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS3b",
-    "releaseDate": "2024-04-26"
-   }
-  }
- },
  "asia/CS3bC": {
   "region": "asia",
   "set": "CS3bC",
@@ -2619,57 +2109,6 @@
     "name": "洪荒演武 激",
     "source": "https://api.tcgdex.net/v2/zh-cn/sets/CS3bC",
     "releaseDate": "2023-11-17"
-   }
-  }
- },
- "asia/CS4": {
-  "region": "asia",
-  "set": "CS4",
-  "uuid": "68c0a444-b0b5-5f4f-b27d-ae2676e5b845",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS4",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS4",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS4",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS4",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS4",
-    "releaseDate": "2024-04-26"
    }
   }
  },
@@ -2700,108 +2139,6 @@
    }
   }
  },
- "asia/CS4Da": {
-  "region": "asia",
-  "set": "CS4Da",
-  "uuid": "68454cc5-d998-5d7e-8b89-461d095af8c4",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "starter_deck",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS4Da",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS4Da",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS4Da",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS4Da",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS4Da",
-    "releaseDate": "2024-04-26"
-   }
-  }
- },
- "asia/CS4a": {
-  "region": "asia",
-  "set": "CS4a",
-  "uuid": "67211fe9-c9c7-5e61-bae0-04dd2f4534e1",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS4a",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS4a",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS4a",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS4a",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS4a",
-    "releaseDate": "2024-04-26"
-   }
-  }
- },
  "asia/CS4aC": {
   "region": "asia",
   "set": "CS4aC",
@@ -2826,57 +2163,6 @@
     "name": "九彩汇聚 朋",
     "source": "https://api.tcgdex.net/v2/zh-cn/sets/CS4aC",
     "releaseDate": "2024-03-01"
-   }
-  }
- },
- "asia/CS4b": {
-  "region": "asia",
-  "set": "CS4b",
-  "uuid": "05f3843d-8161-5bef-a0fb-65d510866b09",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CS4b",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CS4b",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CS4b",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CS4b",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CS4b",
-    "releaseDate": "2024-04-26"
    }
   }
  },
@@ -3066,57 +2352,6 @@
     "name": "碧海暗影 逐",
     "source": "https://api.tcgdex.net/v2/zh-cn/sets/CS6bC",
     "releaseDate": "2024-09-20"
-   }
-  }
- },
- "asia/CSA": {
-  "region": "asia",
-  "set": "CSA",
-  "uuid": "81928248-8bf1-5923-851b-4e2c1543ee71",
-  "serie": "S",
-  "game": "tcg",
-  "setType": "starter_deck",
-  "market": "cn",
-  "releaseDate": "2024-04-26",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "トリプレットビート",
-    "ko": "트리플렛비트",
-    "zh-tw": "三連音爆",
-    "id": "Hantaman Triplet",
-    "th": "ทริปเปิลบีต"
-   },
-   "releaseDate": "2024-04-26",
-   "cardCount": {
-    "official": 101
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "トリプレットビート",
-    "source": "https://api.tcgdex.net/v2/ja/sets/CSA",
-    "releaseDate": "2024-04-26"
-   },
-   "ko": {
-    "name": "트리플렛비트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/CSA",
-    "releaseDate": "2024-04-26"
-   },
-   "zh-tw": {
-    "name": "三連音爆",
-    "source": "https://api.tcgdex.net/v2/zh-tw/sets/CSA",
-    "releaseDate": "2024-04-26"
-   },
-   "id": {
-    "name": "Hantaman Triplet",
-    "source": "https://api.tcgdex.net/v2/id/sets/CSA",
-    "releaseDate": "2024-04-26"
-   },
-   "th": {
-    "name": "ทริปเปิลบีต",
-    "source": "https://api.tcgdex.net/v2/th/sets/CSA",
-    "releaseDate": "2024-04-26"
    }
   }
  },
@@ -8794,47 +8029,6 @@
    }
   }
  },
- "asia/SM1+": {
-  "region": "asia",
-  "set": "SM1+",
-  "uuid": "970b8bce-5d8e-596e-bd5e-d40ce89a8724",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "jp",
-  "correspondingSets": [
-   "international/sm2"
-  ],
-  "releaseDate": "2017-01-27",
-  "cardDataStatus": "empty",
-  "identifiers": {
-   "tcgplayerGroupIds": [
-    23692
-   ]
-  },
-  "tcgdex": {
-   "name": {
-    "ja": "サン＆ムーン",
-    "ko": "썬&문"
-   },
-   "releaseDate": "2017-01-27",
-   "cardCount": {
-    "official": 51
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "サン＆ムーン",
-    "source": "https://api.tcgdex.net/v2/ja/sets/SM1+",
-    "releaseDate": "2017-01-27"
-   },
-   "ko": {
-    "name": "썬&문",
-    "source": "https://api.tcgdex.net/v2/ko/sets/SM1+",
-    "releaseDate": "2017-01-27"
-   }
-  }
- },
  "asia/SM10": {
   "region": "asia",
   "set": "SM10",
@@ -9351,6 +8545,7 @@
   "cardDataStatus": "complete",
   "identifiers": {
    "tcgplayerGroupIds": [
+    23692,
     23880
    ]
   },
@@ -9373,6 +8568,14 @@
     "logoSource": "pokemon-card.com",
     "logoKind": "product image",
     "releaseDate": "2017-01-27"
+   },
+   "ko": {
+    "name": "썬&문",
+    "source": "https://github.com/tcgdex/cards-database/blob/110917524aefd6eee70d40e008e73bf629c227ff/data-asia/SM/SM1%2B.ts",
+    "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/sm1-plus_l.jpeg",
+    "logoSource": "pokemon-card.com",
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -9509,42 +8712,6 @@
     "logoSource": "pokemon-card.com",
     "logoKind": "product image",
     "releaseDate": "2017-04-21"
-   }
-  }
- },
- "asia/SM3+": {
-  "region": "asia",
-  "set": "SM3+",
-  "uuid": "76a3e031-d509-572b-8154-0cb5393fdcbe",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "special",
-  "market": "jp",
-  "correspondingSets": [
-   "international/sm3.5"
-  ],
-  "releaseDate": "2017-07-15",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "ひかる伝説",
-    "ko": "빛나는 전설"
-   },
-   "releaseDate": "2017-07-15",
-   "cardCount": {
-    "official": 72
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "ひかる伝説",
-    "source": "https://api.tcgdex.net/v2/ja/sets/SM3+",
-    "releaseDate": "2017-07-15"
-   },
-   "ko": {
-    "name": "빛나는 전설",
-    "source": "https://github.com/tcgdex/cards-database/tree/110917524aefd6eee70d40e008e73bf629c227ff",
-    "releaseDate": "2017-07-15"
    }
   }
  },
@@ -9692,42 +8859,6 @@
    }
   }
  },
- "asia/SM4+": {
-  "region": "asia",
-  "set": "SM4+",
-  "uuid": "5e56a39f-867e-5731-a7f9-a08d6a0058b4",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "special",
-  "market": "jp",
-  "correspondingSets": [
-   "international/sm5"
-  ],
-  "releaseDate": "2017-10-20",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "GXバトルブースト",
-    "ko": "GX 배틀부스트"
-   },
-   "releaseDate": "2017-10-20",
-   "cardCount": {
-    "official": 114
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "GXバトルブースト",
-    "source": "https://api.tcgdex.net/v2/ja/sets/SM4+",
-    "releaseDate": "2017-10-20"
-   },
-   "ko": {
-    "name": "GX 배틀부스트",
-    "source": "https://api.tcgdex.net/v2/ko/sets/SM4+",
-    "releaseDate": "2017-10-20"
-   }
-  }
- },
  "asia/SM4A": {
   "region": "asia",
   "set": "SM4A",
@@ -9861,42 +8992,14 @@
     "logoSource": "pokemon-card.com",
     "logoKind": "product image",
     "releaseDate": "2017-10-20"
-   }
-  }
- },
- "asia/SM5+": {
-  "region": "asia",
-  "set": "SM5+",
-  "uuid": "5c1a49f1-4360-5f0b-ac5f-c76dc477acc0",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "jp",
-  "correspondingSets": [
-   "international/sm6"
-  ],
-  "releaseDate": "2018-01-19",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "ウルトラフォース",
-    "ko": "울트라포스"
-   },
-   "releaseDate": "2018-01-19",
-   "cardCount": {
-    "official": 50
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "ウルトラフォース",
-    "source": "https://api.tcgdex.net/v2/ja/sets/SM5+",
-    "releaseDate": "2018-01-19"
    },
    "ko": {
-    "name": "울트라포스",
-    "source": "https://api.tcgdex.net/v2/ko/sets/SM5+",
-    "releaseDate": "2018-01-19"
+    "name": "GX 배틀부스트",
+    "source": "https://github.com/tcgdex/cards-database/blob/110917524aefd6eee70d40e008e73bf629c227ff/data-asia/SM/SM4%2B.ts",
+    "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1319_SM4+_pillow_img.png",
+    "logoSource": "pokemon-card.com",
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -10033,6 +9136,14 @@
     "logoSource": "pokemon-card.com",
     "logoKind": "product image",
     "releaseDate": "2018-01-19"
+   },
+   "ko": {
+    "name": "울트라포스",
+    "source": "https://github.com/tcgdex/cards-database/blob/110917524aefd6eee70d40e008e73bf629c227ff/data-asia/SM/SM5%2B.ts",
+    "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM_1324_SM5p_pillow.png",
+    "logoSource": "pokemon-card.com",
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -14310,222 +13421,6 @@
    }
   }
  },
- "asia/csm1.5": {
-  "region": "asia",
-  "set": "csm1.5",
-  "uuid": "bd4e290e-f566-549f-ab1f-2a9165a53746",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2022-12-16",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "zh-cn": "战斗精英"
-   },
-   "releaseDate": "2022-12-16",
-   "cardCount": {
-    "official": 151
-   }
-  },
-  "languages": {
-   "zh-cn": {
-    "name": "战斗精英",
-    "source": "https://api.tcgdex.net/v2/zh-cn/sets/csm1.5",
-    "releaseDate": "2022-12-16"
-   }
-  }
- },
- "asia/csm1a": {
-  "region": "asia",
-  "set": "csm1a",
-  "uuid": "c4161bac-9d8a-53d2-933b-e8bc8086c1ff",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2022-10-22",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "zh-cn": "风暴涌现"
-   },
-   "releaseDate": "2022-10-22",
-   "cardCount": {
-    "official": 211
-   }
-  },
-  "languages": {
-   "zh-cn": {
-    "name": "风暴涌现",
-    "source": "https://api.tcgdex.net/v2/zh-cn/sets/csm1a",
-    "releaseDate": "2022-10-22"
-   }
-  }
- },
- "asia/csm1b": {
-  "region": "asia",
-  "set": "csm1b",
-  "uuid": "ba80282c-dc56-53f0-b5fb-71b47c8961ec",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2022-10-22",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "zh-cn": "风暴涌现"
-   },
-   "releaseDate": "2022-10-22",
-   "cardCount": {
-    "official": 204
-   }
-  },
-  "languages": {
-   "zh-cn": {
-    "name": "风暴涌现",
-    "source": "https://api.tcgdex.net/v2/zh-cn/sets/csm1b",
-    "releaseDate": "2022-10-22"
-   }
-  }
- },
- "asia/csm1c": {
-  "region": "asia",
-  "set": "csm1c",
-  "uuid": "803787c2-53e2-57aa-b962-641a44567855",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2022-10-22",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "zh-cn": "风暴涌现"
-   },
-   "releaseDate": "2022-10-22",
-   "cardCount": {
-    "official": 212
-   }
-  },
-  "languages": {
-   "zh-cn": {
-    "name": "风暴涌现",
-    "source": "https://api.tcgdex.net/v2/zh-cn/sets/csm1c",
-    "releaseDate": "2022-10-22"
-   }
-  }
- },
- "asia/csm2.5": {
-  "region": "asia",
-  "set": "csm2.5",
-  "uuid": "e4f4e003-3159-5319-b4c8-ec41797cc461",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2023-03-13",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "zh-cn": "精彩的比赛"
-   },
-   "releaseDate": "2023-03-13",
-   "cardCount": {
-    "official": 151
-   }
-  },
-  "languages": {
-   "zh-cn": {
-    "name": "精彩的比赛",
-    "source": "https://api.tcgdex.net/v2/zh-cn/sets/csm2.5",
-    "releaseDate": "2023-03-13"
-   }
-  }
- },
- "asia/csm2a": {
-  "region": "asia",
-  "set": "csm2a",
-  "uuid": "34b2913d-2fd0-51dd-bbe3-521d4f41e64a",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2023-01-18",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "zh-cn": "闪耀协同效应"
-   },
-   "releaseDate": "2023-01-18",
-   "cardCount": {
-    "official": 194
-   }
-  },
-  "languages": {
-   "zh-cn": {
-    "name": "闪耀协同效应",
-    "source": "https://api.tcgdex.net/v2/zh-cn/sets/csm2a",
-    "releaseDate": "2023-01-18"
-   }
-  }
- },
- "asia/csm2b": {
-  "region": "asia",
-  "set": "csm2b",
-  "uuid": "a343f227-09a3-510f-b1b1-3f651b7675b3",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2023-01-18",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "zh-cn": "闪耀协同效应"
-   },
-   "releaseDate": "2023-01-18",
-   "cardCount": {
-    "official": 193
-   }
-  },
-  "languages": {
-   "zh-cn": {
-    "name": "闪耀协同效应",
-    "source": "https://api.tcgdex.net/v2/zh-cn/sets/csm2b",
-    "releaseDate": "2023-01-18"
-   }
-  }
- },
- "asia/csm2c": {
-  "region": "asia",
-  "set": "csm2c",
-  "uuid": "733f008f-570c-5c1e-a51b-d821fa53a926",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "cn",
-  "releaseDate": "2023-01-18",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "zh-cn": "闪耀协同效应"
-   },
-   "releaseDate": "2023-01-18",
-   "cardCount": {
-    "official": 192
-   }
-  },
-  "languages": {
-   "zh-cn": {
-    "name": "闪耀协同效应",
-    "source": "https://api.tcgdex.net/v2/zh-cn/sets/csm2c",
-    "releaseDate": "2023-01-18"
-   }
-  }
- },
  "asia/miscp": {
   "region": "asia",
   "set": "miscp",
@@ -14706,36 +13601,6 @@
     "logoSource": "pokemon-card.com",
     "logoKind": "product image",
     "releaseDate": "2001-04-20"
-   }
-  }
- },
- "asia/sm2+": {
-  "region": "asia",
-  "set": "sm2+",
-  "uuid": "5c3a62b0-0c2a-59b5-b3a3-8195783f5538",
-  "serie": "SM",
-  "game": "tcg",
-  "setType": "expansion",
-  "market": "jp",
-  "correspondingSets": [
-   "international/sm3"
-  ],
-  "releaseDate": "2017-04-21",
-  "cardDataStatus": "empty",
-  "tcgdex": {
-   "name": {
-    "ja": "新たなる試練の向こう"
-   },
-   "releaseDate": "2017-04-21",
-   "cardCount": {
-    "official": 49
-   }
-  },
-  "languages": {
-   "ja": {
-    "name": "新たなる試練の向こう",
-    "source": "https://api.tcgdex.net/v2/ja/sets/sm2+",
-    "releaseDate": "2017-04-21"
    }
   }
  },
@@ -24625,7 +23490,6 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
-   "asia/SM1+",
    "asia/SM1p",
    "asia/SM2K",
    "asia/SM2L"
@@ -24721,8 +23585,7 @@
   "correspondingSets": [
    "asia/SM2p",
    "asia/SM3H",
-   "asia/SM3N",
-   "asia/sm2+"
+   "asia/SM3N"
   ],
   "releaseDate": "2017-08-04",
   "cardDataStatus": "complete",
@@ -24813,7 +23676,6 @@
   "setType": "special",
   "market": "international",
   "correspondingSets": [
-   "asia/SM3+",
    "asia/SM3p"
   ],
   "releaseDate": "2017-10-06",
@@ -24995,7 +23857,6 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
-   "asia/SM4+",
    "asia/SM4p",
    "asia/SM5M",
    "asia/SM5S"
@@ -25089,7 +23950,6 @@
   "setType": "expansion",
   "market": "international",
   "correspondingSets": [
-   "asia/SM5+",
    "asia/SM5p",
    "asia/SM6"
   ],
