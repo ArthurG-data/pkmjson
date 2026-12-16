@@ -389,7 +389,7 @@
           }
         },
         "imageLanguages": {
-          "description": "The canonical languages TCGdex has an image of the card in, at https://assets.tcgdex.net/<asset_language>/<serie>/<set>/<number> (where <asset_language> is pt-br for Pocket serie tcgp when language is pt, and <language> otherwise).",
+          "description": "The canonical languages with a verified card image at https://assets.tcgdex.net/<asset_language>/<serie>/<set>/<number> (from TCGdex's datas.json index plus verified live CDN entries in mappings/images.json; <asset_language> is pt-br for Pocket serie tcgp when language is pt, and <language> otherwise).",
           "type": "array",
           "items": {
             "$ref": "#/$defs/language"

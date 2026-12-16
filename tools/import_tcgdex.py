@@ -171,12 +171,14 @@ def grouped_versions(card: dict, region: str, promo_map: dict, stats: Counter,
 
 def card_record(card: dict, region: str, promo_map: dict, stats: Counter,
                 set_stamp: str | None = None, review: list[dict] | None = None,
-                fallback_finishes: tuple[str, ...] | None = None) -> dict:
+                fallback_finishes: tuple[str, ...] | None = None,
+                extra_images: tuple[str, ...] = ()) -> dict:
     card = tcgdex.normalize_card_gameplay(card, region)
     record = {"id": card["id"], "localId": card["localId"]}
     record.update({k: card[k] for k in CARD_FIELDS if k in card})
     # The languages TCGdex has an image in. The image is https://assets.tcgdex.net/<language>/<serie>/<set>/<number>.
-    if images := [lang for lang in card["languages"] if lang in (card.get("images") or {})]:
+    known_images = set(card.get("images") or ()) | set(extra_images)
+    if images := [lang for lang in card["languages"] if lang in known_images]:
         record["imageLanguages"] = images
     record["versions"] = grouped_versions(card, region, promo_map, stats, set_stamp, review, fallback_finishes)
     return record
@@ -247,13 +249,15 @@ def _merge_language_supplement(base: dict, extra: dict) -> dict:
 
 def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
           set_metadata: dict | None = None,
-          finishes_map: dict[str, tuple[str, ...]] | None = None):
+          finishes_map: dict[str, tuple[str, ...]] | None = None,
+          images_map: dict[str, tuple[str, ...]] | None = None):
     """(series, sets, card files {(region, set): body}, review, stats) from a dump, sets.json as it is, and the
     TCGplayer groups the mapping ties to each set."""
     raw_series, raw_sets, raw_cards = tcgdex.load_dump(dump)
     promo_map = tcgdex.load_promo_map()
     set_stamps = tcgdex.load_set_stamps()
     finishes = tcgdex.load_finishes() if finishes_map is None else finishes_map
+    extra_images = tcgdex.load_images() if images_map is None else images_map
     metadata = tcgdex.load_set_metadata() if set_metadata is None else set_metadata
     series_overrides = metadata.get("seriesNames") or {}
     id_overrides = metadata.get("duplicateSetIdOverrides") or {}
@@ -379,9 +383,10 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
     seen = set(home_cards)
     for (region, _), card in sorted(home_cards.items()):
         body = files.setdefault((region, card["set"]), {"region": region, "set": card["set"], "cards": []})
+        ck = f"{region}/{card['id']}"
         body["cards"].append(card_record(
             card, region, promo_map, stats, set_stamps.get((region, card["set"])), review,
-            finishes.get(f"{region}/{card['id']}"),
+            finishes.get(ck), extra_images.get(ck, ()),
         ))
     for body in files.values():
         body["cards"].sort(key=lambda c: natural(c["localId"]))

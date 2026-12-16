@@ -14,7 +14,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 import legality
 import mechanics
 import uuids
-from pkmjson import POCKET_SERIE, ROOT, flatten, pool_of, printings, read_json
+from pkmjson import ROOT, asset_language, flatten, pool_of, printings, read_json
 
 ASSETS = "https://assets.tcgdex.net"
 
@@ -573,6 +573,43 @@ def stale_finishes(spine: uuids.Spine, path: Path | None = None) -> list[str]:
     return sorted(k for k in (raw.get("cards") or {}) if k not in live)
 
 
+def images_errors(spine: uuids.Spine, path: Path | None = None) -> list[str]:
+    """Validate ``mappings/images.json`` against its schema and canonical language sorting.
+
+    Keys whose card is absent from the spine are tolerated here so ``daily.yml`` refreshes (which cannot edit
+    ``mappings/images.json``) are never blocked when upstream TCGdex renames or removes a card; use
+    ``stale_images()`` or re-run ``tools/import_images.py`` to prune stale entries.
+    """
+    from pkmjson import MAPPINGS
+
+    cfg_path = MAPPINGS / "images.json" if path is None else path
+    if not cfg_path.exists():
+        return []
+    schema = Draft202012Validator(_schema("images.schema.json"), format_checker=FormatChecker())
+    raw = read_json(cfg_path)
+    schema_errs = [f"{cfg_path}: {e.json_path}: {e.message}" for e in schema.iter_errors(raw)]
+    if schema_errs:
+        return schema_errs
+
+    errors: list[str] = []
+    for card_key, langs in sorted((raw.get("cards") or {}).items()):
+        if langs != sorted(langs):
+            errors.append(f"{cfg_path}: {card_key}: image languages {langs!r} must be sorted")
+    return errors
+
+
+def stale_images(spine: uuids.Spine, path: Path | None = None) -> list[str]:
+    """Card keys in ``mappings/images.json`` that are not present in ``spine``."""
+    from pkmjson import MAPPINGS
+
+    cfg_path = MAPPINGS / "images.json" if path is None else path
+    if not cfg_path.exists():
+        return []
+    raw = read_json(cfg_path)
+    live = {f"{body['region']}/{card['id']}" for body in spine.cards.values() for card in body["cards"]}
+    return sorted(k for k in (raw.get("cards") or {}) if k not in live)
+
+
 def errors(spine: uuids.Spine, registry: dict) -> list[str]:
     """Everything wrong with the spine, its links and its UUIDs."""
     found = card_errors(spine)
@@ -582,11 +619,6 @@ def errors(spine: uuids.Spine, registry: dict) -> list[str]:
 
 
 # --- release records ----------------------------------------------------------------------------------------------
-
-
-def asset_language(region_serie: str, lang: str) -> str:
-    """Language path segment on assets.tcgdex.net (TCG Pocket Portuguese images live under pt-br)."""
-    return "pt-br" if region_serie == POCKET_SERIE and lang == "pt" else lang
 
 
 def image(region_serie: str, set_id: str, local_id: str, lang: str) -> str:

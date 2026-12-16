@@ -41,6 +41,11 @@ def allowed_languages(region: str, game: str = "tcg") -> frozenset[str]:
     return frozenset(INTERNATIONAL_LANGUAGES)
 
 
+def asset_language(region_serie: str, lang: str) -> str:
+    """Language path segment on assets.tcgdex.net (TCG Pocket Portuguese images live under pt-br)."""
+    return "pt-br" if region_serie == POCKET_SERIE and lang == "pt" else lang
+
+
 SETS = ROOT / "sets" / "sets.json"
 SERIES = ROOT / "sets" / "series.json"
 SEALED = ROOT / "data" / "sealed"
@@ -424,7 +429,8 @@ def file_errors(sets_path: Path = SETS, mappings: Path = MAPPINGS, registry: Pat
               (mappings / "formats.json", _schema("formats.schema.json")),
               (mappings / "mechanics.json", _schema("mechanics.schema.json")),
               (mappings / "illustrations.json", _schema("illustrations.schema.json")),
-              (mappings / "finishes.json", _schema("finishes.schema.json"))]
+              (mappings / "finishes.json", _schema("finishes.schema.json")),
+              (mappings / "images.json", _schema("images.schema.json"))]
     defs = _schema("mappings.schema.json")
     for name in ("tcgplayer_groups", "cardmarket_sealed", "pack_pools", "tcgdex_renames", "sources"):
         checks.append((mappings / f"{name}.json", {**defs, "$ref": f"#/$defs/{name}"}))
