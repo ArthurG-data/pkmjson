@@ -7,10 +7,13 @@ images that actually return HTTP 200 ``image/webp`` on ``assets.tcgdex.net`` (in
 Shield / Mega sets such as SM1..SM12a, SM8b, S5I..S8b, M1S, M4, plus international 30th, me06, mep, A4 fr, swshp).
 
 This tool probes ``HEAD https://assets.tcgdex.net/<asset_lang>/<serie>/<set>/<localId>/low.webp`` for cards whose
-languages are absent from upstream ``datas.json`` (caching probe results in ``.cache/tcgdex_image_probes.json``), and
-writes every verified live ``<region>/<card id> -> [languages]`` into ``mappings/images.json``. ``tools/import_tcgdex.py``
-merges these as a union with upstream ``datas.json`` (restricted to the card's own canonical ``languages``), so
-``daily.yml`` stays 100% offline and seamlessly deduplicates once upstream ``datas.json`` catches up.
+languages are absent from upstream ``datas.json``. By default, zero-coverage ``(set, lang)`` pairs with more than 12
+missing cards are pre-sampled at up to 8 evenly spaced cards and scanned in full only if at least one sample is live
+(pass ``--exhaustive`` to probe every missing ``(card, lang)`` without pre-sampling). Probe results (200 vs 404/410)
+are cached in ``.cache/tcgdex_image_probes.json``; cached negatives require ``--refresh`` to re-check if TCGdex later
+uploads images. Verified live ``<region>/<card id> -> [languages]`` are written to ``mappings/images.json`` (refusing
+to overwrite if any probe errored), and ``tools/import_tcgdex.py`` merges them as a union with upstream ``datas.json``
+(restricted to the card's own canonical ``languages``) so ``daily.yml`` stays 100% offline.
 """
 from __future__ import annotations
 
@@ -20,21 +23,16 @@ import http.client
 import sys
 import threading
 from collections import Counter, defaultdict
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 
 import tcgdex
-from pkmjson import CARDS, MAPPINGS, POCKET_SERIE, ROOT, SETS, read_json, write_json
+from pkmjson import CARDS, MAPPINGS, ROOT, SETS, asset_language, read_json, write_json
 
 ASSETS_HOST = "assets.tcgdex.net"
 OUT_PATH = MAPPINGS / "images.json"
 DEFAULT_CACHE = ROOT / ".cache" / "tcgdex_image_probes.json"
 USER_AGENT = "pkmjson/0.5 (+https://github.com/ArthurG-data/pkmjson)"
-
-
-def asset_language(serie: str, lang: str) -> str:
-    """Language path segment on assets.tcgdex.net (TCG Pocket Portuguese images live under pt-br)."""
-    return "pt-br" if serie == POCKET_SERIE and lang == "pt" else lang
 
 
 def asset_path(serie: str, set_id: str, local_id: str, lang: str) -> str:
@@ -73,7 +71,7 @@ class _HeadProber:
             self._local.conn = None
 
     def exists(self, path: str) -> bool | None:
-        """Return True for HTTP 200 image/* with non-zero length, False for 404/403, None on transient error."""
+        """Return True for HTTP 200 image/* with non-zero length, False for 404/410, None on transient error."""
         for attempt in range(2):
             try:
                 conn = self._conn()
@@ -85,7 +83,7 @@ class _HeadProber:
                     clen = resp.getheader("Content-Length")
                     size_ok = clen is None or (clen.isdigit() and int(clen) > 0)
                     return ctype.startswith("image/") and size_ok
-                if resp.status in (403, 404, 410):
+                if resp.status in (404, 410):
                     return False
                 self._reset()
             except Exception:
@@ -121,6 +119,7 @@ def build(
     probe_fn: Callable[[str], bool | None],
     cache: dict[str, bool] | None = None,
     *,
+    previous: Mapping[str, Sequence[str]] | None = None,
     exhaustive: bool = False,
     workers: int = 16,
 ) -> tuple[dict[str, list[str]], Counter]:
@@ -128,11 +127,12 @@ def build(
     sets = read_json(sets_path)
     upstream = _load_upstream_images(dump)
     probe_cache = {} if cache is None else cache
+    prev_langs = {ck: set(langs) for ck, langs in (previous or {}).items()}
     stats: Counter = Counter()
 
-    # Group missing (card_key, serie, set_id, local_id) by (skey, lang) and track whether upstream already has any.
+    # Group missing (card_key, serie, set_id, local_id) by (skey, lang) and track whether upstream or previous has any.
     missing_by_set_lang: dict[tuple[str, str], list[tuple[str, str, str, str]]] = defaultdict(list)
-    upstream_present_set_lang: set[tuple[str, str]] = set()
+    active_set_lang: set[tuple[str, str]] = set()
 
     for path in sorted(cards_dir.rglob("*.json")):
         body = read_json(path)
@@ -144,12 +144,15 @@ def build(
         for card in body["cards"]:
             card_key = f"{region}/{card['id']}"
             up_langs = upstream.get(card_key, set())
+            prev_card_langs = prev_langs.get(card_key, set())
             card_langs = list(dict.fromkeys(lang for v in card["versions"] for lang in v["printings"]))
             for lang in card_langs:
                 if lang in up_langs:
-                    upstream_present_set_lang.add((skey, lang))
+                    active_set_lang.add((skey, lang))
                 else:
                     missing_by_set_lang[skey, lang].append((card_key, serie, set_id, card["localId"]))
+                    if lang in prev_card_langs:
+                        active_set_lang.add((skey, lang))
 
     def _run_batch(items: list[tuple[str, str, str]]) -> list[tuple[str, str, bool | None]]:
         """items: [(card_key, lang, url_path)]."""
@@ -180,7 +183,7 @@ def build(
     preprobe_items: list[tuple[tuple[str, str], str, str, str]] = []
 
     for (skey, lang), entries in sorted(missing_by_set_lang.items()):
-        if exhaustive or (skey, lang) in upstream_present_set_lang or len(entries) <= 12:
+        if exhaustive or (skey, lang) in active_set_lang or len(entries) <= 12:
             full_scan_sets.add((skey, lang))
         else:
             for idx in sample_indices(len(entries), max_samples=8):
@@ -188,9 +191,11 @@ def build(
                 preprobe_items.append(((skey, lang), ck, lang, asset_path(serie, sid, lid, lang)))
 
     # Phase 1: sample-probe zero-coverage (set, lang) pairs to identify sets with live images.
+    attempted_phase1: set[tuple[str, str]] = set()
     if preprobe_items:
         pre_map = {(ck, lang): sl for sl, ck, lang, _ in preprobe_items}
         for ck, lang, ok in _run_batch([(ck, lang, upath) for _, ck, lang, upath in preprobe_items]):
+            attempted_phase1.add((ck, lang))
             if ok:
                 full_scan_sets.add(pre_map[ck, lang])
                 found[ck].add(lang)
@@ -203,12 +208,15 @@ def build(
     for sl in sorted(full_scan_sets):
         skey, lang = sl
         for ck, serie, sid, lid in missing_by_set_lang[sl]:
-            if lang not in found.get(ck, ()):
+            if (ck, lang) not in attempted_phase1:
                 remaining.append((ck, lang, asset_path(serie, sid, lid, lang)))
 
     for ck, lang, ok in _run_batch(remaining):
         if ok:
             found[ck].add(lang)
+        elif ok is None and lang in prev_langs.get(ck, ()):
+            found[ck].add(lang)
+            stats["preserved"] += 1
 
     resolved = {ck: sorted(langs) for ck, langs in sorted(found.items()) if langs}
     stats["resolved_cards"] = len(resolved)
@@ -247,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
     prober = _HeadProber()
     cards, stats = build(
         args.dump, args.sets, args.cards, prober.exists, cache,
-        exhaustive=args.exhaustive, workers=args.workers,
+        previous=previous, exhaustive=args.exhaustive, workers=args.workers,
     )
     args.cache.parent.mkdir(parents=True, exist_ok=True)
     write_json(args.cache, dict(sorted(cache.items())), indent=0)
@@ -255,6 +263,12 @@ def main(argv: list[str] | None = None) -> int:
     print(f"verified {len(cards)} cards / {stats['resolved_printings']} card-languages ({summary})")
     if previous:
         print(f"diff against {args.out}: {_diff_summary(previous, cards)}")
+    if stats["errors"]:
+        print(
+            f"aborting write to {args.out}: {stats['errors']} probe error(s); re-run to retry failed URLs",
+            file=sys.stderr,
+        )
+        return 1
     if args.dry_run:
         return 0
     write_json(args.out, {"cards": cards}, indent=1)

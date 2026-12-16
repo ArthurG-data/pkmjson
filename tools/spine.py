@@ -14,7 +14,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 import legality
 import mechanics
 import uuids
-from pkmjson import POCKET_SERIE, ROOT, flatten, pool_of, printings, read_json
+from pkmjson import ROOT, asset_language, flatten, pool_of, printings, read_json
 
 ASSETS = "https://assets.tcgdex.net"
 
@@ -619,11 +619,6 @@ def errors(spine: uuids.Spine, registry: dict) -> list[str]:
 
 
 # --- release records ----------------------------------------------------------------------------------------------
-
-
-def asset_language(region_serie: str, lang: str) -> str:
-    """Language path segment on assets.tcgdex.net (TCG Pocket Portuguese images live under pt-br)."""
-    return "pt-br" if region_serie == POCKET_SERIE and lang == "pt" else lang
 
 
 def image(region_serie: str, set_id: str, local_id: str, lang: str) -> str:

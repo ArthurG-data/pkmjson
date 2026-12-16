@@ -41,6 +41,11 @@ def allowed_languages(region: str, game: str = "tcg") -> frozenset[str]:
     return frozenset(INTERNATIONAL_LANGUAGES)
 
 
+def asset_language(region_serie: str, lang: str) -> str:
+    """Language path segment on assets.tcgdex.net (TCG Pocket Portuguese images live under pt-br)."""
+    return "pt-br" if region_serie == POCKET_SERIE and lang == "pt" else lang
+
+
 SETS = ROOT / "sets" / "sets.json"
 SERIES = ROOT / "sets" / "series.json"
 SEALED = ROOT / "data" / "sealed"
