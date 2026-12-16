@@ -645,38 +645,53 @@ def test_disjoint_illustration_uuid_errors():
     uid_kept = "00000000-0000-5000-8000-000000000301"
     uid_retired = "00000000-0000-5000-8000-000000000302"
     uid_new = "00000000-0000-5000-8000-000000000303"
+    uid_renamed = "00000000-0000-5000-8000-000000000305"
+    card_uuid_renamed = "00000000-0000-5000-8000-000000000405"
     before = {
         "international/swsh12.5": {
             "region": "international", "set": "swsh12.5",
             "cards": [
-                {"id": "swsh12.5-011", "illustrationId": uid_shifted},
-                {"id": "swsh12.5-012", "illustrationId": uid_kept},
-                {"id": "swsh12.5-013", "illustrationId": uid_retired},
+                {"id": "swsh12.5-011", "uuid": "00000000-0000-5000-8000-000000000401", "illustrationId": uid_shifted},
+                {"id": "swsh12.5-012", "uuid": "00000000-0000-5000-8000-000000000402", "illustrationId": uid_kept},
+                {"id": "swsh12.5-013", "uuid": "00000000-0000-5000-8000-000000000403", "illustrationId": uid_retired},
             ],
+        },
+        "international/30th": {
+            "region": "international", "set": "30th",
+            "cards": [{"id": "30th-001", "uuid": card_uuid_renamed, "illustrationId": uid_renamed}],
         },
         "asia/S-P": {
             "region": "asia", "set": "S-P",
-            "cards": [{"id": "S-P-158", "illustrationId": "00000000-0000-5000-8000-000000000304"}],
+            "cards": [{"id": "S-P-158", "uuid": "00000000-0000-5000-8000-000000000404", "illustrationId": "00000000-0000-5000-8000-000000000304"}],
         },
     }
     after = {
         "international/swsh12.5": {
             "region": "international", "set": "swsh12.5",
             "cards": [
-                {"id": "swsh12.5-011", "illustrationId": uid_new},
-                {"id": "swsh12.5-012", "illustrationId": uid_kept},
-                {"id": "swsh12.5-013", "illustrationId": uid_new},
+                {"id": "swsh12.5-011", "uuid": "00000000-0000-5000-8000-000000000401", "illustrationId": uid_new},
+                {"id": "swsh12.5-012", "uuid": "00000000-0000-5000-8000-000000000402", "illustrationId": uid_kept},
+                {"id": "swsh12.5-013", "uuid": "00000000-0000-5000-8000-000000000403", "illustrationId": uid_new},
             ],
+        },
+        # Valid set rename: card id changes from 30th-001 to 30th-renamed-001, card uuid stays the same.
+        "international/30th-renamed": {
+            "region": "international", "set": "30th-renamed",
+            "cards": [{"id": "30th-renamed-001", "uuid": card_uuid_renamed, "illustrationId": uid_renamed}],
         },
         "asia/S-P": {
             "region": "asia", "set": "S-P",
-            "cards": [{"id": "S-P-158", "illustrationId": uid_shifted}],
+            "cards": [{"id": "S-P-158", "uuid": "00000000-0000-5000-8000-000000000404", "illustrationId": uid_shifted}],
         },
     }
     errs = illustrations.disjoint_illustration_uuid_errors(before, after)
     assert len(errs) == 1
     assert uid_shifted in errs[0]
     assert "international/swsh12.5-011" in errs[0] and "asia/S-P-158" in errs[0]
+
+    # An unresolvable git ref must fail loudly rather than passing silently.
+    bad_ref_errs = illustrations.disjoint_uuid_errors_since("nonexistent-git-ref-for-test", after)
+    assert len(bad_ref_errs) == 1 and "unknown git ref" in bad_ref_errs[0]
 
 
 # --- committed dataset assertions -------------------------------------------------------------------------------

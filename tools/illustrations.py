@@ -426,27 +426,34 @@ def disjoint_illustration_uuid_errors(
 ) -> list[str]:
     """Flag any surviving ``illustrationId`` UUID whose card set became completely disjoint between two snapshots.
 
-    A UUID surviving with zero overlapping cards would silently point consumers at different artwork without retiring
-    the old UUID or recording a successor.
+    Cards are matched by their stable ``uuid`` (falling back to ``<region>/<id>`` when absent) so valid set renames
+    via ``mappings/tcgdex_renames.json`` do not trigger false positives. A UUID surviving with zero overlapping cards
+    would silently point consumers at different artwork without retiring the old UUID or recording a successor.
     """
-    before_by_uuid: dict[str, set[str]] = collections.defaultdict(set)
+    before_ids: dict[str, set[str]] = collections.defaultdict(set)
+    before_labels: dict[str, set[str]] = collections.defaultdict(set)
     for body in before_cards.values():
         region = body["region"]
         for card in body["cards"]:
             if uid := card.get("illustrationId"):
-                before_by_uuid[uid].add(f"{region}/{card['id']}")
-    after_by_uuid: dict[str, set[str]] = collections.defaultdict(set)
+                label = f"{region}/{card['id']}"
+                before_ids[uid].add(card.get("uuid") or label)
+                before_labels[uid].add(label)
+    after_ids: dict[str, set[str]] = collections.defaultdict(set)
+    after_labels: dict[str, set[str]] = collections.defaultdict(set)
     for body in after_cards.values():
         region = body["region"]
         for card in body["cards"]:
             if uid := card.get("illustrationId"):
-                after_by_uuid[uid].add(f"{region}/{card['id']}")
+                label = f"{region}/{card['id']}"
+                after_ids[uid].add(card.get("uuid") or label)
+                after_labels[uid].add(label)
 
     errors: list[str] = []
-    for uid in sorted(before_by_uuid.keys() & after_by_uuid.keys()):
-        if before_by_uuid[uid].isdisjoint(after_by_uuid[uid]):
-            was = ", ".join(sorted(before_by_uuid[uid])[:4])
-            now = ", ".join(sorted(after_by_uuid[uid])[:4])
+    for uid in sorted(before_ids.keys() & after_ids.keys()):
+        if before_ids[uid].isdisjoint(after_ids[uid]):
+            was = ", ".join(sorted(before_labels[uid])[:4])
+            now = ", ".join(sorted(after_labels[uid])[:4])
             errors.append(
                 f"illustrationId {uid} survived with a disjoint card set (was [{was}], now [{now}])"
             )
@@ -455,9 +462,16 @@ def disjoint_illustration_uuid_errors(
 
 def disjoint_uuid_errors_since(ref: str, after_cards: Mapping[str, dict]) -> list[str]:
     """Run ``disjoint_illustration_uuid_errors`` against ``data/cards`` at git ref ``ref``."""
+    resolved = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"], cwd=ROOT, capture_output=True)
+    if resolved.returncode != 0:
+        return [f"illustration continuity check: unknown git ref {ref!r}"]
+    has_cards = subprocess.run(["git", "cat-file", "-e", f"{ref}:data/cards"], cwd=ROOT, capture_output=True)
+    if has_cards.returncode != 0:
+        return []
     archive = subprocess.run(["git", "archive", ref, "data/cards"], cwd=ROOT, capture_output=True)
     if archive.returncode != 0:
-        return []
+        detail = archive.stderr.decode("utf-8", errors="replace").strip()
+        return [f"illustration continuity check: failed to archive data/cards at {ref!r}: {detail}"]
     before_cards: dict[str, dict] = {}
     with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as tar:
         for member in tar.getmembers():
