@@ -150,4 +150,13 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   disambiguation, while uncredited cards stay card-scoped (`card:<region>/<id>`). Optional offline perceptual-hash
   comparison is available via `uv run --with pillow python tools/illustrations.py --oracle <card key> --phash` (never
   invoked in CI).
-
+- `finishes.json`: fallback physical card finishes (`nonfoil`, `holo`, `reverse-holo`) derived from TCGplayer
+  (`tcgcsv.com` `/products` and `/prices`) by `tools/import_finishes.py`, read by `tools/import_tcgdex.py` strictly as
+  a fallback when upstream TCGdex omits variant data (`detailed_variants(card)` is falsy). Upstream TCGdex variants
+  always take precedence when present, fallback finishes appear identically to upstream legacy variants on card
+  records, and digital-only Pokémon TCG Pocket sets are excluded. For Japan-line (`market: "jp"`) Asian sets whose
+  TCGdex files currently hold only `zh-tw`/`th`/`id` printings (e.g. `S4a`, `SI`, `S8a`, `S4`, `SVD`), finishes come
+  from TCGplayer's Japanese category (category 85) and are shared across the version's languages (matching TCGdex's own
+  shared-version model on `SV4a`/`S12a`), with every card-number match identity-verified against species/Trainer/Energy
+  names and divergent-numbering regional decks refused. Checked against `schema/finishes.schema.json` and the spine by
+  `tools/validate.py`.

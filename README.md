@@ -106,8 +106,10 @@ have a `neo1`), so a set or card is always named with its region. TCG Pocket is 
   category (no `"uncategorized"` entries). A version is what tells a
   card's printings apart, so a stamp that a whole set carries (`mappings/set_stamps.json`: the McDonald's sets, 30th
   Celebration) is one of its printings' promo types but not part of their key: `international/30th-001~en`.
-  A printing lists its finishes (`nonfoil`, `holo`, `reverse-holo`), or `null` when TCGdex knows no variant of the
-  card. It also carries the TCGdex
+  A printing lists its finishes (`nonfoil`, `holo`, `reverse-holo`), or `null` when neither TCGdex nor the fallback
+  finishes mapping (`mappings/finishes.json`) knows the card's finishes (such as digital-only TCG Pocket or sets
+  without TCGplayer variant coverage; fallback finishes appear identically to upstream legacy variants). It also
+  carries the TCGdex
   variant, TCGplayer product, Cardmarket product and CardTrader id of each finish, scoped to each marketplace's
   catalog model:
   - **`tcgplayerProductIds`**: home language only — `en` for `international`, `ja` for `asia` (TCGplayer lists

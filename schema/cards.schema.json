@@ -446,7 +446,7 @@
           "const": true
         },
         "finishes": {
-          "description": "null when TCGdex knows no variant of the card: its finishes are not known.",
+          "description": "null when neither TCGdex nor mappings/finishes.json knows the card's physical finishes.",
           "anyOf": [
             {
               "type": "array",
@@ -570,7 +570,7 @@
                 "description": "The printing's pkmjson UUID."
               },
               "finishes": {
-                "description": "null when TCGdex knows no variant of the card: its finishes are not known.",
+                "description": "null when neither TCGdex nor mappings/finishes.json knows the card's physical finishes.",
                 "anyOf": [
                   {
                     "type": "array",
