@@ -304,11 +304,17 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
         raise SystemExit("\n".join(errors))
     previous = read_json(sets_path) if sets_path.exists() else {}
     # Preserve non-TCGdex sealed-only sets from previous sets.json, while pruning deleted/excluded TCGdex sets.
-    sets = {
-        key: entry
-        for key, entry in previous.items()
-        if key not in excluded_empty and "tcgdex" not in entry
-    }
+    kept_keys = {f"{region}/{set_id}" for region, set_id in kept}
+    sets = {}
+    for key, entry in sorted(previous.items()):
+        if key in excluded_empty:
+            continue
+        if "tcgdex" in entry:
+            if key not in kept_keys:
+                review.append({"region": entry["region"], "set": entry["set"],
+                               "reason": "pruned TCGdex set absent from upstream dump"})
+            continue
+        sets[key] = entry
     for (region, set_id), s in kept.items():
         key = f"{region}/{set_id}"
         sets[key] = set_entry(previous.get(key), s, region, groups.get((region, set_id), []))

@@ -383,15 +383,18 @@ def set_metadata_errors(
     spine: uuids.Spine,
     metadata_path=None,
     pack_pools_path=None,
+    renames_path=None,
 ) -> list[str]:
-    """Check mappings/set_metadata.json and mappings/pack_pools.json against sets/series.json and sets/sets.json:
-    no stale keys, every set's taxonomy agrees with set_metadata.json, every correspondence targets a 'jp' set, and
-    every pack_pools.json extraSets subset agrees with parentSet."""
+    """Check mappings/set_metadata.json, mappings/pack_pools.json, and mappings/tcgdex_renames.json against
+    sets/series.json and sets/sets.json: no stale keys, every set's taxonomy agrees with set_metadata.json, every
+    correspondence targets a 'jp' set, every pack_pools.json extraSets subset agrees with parentSet, and every
+    rename target exists."""
     import tcgdex
     from pkmjson import MAPPINGS
 
     meta_path = MAPPINGS / "set_metadata.json" if metadata_path is None else metadata_path
     pools_path = MAPPINGS / "pack_pools.json" if pack_pools_path is None else pack_pools_path
+    ren_path = (MAPPINGS / "tcgdex_renames.json" if metadata_path is None else None) if renames_path is None else renames_path
     meta = tcgdex.load_set_metadata(meta_path)
     errors = []
     for skey in sorted(meta.get("seriesNames") or ()):
@@ -451,6 +454,18 @@ def set_metadata_errors(
                 elif spine.sets[child_key].get("parentSet") != parent_key:
                     errors.append(f"{pools_path}: extraSets[{parent_key}] child {child_key} has parentSet "
                                   f"{spine.sets[child_key].get('parentSet')!r}, not {parent_key!r}")
+    if ren_path is not None and ren_path.exists():
+        ren = read_json(ren_path)
+        for old, new in sorted((ren.get("series") or {}).items()):
+            if old == new:
+                errors.append(f"{ren_path}: series rename {old} targets itself")
+            elif new not in spine.series:
+                errors.append(f"{ren_path}: series rename {old} -> {new} targets missing series {new}")
+        for old, new in sorted((ren.get("sets") or {}).items()):
+            if old == new:
+                errors.append(f"{ren_path}: sets rename {old} targets itself")
+            elif new not in spine.sets:
+                errors.append(f"{ren_path}: sets rename {old} -> {new} targets missing set {new}")
     return errors
 
 

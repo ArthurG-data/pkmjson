@@ -205,7 +205,7 @@ sealed product under one product and records the language on each offer.
   about rarity slots or odds, and it does not change `contentsStatus`. Most packs hold their own set. Some also hold a
   subset TCGdex files as a set of its own: a Hidden Fates pack lists `sm115` and `sma` (the Shiny Vault).
 
-A family's `id` starts with its set's id, lowercased, with a "+" spelled out (`sm1plus-…` for `SM1+`). An asia set
+A family's `id` starts with its set's id, lowercased, with any "+" spelled out as "plus". An asia set
 whose id is also an international set's id gets `asia-` in front: Japan's SM10 and the international sm10 are
 different sets, so their packs are `asia-sm10-booster-pack` and `sm10-booster-pack`. A file without `generatedBy`
 was written by hand, and the import tools leave it alone.

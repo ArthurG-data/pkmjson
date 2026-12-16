@@ -1816,11 +1816,13 @@ def test_excluded_empty_sets_and_stale_tcgdex_pruning(tmp_path, monkeypatch):
         "parentSets": {},
         "setCorrespondences": {},
     }
-    _, out_sets, _, _, _ = import_tcgdex.build(dump, sets_path, {}, set_metadata=meta)
+    _, out_sets, _, review, _ = import_tcgdex.build(dump, sets_path, {}, set_metadata=meta)
     assert "asia/SM1p" in out_sets
     assert "asia/SM1+" not in out_sets
     assert "asia/SM3+" not in out_sets
     assert "asia/SEALEDONLY" in out_sets
+    assert {"region": "asia", "set": "SM3+", "reason": "pruned TCGdex set absent from upstream dump"} in review
+    assert not any(r.get("set") == "SM1+" for r in review)
 
     # If upstream adds a card to an excludedEmptySets entry, build() fails loudly instead of silently dropping it.
     cards_with_excluded = [
@@ -1835,7 +1837,21 @@ def test_excluded_empty_sets_and_stale_tcgdex_pruning(tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match=r"excludes asia/SM1\+.*1 card"):
         import_tcgdex.build(dump2, sets_path2, {}, set_metadata=meta)
 
-    # set_metadata_errors flags an excludedEmptySets entry that is still present in live sets.
+    # The guard also catches a card whose setFile is remapped onto an excluded key via duplicateSetIdOverrides.
+    cards_remapped = [
+        *cards,
+        {"id": "SM1p-002", "localId": "002", "set": "SM1p", "setFile": "SM1+", "serie": "SM", "folder": "data-asia",
+         "category": "Pokemon", "name": {"ja": "ライチュウ"}, "hp": 90, "types": ["Lightning"],
+         "languages": ["ja"], "images": {}, "variants": None, "legacyVariants": True, "legal": {}},
+    ]
+    remapped_dir = tmp_path / "remapped"
+    remapped_dir.mkdir()
+    dump3, sets_path3 = _write_dump(remapped_dir, series, sets, cards_remapped)
+    meta_override = {**meta, "duplicateSetIdOverrides": {"asia/SM1+": "SM1p"}}
+    with pytest.raises(SystemExit, match=r"excludes asia/SM1\+.*1 card"):
+        import_tcgdex.build(dump3, sets_path3, {}, set_metadata=meta_override)
+
+    # set_metadata_errors flags an excludedEmptySets entry still live, and dangling/self tcgdex_renames targets.
     val_dir = tmp_path / "val"
     val_dir.mkdir()
     sp = write_spine(val_dir, [card("zz1-1")], sets={
@@ -1852,7 +1868,15 @@ def test_excluded_empty_sets_and_stale_tcgdex_pruning(tmp_path, monkeypatch):
         "excludedEmptySets": {"international/zz1": "should have been excluded"},
         "setTypes": {}, "markets": {}, "parentSets": {}, "setCorrespondences": {},
     }), encoding="utf-8")
-    assert any("excludedEmptySets names live set international/zz1" in e
-               for e in spine_module.set_metadata_errors(sp, meta_path, tmp_path / "val" / "no_pools.json"))
+    ren_path = val_dir / "tcgdex_renames.json"
+    ren_path.write_text(json.dumps({
+        "series": {"international/old": "international/missing"},
+        "sets": {"international/old1": "international/missing", "international/zz1": "international/zz1"},
+    }), encoding="utf-8")
+    errs = spine_module.set_metadata_errors(sp, meta_path, val_dir / "no_pools.json", ren_path)
+    assert any("excludedEmptySets names live set international/zz1" in e for e in errs)
+    assert any("series rename international/old -> international/missing targets missing series" in e for e in errs)
+    assert any("sets rename international/old1 -> international/missing targets missing set" in e for e in errs)
+    assert any("sets rename international/zz1 targets itself" in e for e in errs)
 
 

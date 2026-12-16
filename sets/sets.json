@@ -8568,6 +8568,14 @@
     "logoSource": "pokemon-card.com",
     "logoKind": "product image",
     "releaseDate": "2017-01-27"
+   },
+   "ko": {
+    "name": "썬&문",
+    "source": "https://github.com/tcgdex/cards-database/blob/110917524aefd6eee70d40e008e73bf629c227ff/data-asia/SM/SM1%2B.ts",
+    "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/sm1-plus_l.jpeg",
+    "logoSource": "pokemon-card.com",
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -8984,6 +8992,14 @@
     "logoSource": "pokemon-card.com",
     "logoKind": "product image",
     "releaseDate": "2017-10-20"
+   },
+   "ko": {
+    "name": "GX 배틀부스트",
+    "source": "https://github.com/tcgdex/cards-database/blob/110917524aefd6eee70d40e008e73bf629c227ff/data-asia/SM/SM4%2B.ts",
+    "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/1319_SM4+_pillow_img.png",
+    "logoSource": "pokemon-card.com",
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },
@@ -9120,6 +9136,14 @@
     "logoSource": "pokemon-card.com",
     "logoKind": "product image",
     "releaseDate": "2018-01-19"
+   },
+   "ko": {
+    "name": "울트라포스",
+    "source": "https://github.com/tcgdex/cards-database/blob/110917524aefd6eee70d40e008e73bf629c227ff/data-asia/SM/SM5%2B.ts",
+    "logo": "https://www.pokemon-card.com/assets/images/products/archive/sm/SM_1324_SM5p_pillow.png",
+    "logoSource": "pokemon-card.com",
+    "logoLanguage": "ja",
+    "logoKind": "product image"
    }
   }
  },

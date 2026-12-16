@@ -8,6 +8,24 @@
   }
  },
  "setNames": {
+  "asia/SM1p": {
+   "ko": {
+    "name": "썬&문",
+    "source": "https://github.com/tcgdex/cards-database/blob/110917524aefd6eee70d40e008e73bf629c227ff/data-asia/SM/SM1%2B.ts"
+   }
+  },
+  "asia/SM4p": {
+   "ko": {
+    "name": "GX 배틀부스트",
+    "source": "https://github.com/tcgdex/cards-database/blob/110917524aefd6eee70d40e008e73bf629c227ff/data-asia/SM/SM4%2B.ts"
+   }
+  },
+  "asia/SM5p": {
+   "ko": {
+    "name": "울트라포스",
+    "source": "https://github.com/tcgdex/cards-database/blob/110917524aefd6eee70d40e008e73bf629c227ff/data-asia/SM/SM5%2B.ts"
+   }
+  },
   "asia/miscp": {
    "ja": {
     "name": "その他プロモ",
@@ -41,6 +59,7 @@
   "asia/CS4b": "copy-pasted Triplet Beat placeholder stub in TCGdex; superseded by asia/CS4bC",
   "asia/CSA": "copy-pasted Triplet Beat placeholder stub in TCGdex",
   "asia/SM1+": "duplicate empty set in TCGdex; superseded by asia/SM1p",
+  "asia/SM3+": "duplicate empty set (deleted upstream); superseded by asia/SM3p",
   "asia/SM4+": "duplicate empty set in TCGdex; superseded by asia/SM4p",
   "asia/SM5+": "duplicate empty set in TCGdex; superseded by asia/SM5p",
   "asia/csm1.5": "duplicate lowercase Simplified Chinese set in TCGdex; superseded by asia/CSM1.5C",
