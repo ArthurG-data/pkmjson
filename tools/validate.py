@@ -60,6 +60,16 @@ def main(argv: list[str] | None = None) -> int:
             errors.append("records are missing UUIDs: run the import chain (tools/refresh.py), then tools/uuids.py")
     for error in errors:
         print(error, file=sys.stderr)
+    if not errors:
+        stale = spine.stale_finishes(whole)
+        if stale:
+            sample = ", ".join(stale[:5])
+            suffix = f" (+{len(stale) - 5} more)" if len(stale) > 5 else ""
+            print(
+                f"warning: mappings/finishes.json has {len(stale)} stale key(s) absent from the spine "
+                f"({sample}{suffix}); re-run tools/import_finishes.py to prune",
+                file=sys.stderr,
+            )
     cards = sum(len(b["cards"]) for b in whole.cards.values())
     vc = spine.variant_completeness_stats(whole)
     by_reg = ", ".join(f"{r}: {d['null']}" for r, d in sorted(vc["byRegion"].items()))

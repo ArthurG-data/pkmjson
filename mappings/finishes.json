@@ -18,15 +18,6 @@
   "asia/E2-070": [
    "nonfoil"
   ],
-  "asia/E2-090": [
-   "nonfoil"
-  ],
-  "asia/E2-091": [
-   "nonfoil"
-  ],
-  "asia/E2-092": [
-   "nonfoil"
-  ],
   "asia/S10b-001": [
    "nonfoil"
   ],
@@ -3454,9 +3445,6 @@
   "asia/SK-028": [
    "nonfoil"
   ],
-  "asia/SK-030": [
-   "nonfoil"
-  ],
   "asia/SLD-001": [
    "holo"
   ],
@@ -3768,9 +3756,6 @@
   ],
   "asia/SPZ-020": [
    "holo"
-  ],
-  "asia/SV-P-56": [
-   "nonfoil"
   ],
   "asia/SV8-095": [
    "holo"
@@ -4519,9 +4504,6 @@
   "asia/SVEL-009": [
    "nonfoil"
   ],
-  "asia/SVEL-010": [
-   "nonfoil"
-  ],
   "asia/SVEL-011": [
    "nonfoil"
   ],
@@ -4724,96 +4706,6 @@
    "nonfoil"
   ],
   "asia/SVF-038": [
-   "nonfoil"
-  ],
-  "asia/SVHK-004": [
-   "holo"
-  ],
-  "asia/SVHK-007": [
-   "nonfoil"
-  ],
-  "asia/SVHK-008": [
-   "nonfoil"
-  ],
-  "asia/SVHK-011": [
-   "nonfoil"
-  ],
-  "asia/SVHK-012": [
-   "holo"
-  ],
-  "asia/SVHK-013": [
-   "nonfoil"
-  ],
-  "asia/SVHK-014": [
-   "nonfoil"
-  ],
-  "asia/SVHK-015": [
-   "holo"
-  ],
-  "asia/SVHK-016": [
-   "nonfoil"
-  ],
-  "asia/SVHK-017": [
-   "nonfoil"
-  ],
-  "asia/SVHK-018": [
-   "nonfoil"
-  ],
-  "asia/SVHK-020": [
-   "nonfoil"
-  ],
-  "asia/SVHK-021": [
-   "nonfoil"
-  ],
-  "asia/SVHK-022": [
-   "nonfoil"
-  ],
-  "asia/SVHM-001": [
-   "holo"
-  ],
-  "asia/SVHM-003": [
-   "holo"
-  ],
-  "asia/SVHM-004": [
-   "nonfoil"
-  ],
-  "asia/SVHM-005": [
-   "nonfoil"
-  ],
-  "asia/SVHM-006": [
-   "nonfoil"
-  ],
-  "asia/SVHM-008": [
-   "nonfoil"
-  ],
-  "asia/SVHM-009": [
-   "nonfoil"
-  ],
-  "asia/SVHM-010": [
-   "nonfoil"
-  ],
-  "asia/SVHM-011": [
-   "holo"
-  ],
-  "asia/SVHM-012": [
-   "nonfoil"
-  ],
-  "asia/SVHM-013": [
-   "nonfoil"
-  ],
-  "asia/SVHM-014": [
-   "holo"
-  ],
-  "asia/SVHM-016": [
-   "nonfoil"
-  ],
-  "asia/SVHM-017": [
-   "nonfoil"
-  ],
-  "asia/SVHM-018": [
-   "nonfoil"
-  ],
-  "asia/SVHM-022": [
    "nonfoil"
   ],
   "asia/SVK-001": [
@@ -5096,6 +4988,12 @@
    "holo"
   ],
   "international/bwp-BW03": [
+   "holo"
+  ],
+  "international/bwp-BW04": [
+   "holo"
+  ],
+  "international/bwp-BW05": [
    "holo"
   ],
   "international/bwp-BW06": [
@@ -15445,9 +15343,6 @@
    "nonfoil"
   ],
   "international/tk-xy-n-28": [
-   "nonfoil"
-  ],
-  "international/tk-xy-n-29": [
    "nonfoil"
   ],
   "international/tk-xy-n-3": [

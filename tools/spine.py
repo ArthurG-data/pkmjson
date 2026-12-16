@@ -524,8 +524,13 @@ def variant_hygiene_errors(spine: uuids.Spine, promo_map_path=None) -> list[str]
 
 def finishes_errors(spine: uuids.Spine, path: Path | None = None) -> list[str]:
     """Validate ``mappings/finishes.json`` against its schema and the spine:
-    - every referenced ``<region>/<card id>`` exists in the spine and is not a Pocket card;
+    - schema conformance;
+    - no digital-only Pocket card carries fallback physical finishes;
     - each card's finishes are in canonical order (``nonfoil``, ``holo``, ``reverse-holo``).
+
+    Keys whose card is absent from the spine are tolerated here so ``daily.yml`` refreshes (which cannot edit
+    ``mappings/finishes.json``) are never blocked when upstream TCGdex renames or removes a card; use
+    ``stale_finishes()`` or re-run ``tools/import_finishes.py`` to prune stale entries.
     """
     import tcgdex
     from pkmjson import MAPPINGS
@@ -548,15 +553,24 @@ def finishes_errors(spine: uuids.Spine, path: Path | None = None) -> list[str]:
     errors: list[str] = []
     for card_key, finishes in sorted((raw.get("cards") or {}).items()):
         game = live_cards.get(card_key)
-        if game is None:
-            errors.append(f"{cfg_path}: names missing card {card_key}")
-            continue
         if game == "pocket":
             errors.append(f"{cfg_path}: {card_key}: digital-only Pocket cards must not have fallback physical finishes")
         canonical = [f for f in tcgdex.FINISHES if f in finishes]
         if finishes != canonical:
             errors.append(f"{cfg_path}: {card_key}: finishes {finishes!r} must be in canonical order {canonical!r}")
     return errors
+
+
+def stale_finishes(spine: uuids.Spine, path: Path | None = None) -> list[str]:
+    """Card keys in ``mappings/finishes.json`` that are not present in ``spine``."""
+    from pkmjson import MAPPINGS
+
+    cfg_path = MAPPINGS / "finishes.json" if path is None else path
+    if not cfg_path.exists():
+        return []
+    raw = read_json(cfg_path)
+    live = {f"{body['region']}/{card['id']}" for body in spine.cards.values() for card in body["cards"]}
+    return sorted(k for k in (raw.get("cards") or {}) if k not in live)
 
 
 def errors(spine: uuids.Spine, registry: dict) -> list[str]:

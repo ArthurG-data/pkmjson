@@ -7,15 +7,22 @@ Japanese S/SV sets, and digital-only Pokémon TCG Pocket). For paper TCG sets th
 sets/sets.json, this tool queries tcgcsv.com's /products and /prices endpoints (cached in .cache/ via tools/net.py)
 and writes canonical physical finishes (`nonfoil`, `holo`, `reverse-holo`) into mappings/finishes.json.
 
+Every Tier 2 (card-number) match requires verified card identity against TCGplayer's product name (English card name
+for international cards, Pokédex English species name(s) via dexId/guess_dex for Asian Pokémon, and canonical English
+name via guess_en_te_name for Asian Trainers and Energies), and sets whose numbering diverges from their TCGplayer
+group (e.g. regional zh-tw/th/id decks vs 53-card Japanese decks) are refused as a whole.
+
 tools/import_tcgdex.py reads mappings/finishes.json strictly as a fallback when upstream TCGdex has no variant data
-(`detailed_variants(card) is None`), so upstream TCGdex always wins once it gains variants for a card. Digital-only
+(`detailed_variants(card)` is falsy), so upstream TCGdex always wins once it gains variants for a card. Digital-only
 Pokémon TCG Pocket sets are skipped because they have no physical card stock.
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from pathlib import Path
@@ -40,6 +47,21 @@ SUBTYPE_MAP: dict[str, str] = {
     "Unlimited Holofoil": "holo",
 }
 
+# Full Pokémon type words -> 1-letter TCGplayer shorthand codes (including 'o' for Dragon on Fairy Charm).
+_TYPE_TO_CODE: tuple[tuple[str, str], ...] = (
+    ("grass", "g"),
+    ("fire", "r"),
+    ("water", "w"),
+    ("lightning", "l"),
+    ("psychic", "p"),
+    ("fighting", "f"),
+    ("darkness", "d"),
+    ("metal", "m"),
+    ("fairy", "y"),
+    ("colorless", "c"),
+    ("dragon", "o"),
+)
+
 _MIRROR_RE = re.compile(
     r"\((?:Mirror Holo(?:foil)?|Reverse Holofoil|Pokeball Pattern|Master Ball Pattern)\)",
     re.IGNORECASE,
@@ -58,18 +80,18 @@ def ext_value(product: dict, name: str) -> str | None:
     for entry in product.get("extendedData") or ():
         if entry.get("name") == name:
             val = entry.get("value")
-            return val if isinstance(val, str) and val.strip() else None
+            return val.strip() if isinstance(val, str) and val.strip() else None
     return None
 
 
 def normalize_card_number(raw: str | None) -> str | None:
-    """Canonical comparable card number: strip '/<denom>', drop leading zeros on numeric prefixes, uppercase."""
+    """Canonical comparable card number: strip '/<denom>', drop leading zeros after optional alpha prefix, uppercase."""
     if not raw or not isinstance(raw, str):
         return None
-    part = raw.strip().split("/", 1)[0].strip()
+    part = raw.strip().split("/", 1)[0].strip().upper()
     if not part:
         return None
-    return re.sub(r"^0+(?=\d)", "", part).upper()
+    return re.sub(r"^([A-Z]*)0+(?=\d)", r"\1", part)
 
 
 def number_denominator(raw: str | None) -> int | None:
@@ -92,13 +114,122 @@ def map_subtypes(subtypes: Iterable[str]) -> set[str]:
     return {SUBTYPE_MAP[st] for st in subtypes if st in SUBTYPE_MAP}
 
 
-def _norm_name(text: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", text.lower())
-
-
 def canonical_order(finishes: Iterable[str]) -> list[str]:
     wanted = set(finishes)
     return [f for f in tcgdex.FINISHES if f in wanted]
+
+
+def _ascii_fold(text: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+
+
+def _extract_bracketed_latin(text: str) -> str:
+    """Extract '[Exeggutor]' from mixed-script names like 'ナッシー[Exeggutor]'."""
+    m = re.search(r"\[([A-Za-z][A-Za-z0-9 '&.-]+)\]", text)
+    if m and any(ord(ch) > 127 for ch in text[:m.start()]):
+        return m.group(1)
+    return text
+
+
+def _norm_tokens(text: str) -> str:
+    s = _ascii_fold(_extract_bracketed_latin(text)).lower()
+    s = s.replace("prism star", " ").replace("◇", " ")
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def _collapse_type_words(text: str) -> str:
+    s = _ascii_fold(_extract_bracketed_latin(text)).lower()
+    for word, code in _TYPE_TO_CODE:
+        s = s.replace(word, code)
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def _name_variants(en_name: str) -> list[str]:
+    """Acceptable normalized substrings for matching a canonical English card/species name against TCGplayer."""
+    base = _extract_bracketed_latin(en_name)
+    out = [_norm_tokens(base)]
+    # Non-ASCII-dropped form matches TCGplayer listings that strip accented chars (e.g. 'PokéStop' -> 'PokStop').
+    ascii_only = re.sub(r"[^a-z0-9]", "", "".join(c for c in base if ord(c) < 128).lower())
+    if ascii_only:
+        out.append(ascii_only)
+    collapsed = _collapse_type_words(base)
+    if collapsed:
+        out.append(collapsed)
+    if base.lower().startswith("basic ") and base.lower().endswith(" energy"):
+        out.append(_norm_tokens(base[6:]))
+    if "team flare" in base.lower():
+        out.append(_norm_tokens(re.sub(r"\s*team flare.*$", "", base, flags=re.IGNORECASE)))
+    stripped = re.sub(
+        r"\s+(?:TAG TEAM|V-UNION|VMAX|VSTAR|BREAK|LV\.X|EX|GX|ex|V|M|Prism Star)$",
+        "",
+        base,
+        flags=re.IGNORECASE,
+    )
+    if stripped != base:
+        out.append(_norm_tokens(stripped))
+    if "♀" in base:
+        out.append(_norm_tokens(base.replace("♀", "f")))
+        out.append(_norm_tokens(base.replace("♀", "")))
+    if "♂" in base:
+        out.append(_norm_tokens(base.replace("♂", "m")))
+        out.append(_norm_tokens(base.replace("♂", "")))
+    if "(" in base:
+        out.append(_norm_tokens(base.split("(", 1)[0]))
+    return list(dict.fromkeys(v for v in out if v))
+
+
+def product_matches_identity(expected_names: list[str], product_name: str, is_pokemon: bool) -> bool:
+    """Return True iff ``product_name`` matches the expected English card/species name(s)."""
+    if not expected_names or not product_name:
+        return False
+    pnorm = _norm_tokens(product_name)
+    pcollapsed = _collapse_type_words(product_name)
+    pwords = re.findall(r"[a-z0-9]+", _ascii_fold(product_name).lower())
+    if not pnorm:
+        return False
+
+    def _matches_one(en_name: str) -> bool:
+        for variant in _name_variants(en_name):
+            if len(variant) < 3:
+                # Short names such as 'N' require an exact leading word match.
+                if pwords and pwords[0] == variant:
+                    return True
+            elif variant in pnorm or variant in pcollapsed:
+                return True
+        return False
+
+    if is_pokemon:
+        return all(_matches_one(name) for name in expected_names)
+    return _matches_one(expected_names[0])
+
+
+def load_english_species_names(path: Path = MAPPINGS / "species_names.csv") -> dict[int, str]:
+    """dex_id -> English species name from mappings/species_names.csv."""
+    out: dict[int, str] = {}
+    with path.open(newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            if row["lang"] == "en":
+                out[int(row["dex_id"])] = row["name"]
+    return out
+
+
+def expected_english_names(
+    card: dict,
+    region: str,
+    dex_to_en: Mapping[int, str],
+    species_names: Mapping[str, Mapping[str, int]],
+    te_names: Mapping[str, Mapping[tuple[str, str], str]],
+    oracle_splits: tcgdex.OracleOverrides,
+) -> list[str]:
+    """Resolve the English name(s) used to verify a Tier 2 TCGplayer match."""
+    name_dict = card.get("name")
+    if isinstance(name_dict, dict) and isinstance(name_dict.get("en"), str) and name_dict["en"].strip():
+        return [name_dict["en"].strip()]
+    if card.get("category") == "Pokemon":
+        dex_ids = card.get("dexId") or tcgdex.guess_dex(card, species_names) or []
+        return [dex_to_en[d] for d in dex_ids if d in dex_to_en]
+    guessed = tcgdex.guess_en_te_name({**card, "region": region}, te_names, oracle_splits)
+    return [guessed[0]] if guessed else []
 
 
 def resolve_card_finishes(
@@ -107,35 +238,51 @@ def resolve_card_finishes(
     set_official: int | None,
     prices_by_pid: Mapping[int, set[str]],
     prods_by_num: Mapping[str, list[dict]],
+    expected_names: list[str] | None = None,
 ) -> tuple[list[str] | None, str]:
     """Resolve canonical finishes for one card lacking TCGdex variants, returning (finishes | None, reason)."""
+    is_pokemon = card.get("category") == "Pokemon"
+    lnum = normalize_card_number(card.get("localId"))
+
     # Tier 1: exact card-level TCGdex thirdParty.tcgplayer product ID.
     tp_pid = (card.get("thirdParty") or {}).get("tcgplayer")
     if isinstance(tp_pid, int):
         mapped = map_subtypes(prices_by_pid.get(tp_pid, ()))
         if mapped:
+            # Future-proofing: if TCGdex adds TCGplayer IDs to Asian cards, preserve sibling Mirror Holofoil reverse-holo.
+            if region == "asia" and expected_names:
+                siblings = [
+                    pr for pr in prods_by_num.get(lnum or "", ())
+                    if is_mirror_product(pr.get("name") or "")
+                    and product_matches_identity(expected_names, pr.get("name") or "", is_pokemon)
+                ]
+                if siblings:
+                    mapped = mapped | {"reverse-holo"}
             return canonical_order(mapped), "pid"
 
     # Tier 2: card localId matched against tcgcsv extendedData.Number within the set's TCGplayer group(s).
-    lnum = normalize_card_number(card.get("localId"))
     cands = list(prods_by_num.get(lnum or "", ()))
     if not cands:
         return None, "unmatched"
 
-    # Filter out sibling mini-sets sharing a set's tcgplayerGroupIds when denominators distinguish them (e.g. asia/S8a).
+    # Require verified card identity on EVERY Tier 2 match (including single candidates); never fall through on mismatch.
+    if expected_names is None:
+        name_dict = card.get("name")
+        en = name_dict.get("en") if isinstance(name_dict, dict) else None
+        expected_names = [en] if isinstance(en, str) and en.strip() else []
+    if not expected_names:
+        return None, "no-identity"
+
+    verified = [pr for pr in cands if product_matches_identity(expected_names, pr.get("name") or "", is_pokemon)]
+    if not verified:
+        return None, "name-mismatch"
+    cands = verified
+
+    # Disambiguate sibling mini-sets sharing tcgplayerGroupIds by official denominator when multiple candidates remain.
     if set_official and len(cands) > 1:
         denom_matched = [pr for pr in cands if number_denominator(ext_value(pr, "Number")) == set_official]
         if denom_matched:
             cands = denom_matched
-
-    # Disambiguate shared-group sets (e.g. Trainer Kits) by English card name when present.
-    en_name = (card.get("name") or {}).get("en") if isinstance(card.get("name"), dict) else None
-    if en_name and len(cands) > 1:
-        en_norm = _norm_name(en_name)
-        if en_norm:
-            name_matched = [pr for pr in cands if en_norm in _norm_name(pr.get("name") or "")]
-            if name_matched:
-                cands = name_matched
 
     mirror_cands = [pr for pr in cands if is_mirror_product(pr.get("name") or "")]
     base_cands = [pr for pr in cands if not is_mirror_product(pr.get("name") or "")]
@@ -193,14 +340,23 @@ def build(
 ) -> tuple[dict[str, list[str]], Counter]:
     """Build {card_key: finishes} for paper TCG cards lacking upstream TCGdex variants."""
     sets = read_json(sets_path)
-    live_card_keys = {
-        f"{body['region']}/{card['id']}"
-        for path in sorted(cards_dir.rglob("*.json"))
-        for body in (read_json(path),)
-        for card in body["cards"]
-    }
+    live_cards: dict[str, dict] = {}
+    for path in sorted(cards_dir.rglob("*.json")):
+        body = read_json(path)
+        for card in body["cards"]:
+            live_cards[f"{body['region']}/{card['id']}"] = card
 
-    id_overrides = (tcgdex.load_set_metadata().get("duplicateSetIdOverrides") or {})
+    dex_to_en = load_english_species_names()
+    species_names = tcgdex.load_species_names()
+    extra_species = tcgdex.build_extra_species_names(live_cards.values())
+    merged_species = {
+        lang: {**species_names.get(lang, {}), **extra_species.get(lang, {})}
+        for lang in set(species_names) | set(extra_species)
+    }
+    te_names = tcgdex.load_trainer_energy_names()
+    oracle_splits = tcgdex.load_oracle_splits()
+
+    id_overrides = tcgdex.load_set_metadata().get("duplicateSetIdOverrides") or {}
     _, _, raw_cards = tcgdex.load_dump(dump)
 
     # Group cards lacking native TCGdex variants by (region, set_id), deduplicating supplements by card key.
@@ -214,9 +370,9 @@ def build(
             set_id = raw["setFile"]
             card_id = f"{set_id}-{raw['localId']}"
         card_key = f"{region}/{card_id}"
-        if card_key not in live_card_keys:
+        if card_key not in live_cards:
             continue
-        if tcgdex.detailed_variants(raw) is not None:
+        if tcgdex.detailed_variants(raw):
             continue
         s = sets.get(f"{region}/{set_id}") or {}
         if s.get("game") == "pocket":
@@ -254,15 +410,58 @@ def build(
                 if num:
                     prods_by_num[num].append(prod)
 
-        for card_key, card in sorted(cards.items()):
-            finishes, reason = resolve_card_finishes(card, region, official, prices_by_pid, prods_by_num)
-            stats[f"outcome:{reason}"] += 1
+        set_tier1: dict[str, tuple[list[str], str]] = {}
+        set_tier2: dict[str, tuple[list[str], str]] = {}
+        set_reasons: Counter = Counter()
+        tier2_verified = 0
+        tier2_mismatched = 0
+
+        for card_key, raw_card in sorted(cards.items()):
+            live_card = live_cards[card_key]
+            exp_names = expected_english_names(live_card, region, dex_to_en, merged_species, te_names, oracle_splits)
+            # Combine normalized spine fields (clean category, dexId, stripped colliding langs) with raw thirdParty.
+            merged_card = {**live_card, "thirdParty": raw_card.get("thirdParty")}
+            finishes, reason = resolve_card_finishes(
+                merged_card, region, official, prices_by_pid, prods_by_num, exp_names,
+            )
+            set_reasons[reason] += 1
             if finishes:
+                if reason == "pid":
+                    set_tier1[card_key] = (finishes, reason)
+                else:
+                    set_tier2[card_key] = (finishes, reason)
+                    tier2_verified += 1
+            elif reason == "name-mismatch":
+                tier2_mismatched += 1
+
+        # Refuse Tier 2 matches for an entire set whose card numbering diverges from its TCGplayer group
+        # (e.g. 22-card zh-tw/th/id starter decks mapped to 53-card Japanese decks like asia/SVHK, asia/SVHM).
+        if tier2_mismatched >= 3 and tier2_mismatched > tier2_verified:
+            stats["skipped_divergent_set"] += len(set_tier2)
+            for card_key, (finishes, reason) in set_tier1.items():
                 resolved[card_key] = finishes
+                stats[f"outcome:{reason}"] += 1
+            stats["outcome:name-mismatch"] += tier2_mismatched
+            for reason, count in set_reasons.items():
+                if reason not in ("pid", "number", "mirror", "explicit-finish-split", "name-mismatch"):
+                    stats[f"outcome:{reason}"] += count
+            continue
+
+        for card_key, (finishes, _) in (*set_tier1.items(), *set_tier2.items()):
+            resolved[card_key] = finishes
+        for reason, count in set_reasons.items():
+            stats[f"outcome:{reason}"] += count
 
     if unknown_subtypes:
         print(f"note: ignored unknown tcgcsv subTypeNames: {dict(unknown_subtypes)}", file=sys.stderr)
     return dict(sorted(resolved.items())), stats
+
+
+def _diff_summary(previous: Mapping[str, list[str]], current: Mapping[str, list[str]]) -> str:
+    added = len(current.keys() - previous.keys())
+    removed = len(previous.keys() - current.keys())
+    changed = sum(1 for k in previous.keys() & current.keys() if previous[k] != current[k])
+    return f"+{added} added, -{removed} removed, ~{changed} changed"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -278,10 +477,13 @@ def main(argv: list[str] | None = None) -> int:
     if not (args.dump / "cards.jsonl").exists():
         print(f"no TCGdex dump in {args.dump}: run tools/sync_tcgdex.sh", file=sys.stderr)
         return 1
+    previous = (read_json(args.out).get("cards") or {}) if args.out.exists() else {}
     fetcher = net.Fetcher(args.cache, pause=0.05, refresh=args.refresh)
     cards, stats = build(args.dump, args.sets, args.cards, fetcher)
     summary = ", ".join(f"{k}={v}" for k, v in sorted(stats.items()))
     print(f"resolved {len(cards)} cards ({summary})")
+    if previous:
+        print(f"diff against {args.out}: {_diff_summary(previous, cards)}")
     if args.dry_run:
         return 0
     write_json(args.out, {"cards": cards}, indent=1)
