@@ -46,6 +46,27 @@ ILLUSTRATIONS_SCHEMA = ROOT / "schema" / "illustrations.schema.json"
 # English Trainer Gallery / Galarian Gallery subsets whose TCGdex rarities use "Rare"/"Holo Rare" for CHR/CSR cards.
 TG_GG_SETS = frozenset({"swsh9tg", "swsh10tg", "swsh11tg", "swsh12tg", "swsh12.5gg"})
 
+# Sets whose "Secret Rare" cards are Black & Gold V/VMAX prints, distinct from Rainbow Rare "Secret Rare"/"Hyper rare"
+# prints by the same illustrators in main SWSH expansions.
+BLACK_GOLD_SECRET_SETS = frozenset({
+    ("international", "swsh9tg"),
+    ("international", "swsh10tg"),
+    ("international", "swsh11tg"),
+    ("international", "swsh12tg"),
+    ("international", "swsh4.5sv"),
+    ("asia", "S8b"),
+})
+
+# Japanese Sun & Moon expansions whose 4 Trainer Rare (TR) alt-art cards are labeled "Rare Holo" in TCGdex.
+JP_TRAINER_RARE_SETS = frozenset({
+    "SM9", "SM9a", "SM9b", "SM10", "SM10a", "SM10b", "SM11", "SM11a", "SM12",
+})
+
+# Classic WOTC sets that print identical-art Holo Rare and Non-Holo Rare (or Aquapolis a/b) twins at two set numbers.
+WOTC_HOLO_TWIN_SETS = frozenset({
+    "base2", "base3", "base5", "gym1", "gym2", "neo2", "ecard1", "ecard2", "ecard3",
+})
+
 # Canonical art-style tiers derived from TCGdex English rarity labels. `None` means unspecified/promo rarity, resolved
 # against the other cards sharing the same `(oracleId, illustrator)`.
 RARITY_STYLE: Mapping[str | None, str | None] = MappingProxyType({
@@ -170,16 +191,37 @@ def _multi_card_parts(mech_cfg: dict | None = None) -> dict[str, int]:
 
 def _base_style(card: dict, set_entry: dict, official: int | None, multi_part: int | None) -> str | None:
     rarity = card.get("rarity")
+    region = set_entry.get("region")
+    sid = set_entry.get("set")
     if rarity == "RGB Rare":
         style: str | None = f"rgb-rare:{card['localId'].lower()}"
-    elif set_entry.get("region") == "international" and set_entry.get("set") in TG_GG_SETS:
+    elif (region, sid) in BLACK_GOLD_SECRET_SETS and rarity == "Secret Rare":
+        style = "black-gold-secret-rare"
+    elif (region == "international" and sid == "sm12"
+          and card["localId"].isdigit() and 237 <= int(card["localId"]) <= 248):
+        # Cosmic Eclipse Character Rares (counterparts of Dream League SM11b-050..061) are labeled "Secret Rare".
+        style = "illustration-rare"
+    elif region == "asia" and sid == "SM8b" and rarity == "Ultra Rare" and card.get("category") == "Pokemon":
+        # GX Ultra Shiny S/SSR Shiny Pokemon (161..243) are mislabeled "Ultra Rare"; match Hidden Fates sma "Shiny rare".
+        style = "shiny-rare"
+    elif region == "international" and sid == "sma" and rarity == "Shiny rare" and card.get("category") == "Trainer":
+        # Hidden Fates Shiny Vault Full Art Trainers (SV81..SV86) are regular SR Trainers, not shiny Pokemon.
+        style = "ultra-rare"
+    elif region == "asia" and sid == "M1S" and rarity == "Secret Rare":
+        # Mega Symphonia SR cards (076..086) are mislabeled "Secret Rare" instead of "Ultra Rare" (unlike M1L/M2..M5).
+        style = "ultra-rare"
+    elif (region == "asia" and sid in JP_TRAINER_RARE_SETS
+          and rarity == "Rare Holo" and card.get("category") == "Trainer"):
+        # Japanese Sun & Moon Trainer Rares (TR, 4 per SM9..SM12 expansion) are labeled "Rare Holo" in TCGdex.
+        style = "trainer-rare"
+    elif region == "international" and sid in TG_GG_SETS:
         if rarity in ("Rare", "Holo Rare"):
             style = "illustration-rare"
         elif rarity in ("Holo Rare V", "Holo Rare VMAX"):
             style = "special-illustration-rare"
         else:
             style = RARITY_STYLE.get(rarity)
-    elif (set_entry.get("region") == "asia" and rarity == "Holo Rare"
+    elif (region == "asia" and rarity == "Holo Rare"
           and _is_secret_number(card["localId"], official) is True):
         # TCGdex maps Japanese SWSH HR (Rainbow Hyper Rare) cards to "Holo Rare"; secret numbering identifies them.
         style = "secret-rare"
@@ -226,7 +268,10 @@ def illustration_keys(
                 continue
             ill = normalize_illustrator(card.get("illustrator"))
             if ill is None:
-                out[region, card["id"]] = f"card:{card_key}"
+                if set_entry.get("setType") == "trainer_kit":
+                    out[region, card["id"]] = f"tk:{skey}:{card['oracleId']}"
+                else:
+                    out[region, card["id"]] = f"card:{card_key}"
                 continue
             style = _base_style(card, set_entry, official, multi_parts.get(card_key))
             buckets[(card["oracleId"], ill)].append((region, skey, set_entry, official, card, style))
@@ -252,8 +297,16 @@ def illustration_keys(
                     resolved = "standard"
             elif len(known_styles) == 1:
                 only = next(iter(known_styles))
+                has_nonsecret_only = any(
+                    s_ == only and _is_secret_number(c_["localId"], o_) is False
+                    for _, _, _, o_, c_, s_ in items
+                )
                 if sec is True and only == "standard" and not has_secret_standard:
                     resolved = "secret-unknown"
+                elif (sec is False and only != "standard"
+                      and set_entry.get("setType") not in ("promo", "pocket_promo")
+                      and not has_nonsecret_only):
+                    resolved = "standard"
                 else:
                     resolved = only
             else:
@@ -274,15 +327,18 @@ def illustration_keys(
                     continue
             provisional[resolved].append((region, skey, set_entry, card))
 
-        # Disambiguate cards sharing (oracleId, illustrator, style) within a single set (outside Trainer Kits, which
-        # legitimately print duplicate copies of the same card/art at multiple deck numbers).
+        # Disambiguate cards sharing (oracleId, illustrator, style) within a single set (outside Trainer Kits and
+        # classic WOTC Holo/Non-Holo twin sets, which legitimately print identical art at two set numbers).
         for resolved_style, members in provisional.items():
             by_set: dict[str, list[tuple[str, dict, dict]]] = collections.defaultdict(list)
             for region, skey, set_entry, card in members:
                 by_set[skey].append((region, set_entry, card))
             for _skey, set_members in by_set.items():
                 set_type = set_members[0][1].get("setType")
-                if len(set_members) == 1 or set_type == "trainer_kit":
+                set_id = set_members[0][1].get("set")
+                reg = set_members[0][0]
+                if (len(set_members) == 1 or set_type == "trainer_kit"
+                        or (reg == "international" and set_id in WOTC_HOLO_TWIN_SETS)):
                     for region, _, card in set_members:
                         out[region, card["id"]] = _art_key(oracle_id, ill, resolved_style)
                 elif set_type in ("promo", "pocket_promo"):
@@ -360,7 +416,7 @@ def _dhash(image_bytes: bytes, hash_size: int = 8) -> int:
         # Focus on the artwork window (roughly 10%..90% width, 12%..56% height) to ignore borders and text changes.
         crop = img.crop((int(w * 0.10), int(h * 0.12), int(w * 0.90), int(h * 0.56)))
         gray = crop.convert("L").resize((hash_size + 1, hash_size), Image.Resampling.LANCZOS)
-        pixels = list(gray.getdata())
+        pixels = gray.tobytes()
     bits = 0
     for row in range(hash_size):
         offset = row * (hash_size + 1)
