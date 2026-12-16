@@ -145,11 +145,15 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   `schema/illustrations.schema.json` and the spine by `tools/validate.py`. `groups` maps a kebab-case group id to the
   sorted `<region>/<card id>` keys that share one `illustrationId` (`group:<id>`), letting curators split distinct
   artworks drawn by the same illustrator at the same rarity tier (e.g. Obsidian Flames vs Paldean Fates *Charizard ex*
-  SAR by AKIRA EGAWA) or link identical artworks where upstream TCGdex omits rarity or illustrator metadata. All other
-  credited cards group deterministically by `(oracleId, normalized illustrator, art style)` with within-set
-  disambiguation, while uncredited cards stay card-scoped (`card:<region>/<id>`). Optional offline perceptual-hash
-  comparison is available via `uv run --with pillow python tools/illustrations.py --oracle <card key> --phash` (never
-  invoked in CI).
+  SAR, Paldean Fates Teal & Prismatic Evolutions Gold Hyper Rares, High-Class Pack alt-art ex/V/VMAX/GX reprints,
+  *Call of Legends* / POP Series / promo redraws, and multi-era Trainer redraws) or link identical artworks where
+  upstream TCGdex omits rarity or illustrator metadata or misspells illustrator names. All other credited cards group
+  deterministically by `(oracleId, normalized illustrator, art style)` (including set-level rules for Black & Gold
+  Secret Rares, Cosmic Eclipse Character Rares, `SM8b`/`sma` Shiny Vault, `M1S` SR, Japanese `SM9`–`SM12` Trainer
+  Rares, and classic WOTC Holo/Non-Holo twins) with within-set disambiguation, while uncredited within-set Trainer Kit
+  duplicates share `tk:<region>/<set>:<oracleId>` and other uncredited cards stay card-scoped (`card:<region>/<id>`).
+  Optional offline perceptual-hash comparison is available via
+  `uv run --with pillow python tools/illustrations.py --oracle <card key> --phash` (never invoked in CI).
 - `finishes.json`: fallback physical card finishes (`nonfoil`, `holo`, `reverse-holo`) derived from TCGplayer
   (`tcgcsv.com` `/products` and `/prices`) by `tools/import_finishes.py`, read by `tools/import_tcgdex.py` strictly as
   a fallback when upstream TCGdex omits variant data (`detailed_variants(card)` is falsy). Upstream TCGdex variants

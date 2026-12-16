@@ -53,6 +53,8 @@ def main(argv: list[str] | None = None) -> int:
         errors += release_schema.id_errors(spine.release_records(whole))
     if args.since:
         errors += uuids.history_errors(uuids.registry_at(args.since), uuids.load_registry(args.registry))
+        if args.cards.resolve() == CARDS.resolve():
+            errors += illustrations.disjoint_uuid_errors_since(args.since, whole.cards)
     if not errors and args.online:
         errors = validate_cards(whole.families, args.data)
     if any(any(m in err for m in MISSING_UUID_MARKERS) for err in errors):

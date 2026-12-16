@@ -1,5 +1,227 @@
 {
   "groups": {
+    "acro-bike-xy5": {
+      "cards": [
+        "international/tk-xy-latia-20",
+        "international/tk-xy-latia-29",
+        "international/tk-xy-latio-20",
+        "international/xy5-122"
+      ],
+      "note": "Primal Clash / XY Trainer Kit Acro Bike (Toyste Beach), distinct from Celestial Storm sm7-123 and SM11a-061 TR."
+    },
+    "aegislash-ex-xy4": {
+      "cards": [
+        "international/xy4-65",
+        "international/xy4-65a"
+      ],
+      "note": "Phantom Forces Aegislash-EX and Yellow-A reprint xy4-65a; TCGdex lists different illustrators."
+    },
+    "alakazam-ex-sv4a-alt": {
+      "cards": [
+        "asia/SV4a-075",
+        "international/svp-050"
+      ],
+      "note": "Shiny Treasure ex / SVP 050 Box Promo Alakazam ex (Mitsuhiro Arita), distinct from 151 sv03.5-065 / SV2a-065."
+    },
+    "alakazam-v-swsh4-full-art": {
+      "cards": [
+        "international/swsh4-172"
+      ],
+      "note": "Vivid Voltage Full Art SR Alakazam V (Ayaka Yoshida), distinct from Shocking Volt Tackle / SWSH083 regular Alakazam V."
+    },
+    "alolan-exeggutor-ex-sv08-full-art": {
+      "cards": [
+        "asia/SV7a-081",
+        "asia/SV8s-217",
+        "international/sv08-225"
+      ],
+      "note": "Surging Sparks / Paradise Dragona Full Art Alolan Exeggutor ex (aky CG Works); TCGdex omits rarity on SV7a-081 and SV8s-217."
+    },
+    "alolan-exeggutor-ex-sv08-hyper-rare": {
+      "cards": [
+        "asia/SV7a-092",
+        "asia/SV8s-240",
+        "international/sv08-248"
+      ],
+      "note": "Surging Sparks / Paradise Dragona Gold Hyper Rare Alolan Exeggutor ex (aky CG Works); TCGdex omits rarity on SV7a-092 and SV8s-240."
+    },
+    "alolan-raichu-smp-sm72": {
+      "cards": [
+        "international/smp-SM72"
+      ],
+      "note": "Distinct smp artwork for Alolan Raichu (Akira Komayama), separated from SM4A-016, sm4-31."
+    },
+    "alolan-sandslash-smp-sm18": {
+      "cards": [
+        "international/smp-SM18"
+      ],
+      "note": "Distinct smp artwork for Alolan Sandslash (TOKIYA), separated from SM2K-011, SM2p-012, SM4p-021...."
+    },
+    "altaria-bwp-bw48": {
+      "cards": [
+        "international/bwp-BW48"
+      ],
+      "note": "Distinct bwp artwork for Altaria (HiRON), separated from bw6-84."
+    },
+    "ampharos-col1-23": {
+      "cards": [
+        "international/col1-23"
+      ],
+      "note": "Distinct col1 artwork for Ampharos (Masakazu Fukuda), separated from hgss1-14."
+    },
+    "ampharos-pop7-1": {
+      "cards": [
+        "international/pop7-1"
+      ],
+      "note": "Distinct pop7 artwork for Ampharos (Kouki Saitou), separated from dp3-1."
+    },
+    "annihilape-ex-svp-032": {
+      "cards": [
+        "asia/SV2P-040",
+        "international/svp-032"
+      ],
+      "note": "Snow Hazard / SVP 032 Box Promo Annihilape ex (PLANETA Hiiragi)."
+    },
+    "avalugg-me04": {
+      "cards": [
+        "asia/M4-024",
+        "international/me04-024"
+      ],
+      "note": "me04 / M4 Avalugg; TCGdex lists 'Tomomi Kaneko' on EN and 'Tomoki Sone' on JP."
+    },
+    "bayleef-col1-40": {
+      "cards": [
+        "international/col1-40"
+      ],
+      "note": "Distinct col1 artwork for Bayleef (Shin Nagasawa), separated from hgss1-35."
+    },
+    "bewear-smp-sm49": {
+      "cards": [
+        "international/smp-SM49"
+      ],
+      "note": "Distinct smp artwork for Bewear (Mitsuhiro Arita), separated from SM3N-046, sm3-111."
+    },
+    "bibarel-swshp-188": {
+      "cards": [
+        "asia/S12a-122",
+        "international/swshp-SWSH188"
+      ],
+      "note": "SWSH188 / VSTAR Universe Bibarel (Misa Tsutsui; uncredited on SWSH188)."
+    },
+    "black-belts-training-sv09-143": {
+      "cards": [
+        "international/sv09-143"
+      ],
+      "note": "Journey Together Black Belt's Training #143 (GOSSAN), distinct from Prismatic Evolutions sv08.5-096."
+    },
+    "black-belts-training-sv09-144": {
+      "cards": [
+        "international/sv09-144"
+      ],
+      "note": "Journey Together Black Belt's Training #144 (GOSSAN), distinct from Prismatic Evolutions sv08.5-097."
+    },
+    "black-belts-training-sv09-145": {
+      "cards": [
+        "international/sv09-145"
+      ],
+      "note": "Journey Together Black Belt's Training #145 (GOSSAN), distinct from Prismatic Evolutions sv08.5-098."
+    },
+    "black-kyurem-bwp-bw58": {
+      "cards": [
+        "international/bwp-BW58"
+      ],
+      "note": "Distinct bwp artwork for Black Kyurem (5ban Graphics), separated from bw7-100."
+    },
+    "black-kyurem-ex-bwp-bw62": {
+      "cards": [
+        "international/bwp-BW62"
+      ],
+      "note": "Distinct bwp artwork for Black Kyurem-EX (Eske Yoshinob), separated from bw11-100, bw7-101."
+    },
+    "blastoise-bw10-16": {
+      "cards": [
+        "international/bw10-16"
+      ],
+      "note": "Plasma Blast Blastoise (Satoshi Shirai), distinct from Boundaries Crossed bw7-31."
+    },
+    "bloodmoon-ursaluna-ex-sv06-full-art": {
+      "cards": [
+        "asia/SV5a-084",
+        "international/sv06-202"
+      ],
+      "note": "Twilight Masquerade / Crimson Haze Full Art Bloodmoon Ursaluna ex (aky CG Works); TCGdex omits rarity on SV5a-084."
+    },
+    "bloodmoon-ursaluna-ex-sv06-hyper-rare": {
+      "cards": [
+        "asia/SV5a-094",
+        "international/sv06-222"
+      ],
+      "note": "Twilight Masquerade / Crimson Haze Gold Hyper Rare Bloodmoon Ursaluna ex (aky CG Works); TCGdex omits rarity on SV5a-094."
+    },
+    "bloodmoon-ursaluna-ex-sv8a-alt": {
+      "cards": [
+        "asia/SV8a-134",
+        "international/svp-177"
+      ],
+      "note": "Terastal Festival ex / SVP 177 Box Promo Bloodmoon Ursaluna ex (aky CG Works), distinct from Twilight Masquerade sv06-141."
+    },
+    "brandon-swsh12-full-art": {
+      "cards": [
+        "asia/S12-112",
+        "international/swsh12-188"
+      ],
+      "note": "Silver Tempest / Paradigm Trigger Full Art Brandon (JP S12-112 has missing rarity)"
+    },
+    "brandon-swsh12-rainbow": {
+      "cards": [
+        "asia/S12-120",
+        "international/swsh12-203"
+      ],
+      "note": "Silver Tempest / Paradigm Trigger Rainbow Rare Brandon (Hideki Ishikawa); TCGdex omits rarity on S12-120."
+    },
+    "bronzong-xyp-xy21": {
+      "cards": [
+        "international/xyp-XY21"
+      ],
+      "note": "Distinct xyp artwork for Bronzong (match), separated from xy4-61."
+    },
+    "buneary-dpp-dp06": {
+      "cards": [
+        "international/dpp-DP06"
+      ],
+      "note": "DP06 Promo Buneary (Kagemaru Himeno), distinct from POP Series 6 pop6-12."
+    },
+    "bunnelby-swsh8": {
+      "cards": [
+        "asia/S8-083",
+        "international/swsh8-214"
+      ],
+      "note": "Fusion Strike / Fusion Arts Bunnelby; TCGdex lists 'Misa Tsutsui' on EN and 'sui' on JP."
+    },
+    "burmy-plant-cloak-pop7-11": {
+      "cards": [
+        "international/pop7-11"
+      ],
+      "note": "Distinct pop7 artwork for Burmy Plant Cloak (Kouki Saitou), separated from dp3-78."
+    },
+    "burmy-sandy-cloak-pop7-12": {
+      "cards": [
+        "international/pop7-12"
+      ],
+      "note": "Distinct pop7 artwork for Burmy Sandy Cloak (Midori Harada), separated from dp3-79."
+    },
+    "buzzwole-gx-sm8b-alt": {
+      "cards": [
+        "asia/SM8b-063"
+      ],
+      "note": "GX Ultra Shiny alt-art Buzzwole GX (5ban Graphics), distinct from Awakened Heroes SM4S-030."
+    },
+    "carnivine-pop8-7": {
+      "cards": [
+        "international/pop8-7"
+      ],
+      "note": "Distinct pop8 artwork for Carnivine (Kouki Saitou), separated from dp1-21."
+    },
     "charizard-ex-sv03-full-art": {
       "cards": [
         "asia/SV3-125",
@@ -29,6 +251,2153 @@
         "international/sv04.5-234"
       ],
       "note": "Paldean Fates / Shiny Treasure ex Shiny Special Illustration Rare Charizard ex (AKIRA EGAWA), distinct from the Obsidian Flames SAR."
+    },
+    "charizard-v-swshp-050": {
+      "cards": [
+        "international/swshp-SWSH050"
+      ],
+      "note": "Champion's Path ETB Full Art Promo Charizard V (5ban Graphics), distinct from Shiny Secret Rare swsh3.5-79."
+    },
+    "charizard-vstar-swsh125-alt": {
+      "cards": [
+        "international/swsh12.5-019"
+      ],
+      "note": "Crown Zenith alt-art Charizard VSTAR (5ban Graphics), distinct from Brilliant Stars swsh9-018."
+    },
+    "cherens-care-swsh9-full-art": {
+      "cards": [
+        "asia/S9-115",
+        "international/swsh9-168"
+      ],
+      "note": "Brilliant Stars / Star Birth Full Art Cheren's Care (Ryuta Fuse); TCGdex omits rarity on S9-115."
+    },
+    "cherens-care-swsh9-rainbow": {
+      "cards": [
+        "asia/S9-123",
+        "international/swsh9-177"
+      ],
+      "note": "Brilliant Stars / Star Birth Rainbow Rare Cheren's Care (JP S9-123 has missing rarity)"
+    },
+    "cherish-ball-sm11-gold": {
+      "cards": [
+        "asia/SM11-113",
+        "international/sm11-250"
+      ],
+      "note": "Unified Minds / Miracle Twin Gold Secret Rare Cherish Ball (5ban Graphics; uncredited on SM11-113)."
+    },
+    "cherrim-pop8-6": {
+      "cards": [
+        "international/pop8-6"
+      ],
+      "note": "Distinct pop8 artwork for Cherrim (Atsuko Nishida), separated from dp1-45."
+    },
+    "cherubi-swsh125-011": {
+      "cards": [
+        "asia/S-P-067",
+        "asia/S-P-158",
+        "international/swsh12.5-011"
+      ],
+      "note": "Crown Zenith / S-P-067 Cherubi (Lee HyunJung)."
+    },
+    "chesnaught-xyp-xy68": {
+      "cards": [
+        "international/xyp-XY68"
+      ],
+      "note": "Distinct xyp artwork for Chesnaught (Mitsuhiro Arita), separated from xy8-11."
+    },
+    "chespin-xyp-xy01": {
+      "cards": [
+        "international/xyp-XY01"
+      ],
+      "note": "Distinct xyp artwork for Chespin (5ban Graphics), separated from 2014xy-2, 2021swsh-6, xy0-3."
+    },
+    "chi-yu-ex-sv02-full-art": {
+      "cards": [
+        "asia/SV2D-085",
+        "international/sv02-234"
+      ],
+      "note": "Paldea Evolved / Clay Burst Full Art Chi-Yu ex (PLANETA Yamashita); TCGdex omits rarity on SV2D-085."
+    },
+    "chien-pao-ex-sv02-full-art": {
+      "cards": [
+        "asia/SV2P-085",
+        "international/sv02-236"
+      ],
+      "note": "Paldea Evolved / Snow Hazard Full Art Chien-Pao ex (JP SV2P-085 has missing rarity)"
+    },
+    "chien-pao-ex-sv02-hyper-rare": {
+      "cards": [
+        "asia/SV2P-097",
+        "international/sv02-274"
+      ],
+      "note": "Paldea Evolved / Snow Hazard Gold Hyper Rare Chien-Pao ex (aky CG Works); TCGdex omits rarity on SV2P-097."
+    },
+    "chien-pao-ex-sv045-hyper-rare": {
+      "cards": [
+        "asia/SV4a-357",
+        "international/sv04.5-242"
+      ],
+      "note": "Paldean Fates / Shiny Treasure ex Teal Hyper Rare Chien-Pao ex (aky CG Works), distinct from Paldea Evolved Gold Hyper Rare."
+    },
+    "chien-pao-ex-sv4a-alt": {
+      "cards": [
+        "asia/SV4a-054",
+        "international/svp-030"
+      ],
+      "note": "Shiny Treasure ex / SVP 030 Battle Deck Promo Chien-Pao ex (aky CG Works), distinct from Paldea Evolved sv02-061."
+    },
+    "chimchar-pop6-14": {
+      "cards": [
+        "international/pop6-14"
+      ],
+      "note": "POP Series 6 Chimchar (Kagemaru Himeno), distinct from DP02 promo and POP Series 8 pop8-12."
+    },
+    "chimchar-pop8-12": {
+      "cards": [
+        "international/pop8-12"
+      ],
+      "note": "POP Series 8 Chimchar (Kagemaru Himeno), distinct from DP02 promo and POP Series 6 pop6-14."
+    },
+    "comfey-swshp-242": {
+      "cards": [
+        "asia/S12a-064",
+        "international/swshp-SWSH242"
+      ],
+      "note": "SWSH242 / VSTAR Universe Comfey (Teeziro; uncredited on SWSH242)."
+    },
+    "corsola-pop7-13": {
+      "cards": [
+        "international/pop7-13"
+      ],
+      "note": "Distinct pop7 artwork for Corsola (Midori Harada), separated from dp3-84."
+    },
+    "cosmog-smp-sm42": {
+      "cards": [
+        "international/smp-SM42"
+      ],
+      "note": "Distinct smp artwork for Cosmog (Megumi Mizutani), separated from SM1M-026, SM1S-027, SM1p-027...."
+    },
+    "counter-catcher-sm4": {
+      "cards": [
+        "asia/SM4S-046",
+        "asia/SM8b-114",
+        "international/sm4-91"
+      ],
+      "note": "Sun & Moon era Counter Catcher (Toyste Beach), distinct from Paradox Rift / SV artwork."
+    },
+    "counter-catcher-sm4-gold": {
+      "cards": [
+        "international/sm4-120"
+      ],
+      "note": "Crimson Invasion Gold Secret Rare Counter Catcher (Toyste Beach), distinct from Paradox Rift Gold Hyper Rare sv04-264 / SV4M-094."
+    },
+    "counter-gain-sm8": {
+      "cards": [
+        "asia/SM12a-139",
+        "asia/SM7a-053",
+        "international/sm8-170"
+      ],
+      "note": "Lost Thunder / Sun & Moon era Counter Gain (Toyste Beach), distinct from Surging Sparks / SV artwork."
+    },
+    "counter-gain-sv08-hyper-rare": {
+      "cards": [
+        "asia/SV7a-093",
+        "asia/SV8s-242",
+        "international/sv08-249"
+      ],
+      "note": "Surging Sparks / Paradise Dragona Gold Hyper Rare Counter Gain (Toyste Beach), distinct from Lost Thunder Gold sm8-230; TCGdex omits rarity on SV7a-093 and SV8s-242."
+    },
+    "cranidos-dpp-dp07": {
+      "cards": [
+        "international/dpp-DP07"
+      ],
+      "note": "Distinct dpp artwork for Cranidos (Mitsuhiro Arita), separated from dp2-43."
+    },
+    "crobat-bwp-bw51": {
+      "cards": [
+        "international/bwp-BW51"
+      ],
+      "note": "Distinct bwp artwork for Crobat (5ban Graphics), separated from bw8-55."
+    },
+    "crobat-vmax-swshp-099": {
+      "cards": [
+        "international/swshp-SWSH099"
+      ],
+      "note": "Shining Fates Shiny Promo Crobat VMAX (PLANETA Tsuji), distinct from regular Crobat VMAX swsh4.5-45 / S4a-109."
+    },
+    "croconaw-col1-41": {
+      "cards": [
+        "international/col1-41"
+      ],
+      "note": "Distinct col1 artwork for Croconaw (kawayoo), separated from hgss1-38, tk-hs-g-13, tk-hs-g-17."
+    },
+    "cynthia-and-caitlin-sm12": {
+      "cards": [
+        "asia/S-P-088",
+        "asia/SM12-088",
+        "international/sm12-189"
+      ],
+      "note": "Cosmic Eclipse / Alter Genesis Cynthia & Caitlin; TCGdex lists 'Ken Sugimori Yusuke Ohmura' on EN and 'Ken Sugimori' on JP."
+    },
+    "cynthias-ambition-swsh9-full-art": {
+      "cards": [
+        "asia/S9-114",
+        "international/swsh9-169"
+      ],
+      "note": "Brilliant Stars / Star Birth Full Art Cynthia's Ambition (Megumi Mizutani); TCGdex omits rarity on S9-114."
+    },
+    "cynthias-ambition-swsh9-rainbow": {
+      "cards": [
+        "asia/S9-122",
+        "international/swsh9-178"
+      ],
+      "note": "Brilliant Stars / Star Birth Rainbow Rare Cynthia's Ambition (JP S9-122 has missing rarity)"
+    },
+    "darkrai-ex-bwp-bw46": {
+      "cards": [
+        "international/bwp-BW46"
+      ],
+      "note": "Distinct bwp artwork for Darkrai-EX (Shizurow), separated from bw11-88, bw5-63."
+    },
+    "dawn-wings-necrozma-gx-sm8b-alt": {
+      "cards": [
+        "asia/SM8b-049"
+      ],
+      "note": "GX Ultra Shiny alt-art Dawn Wings Necrozma GX (5ban Graphics), distinct from Ultra Moon SM5M-033."
+    },
+    "deoxys-delta-pop4-2": {
+      "cards": [
+        "international/pop4-2"
+      ],
+      "note": "Distinct pop4 artwork for Deoxys δ (Kouki Saitou), separated from ex13-5."
+    },
+    "deoxys-ex-bwp-bw82": {
+      "cards": [
+        "international/bwp-BW82"
+      ],
+      "note": "Distinct bwp artwork for Deoxys-EX (Eske Yoshinob), separated from bw9-53."
+    },
+    "deoxys-swshp-170": {
+      "cards": [
+        "asia/S12a-060",
+        "international/swshp-SWSH170"
+      ],
+      "note": "SWSH170 / VSTAR Universe Deoxys (Souichirou Gunjima; uncredited on SWSH170)."
+    },
+    "dhelmise-v-swsh1": {
+      "cards": [
+        "asia/SC1b-019",
+        "international/swsh1-9",
+        "international/swsh4.5-9"
+      ],
+      "note": "Sword & Shield / Shining Fates regular Dhelmise V (Eske Yoshinob); swsh4.5-9 is mislabeled Ultra Rare in TCGdex (distinct from Full Art swsh1-187)."
+    },
+    "donphan-col1-42": {
+      "cards": [
+        "international/col1-42"
+      ],
+      "note": "Distinct col1 artwork for Donphan (Midori Harada), separated from hgss1-40."
+    },
+    "double-colorless-energy-bw": {
+      "cards": [
+        "international/bw11-113",
+        "international/bw4-92"
+      ],
+      "note": "Black & White era Double Colorless Energy (5ban Graphics), distinct from XY/SM artwork."
+    },
+    "dragalge-xyp-xy10": {
+      "cards": [
+        "international/xyp-XY10"
+      ],
+      "note": "Distinct xyp artwork for Dragalge (5ban Graphics), separated from xy2-71."
+    },
+    "drampa-smp-sm21": {
+      "cards": [
+        "international/smp-SM21"
+      ],
+      "note": "Distinct smp artwork for Drampa (match), separated from SM2K-038, SM4p-079, sm2-97."
+    },
+    "drifblim-dpp-dp34": {
+      "cards": [
+        "international/dpp-DP34"
+      ],
+      "note": "Distinct dpp artwork for Drifblim (Mitsuhiro Arita), separated from dp1-24."
+    },
+    "dual-ball-col1": {
+      "cards": [
+        "international/col1-78"
+      ],
+      "note": "Call of Legends Dual Ball (Takashi Yamaguchi), distinct from Unleashed hgss2-72."
+    },
+    "duraludon-v-swsh125-alt": {
+      "cards": [
+        "international/swsh12.5-103"
+      ],
+      "note": "Crown Zenith alt-art Duraludon V (PLANETA Mochizuki), distinct from Evolving Skies swsh7-122."
+    },
+    "duraludon-vmax-s8b-alt": {
+      "cards": [
+        "asia/S8b-123",
+        "international/swsh12.5-104"
+      ],
+      "note": "VMAX Climax / Crown Zenith alt-art Duraludon VMAX (PLANETA Mochizuki), distinct from Evolving Skies swsh7-123 / S7D-049."
+    },
+    "dusk-mane-necrozma-gx-sm8b-alt": {
+      "cards": [
+        "asia/SM8b-086"
+      ],
+      "note": "GX Ultra Shiny alt-art Dusk Mane Necrozma GX (5ban Graphics), distinct from Ultra Sun SM5S-044."
+    },
+    "eevee-ex-svp-174": {
+      "cards": [
+        "asia/SV8a-224",
+        "international/svp-174"
+      ],
+      "note": "SVP 174 / Terastal Festival ex SAR Eevee ex (Natsuko Shoji été)."
+    },
+    "eldegoss-v-s4a-alt": {
+      "cards": [
+        "asia/S4a-016",
+        "international/swsh3.5-5"
+      ],
+      "note": "Shiny Star V / Champion's Path alt-art Eldegoss V (5ban Graphics), distinct from Rebel Clash swsh2-19."
+    },
+    "empoleon-dpp-dp11": {
+      "cards": [
+        "international/dpp-DP11"
+      ],
+      "note": "Distinct dpp artwork for Empoleon (Shizurow), separated from dp1-120."
+    },
+    "energy-recycler-sv10": {
+      "cards": [
+        "asia/SV9s-124",
+        "international/sv10-164"
+      ],
+      "note": "Destined Rivals / SV9s Energy Recycler (Toyste Beach), distinct from XY/SM/SWSH 4-orb atom artwork."
+    },
+    "energy-search-dp5-ryo-ueda": {
+      "cards": [
+        "international/dp5-90"
+      ],
+      "note": "Majestic Dawn Energy Search (Ryo Ueda), distinct from Black & White era artwork."
+    },
+    "energy-switch-dp1": {
+      "cards": [
+        "international/dp1-107",
+        "international/dp7-84"
+      ],
+      "note": "Diamond & Pearl era Energy Switch (Ryo Ueda), distinct from Sun & Moon artwork."
+    },
+    "escape-rope-xy5": {
+      "cards": [
+        "international/xy5-127"
+      ],
+      "note": "Primal Clash Escape Rope (Toyste Beach), distinct from Burning Shadows / SM artwork."
+    },
+    "exp-share-sm1": {
+      "cards": [
+        "asia/SM1S-057",
+        "international/sm1-118"
+      ],
+      "note": "Sun & Moon era Exp. Share (Toyste Beach), distinct from XY, SWSH, and SV artworks."
+    },
+    "exp-share-sv01": {
+      "cards": [
+        "asia/SV1S-072",
+        "asia/SVDs-151",
+        "international/sv01-174"
+      ],
+      "note": "Scarlet & Violet era Exp. Share (Toyste Beach), distinct from XY, SM, and SWSH artworks."
+    },
+    "exp-share-xy5": {
+      "cards": [
+        "international/xy5-128"
+      ],
+      "note": "Primal Clash Exp. Share (Toyste Beach), distinct from SM, SWSH, and SV artworks."
+    },
+    "fennekin-xyp-xy02": {
+      "cards": [
+        "international/xyp-XY02"
+      ],
+      "note": "Distinct xyp artwork for Fennekin (5ban Graphics), separated from 2014xy-3, 2021swsh-14, xy0-8."
+    },
+    "feraligatr-col1-25": {
+      "cards": [
+        "international/col1-25"
+      ],
+      "note": "Distinct col1 artwork for Feraligatr (kawayoo), separated from hgss1-20."
+    },
+    "flaaffy-col1-43": {
+      "cards": [
+        "international/col1-43"
+      ],
+      "note": "Distinct col1 artwork for Flaaffy (Masakazu Fukuda), separated from hgss1-42, tk-hs-r-17, tk-hs-r-3."
+    },
+    "flaaffy-pop7-7": {
+      "cards": [
+        "international/pop7-7"
+      ],
+      "note": "Distinct pop7 artwork for Flaaffy (Kagemaru Himeno), separated from dp3-50."
+    },
+    "flareon-col1-44": {
+      "cards": [
+        "international/col1-44"
+      ],
+      "note": "Distinct col1 artwork for Flareon (kawayoo), separated from hgss3-26."
+    },
+    "flareon-v-swshp-149": {
+      "cards": [
+        "international/swsh7-169"
+      ],
+      "note": "Evolving Skies Full Art SR Flareon V (5ban Graphics), distinct from Eevee Heroes / SWSH149 regular Flareon V."
+    },
+    "floette-xyp-xy139": {
+      "cards": [
+        "international/xyp-XY139"
+      ],
+      "note": "Distinct xyp artwork for Floette (Midori Harada), separated from xy8-102."
+    },
+    "flygon-bwp-bw53": {
+      "cards": [
+        "international/bwp-BW53"
+      ],
+      "note": "Distinct bwp artwork for Flygon (BERUBURI), separated from bw7-99."
+    },
+    "forretress-col1-5": {
+      "cards": [
+        "international/col1-5"
+      ],
+      "note": "Distinct col1 artwork for Forretress (Kyoko Umemoto), separated from hgss3-3."
+    },
+    "forretress-ex-sv02-full-art": {
+      "cards": [
+        "asia/SV2D-084",
+        "international/sv02-230"
+      ],
+      "note": "Paldea Evolved / Clay Burst Full Art Forretress ex (5ban Graphics); TCGdex omits rarity on SV2D-084."
+    },
+    "froakie-xyp-xy03": {
+      "cards": [
+        "international/xyp-XY03"
+      ],
+      "note": "Distinct xyp artwork for Froakie (5ban Graphics), separated from 2014xy-4, 2021swsh-22, xy0-12."
+    },
+    "full-heal-ecard1": {
+      "cards": [
+        "international/ecard1-154"
+      ],
+      "note": "Expedition Base Set Full Heal (Keiji Kinebuchi), distinct from Base Set / Evolutions red-tube artwork."
+    },
+    "full-heal-xy3": {
+      "cards": [
+        "international/xy3-93"
+      ],
+      "note": "Furious Fists Full Heal (5ban Graphics), distinct from Black & White Base bw1-95."
+    },
+    "furfrou-xy2-87": {
+      "cards": [
+        "international/xy2-87"
+      ],
+      "note": "Flashfire Pharaoh-trim Furfrou (5ban Graphics), distinct from Kalos Starter Set xy0-32."
+    },
+    "galarian-cursola-swsh8": {
+      "cards": [
+        "asia/S8-044",
+        "international/swsh8-118"
+      ],
+      "note": "Fusion Strike / Fusion Arts Galarian Cursola; TCGdex lists 'Misa Tsutsui' on EN and 'sui' on JP."
+    },
+    "galarian-rapidash-v-swsh6-full-art": {
+      "cards": [
+        "international/swsh6-167"
+      ],
+      "note": "Chilling Reign Full Art SR Galarian Rapidash V (Saki Hayashiro), distinct from Start Deck 100 / SWSH111 regular Galarian Rapidash V."
+    },
+    "galarian-sirfetchd-v-swsh4-full-art": {
+      "cards": [
+        "international/swsh4-174"
+      ],
+      "note": "Vivid Voltage Full Art SR Galarian Sirfetch'd V (PLANETA Tsuji), distinct from Shocking Volt Tackle / SWSH043 regular Galarian Sirfetch'd V."
+    },
+    "gallade-pop7-2": {
+      "cards": [
+        "international/pop7-2"
+      ],
+      "note": "Distinct pop7 artwork for Gallade (Daisuke Ito), separated from dp3-6."
+    },
+    "garbodor-swsh8": {
+      "cards": [
+        "asia/S8-063",
+        "asia/SCD-100",
+        "asia/SI-280",
+        "international/swsh8-169"
+      ],
+      "note": "Fusion Strike / Fusion Arts Garbodor; TCGdex lists 'Misa Tsutsui' on EN and 'sui' on JP."
+    },
+    "garchomp-ex-sv04-full-art": {
+      "cards": [
+        "asia/SV3a-076",
+        "asia/SV3s-197",
+        "international/sv04-219"
+      ],
+      "note": "Paradox Rift / Raging Surf Full Art Garchomp ex (5ban Graphics); TCGdex omits rarity on SV3a-076."
+    },
+    "garchomp-ex-sv04-hyper-rare": {
+      "cards": [
+        "asia/SV3a-090",
+        "international/sv04-260"
+      ],
+      "note": "Paradox Rift / Raging Surf Gold Hyper Rare Garchomp ex (JP SV3a-090 has missing rarity)"
+    },
+    "gengar-swshp-241": {
+      "cards": [
+        "asia/S12a-048",
+        "international/swshp-SWSH241"
+      ],
+      "note": "SWSH241 / VSTAR Universe Gengar (Uta; uncredited on SWSH241)."
+    },
+    "giant-bomb-sm11-gold": {
+      "cards": [
+        "asia/SM11-114",
+        "international/sm11-251"
+      ],
+      "note": "Unified Minds / Miracle Twin Gold Secret Rare Giant Bomb (Studio Bora Inc.; uncredited on SM11-114)."
+    },
+    "giratina-bwp-bw74": {
+      "cards": [
+        "international/bwp-BW74"
+      ],
+      "note": "Distinct bwp artwork for Giratina (5ban Graphics), separated from bw8-62."
+    },
+    "glimmora-ex-sv03-full-art": {
+      "cards": [
+        "asia/SV3-124",
+        "asia/SV3s-202",
+        "international/sv03-213"
+      ],
+      "note": "Obsidian Flames / Ruler of the Black Flame Full Art Glimmora ex (5ban Graphics); TCGdex omits rarity on SV3-124."
+    },
+    "golisopod-gx-sm8b-alt": {
+      "cards": [
+        "asia/SM8b-008"
+      ],
+      "note": "GX Ultra Shiny alt-art Golisopod GX (5ban Graphics), distinct from SM3N-007."
+    },
+    "great-ball-xy1": {
+      "cards": [
+        "international/xy1-118",
+        "international/xy9-100"
+      ],
+      "note": "XY era Great Ball (Toyste Beach), distinct from Sword & Shield era artwork."
+    },
+    "groudon-xyp-xy52": {
+      "cards": [
+        "international/xyp-XY52"
+      ],
+      "note": "Distinct xyp artwork for Groudon (Mitsuhiro Arita), separated from xy5-84."
+    },
+    "gumshoos-smp-sm97": {
+      "cards": [
+        "international/smp-SM97"
+      ],
+      "note": "Distinct smp artwork for Gumshoos (nagimiso), separated from SM5M-051, sm5-113."
+    },
+    "gyarados-col1-7": {
+      "cards": [
+        "international/col1-7"
+      ],
+      "note": "Distinct col1 artwork for Gyarados (Mitsuhiro Arita), separated from hgss1-4, tk-hs-g-30."
+    },
+    "happiny-pop8-14": {
+      "cards": [
+        "international/pop8-14"
+      ],
+      "note": "Distinct pop8 artwork for Happiny (Yuka Morii), separated from dp2-52."
+    },
+    "heatran-smp-sm96": {
+      "cards": [
+        "international/smp-SM96"
+      ],
+      "note": "Distinct smp artwork for Heatran (tetsuya koizumi), separated from SM5S-042, SM8b-081, sm5-88."
+    },
+    "hisuian-zoroark-vstar-s12a-alt": {
+      "cards": [
+        "asia/S12a-129"
+      ],
+      "note": "VSTAR Universe alt-art Hisuian Zoroark VSTAR (aky CG Works), distinct from Dark Phantasma S10a-062."
+    },
+    "hitmonchan-col1-57": {
+      "cards": [
+        "international/col1-57"
+      ],
+      "note": "Distinct col1 artwork for Hitmonchan (Kouki Saitou), separated from hgss3-51, hgssp-HGSS24."
+    },
+    "hitmonlee-col1-58": {
+      "cards": [
+        "international/col1-58"
+      ],
+      "note": "Distinct col1 artwork for Hitmonlee (Kouki Saitou), separated from hgss3-52, hgssp-HGSS25."
+    },
+    "ho-oh-ex-pop3-17": {
+      "cards": [
+        "international/pop3-17"
+      ],
+      "note": "Distinct pop3 artwork for Ho-Oh ex (Mitsuhiro Arita), separated from ex10-104."
+    },
+    "houndoom-col1-10": {
+      "cards": [
+        "international/col1-10"
+      ],
+      "note": "Distinct col1 artwork for Houndoom (Kagemaru Himeno), separated from hgss3-5."
+    },
+    "houndoom-ex-svp-103": {
+      "cards": [
+        "international/svp-103"
+      ],
+      "note": "Distinct svp artwork for Houndoom ex (PLANETA Tsuji), separated from SVD-072, SVDs-097, sv03-134."
+    },
+    "indeedee-v-swsh45-alt": {
+      "cards": [
+        "asia/S4a-084",
+        "international/swsh4.5-39"
+      ],
+      "note": "Shining Fates alt-art Indeedee V (5ban Graphics), distinct from Sword & Shield Base swsh1-91."
+    },
+    "infernape-dpp-dp10": {
+      "cards": [
+        "international/dpp-DP10"
+      ],
+      "note": "Distinct dpp artwork for Infernape (Shizurow), separated from dp1-121."
+    },
+    "ionos-bellibolt-ex-sv09-full-art": {
+      "cards": [
+        "asia/SV9-114",
+        "asia/SV9s-163",
+        "international/sv09-172"
+      ],
+      "note": "Journey Together / Battle Partners Full Art Iono's Bellibolt ex (5ban Graphics); TCGdex omits rarity on SV9s-163."
+    },
+    "ionos-bellibolt-ex-sv09-hyper-rare": {
+      "cards": [
+        "asia/SV9-130",
+        "asia/SV9s-182",
+        "international/sv09-188"
+      ],
+      "note": "Journey Together / Battle Partners Gold Hyper Rare Iono's Bellibolt ex (5ban Graphics); TCGdex omits rarity on SV9s-182."
+    },
+    "iron-bundle-svp-066": {
+      "cards": [
+        "asia/SV4M-071",
+        "asia/SV4s-141",
+        "international/svp-066"
+      ],
+      "note": "SVP 066 / Future Flash AR Iron Bundle (Teeziro)."
+    },
+    "iron-crown-ex-sv8a-alt": {
+      "cards": [
+        "asia/SV8a-078",
+        "international/svp-146"
+      ],
+      "note": "Terastal Festival ex / SVP 146 Tin Promo Iron Crown ex (5ban Graphics), distinct from Temporal Forces sv05-081."
+    },
+    "iron-leaves-ex-sv085-hyper-rare": {
+      "cards": [
+        "asia/SV8a-233",
+        "international/sv08.5-176"
+      ],
+      "note": "Prismatic Evolutions / Terastal Festival ex Gold Hyper Rare Iron Leaves ex (5ban Graphics), distinct from Temporal Forces Gold Hyper Rare."
+    },
+    "iron-leaves-ex-sv8a-alt": {
+      "cards": [
+        "asia/SV8a-016",
+        "international/svp-128"
+      ],
+      "note": "Terastal Festival ex / SVP 128 Tin Promo Iron Leaves ex (5ban Graphics), distinct from Temporal Forces sv05-025."
+    },
+    "iron-valiant-ex-sv04-full-art": {
+      "cards": [
+        "asia/SV4M-080",
+        "asia/SV4s-162",
+        "international/sv04-225"
+      ],
+      "note": "Paradox Rift / Future Flash Full Art Iron Valiant ex (aky CG Works); TCGdex omits rarity on SV4M-080."
+    },
+    "iron-valiant-ex-sv04-hyper-rare": {
+      "cards": [
+        "asia/SV4M-093",
+        "international/sv04-261"
+      ],
+      "note": "Paradox Rift / Future Flash Gold Hyper Rare Iron Valiant ex (aky CG Works); TCGdex omits rarity on SV4M-093."
+    },
+    "iron-valiant-ex-sv8a-alt": {
+      "cards": [
+        "asia/SV8a-074",
+        "international/svp-068"
+      ],
+      "note": "Terastal Festival ex / SVP 068 Box Promo Iron Valiant ex (aky CG Works), distinct from Paradox Rift sv04-089."
+    },
+    "jolteon-col1-45": {
+      "cards": [
+        "international/col1-45"
+      ],
+      "note": "Distinct col1 artwork for Jolteon (Shin Nagasawa), separated from hgss3-28."
+    },
+    "jolteon-v-swshp-151": {
+      "cards": [
+        "international/swsh7-177"
+      ],
+      "note": "Evolving Skies Full Art SR Jolteon V (5ban Graphics), distinct from Eevee Heroes / SWSH151 regular Jolteon V."
+    },
+    "kamado-swsh10-full-art": {
+      "cards": [
+        "asia/S9a-082",
+        "international/swsh10-187"
+      ],
+      "note": "Astral Radiance / Battle Region Full Art Kamado (Hitoshi Ariga); TCGdex omits rarity on S9a-082."
+    },
+    "kamado-swsh10-rainbow": {
+      "cards": [
+        "asia/S9a-090",
+        "international/swsh10-205"
+      ],
+      "note": "Astral Radiance / Battle Region Rainbow Rare Kamado (Hitoshi Ariga); TCGdex omits rarity on S9a-090."
+    },
+    "keldeo-ex-bwp-bw61": {
+      "cards": [
+        "international/bwp-BW61"
+      ],
+      "note": "Distinct bwp artwork for Keldeo-EX (Toyste Beach), separated from bw11-45, bw7-49."
+    },
+    "kingambit-sv01-ir": {
+      "cards": [
+        "asia/SV1S-089",
+        "international/sv01-220"
+      ],
+      "note": "Scarlet & Violet / Scarlet ex Illustration Rare Kingambit (Shin Nagasawa); TCGdex omits rarity on SV1S-089."
+    },
+    "kingdra-xyp-xy39": {
+      "cards": [
+        "international/xyp-XY39"
+      ],
+      "note": "Distinct xyp artwork for Kingdra (hatachu), separated from xy5-108."
+    },
+    "koffing-col1-60": {
+      "cards": [
+        "international/col1-60"
+      ],
+      "note": "Distinct col1 artwork for Koffing (Hajime Kusajima), separated from hgss1-70."
+    },
+    "koraidon-ex-sv01-full-art": {
+      "cards": [
+        "asia/SV1S-094",
+        "international/sv01-231"
+      ],
+      "note": "Scarlet & Violet / Scarlet ex Full Art Koraidon ex (aky CG Works); TCGdex omits rarity on SV1S-094."
+    },
+    "koraidon-ex-sv01-hyper-rare": {
+      "cards": [
+        "asia/SV1S-106",
+        "international/sv01-254"
+      ],
+      "note": "Scarlet & Violet / Scarlet ex Gold Hyper Rare Koraidon ex (aky CG Works); TCGdex omits rarity on SV1S-106."
+    },
+    "koraidon-ex-sv045-hyper-rare": {
+      "cards": [
+        "asia/SV4a-360",
+        "international/sv04.5-245"
+      ],
+      "note": "Paldean Fates / Shiny Treasure ex Teal Hyper Rare Koraidon ex (aky CG Works), distinct from Scarlet & Violet Gold Hyper Rare."
+    },
+    "koraidon-ex-sv4a-alt": {
+      "cards": [
+        "asia/SV4a-114",
+        "international/svp-029"
+      ],
+      "note": "Shiny Treasure ex / SVP 029 Tin Promo Koraidon ex (aky CG Works), distinct from Scarlet & Violet sv01-125."
+    },
+    "kyogre-xyp-xy51": {
+      "cards": [
+        "international/xyp-XY51"
+      ],
+      "note": "Distinct xyp artwork for Kyogre (Mitsuhiro Arita), separated from xy5-53."
+    },
+    "kyurem-bwp-bw44": {
+      "cards": [
+        "international/bwp-BW44"
+      ],
+      "note": "Distinct bwp artwork for Kyurem (5ban Graphics), separated from bw3-34."
+    },
+    "lance-swsh12-full-art": {
+      "cards": [
+        "asia/S12-114",
+        "international/swsh12-192"
+      ],
+      "note": "Silver Tempest / Paradigm Trigger Full Art Lance (Ryuta Fuse); TCGdex omits rarity on S12-114."
+    },
+    "lance-swsh12-rainbow": {
+      "cards": [
+        "asia/S12-122",
+        "international/swsh12-206"
+      ],
+      "note": "Silver Tempest / Paradigm Trigger Rainbow Rare Lance (Ryuta Fuse); TCGdex omits rarity on S12-122."
+    },
+    "landorus-bwp-bw43": {
+      "cards": [
+        "international/bwp-BW43"
+      ],
+      "note": "Distinct bwp artwork for Landorus (5ban Graphics), separated from bw3-74."
+    },
+    "latias-pop7-3": {
+      "cards": [
+        "international/pop7-3"
+      ],
+      "note": "Distinct pop7 artwork for Latias (Daisuke Ito), separated from dp4-22."
+    },
+    "latias-swshp-171": {
+      "cards": [
+        "asia/S12a-105",
+        "international/swshp-SWSH171"
+      ],
+      "note": "SWSH171 / VSTAR Universe Latias (takuyoa; uncredited on SWSH171)."
+    },
+    "latios-pop7-4": {
+      "cards": [
+        "international/pop7-4"
+      ],
+      "note": "Distinct pop7 artwork for Latios (Daisuke Ito), separated from dp4-23."
+    },
+    "latios-smp-sm88": {
+      "cards": [
+        "international/smp-SM88"
+      ],
+      "note": "Distinct smp artwork for Latios (Mitsuhiro Arita), separated from SM3p-042, sm3.5-41."
+    },
+    "liepard-swshp-187": {
+      "cards": [
+        "asia/S12a-089",
+        "international/swshp-SWSH187"
+      ],
+      "note": "SWSH187 / VSTAR Universe Liepard (saino misaki; uncredited on SWSH187)."
+    },
+    "lucario-dpp-dp12": {
+      "cards": [
+        "international/dpp-DP12"
+      ],
+      "note": "Distinct dpp artwork for Lucario (Ryo Ueda), separated from dp2-122."
+    },
+    "lucario-smp-sm95": {
+      "cards": [
+        "international/smp-SM95"
+      ],
+      "note": "Distinct smp artwork for Lucario (Mitsuhiro Arita), separated from SM5M-037, SM8b-056, sm5-67."
+    },
+    "lucario-swshp-186": {
+      "cards": [
+        "asia/S12a-077",
+        "international/swshp-SWSH186"
+      ],
+      "note": "SWSH186 / VSTAR Universe Lucario (NC Empire; uncredited on SWSH186)."
+    },
+    "lugia-ex-bwp-bw83": {
+      "cards": [
+        "international/bwp-BW83"
+      ],
+      "note": "Distinct bwp artwork for Lugia-EX (Toyste Beach), separated from bw11-102, bw8-108."
+    },
+    "lunala-gx-sm5-gold": {
+      "cards": [
+        "international/sm5-172"
+      ],
+      "note": "Ultra Prism Gold Secret Rare Lunala GX (5ban Graphics), distinct from Sun & Moon Base Rainbow Rare sm1-153."
+    },
+    "machamp-xyp-xy13": {
+      "cards": [
+        "international/xyp-XY13"
+      ],
+      "note": "Distinct xyp artwork for Machamp (PLANETA), separated from g1-42, xy3-46."
+    },
+    "magikarp-col1-61": {
+      "cards": [
+        "international/col1-61"
+      ],
+      "note": "Distinct col1 artwork for Magikarp (Mitsuhiro Arita), separated from hgss1-72, tk-hs-g-12, tk-hs-g-19."
+    },
+    "magmar-col1-62": {
+      "cards": [
+        "international/col1-62"
+      ],
+      "note": "Distinct col1 artwork for Magmar (Hajime Kusajima), separated from hgss2-52."
+    },
+    "magmortar-col1-16": {
+      "cards": [
+        "international/col1-16"
+      ],
+      "note": "Distinct col1 artwork for Magmortar (Hajime Kusajima), separated from hgss2-2."
+    },
+    "magmortar-dpp-dp20": {
+      "cards": [
+        "international/dpp-DP20"
+      ],
+      "note": "Distinct dpp artwork for Magmortar (Hiroaki Ito), separated from dp2-12."
+    },
+    "magnemite-neo2-holo-twin": {
+      "cards": [
+        "international/neo2-26",
+        "international/neo2-7"
+      ],
+      "note": "Neo Discovery Holo / Non-Holo twin Magnemite (uncredited in TCGdex)."
+    },
+    "magnezone-swshp-208": {
+      "cards": [
+        "asia/S12a-096",
+        "international/swshp-SWSH208"
+      ],
+      "note": "SWSH208 / VSTAR Universe Magnezone (zig; uncredited on SWSH208)."
+    },
+    "mareep-pop7-14": {
+      "cards": [
+        "international/pop7-14"
+      ],
+      "note": "Distinct pop7 artwork for Mareep (Atsuko Nishida), separated from dp3-94."
+    },
+    "marnie-morpeko-svp-206": {
+      "cards": [
+        "asia/SV9s-154",
+        "international/svp-206"
+      ],
+      "note": "SVP 206 / SV9s-154 Illustration Rare Marnie's Morpeko (Susumu Maeya)."
+    },
+    "marshadow-gx-sm8b-alt": {
+      "cards": [
+        "asia/SM8b-064"
+      ],
+      "note": "GX Ultra Shiny alt-art Marshadow GX (5ban Graphics), distinct from SM3N-033."
+    },
+    "marshadow-smp-sm85": {
+      "cards": [
+        "international/smp-SM85"
+      ],
+      "note": "Distinct smp artwork for Marshadow (Emi Ando), separated from SM3p-046, SM8b-050, sm3.5-45."
+    },
+    "marshtomp-np-11": {
+      "cards": [
+        "international/np-11"
+      ],
+      "note": "Distinct np artwork for Marshtomp (Mitsuhiro Arita), separated from ex1-40."
+    },
+    "mawile-col1-64": {
+      "cards": [
+        "international/col1-64"
+      ],
+      "note": "Distinct col1 artwork for Mawile (TOKIYA), separated from hgss3-56."
+    },
+    "max-potion-xy9": {
+      "cards": [
+        "international/xy9-103"
+      ],
+      "note": "BREAKpoint Max Potion (Toyste Beach), distinct from Guardians Rising sm2-128 and SM9a-054 TR."
+    },
+    "mega-emboar-ex-mep-035": {
+      "cards": [
+        "international/mep-035"
+      ],
+      "note": "Distinct mep artwork for Mega Emboar ex (5ban Graphics), separated from MC-113, me02.5-031."
+    },
+    "mega-feraligatr-ex-mep-036": {
+      "cards": [
+        "international/mep-036"
+      ],
+      "note": "Distinct mep artwork for Mega Feraligatr ex (5ban Graphics), separated from MC-169, me02.5-043."
+    },
+    "mega-meganium-ex-mep-034": {
+      "cards": [
+        "international/mep-034"
+      ],
+      "note": "Distinct mep artwork for Mega Meganium ex (5ban Graphics), separated from MC-018, me02.5-010."
+    },
+    "melmetal-ex-svp-104": {
+      "cards": [
+        "international/svp-104"
+      ],
+      "note": "Distinct svp artwork for Melmetal ex (PLANETA Igarashi), separated from SVD-085, SVDs-108, sv03-153."
+    },
+    "meowscarada-ex-sv02-full-art": {
+      "cards": [
+        "asia/SV1a-086",
+        "international/sv02-231"
+      ],
+      "note": "Paldea Evolved / Triplet Beat Full Art Meowscarada ex (5ban Graphics); TCGdex omits rarity on SV1a-086."
+    },
+    "meowscarada-ex-sv02-hyper-rare": {
+      "cards": [
+        "asia/SV1a-101",
+        "international/sv02-271"
+      ],
+      "note": "Paldea Evolved / Triplet Beat Gold Hyper Rare Meowscarada ex (5ban Graphics); TCGdex omits rarity on SV1a-101."
+    },
+    "meowscarada-ex-sv4a-alt": {
+      "cards": [
+        "asia/SV4a-014",
+        "international/svp-033"
+      ],
+      "note": "Shiny Treasure ex / SVP 033 Tin Promo Meowscarada ex (5ban Graphics), distinct from Paldea Evolved sv02-015."
+    },
+    "meowscarada-ex-sv4a-shiny-ur": {
+      "cards": [
+        "asia/SV4a-321",
+        "international/svp-078"
+      ],
+      "note": "Shiny Treasure ex / SVP 078 Shiny Ultra Rare Meowscarada ex (5ban Graphics)."
+    },
+    "metagross-bwp-bw75": {
+      "cards": [
+        "international/bwp-BW75"
+      ],
+      "note": "Distinct bwp artwork for Metagross (5ban Graphics), separated from bw9-52."
+    },
+    "metang-np-23": {
+      "cards": [
+        "international/np-23"
+      ],
+      "note": "Distinct np artwork for Metang (Mitsuhiro Arita), separated from ex5-21."
+    },
+    "mewtwo-dpp-dp28": {
+      "cards": [
+        "international/dpp-DP28"
+      ],
+      "note": "Distinct dpp artwork for Mewtwo (Shizurow), separated from dp6-144."
+    },
+    "mewtwo-ex-bwp-bw45": {
+      "cards": [
+        "international/bwp-BW45"
+      ],
+      "note": "Distinct bwp artwork for Mewtwo-EX (Shizurow), separated from bw11-54, bw4-54."
+    },
+    "minccino-bw11-rc18": {
+      "cards": [
+        "international/bw11-RC18"
+      ],
+      "note": "Legendary Treasures Radiant Collection Minccino (sui), distinct from Black & White Base bw1-88."
+    },
+    "miraidon-ex-sv045-hyper-rare": {
+      "cards": [
+        "asia/SV4a-358",
+        "international/sv04.5-243"
+      ],
+      "note": "Paldean Fates / Shiny Treasure ex Teal Hyper Rare Miraidon ex (5ban Graphics), distinct from Scarlet & Violet Gold Hyper Rare."
+    },
+    "miraidon-ex-sv4a-alt": {
+      "cards": [
+        "asia/SV4a-071",
+        "international/svp-028"
+      ],
+      "note": "Shiny Treasure ex / SVP 028 Tin Promo Miraidon ex (5ban Graphics), distinct from Scarlet & Violet sv01-081."
+    },
+    "misdreavus-col1-65": {
+      "cards": [
+        "international/col1-65"
+      ],
+      "note": "Distinct col1 artwork for Misdreavus (Suwama Chiaki), separated from hgss3-57."
+    },
+    "mismagius-col1-28": {
+      "cards": [
+        "international/col1-28"
+      ],
+      "note": "Distinct col1 artwork for Mismagius (Suwama Chiaki), separated from hgss3-19."
+    },
+    "miss-fortune-sisters-swsh11": {
+      "cards": [
+        "asia/S10a-070",
+        "international/swsh11-164"
+      ],
+      "note": "Lost Origin / Dark Phantasma Miss Fortune Sisters; EN has typo 'Souchirou Gunjima'."
+    },
+    "miss-fortune-sisters-swsh11-rainbow": {
+      "cards": [
+        "asia/S10a-096",
+        "international/swsh11-209"
+      ],
+      "note": "Lost Origin / Dark Phantasma Rainbow Rare Miss Fortune Sisters; EN has typo 'Souchirou Gunjima' and JP rarity is 'Holo Rare'."
+    },
+    "mistys-determination-xy12": {
+      "cards": [
+        "international/xy12-80"
+      ],
+      "note": "Evolutions classic-style Misty's Determination (Ken Sugimori), distinct from BREAKpoint xy9-104."
+    },
+    "mothim-pop7-5": {
+      "cards": [
+        "international/pop7-5"
+      ],
+      "note": "Distinct pop7 artwork for Mothim (Kazuyuki Kano), separated from dp3-33."
+    },
+    "mudkip-xyp-xy38": {
+      "cards": [
+        "international/xyp-XY38"
+      ],
+      "note": "Distinct xyp artwork for Mudkip (Aya Kusube), separated from 2015xy-5, 2021swsh-19, xy5-33."
+    },
+    "mudsdale-smp-sm20": {
+      "cards": [
+        "international/smp-SM20"
+      ],
+      "note": "Distinct smp artwork for Mudsdale (Mitsuhiro Arita), separated from SM1p-032, sm2-76."
+    },
+    "multi-energy-ex2": {
+      "cards": [
+        "international/dp2-118",
+        "international/ex13-96",
+        "international/ex16-89",
+        "international/ex2-93",
+        "international/ex6-103",
+        "international/ex9-89"
+      ],
+      "note": "Multi Energy (Takumi Akabane); ex6-103 has illustrator typo 'Tokumi Akabane'."
+    },
+    "nemona-sv045": {
+      "cards": [
+        "asia/SVAL-020",
+        "asia/SVC-020",
+        "asia/SVEM-018",
+        "asia/SVHM-019",
+        "asia/SVLS-020",
+        "international/sv04.5-082"
+      ],
+      "note": "Paldean Fates / Starter Deck Nemona (Sanosuke Sakuma), distinct from Scarlet & Violet Base sv01-180."
+    },
+    "nest-ball-sm1": {
+      "cards": [
+        "asia/SM1M-055",
+        "asia/SM4p-092",
+        "asia/SM5S-056",
+        "international/sm1-123"
+      ],
+      "note": "Sun & Moon era Nest Ball (Toyste Beach), distinct from Scarlet & Violet artwork."
+    },
+    "nest-ball-sm1-gold": {
+      "cards": [
+        "international/sm1-158"
+      ],
+      "note": "Sun & Moon Base Gold Secret Rare Nest Ball (Toyste Beach), distinct from Scarlet & Violet Gold Hyper Rare sv01-255 / SV1S-107."
+    },
+    "night-stretcher-sv08-hyper-rare": {
+      "cards": [
+        "asia/SV8-137",
+        "asia/SV8s-241",
+        "international/sv08-251"
+      ],
+      "note": "Surging Sparks / Super Electric Breaker Gold Hyper Rare Night Stretcher (Toyste Beach); TCGdex omits rarity on SV8s-241."
+    },
+    "ninetales-bwp-bw66": {
+      "cards": [
+        "international/bwp-BW66"
+      ],
+      "note": "Distinct bwp artwork for Ninetales (Hideaki Hakozaki), separated from bw6-19."
+    },
+    "ninetales-col1-17": {
+      "cards": [
+        "international/col1-17"
+      ],
+      "note": "Distinct col1 artwork for Ninetales (TOKIYA), separated from hgss1-7."
+    },
+    "noctowl-svp-141": {
+      "cards": [
+        "asia/SV7-114",
+        "international/svp-141"
+      ],
+      "note": "SVP 141 / Stellar Miracle AR Noctowl (Tetsu Kayama)."
+    },
+    "noivern-ex-sv02-full-art": {
+      "cards": [
+        "asia/SV2D-089",
+        "international/sv02-246"
+      ],
+      "note": "Paldea Evolved / Clay Burst Full Art Noivern ex (Eske Yoshinob); TCGdex omits rarity on SV2D-089."
+    },
+    "ns-zoroark-ex-sv09-full-art": {
+      "cards": [
+        "asia/SV9-117",
+        "asia/SV9s-166",
+        "international/sv09-175"
+      ],
+      "note": "Journey Together / Battle Partners Full Art N's Zoroark ex (takuyoa); TCGdex omits rarity on SV9s-166."
+    },
+    "ns-zoroark-ex-sv09-hyper-rare": {
+      "cards": [
+        "asia/SV9-131",
+        "asia/SV9s-183",
+        "international/sv09-189"
+      ],
+      "note": "Journey Together / Battle Partners Gold Hyper Rare N's Zoroark ex (takuyoa); TCGdex omits rarity on SV9s-183."
+    },
+    "oricorio-smp-sm19": {
+      "cards": [
+        "international/smp-SM19"
+      ],
+      "note": "Distinct smp artwork for Oricorio (TOKIYA), separated from SM1p-024, SM4p-042, sm2-56."
+    },
+    "oricorio-swshp-168": {
+      "cards": [
+        "asia/S12a-022",
+        "international/swshp-SWSH168"
+      ],
+      "note": "SWSH168 / VSTAR Universe Oricorio (otumami; uncredited on SWSH168)."
+    },
+    "origin-forme-palkia-vstar-s12a-alt": {
+      "cards": [
+        "asia/S12a-028"
+      ],
+      "note": "VSTAR Universe alt-art Origin Forme Palkia VSTAR (aky CG Works), distinct from Space Juggler S10P-023."
+    },
+    "pachirisu-dpp-dp04": {
+      "cards": [
+        "international/dpp-DP04"
+      ],
+      "note": "DP04 Promo Pachirisu (Ken Sugimori), distinct from POP Series 6 pop6-4."
+    },
+    "palafin-ex-sv8a-alt": {
+      "cards": [
+        "asia/SV8a-046",
+        "international/svp-126"
+      ],
+      "note": "Terastal Festival ex / SVP 126 Box Promo Palafin ex (PLANETA Mochizuki), distinct from Twilight Masquerade sv06-061."
+    },
+    "palkia-dpp-dp18": {
+      "cards": [
+        "international/dpp-DP18"
+      ],
+      "note": "Distinct dpp artwork for Palkia (Ryo Ueda), separated from M6a-147, dp4-106."
+    },
+    "palkia-dpp-dp27": {
+      "cards": [
+        "international/dpp-DP27"
+      ],
+      "note": "Distinct dpp artwork for Palkia (Daisuke Ito), separated from dp4-26."
+    },
+    "pansear-xyp-xy131": {
+      "cards": [
+        "international/xyp-XY131"
+      ],
+      "note": "Distinct xyp artwork for Pansear (sui), separated from xy8-23."
+    },
+    "passimian-smp-sm12": {
+      "cards": [
+        "international/smp-SM12"
+      ],
+      "note": "Distinct smp artwork for Passimian (Naoki Saito), separated from SM1S-031, SM1p-033, SM4p-058...."
+    },
+    "patrat-bw2-78": {
+      "cards": [
+        "international/bw2-78"
+      ],
+      "note": "Emerging Powers Patrat (Kouki Saitou), distinct from Black & White Base bw1-78."
+    },
+    "pidgeot-col1-30": {
+      "cards": [
+        "international/col1-30"
+      ],
+      "note": "Distinct col1 artwork for Pidgeot (Suwama Chiaki), separated from hgss4-29."
+    },
+    "pidgeot-ex-sv03-full-art": {
+      "cards": [
+        "asia/SV3-128",
+        "asia/SV3s-207",
+        "international/sv03-217"
+      ],
+      "note": "Obsidian Flames / Ruler of the Black Flame Full Art Pidgeot ex (takuyoa); TCGdex omits rarity on SV3-128."
+    },
+    "pidgeotto-col1-48": {
+      "cards": [
+        "international/col1-48"
+      ],
+      "note": "Distinct col1 artwork for Pidgeotto (Suwama Chiaki), separated from hgss4-47."
+    },
+    "pidgey-col1-67": {
+      "cards": [
+        "international/col1-67"
+      ],
+      "note": "Distinct col1 artwork for Pidgey (Suwama Chiaki), separated from hgss4-71."
+    },
+    "pidove-bwp-bw15": {
+      "cards": [
+        "international/bwp-BW15"
+      ],
+      "note": "Distinct bwp artwork for Pidove (Naoki Saito), separated from bw2-80."
+    },
+    "pikachu-dpp-dp16": {
+      "cards": [
+        "international/dpp-DP16"
+      ],
+      "note": "Distinct dpp artwork for Pikachu (Sumiyoshi Kizuki), separated from dp2-94."
+    },
+    "pikachu-ex-sv08-full-art": {
+      "cards": [
+        "asia/SV8-122",
+        "asia/SV8s-211",
+        "international/sv08-219"
+      ],
+      "note": "Surging Sparks / Super Electric Breaker Full Art Pikachu ex (aky CG Works); TCGdex omits rarity on SV8s-211."
+    },
+    "pikachu-ex-sv08-hyper-rare": {
+      "cards": [
+        "asia/SV8-136",
+        "asia/SV8s-239",
+        "international/sv08-247"
+      ],
+      "note": "Surging Sparks / Super Electric Breaker Gold Hyper Rare Pikachu ex (aky CG Works); TCGdex omits rarity on SV8s-239."
+    },
+    "pikachu-ex-sv085-hyper-rare": {
+      "cards": [
+        "asia/SV8a-236",
+        "international/sv08.5-179"
+      ],
+      "note": "Prismatic Evolutions / Terastal Festival ex Gold Hyper Rare Pikachu ex (aky CG Works), distinct from Surging Sparks Gold Hyper Rare."
+    },
+    "pikachu-v-swsh-promo-198": {
+      "cards": [
+        "asia/SDP-001",
+        "asia/SI-129",
+        "international/swshp-SWSH198"
+      ],
+      "note": "SWSH198 / Start Deck 100 / CoroCoro regular Pikachu V (5ban Graphics), distinct from Brilliant Stars Full Art swsh9-157."
+    },
+    "pikachu-v-swshp-285": {
+      "cards": [
+        "asia/SN-001",
+        "international/swshp-SWSH285"
+      ],
+      "note": "SWSH285 / Start Deck 100 CoroCoro Pikachu V (You Iribi; uncredited on SWSH285)."
+    },
+    "pineco-col1-68": {
+      "cards": [
+        "international/col1-68"
+      ],
+      "note": "Distinct col1 artwork for Pineco (Kyoko Umemoto), separated from hgss3-63."
+    },
+    "poke-ball-sm1-ryo-ueda": {
+      "cards": [
+        "international/sm1-125"
+      ],
+      "note": "Sun & Moon Base Poké Ball (Ryo Ueda), distinct from Diamond & Pearl / Platinum artwork."
+    },
+    "poke-ball-sv01-bora": {
+      "cards": [
+        "international/me03-080",
+        "international/sv01-185"
+      ],
+      "note": "Scarlet & Violet / Mega era Poké Ball (Studio Bora Inc.), distinct from Sword & Shield era artwork."
+    },
+    "poke-ball-xy-5ban": {
+      "cards": [
+        "international/g1-67",
+        "international/tk-xy-n-21",
+        "international/tk-xy-sy-26",
+        "international/xy0-35"
+      ],
+      "note": "XY era Poké Ball (5ban Graphics) including uncredited XY Trainer Kit reprints."
+    },
+    "pokemon-catcher-xy-5ban": {
+      "cards": [
+        "international/tk-xy-n-14",
+        "international/tk-xy-sy-23",
+        "international/xy0-36",
+        "international/xy9-105"
+      ],
+      "note": "XY-era Poké Ball Pokémon Catcher artwork by 5ban Graphics (and uncredited XY Trainer Kit reprints), distinct from BW2/BW10 artwork"
+    },
+    "pokemon-fan-club-pop4": {
+      "cards": [
+        "international/pop4-9"
+      ],
+      "note": "POP Series 4 Pokémon Fan Club (Ken Sugimori), distinct from Aquapolis ecard2-130."
+    },
+    "porygon-z-bwp-bw84": {
+      "cards": [
+        "international/bwp-BW84"
+      ],
+      "note": "Distinct bwp artwork for Porygon-Z (5ban Graphics), separated from bw10-74."
+    },
+    "potion-bw-ayaka": {
+      "cards": [
+        "international/bw1-100",
+        "international/bw7-132",
+        "international/tk-bw-e-15",
+        "international/tk-bw-e-23"
+      ],
+      "note": "Black & White era Potion (Ayaka Yoshida), distinct from Scarlet & Violet / Mega era artwork."
+    },
+    "potion-ex-era": {
+      "cards": [
+        "international/ecard1-156",
+        "international/ex1-91",
+        "international/ex6-101"
+      ],
+      "note": "Expedition / EX era white-and-blue Potion (Keiji Kinebuchi), distinct from Base Set / Evolutions purple-and-green artwork."
+    },
+    "potion-xy-5ban": {
+      "cards": [
+        "international/tk-xy-b-25",
+        "international/tk-xy-b-29",
+        "international/tk-xy-latia-15",
+        "international/tk-xy-latio-21",
+        "international/tk-xy-n-15",
+        "international/tk-xy-n-27",
+        "international/tk-xy-p-21",
+        "international/tk-xy-su-15",
+        "international/tk-xy-sy-20",
+        "international/tk-xy-sy-24",
+        "international/tk-xy-w-15",
+        "international/tk-xy-w-20",
+        "international/xy0-37",
+        "international/xy9-106"
+      ],
+      "note": "XY era Potion (5ban Graphics) including uncredited XY Trainer Kit reprints."
+    },
+    "professors-letter-xy1-5ban": {
+      "cards": [
+        "international/tk-xy-n-24",
+        "international/tk-xy-sy-28",
+        "international/xy1-123"
+      ],
+      "note": "XY Base Professor's Letter (5ban Graphics) including uncredited XY Trainer Kit reprints, distinct from BREAKthrough xy8-146."
+    },
+    "professors-letter-xy8-146": {
+      "cards": [
+        "international/xy8-146",
+        "international/xy8-146a"
+      ],
+      "note": "BREAKthrough Professor's Letter and uncredited Yellow-A reprint xy8-146a (5ban Graphics), distinct from XY Base xy1-123."
+    },
+    "professors-research-sv01-sada": {
+      "cards": [
+        "asia/SV1S-076",
+        "asia/SV4a-176",
+        "asia/SVAM-023",
+        "asia/SVAW-023",
+        "asia/SVD-135",
+        "asia/SVEL-018",
+        "asia/SVF-030",
+        "asia/SVHK-021",
+        "asia/SVK-035",
+        "asia/SVLN-021",
+        "international/sv01-189",
+        "international/sv04.5-087"
+      ],
+      "note": "Scarlet & Violet Professor Sada standard artwork (kirisAki), separated from Professor Turo."
+    },
+    "professors-research-sv01-sada-full-art": {
+      "cards": [
+        "asia/SV1S-099",
+        "international/sv01-240"
+      ],
+      "note": "Scarlet & Violet / Scarlet ex Full Art Professor Sada (kirisAki), distinct from Professor Turo FA and Professor Magnolia FA swsh1-201."
+    },
+    "professors-research-sv01-turo": {
+      "cards": [
+        "asia/SV1V-075",
+        "asia/SV4a-177",
+        "asia/SVAL-021",
+        "asia/SVB-007",
+        "asia/SVC-021",
+        "asia/SVD-136",
+        "asia/SVEM-019",
+        "asia/SVF-031",
+        "asia/SVHM-020",
+        "asia/SVK-036",
+        "asia/SVLS-021",
+        "international/sv01-190",
+        "international/sv04.5-088"
+      ],
+      "note": "Scarlet & Violet Professor Turo standard artwork (kirisAki), separated from Professor Sada. Note: asia/SVB-007 depicts Professor Turo (弗圖博士) on the card art despite TCGdex mislabeling its zh-tw name as 奧琳博士."
+    },
+    "professors-research-sv01-turo-full-art": {
+      "cards": [
+        "asia/SV1V-098",
+        "international/sv01-241"
+      ],
+      "note": "Scarlet & Violet / Violet ex Full Art Professor Turo (kirisAki), distinct from Professor Sada FA and Professor Magnolia FA swsh1-201."
+    },
+    "professors-research-sv085-rowan": {
+      "cards": [
+        "international/sv08.5-122"
+      ],
+      "note": "Prismatic Evolutions Professor's Research (Hideki Ishikawa), distinct from Shining Fates Professor Magnolia swsh4.5-60."
+    },
+    "professors-research-sv105b-juniper": {
+      "cards": [
+        "asia/SV11B-084",
+        "international/sv10.5b-085"
+      ],
+      "note": "Black Bolt Professor Juniper artwork (Professor's Research), distinct from Journey Together Professor Sada sv09-155."
+    },
+    "professors-research-swshp-152": {
+      "cards": [
+        "asia/S8b-266",
+        "international/swshp-SWSH152"
+      ],
+      "note": "SWSH152 / VMAX Climax Professor's Research Professor Oak Full Art (Yuu Nishida; uncredited on SWSH152)."
+    },
+    "psyduck-basep-20": {
+      "cards": [
+        "international/basep-20"
+      ],
+      "note": "Distinct basep artwork for Psyduck (Kagemaru Himeno), separated from base3-53."
+    },
+    "quaquaval-ex-sv02-full-art": {
+      "cards": [
+        "asia/SV1a-088",
+        "international/sv02-235"
+      ],
+      "note": "Paldea Evolved / Triplet Beat Full Art Quaquaval ex (5ban Graphics); TCGdex omits rarity on SV1a-088."
+    },
+    "quaquaval-ex-sv02-hyper-rare": {
+      "cards": [
+        "asia/SV1a-103",
+        "international/sv02-273"
+      ],
+      "note": "Paldea Evolved / Triplet Beat Gold Hyper Rare Quaquaval ex (5ban Graphics); TCGdex omits rarity on SV1a-103."
+    },
+    "quaquaval-ex-sv4a-alt": {
+      "cards": [
+        "asia/SV4a-043",
+        "international/svp-035"
+      ],
+      "note": "Shiny Treasure ex / SVP 035 Tin Promo Quaquaval ex (5ban Graphics), distinct from Paldea Evolved sv02-052."
+    },
+    "quick-ball-swsh-ryo-ueda": {
+      "cards": [
+        "asia/SLD-011",
+        "asia/SLL-012",
+        "international/swsh8-237"
+      ],
+      "note": "Sword & Shield era Quick Ball (Ryo Ueda), distinct from Diamond & Pearl era artwork."
+    },
+    "quilava-col1-49": {
+      "cards": [
+        "international/col1-49"
+      ],
+      "note": "Distinct col1 artwork for Quilava (Kagemaru Himeno), separated from hgss1-49."
+    },
+    "raichu-dpp-dp21": {
+      "cards": [
+        "international/dpp-DP21"
+      ],
+      "note": "Distinct dpp artwork for Raichu (Daisuke Ito), separated from dp2-15."
+    },
+    "ralts-pop7-15": {
+      "cards": [
+        "international/pop7-15"
+      ],
+      "note": "Distinct pop7 artwork for Ralts (Sumiyoshi Kizuki), separated from dp3-102."
+    },
+    "rampardos-pop6-5": {
+      "cards": [
+        "international/pop6-5"
+      ],
+      "note": "Distinct pop6 artwork for Rampardos (Kazuyuki Kano), separated from dp2-33."
+    },
+    "rare-candy-bw-ryo-ueda": {
+      "cards": [
+        "international/bw10-85",
+        "international/bw5-100"
+      ],
+      "note": "Black & White era Rare Candy (Ryo Ueda), distinct from EX/DP/SM artwork."
+    },
+    "rare-candy-xy5-toyste": {
+      "cards": [
+        "international/xy5-135"
+      ],
+      "note": "Primal Clash Rare Candy (Toyste Beach), distinct from Sun & Moon artwork."
+    },
+    "rayquaza-ex-xyp-66": {
+      "cards": [
+        "international/xyp-XY66",
+        "international/xyp-XY69"
+      ],
+      "note": "Identical Shiny Rayquaza-EX promo artwork (5ban Graphics) printed as XY66 and XY69."
+    },
+    "rayquaza-vmax-s8b-alt": {
+      "cards": [
+        "asia/S8b-120",
+        "international/swsh12.5-101"
+      ],
+      "note": "VMAX Climax / Crown Zenith alt-art Rayquaza VMAX (PLANETA Mochizuki), distinct from Evolving Skies swsh7-111 / S12a-108."
+    },
+    "regigigas-dpp-dp30": {
+      "cards": [
+        "international/dpp-DP30"
+      ],
+      "note": "Distinct dpp artwork for Regigigas (Shizurow), separated from dp7-100."
+    },
+    "regirock-ex-xy10-43": {
+      "cards": [
+        "international/xy10-43",
+        "international/xy10-43a"
+      ],
+      "note": "Fates Collide Regirock-EX and Yellow-A reprint xy10-43a (PLANETA)."
+    },
+    "regirock-smp-sm74": {
+      "cards": [
+        "international/smp-SM74"
+      ],
+      "note": "Distinct smp artwork for Regirock (kawayoo), separated from SM4A-025, SM4p-054, sm4-53."
+    },
+    "registeel-smp-sm75": {
+      "cards": [
+        "international/smp-SM75"
+      ],
+      "note": "Distinct smp artwork for Registeel (Mitsuhiro Arita), separated from SM4S-035, SM4p-068, sm4-68."
+    },
+    "reshiram-gx-sm8b-alt": {
+      "cards": [
+        "asia/SM8b-018",
+        "international/smp-SM137"
+      ],
+      "note": "GX Ultra Shiny / SM137 Tin Promo alt-art Reshiram GX (PLANETA Otani), distinct from Dragon Storm SM6a-008."
+    },
+    "rhyperior-dpp-dp29": {
+      "cards": [
+        "international/dpp-DP29"
+      ],
+      "note": "Distinct dpp artwork for Rhyperior (Ryo Ueda), separated from dp6-145."
+    },
+    "rillaboom-v-s4a-alt": {
+      "cards": [
+        "asia/S4a-009",
+        "international/swshp-SWSH014"
+      ],
+      "note": "Shiny Star V / SWSH014 Tin Promo Rillaboom V (5ban Graphics), distinct from Rebel Clash swsh2-17."
+    },
+    "roaring-moon-ex-sv04-full-art": {
+      "cards": [
+        "asia/SV4K-084",
+        "asia/SV4s-165",
+        "international/sv04-229"
+      ],
+      "note": "Paradox Rift / Ancient Roar Full Art Roaring Moon ex (takuyoa); TCGdex omits rarity on SV4K-084."
+    },
+    "roaring-moon-ex-sv04-hyper-rare": {
+      "cards": [
+        "asia/SV4K-093",
+        "international/sv04-262"
+      ],
+      "note": "Paradox Rift / Ancient Roar Gold Hyper Rare Roaring Moon ex (takuyoa); TCGdex omits rarity on SV4K-093."
+    },
+    "roaring-moon-ex-sv8a-alt": {
+      "cards": [
+        "asia/SV8a-101",
+        "international/svp-067"
+      ],
+      "note": "Terastal Festival ex / SVP 067 Box Promo Roaring Moon ex (takuyoa), distinct from Paradox Rift sv04-124."
+    },
+    "roseannes-backup-swsh9-full-art": {
+      "cards": [
+        "asia/S9-116",
+        "international/swsh9-172"
+      ],
+      "note": "Brilliant Stars / Star Birth Full Art Roseanne's Backup (kirisAki); TCGdex omits rarity on S9-116."
+    },
+    "roseannes-backup-swsh9-rainbow": {
+      "cards": [
+        "asia/S9-124",
+        "international/swsh9-180"
+      ],
+      "note": "Brilliant Stars / Star Birth Rainbow Rare Roseanne's Backup (JP S9-124 has missing rarity)"
+    },
+    "rotom-v-swshp-257": {
+      "cards": [
+        "asia/SP6-001",
+        "international/swshp-SWSH257"
+      ],
+      "note": "SWSH257 / SP6-001 Rotom V (5ban Graphics; uncredited on SWSH257)."
+    },
+    "roxanne-swsh10-full-art": {
+      "cards": [
+        "asia/S9a-081",
+        "international/swsh10-188"
+      ],
+      "note": "Astral Radiance / Battle Region Full Art Roxanne (Sanosuke Sakuma); TCGdex omits rarity on S9a-081."
+    },
+    "roxanne-swsh10-rainbow": {
+      "cards": [
+        "asia/S9a-089",
+        "international/swsh10-206"
+      ],
+      "note": "Astral Radiance / Battle Region Rainbow Rare Roxanne (JP S9a-089 has missing rarity)"
+    },
+    "salamence-gx-smp-139": {
+      "cards": [
+        "asia/SM6b-072",
+        "international/smp-SM139"
+      ],
+      "note": "Champion Road SR / SM139 Promo Full Art Salamence GX (5ban Graphics)."
+    },
+    "scream-tail-svp-065": {
+      "cards": [
+        "asia/SV4K-071",
+        "asia/SV4s-144",
+        "international/svp-065"
+      ],
+      "note": "SVP 065 / Ancient Roar AR Scream Tail (GIDORA)."
+    },
+    "sentret-pop7-16": {
+      "cards": [
+        "international/pop7-16"
+      ],
+      "note": "Distinct pop7 artwork for Sentret (Midori Harada), separated from dp3-104."
+    },
+    "seviper-smp-sm46": {
+      "cards": [
+        "international/smp-SM46"
+      ],
+      "note": "Distinct smp artwork for Seviper (Eri Yamaki), separated from SM3N-018, SM4p-038, SM8b-041...."
+    },
+    "silvally-gx-sm4": {
+      "cards": [
+        "international/sm4-90",
+        "international/smp-SM91"
+      ],
+      "note": "Crimson Invasion / SM91 Silvally GX (5ban Graphics), distinct from Ultra Prism sm5-116."
+    },
+    "skarmory-col1-31": {
+      "cards": [
+        "international/col1-31"
+      ],
+      "note": "Distinct col1 artwork for Skarmory (Midori Harada), separated from hgss3-21."
+    },
+    "skeledirge-ex-sv02-full-art": {
+      "cards": [
+        "asia/SV1a-087",
+        "international/sv02-233"
+      ],
+      "note": "Paldea Evolved / Triplet Beat Full Art Skeledirge ex (5ban Graphics); TCGdex omits rarity on SV1a-087."
+    },
+    "skeledirge-ex-sv02-hyper-rare": {
+      "cards": [
+        "asia/SV1a-102",
+        "international/sv02-272"
+      ],
+      "note": "Paldea Evolved / Triplet Beat Gold Hyper Rare Skeledirge ex (5ban Graphics); TCGdex omits rarity on SV1a-102."
+    },
+    "skeledirge-ex-sv4a-alt": {
+      "cards": [
+        "asia/SV4a-032",
+        "international/svp-034"
+      ],
+      "note": "Shiny Treasure ex / SVP 034 Tin Promo Skeledirge ex (5ban Graphics), distinct from Paldea Evolved sv02-037."
+    },
+    "skeledirge-ex-sv4a-shiny-ur": {
+      "cards": [
+        "asia/SV4a-324",
+        "international/svp-081"
+      ],
+      "note": "Shiny Treasure ex / SVP 081 Shiny Ultra Rare Skeledirge ex (5ban Graphics)."
+    },
+    "slowking-col1-32": {
+      "cards": [
+        "international/col1-32"
+      ],
+      "note": "Distinct col1 artwork for Slowking (Sumiyoshi Kizuki), separated from hgss1-12."
+    },
+    "smeargle-col1-21": {
+      "cards": [
+        "international/col1-21"
+      ],
+      "note": "Distinct col1 artwork for Smeargle (Midori Harada), separated from hgss3-8."
+    },
+    "solgaleo-gx-sm5-gold": {
+      "cards": [
+        "international/sm5-173"
+      ],
+      "note": "Ultra Prism Gold Secret Rare Solgaleo GX (5ban Graphics), distinct from Sun & Moon Base Rainbow Rare sm1-155."
+    },
+    "spinda-pop7-17": {
+      "cards": [
+        "international/pop7-17"
+      ],
+      "note": "Distinct pop7 artwork for Spinda (Atsuko Nishida), separated from dp3-111."
+    },
+    "stantler-pop7-9": {
+      "cards": [
+        "international/pop7-9"
+      ],
+      "note": "Distinct pop7 artwork for Stantler (Kouki Saitou), separated from dp3-113."
+    },
+    "staravia-pop6-10": {
+      "cards": [
+        "international/pop6-10"
+      ],
+      "note": "Distinct pop6 artwork for Staravia (Masakazu Fukuda), separated from dp1-64."
+    },
+    "starmie-swsh8": {
+      "cards": [
+        "asia/S8-019",
+        "international/swsh8-53"
+      ],
+      "note": "Fusion Strike / Fusion Arts Starmie; TCGdex lists 'Megumi Mizutani' on EN and 'Uta' on JP."
+    },
+    "starmie-v-swsh10": {
+      "cards": [
+        "asia/S9a-017",
+        "international/swsh10-030"
+      ],
+      "note": "Astral Radiance / Battle Region regular Starmie V (Eske Yoshinob); swsh10-030 is mislabeled Ultra Rare in TCGdex (distinct from Full Art S9a-075)."
+    },
+    "starmie-v-swsh10-full-art": {
+      "cards": [
+        "asia/S9a-075",
+        "international/swsh10-166"
+      ],
+      "note": "Astral Radiance / Battle Region Full Art Starmie V (JP S9a-075 has missing rarity)"
+    },
+    "stevens-beldum-svp-207": {
+      "cards": [
+        "asia/SV9s-155",
+        "international/svp-207"
+      ],
+      "note": "SVP 207 / SV9s-155 Illustration Rare Steven's Beldum (hncl)."
+    },
+    "super-rod-xy8": {
+      "cards": [
+        "international/xy8-149"
+      ],
+      "note": "BREAKthrough Super Rod (Toyste Beach), distinct from Paldea Evolved / SV artwork."
+    },
+    "switch-dp-ryo-ueda": {
+      "cards": [
+        "international/dp1-119",
+        "international/dp3-128",
+        "international/dp7-93"
+      ],
+      "note": "Diamond & Pearl era Switch (Ryo Ueda), distinct from Sun & Moon artwork."
+    },
+    "switch-ecard1": {
+      "cards": [
+        "international/ecard1-157"
+      ],
+      "note": "Expedition Base Set Switch featuring Porygon/Magnemite (Keiji Kinebuchi), distinct from Base Set / Evolutions artwork."
+    },
+    "switch-xy-5ban": {
+      "cards": [
+        "international/tk-xy-n-29",
+        "international/tk-xy-sy-4",
+        "international/xy0-38",
+        "international/xy6-91"
+      ],
+      "note": "XY era Switch (5ban Graphics) including uncredited XY Trainer Kit reprints."
+    },
+    "tauros-me04": {
+      "cards": [
+        "asia/M4-067",
+        "international/me04-069"
+      ],
+      "note": "me04 / M4 Tauros; TCGdex lists 'Satoshi Ohta' on EN and 'Satoshi Ito' on JP."
+    },
+    "teal-mask-ogerpon-ex-sv085-hyper-rare": {
+      "cards": [
+        "asia/SV8a-234",
+        "international/sv08.5-177"
+      ],
+      "note": "Prismatic Evolutions / Terastal Festival ex Gold Hyper Rare Teal Mask Ogerpon ex (5ban Graphics), distinct from Twilight Masquerade Gold Hyper Rare."
+    },
+    "teal-mask-ogerpon-ex-sv8a-alt": {
+      "cards": [
+        "asia/SV8a-020",
+        "international/sv08.5-012"
+      ],
+      "note": "Terastal Festival ex / Prismatic Evolutions alt-art Teal Mask Ogerpon ex (5ban Graphics), distinct from Twilight Masquerade sv06-025."
+    },
+    "team-flare-grunt-g1-full-art": {
+      "cards": [
+        "international/g1-73",
+        "international/g1-73a"
+      ],
+      "note": "Generations Full Art Team Flare Grunt and Yellow-A reprint g1-73a (Yusuke Ohmura), distinct from XY Base xy1-129."
+    },
+    "terapagos-ex-sv07-hyper-rare": {
+      "cards": [
+        "asia/SV7-133",
+        "international/sv07-173"
+      ],
+      "note": "Stellar Crown / Stellar Miracle Gold Hyper Rare Terapagos ex (JP SV7-133 has missing rarity)"
+    },
+    "terapagos-ex-sv085-hyper-rare": {
+      "cards": [
+        "asia/SV8a-237",
+        "international/sv08.5-180"
+      ],
+      "note": "Prismatic Evolutions / Terastal Festival ex Gold Hyper Rare Terapagos ex (5ban Graphics), distinct from Stellar Crown Gold Hyper Rare."
+    },
+    "terapagos-ex-svp-165": {
+      "cards": [
+        "asia/SV7-122",
+        "international/svp-165"
+      ],
+      "note": "Stellar Miracle / SVP 165 UPC Promo Terapagos ex (5ban Graphics); TCGdex omits rarity on SV7-122."
+    },
+    "thundurus-bwp-bw41": {
+      "cards": [
+        "international/bwp-BW41"
+      ],
+      "note": "Distinct bwp artwork for Thundurus (5ban Graphics), separated from bw2-35."
+    },
+    "thundurus-ex-bwp-bw81": {
+      "cards": [
+        "international/bwp-BW81"
+      ],
+      "note": "Distinct bwp artwork for Thundurus-EX (Eske Yoshinob), separated from bw9-38."
+    },
+    "tierno-xy-sugimori": {
+      "cards": [
+        "international/tk-xy-b-19",
+        "international/tk-xy-p-20",
+        "international/tk-xy-su-20",
+        "international/tk-xy-su-29",
+        "international/tk-xy-w-26",
+        "international/xy0-39",
+        "international/xy4-107",
+        "international/xy9-112"
+      ],
+      "note": "XY era Tierno (Ken Sugimori) including uncredited XY Trainer Kit reprints."
+    },
+    "ting-lu-ex-sv02-full-art": {
+      "cards": [
+        "asia/SV2D-088",
+        "international/sv02-243"
+      ],
+      "note": "Paldea Evolved / Clay Burst Full Art Ting-Lu ex (5ban Graphics); TCGdex omits rarity on SV2D-088."
+    },
+    "ting-lu-ex-sv02-hyper-rare": {
+      "cards": [
+        "asia/SV2D-097",
+        "international/sv02-275"
+      ],
+      "note": "Paldea Evolved / Clay Burst Gold Hyper Rare Ting-Lu ex (5ban Graphics); TCGdex omits rarity on SV2D-097."
+    },
+    "ting-lu-ex-sv045-hyper-rare": {
+      "cards": [
+        "asia/SV4a-359",
+        "international/sv04.5-244"
+      ],
+      "note": "Paldean Fates / Shiny Treasure ex Teal Hyper Rare Ting-Lu ex (5ban Graphics), distinct from Paldea Evolved Gold Hyper Rare."
+    },
+    "tinkaton-ex-svp-031": {
+      "cards": [
+        "asia/SV2D-035",
+        "international/svp-031"
+      ],
+      "note": "Clay Burst / SVP 031 Battle Deck Promo Tinkaton ex (takuyoa)."
+    },
+    "tool-scrapper-sv105w": {
+      "cards": [
+        "asia/M2a-151",
+        "asia/SV11W-080",
+        "international/me02.5-212",
+        "international/sv10.5w-085"
+      ],
+      "note": "White Flare / Mega era Tool Scrapper (Studio Bora Inc.), distinct from Rebel Clash / SWSH artwork."
+    },
+    "tornadus-bwp-bw42": {
+      "cards": [
+        "international/bwp-BW42"
+      ],
+      "note": "Distinct bwp artwork for Tornadus (5ban Graphics), separated from bw2-89."
+    },
+    "torterra-dpp-dp09": {
+      "cards": [
+        "international/dpp-DP09"
+      ],
+      "note": "Distinct dpp artwork for Torterra (Shizurow), separated from dp1-122."
+    },
+    "trainers-mail-xy6-92": {
+      "cards": [
+        "international/xy6-92",
+        "international/xy6-92a"
+      ],
+      "note": "Roaring Skies / Yellow-A Trainers' Mail (Toyste Beach)."
+    },
+    "treecko-delta-pop4-15": {
+      "cards": [
+        "international/pop4-15"
+      ],
+      "note": "Distinct pop4 artwork for Treecko δ (Masakazu Fukuda), separated from ex14-68."
+    },
+    "treecko-xyp-xy36": {
+      "cards": [
+        "international/xyp-XY36"
+      ],
+      "note": "Distinct xyp artwork for Treecko (Akira Komayama), separated from 2015xy-1, xy5-6."
+    },
+    "trevor-xy-sugimori": {
+      "cards": [
+        "international/tk-xy-b-20",
+        "international/tk-xy-w-24",
+        "international/xyp-XY33"
+      ],
+      "note": "XY era Trevor (Ken Sugimori) including uncredited XY Trainer Kit reprints."
+    },
+    "turtwig-dpp-dp01": {
+      "cards": [
+        "international/dpp-DP01"
+      ],
+      "note": "DP01 Promo Turtwig (Masakazu Fukuda), distinct from POP Series 6/8 Turtwig."
+    },
+    "typhlosion-col1-35": {
+      "cards": [
+        "international/col1-35"
+      ],
+      "note": "Distinct col1 artwork for Typhlosion (Kagemaru Himeno), separated from hgss1-32."
+    },
+    "ultra-necrozma-gx-sm8b-alt": {
+      "cards": [
+        "asia/SM8b-104",
+        "international/smp-SM126"
+      ],
+      "note": "GX Ultra Shiny / SM126 Tin Promo alt-art Ultra Necrozma GX (PLANETA Otani), distinct from Forbidden Light SM6-069 and Full Art SM6-099."
+    },
+    "umbreon-col1-22": {
+      "cards": [
+        "international/col1-22"
+      ],
+      "note": "Distinct col1 artwork for Umbreon (Mitsuhiro Arita), separated from hgss3-10."
+    },
+    "ursaring-col1-37": {
+      "cards": [
+        "international/col1-37"
+      ],
+      "note": "Distinct col1 artwork for Ursaring (Kouki Saitou), separated from hgss2-27."
+    },
+    "vaporeon-col1-52": {
+      "cards": [
+        "international/col1-52"
+      ],
+      "note": "Distinct col1 artwork for Vaporeon (sui), separated from hgss3-41."
+    },
+    "vaporeon-v-swshp-150": {
+      "cards": [
+        "international/swsh7-172"
+      ],
+      "note": "Evolving Skies Full Art SR Vaporeon V (5ban Graphics), distinct from Eevee Heroes / SWSH150 regular Vaporeon V."
+    },
+    "volcanion-xyp-xy145": {
+      "cards": [
+        "international/xyp-XY145"
+      ],
+      "note": "Distinct xyp artwork for Volcanion (5ban Graphics), separated from xy11-25."
+    },
+    "volcarona-bwp-bw40": {
+      "cards": [
+        "international/bwp-BW40"
+      ],
+      "note": "Distinct bwp artwork for Volcarona (Shin Nagasawa), separated from bw5-22."
+    },
+    "vulpix-col1-75": {
+      "cards": [
+        "international/col1-75"
+      ],
+      "note": "Distinct col1 artwork for Vulpix (TOKIYA), separated from hgss1-87."
+    },
+    "walking-wake-ex-sv085-hyper-rare": {
+      "cards": [
+        "asia/SV8a-235",
+        "international/sv08.5-178"
+      ],
+      "note": "Prismatic Evolutions / Terastal Festival ex Gold Hyper Rare Walking Wake ex (takuyoa), distinct from Temporal Forces Gold Hyper Rare."
+    },
+    "walking-wake-ex-sv8a-alt": {
+      "cards": [
+        "asia/SV8a-049",
+        "international/svp-127"
+      ],
+      "note": "Terastal Festival ex / SVP 127 Tin Promo Walking Wake ex (takuyoa), distinct from Temporal Forces sv05-050."
+    },
+    "wally-g1-rc27": {
+      "cards": [
+        "international/g1-RC27"
+      ],
+      "note": "Generations Radiant Collection Wally (Megumi Mizutani), distinct from Roaring Skies xy6-94."
+    },
+    "weezing-col1-38": {
+      "cards": [
+        "international/col1-38"
+      ],
+      "note": "Distinct col1 artwork for Weezing (Hajime Kusajima), separated from hgss1-34."
+    },
+    "welder-sm12a-full-art": {
+      "cards": [
+        "asia/SM12a-200"
+      ],
+      "note": "Tag All Stars Full Art SR Welder (Hitoshi Ariga), distinct from Unbroken Bonds / Double Blaze Full Art sm10-214 / SM10-106."
+    },
+    "white-kyurem-bwp-bw59": {
+      "cards": [
+        "international/bwp-BW59"
+      ],
+      "note": "Distinct bwp artwork for White Kyurem (5ban Graphics), separated from bw7-102."
+    },
+    "white-kyurem-ex-bwp-bw63": {
+      "cards": [
+        "international/bwp-BW63"
+      ],
+      "note": "Distinct bwp artwork for White Kyurem-EX (Eske Yoshinob), separated from bw11-101, bw7-103."
+    },
+    "white-kyurem-xyp-xy128": {
+      "cards": [
+        "international/xyp-XY128"
+      ],
+      "note": "Distinct xyp artwork for White Kyurem (kawayoo), separated from xy10-21."
+    },
+    "wo-chien-ex-sv02-full-art": {
+      "cards": [
+        "asia/SV2P-084",
+        "international/sv02-232"
+      ],
+      "note": "Paldea Evolved / Snow Hazard Full Art Wo-Chien ex (5ban Graphics); TCGdex omits rarity on SV2P-084."
+    },
+    "worker-swsh12-full-art": {
+      "cards": [
+        "asia/S12-111",
+        "international/swsh12-195"
+      ],
+      "note": "Silver Tempest / Paradigm Trigger Full Art Worker (Yuu Nishida); TCGdex omits rarity on S12-111."
+    },
+    "worker-swsh12-rainbow": {
+      "cards": [
+        "asia/S12-119",
+        "international/swsh12-209"
+      ],
+      "note": "Silver Tempest / Paradigm Trigger Rainbow Rare Worker (Yuu Nishida); TCGdex omits rarity on S12-119."
+    },
+    "xerneas-xyp-xy05": {
+      "cards": [
+        "international/xyp-XY05"
+      ],
+      "note": "Distinct xyp artwork for Xerneas (5ban Graphics), separated from xy1-96."
+    },
+    "yveltal-xyp-xy06": {
+      "cards": [
+        "international/xyp-XY06"
+      ],
+      "note": "Distinct xyp artwork for Yveltal (5ban Graphics), separated from xy1-78."
+    },
+    "zeraora-vmax-swshp-264": {
+      "cards": [
+        "asia/SPZ-006",
+        "international/swshp-SWSH264"
+      ],
+      "note": "SWSH264 / SPZ-006 Zeraora VMAX (N-DESIGN Inc.; uncredited on SWSH264)."
+    },
+    "zoroark-bwp-bw09": {
+      "cards": [
+        "international/bwp-BW09"
+      ],
+      "note": "Distinct bwp artwork for Zoroark (Naoki Saito), separated from bw1-71."
+    },
+    "zorua-smp-sm83": {
+      "cards": [
+        "international/smp-SM83"
+      ],
+      "note": "Distinct smp artwork for Zorua (kodama), separated from SM3p-053, SM8b-069, sm3.5-52."
     }
   }
 }

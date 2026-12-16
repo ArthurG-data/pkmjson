@@ -220,6 +220,143 @@ def test_illustration_keys_disambiguate_within_set_except_trainer_kits_and_honor
     assert overridden["international", "svp-002"] == "group:pair-override"
 
 
+def test_illustration_keys_systematic_set_rules_and_holo_twins():
+    o_bg = "00000000-0000-5000-8000-000000000030"
+    o_chr = "00000000-0000-5000-8000-000000000031"
+    o_shiny = "00000000-0000-5000-8000-000000000032"
+    o_tr_shiny = "00000000-0000-5000-8000-000000000033"
+    o_m1s = "00000000-0000-5000-8000-000000000034"
+    o_jptr = "00000000-0000-5000-8000-000000000035"
+    o_nonsec = "00000000-0000-5000-8000-000000000036"
+    o_wotc = "00000000-0000-5000-8000-000000000037"
+    o_tk = "00000000-0000-5000-8000-000000000038"
+    cards = {
+        "international/swsh9": {
+            "region": "international", "set": "swsh9",
+            "cards": [_mk_card("swsh9-175", o_bg, illustrator="5ban Graphics", rarity="Secret Rare")],
+        },
+        "international/swsh9tg": {
+            "region": "international", "set": "swsh9tg",
+            "cards": [_mk_card("swsh9tg-TG29", o_bg, illustrator="5ban Graphics", rarity="Secret Rare")],
+        },
+        "asia/S8b": {
+            "region": "asia", "set": "S8b",
+            "cards": [_mk_card("S8b-279", o_bg, illustrator="5ban Graphics", rarity="Secret Rare")],
+        },
+        "international/sm12": {
+            "region": "international", "set": "sm12",
+            "cards": [_mk_card("sm12-237", o_chr, illustrator="Aya Kusube", rarity="Secret Rare")],
+        },
+        "asia/SM11b": {
+            "region": "asia", "set": "SM11b",
+            "cards": [_mk_card("SM11b-050", o_chr, illustrator="Aya Kusube", rarity="Character Rare")],
+        },
+        "asia/SM8b": {
+            "region": "asia", "set": "SM8b",
+            "cards": [
+                _mk_card("SM8b-210", o_shiny, illustrator="5ban Graphics", rarity="Ultra Rare"),
+                _mk_card("SM8b-151", o_tr_shiny, illustrator="Yusuke Ohmura", rarity="Ultra Rare", category="Trainer"),
+            ],
+        },
+        "international/sma": {
+            "region": "international", "set": "sma",
+            "cards": [
+                _mk_card("sma-SV50", o_shiny, illustrator="5ban Graphics", rarity="Shiny rare"),
+                _mk_card("sma-SV81", o_tr_shiny, illustrator="Yusuke Ohmura", rarity="Shiny rare", category="Trainer"),
+            ],
+        },
+        "asia/SM6b": {
+            "region": "asia", "set": "SM6b",
+            "cards": [_mk_card("SM6b-070", o_shiny, illustrator="5ban Graphics", rarity="Ultra Rare")],
+        },
+        "asia/M1S": {
+            "region": "asia", "set": "M1S",
+            "cards": [_mk_card("M1S-078", o_m1s, illustrator="5ban Graphics", rarity="Secret Rare")],
+        },
+        "international/me01": {
+            "region": "international", "set": "me01",
+            "cards": [_mk_card("me01-160", o_m1s, illustrator="5ban Graphics", rarity="Ultra Rare")],
+        },
+        "asia/SM10": {
+            "region": "asia", "set": "SM10",
+            "cards": [
+                _mk_card("SM10-093", o_jptr, illustrator="Yoshinobu Saito", rarity="Rare Holo", category="Trainer"),
+            ],
+        },
+        "international/sm2": {
+            "region": "international", "set": "sm2",
+            "cards": [
+                _mk_card("sm2-130", o_jptr, illustrator="Yoshinobu Saito", rarity="Uncommon", category="Trainer"),
+            ],
+        },
+        "asia/SV1S": {
+            "region": "asia", "set": "SV1S",
+            "cards": [
+                _mk_card("SV1S-010", o_nonsec, illustrator="5ban Graphics", rarity=None),
+            ],
+        },
+        "international/sv01": {
+            "region": "international", "set": "sv01",
+            "cards": [
+                _mk_card("sv01-230", o_nonsec, illustrator="5ban Graphics", rarity="Ultra Rare"),
+            ],
+        },
+        "international/base2": {
+            "region": "international", "set": "base2",
+            "cards": [
+                _mk_card("base2-12", o_wotc, illustrator="Kagemaru Himeno", rarity="Rare Holo"),
+                _mk_card("base2-28", o_wotc, illustrator="Kagemaru Himeno", rarity="Rare"),
+            ],
+        },
+        "international/tk-xy-b": {
+            "region": "international", "set": "tk-xy-b",
+            "cards": [
+                _mk_card("tk-xy-b-11", o_tk, illustrator=None, rarity="Common"),
+                _mk_card("tk-xy-b-27", o_tk, illustrator=None, rarity="Common"),
+            ],
+        },
+    }
+    sets = {
+        "international/swsh9": _mk_set("international", "swsh9", official=172),
+        "international/swsh9tg": _mk_set("international", "swsh9tg", set_type="subset", official=30),
+        "asia/S8b": _mk_set("asia", "S8b", official=184),
+        "international/sm12": _mk_set("international", "sm12", official=236),
+        "asia/SM11b": _mk_set("asia", "SM11b", official=49),
+        "asia/SM8b": _mk_set("asia", "SM8b", official=150),
+        "international/sma": _mk_set("international", "sma", set_type="subset", official=94),
+        "asia/SM6b": _mk_set("asia", "SM6b", official=66),
+        "asia/M1S": _mk_set("asia", "M1S", official=63),
+        "international/me01": _mk_set("international", "me01", official=132),
+        "asia/SM10": _mk_set("asia", "SM10", official=95),
+        "international/sm2": _mk_set("international", "sm2", official=145),
+        "asia/SV1S": _mk_set("asia", "SV1S", official=78),
+        "international/sv01": _mk_set("international", "sv01", official=198),
+        "international/base2": _mk_set("international", "base2", official=64),
+        "international/tk-xy-b": _mk_set("international", "tk-xy-b", set_type="trainer_kit", official=30),
+    }
+    keys = illustrations.illustration_keys(cards, sets, overrides=illustrations.EMPTY_OVERRIDES, mech_cfg={})
+    # Black & Gold Secret Rares align across S8b/swsh9tg and separate from main-set Rainbow Rare.
+    assert keys["international", "swsh9tg-TG29"] == keys["asia", "S8b-279"]
+    assert keys["international", "swsh9tg-TG29"] != keys["international", "swsh9-175"]
+    # Cosmic Eclipse Character Rares align with Dream League Character Rares.
+    assert keys["international", "sm12-237"] == keys["asia", "SM11b-050"]
+    # SM8b Shiny Pokemon align with sma Shiny rare (distinct from SM6b Ultra Rare); sma Trainers align with SM8b Ultra Rare.
+    assert keys["asia", "SM8b-210"] == keys["international", "sma-SV50"]
+    assert keys["asia", "SM8b-210"] != keys["asia", "SM6b-070"]
+    assert keys["international", "sma-SV81"] == keys["asia", "SM8b-151"]
+    # M1S mislabeled Secret Rare aligns with me01 Ultra Rare.
+    assert keys["asia", "M1S-078"] == keys["international", "me01-160"]
+    # Japanese SM Trainer Rare separates from standard Trainer print.
+    assert keys["asia", "SM10-093"] != keys["international", "sm2-130"]
+    # Non-secret unrated card does not inherit secret-only Ultra Rare style.
+    assert keys["asia", "SV1S-010"] != keys["international", "sv01-230"]
+    # WOTC Holo/Non-Holo twins share one art key.
+    assert keys["international", "base2-12"] == keys["international", "base2-28"]
+    # Uncredited within-set Trainer Kit duplicates share one tk: key.
+    assert keys["international", "tk-xy-b-11"] == keys["international", "tk-xy-b-27"]
+    assert keys["international", "tk-xy-b-11"].startswith("tk:international/tk-xy-b:")
+
+
 def test_illustration_errors_catch_unsorted_missing_and_mismatched_groups(tmp_path):
     whole = write_spine(tmp_path, [card("zz1-1", illustrator="Ken Sugimori"), card("zz1-2", illustrator="Mitsuhiro Arita")])
     bad_path = tmp_path / "bad.json"
@@ -408,6 +545,155 @@ def test_cards_schema_and_variant_hygiene_reject_uncategorized_and_misscoped_ids
     assert stats["byRegion"]["asia"] == {"total": 1, "null": 1, "setsWithNull": 1}
 
 
+def test_overrides_do_not_alter_non_overridden_cards():
+    o_gx = "00000000-0000-5000-8000-000000000101"
+    o_pr = "00000000-0000-5000-8000-000000000102"
+    cards = {
+        "international/sm4": {
+            "region": "international", "set": "sm4",
+            "cards": [
+                _mk_card("sm4-90", o_gx, illustrator="5ban Graphics", rarity="Ultra Rare"),
+                _mk_card("sm4-108", o_gx, illustrator="5ban Graphics", rarity="Ultra Rare"),
+            ],
+        },
+        "international/sm5": {
+            "region": "international", "set": "sm5",
+            "cards": [
+                _mk_card("sm5-116", o_gx, illustrator="5ban Graphics", rarity="Ultra Rare"),
+            ],
+        },
+        "international/sv01": {
+            "region": "international", "set": "sv01",
+            "cards": [
+                _mk_card("sv01-189", o_pr, illustrator="kirisAki", rarity="Rare", category="Trainer"),
+                _mk_card("sv01-240", o_pr, illustrator="kirisAki", rarity="Ultra Rare", category="Trainer"),
+            ],
+        },
+        "asia/SVD": {
+            "region": "asia", "set": "SVD",
+            "cards": [
+                _mk_card("SVD-135", o_pr, illustrator="kirisAki", rarity=None, category="Trainer"),
+            ],
+        },
+    }
+    sets = {
+        "international/sm4": _mk_set("international", "sm4", official=111),
+        "international/sm5": _mk_set("international", "sm5", official=156),
+        "international/sv01": _mk_set("international", "sv01", official=198),
+        "asia/SVD": _mk_set("asia", "SVD", official=139),
+    }
+    base = illustrations.illustration_keys(cards, sets, overrides=illustrations.EMPTY_OVERRIDES, mech_cfg={})
+    overrides = illustrations.IllustrationOverrides(
+        {"international/sm4-90": "silvally-reg", "international/sv01-189": "pr-sada"},
+        {"silvally-reg": ("international/sm4-90",), "pr-sada": ("international/sv01-189",)},
+    )
+    with_ov = illustrations.illustration_keys(cards, sets, overrides=overrides, mech_cfg={})
+    # Overriding sm4-90 must not collapse sm4-108 onto rank-0 sm5-116.
+    assert with_ov["international", "sm4-108"] == base["international", "sm4-108"]
+    assert with_ov["international", "sm4-108"] != with_ov["international", "sm5-116"]
+    # Overriding sv01-189 must not remove "standard" from known_styles for unrated SVD-135.
+    assert with_ov["asia", "SVD-135"] == base["asia", "SVD-135"]
+    assert not with_ov["asia", "SVD-135"].startswith("card:")
+
+
+def test_wotc_holo_twins_exclude_gym1_trainers_and_jungle_electrode():
+    o_brock = "00000000-0000-5000-8000-000000000201"
+    o_gio = "00000000-0000-5000-8000-000000000202"
+    o_elec = "00000000-0000-5000-8000-000000000203"
+    o_vap = "00000000-0000-5000-8000-000000000204"
+    cards = {
+        "international/gym1": {
+            "region": "international", "set": "gym1",
+            "cards": [
+                _mk_card("gym1-15", o_brock, local_id="15", illustrator="Ken Sugimori", rarity="Holo Rare", category="Trainer"),
+                _mk_card("gym1-98", o_brock, local_id="98", illustrator="Ken Sugimori", rarity="Rare", category="Trainer"),
+            ],
+        },
+        "international/gym2": {
+            "region": "international", "set": "gym2",
+            "cards": [
+                _mk_card("gym2-18", o_gio, local_id="18", illustrator="Ken Sugimori", rarity="Holo Rare", category="Trainer"),
+                _mk_card("gym2-104", o_gio, local_id="104", illustrator="Ken Sugimori", rarity="Rare", category="Trainer"),
+            ],
+        },
+        "international/base2": {
+            "region": "international", "set": "base2",
+            "cards": [
+                _mk_card("base2-2", o_elec, local_id="2", illustrator="Mitsuhiro Arita", rarity="Rare"),
+                _mk_card("base2-18", o_elec, local_id="18", illustrator="Mitsuhiro Arita", rarity="Rare"),
+                _mk_card("base2-12", o_vap, local_id="12", illustrator="Kagemaru Himeno", rarity="Rare"),
+                _mk_card("base2-28", o_vap, local_id="28", illustrator="Kagemaru Himeno", rarity="Rare"),
+            ],
+        },
+    }
+    sets = {
+        "international/gym1": _mk_set("international", "gym1", official=132),
+        "international/gym2": _mk_set("international", "gym2", official=132),
+        "international/base2": _mk_set("international", "base2", official=64),
+    }
+    keys = illustrations.illustration_keys(cards, sets, overrides=illustrations.EMPTY_OVERRIDES, mech_cfg={})
+    # Gym Heroes Trainer leaders and Jungle Electrode #2/#18 have distinct artwork.
+    assert keys["international", "gym1-15"] != keys["international", "gym1-98"]
+    assert keys["international", "base2-2"] != keys["international", "base2-18"]
+    # Gym Challenge Trainer leaders and standard Jungle Holo/Non-Holo twins share artwork.
+    assert keys["international", "gym2-18"] == keys["international", "gym2-104"]
+    assert keys["international", "base2-12"] == keys["international", "base2-28"]
+
+
+def test_disjoint_illustration_uuid_errors():
+    uid_shifted = "b0927c47-12d2-5403-a900-b7c8eb275aab"
+    uid_kept = "00000000-0000-5000-8000-000000000301"
+    uid_retired = "00000000-0000-5000-8000-000000000302"
+    uid_new = "00000000-0000-5000-8000-000000000303"
+    uid_renamed = "00000000-0000-5000-8000-000000000305"
+    card_uuid_renamed = "00000000-0000-5000-8000-000000000405"
+    before = {
+        "international/swsh12.5": {
+            "region": "international", "set": "swsh12.5",
+            "cards": [
+                {"id": "swsh12.5-011", "uuid": "00000000-0000-5000-8000-000000000401", "illustrationId": uid_shifted},
+                {"id": "swsh12.5-012", "uuid": "00000000-0000-5000-8000-000000000402", "illustrationId": uid_kept},
+                {"id": "swsh12.5-013", "uuid": "00000000-0000-5000-8000-000000000403", "illustrationId": uid_retired},
+            ],
+        },
+        "international/30th": {
+            "region": "international", "set": "30th",
+            "cards": [{"id": "30th-001", "uuid": card_uuid_renamed, "illustrationId": uid_renamed}],
+        },
+        "asia/S-P": {
+            "region": "asia", "set": "S-P",
+            "cards": [{"id": "S-P-158", "uuid": "00000000-0000-5000-8000-000000000404", "illustrationId": "00000000-0000-5000-8000-000000000304"}],
+        },
+    }
+    after = {
+        "international/swsh12.5": {
+            "region": "international", "set": "swsh12.5",
+            "cards": [
+                {"id": "swsh12.5-011", "uuid": "00000000-0000-5000-8000-000000000401", "illustrationId": uid_new},
+                {"id": "swsh12.5-012", "uuid": "00000000-0000-5000-8000-000000000402", "illustrationId": uid_kept},
+                {"id": "swsh12.5-013", "uuid": "00000000-0000-5000-8000-000000000403", "illustrationId": uid_new},
+            ],
+        },
+        # Valid set rename: card id changes from 30th-001 to 30th-renamed-001, card uuid stays the same.
+        "international/30th-renamed": {
+            "region": "international", "set": "30th-renamed",
+            "cards": [{"id": "30th-renamed-001", "uuid": card_uuid_renamed, "illustrationId": uid_renamed}],
+        },
+        "asia/S-P": {
+            "region": "asia", "set": "S-P",
+            "cards": [{"id": "S-P-158", "uuid": "00000000-0000-5000-8000-000000000404", "illustrationId": uid_shifted}],
+        },
+    }
+    errs = illustrations.disjoint_illustration_uuid_errors(before, after)
+    assert len(errs) == 1
+    assert uid_shifted in errs[0]
+    assert "international/swsh12.5-011" in errs[0] and "asia/S-P-158" in errs[0]
+
+    # An unresolvable git ref must fail loudly rather than passing silently.
+    bad_ref_errs = illustrations.disjoint_uuid_errors_since("nonexistent-git-ref-for-test", after)
+    assert len(bad_ref_errs) == 1 and "unknown git ref" in bad_ref_errs[0]
+
+
 # --- committed dataset assertions -------------------------------------------------------------------------------
 
 
@@ -415,6 +701,16 @@ def test_committed_dataset_illustrations_and_variant_hygiene():
     whole = uuids.Spine.load()
     assert illustrations.illustration_errors(whole) == []
     assert spine_mod.variant_hygiene_errors(whole) == []
+
+    # Curated overrides must never alter how non-overridden cards are grouped.
+    ov = illustrations.load_illustrations()
+    with_ov = illustrations.illustration_keys(whole.cards, whole.sets, ov)
+    without_ov = illustrations.illustration_keys(whole.cards, whole.sets, illustrations.EMPTY_OVERRIDES)
+    assert all(
+        with_ov[r, cid] == without_ov[r, cid]
+        for (r, cid) in with_ov
+        if f"{r}/{cid}" not in ov.card_to_group
+    )
 
     # Zero uncategorized promo types in promo_types.csv.
     promo_map = tcgdex.load_promo_map(MAPPINGS / "promo_types.csv")
@@ -444,6 +740,57 @@ def test_committed_dataset_illustrations_and_variant_hygiene():
     assert by_key["asia/M6a-G"]["illustrationId"] == by_key["international/30th-G"]["illustrationId"]
     assert by_key["asia/M6a-R"]["illustrationId"] == by_key["international/30th-R"]["illustrationId"]
     assert len({by_key[f"international/30th-{x}"]["illustrationId"] for x in ("B", "G", "R")}) == 3
+
+    # Systematic set rules: Black & Gold, Cosmic Eclipse CHR, SM8b/sma Shiny & Trainers, JP SM TR, WOTC twins, TK.
+    assert by_key["international/swsh9tg-TG29"]["illustrationId"] == by_key["asia/S8b-282"]["illustrationId"]
+    assert by_key["international/swsh9tg-TG29"]["illustrationId"] != by_key["international/swsh5-167"]["illustrationId"]
+    assert by_key["international/sm12-237"]["illustrationId"] == by_key["asia/SM11b-050"]["illustrationId"]
+    assert by_key["international/sma-SV81"]["illustrationId"] == by_key["asia/SM8b-151"]["illustrationId"]
+    assert by_key["asia/SM10-093"]["illustrationId"] != by_key["international/sm2-130"]["illustrationId"]
+    assert by_key["international/base2-12"]["illustrationId"] == by_key["international/base2-28"]["illustrationId"]
+    assert by_key["international/base2-2"]["illustrationId"] != by_key["international/base2-18"]["illustrationId"]
+    for holo, nonholo in (("gym1-15", "gym1-98"), ("gym1-16", "gym1-100"), ("gym1-17", "gym1-101"), ("gym1-18", "gym1-102")):
+        assert by_key[f"international/{holo}"]["illustrationId"] != by_key[f"international/{nonholo}"]["illustrationId"]
+    assert by_key["international/tk-xy-b-11"]["illustrationId"] == by_key["international/tk-xy-b-27"]["illustrationId"]
+
+    # Curated pHash-verified overrides: Teal/Gold HRs, high-class alt-arts + promos, col1/pop splits, typos & secrets.
+    assert by_key["international/sv04.5-243"]["illustrationId"] == by_key["asia/SV4a-358"]["illustrationId"]
+    assert by_key["international/sv04.5-243"]["illustrationId"] != by_key["international/sv01-253"]["illustrationId"]
+    assert by_key["international/sv08.5-180"]["illustrationId"] == by_key["asia/SV8a-237"]["illustrationId"]
+    assert by_key["international/sv08.5-180"]["illustrationId"] != by_key["international/sv07-173"]["illustrationId"]
+    assert by_key["asia/SV7-133"]["illustrationId"] == by_key["international/sv07-173"]["illustrationId"]
+    assert by_key["asia/SV4a-114"]["illustrationId"] == by_key["international/svp-029"]["illustrationId"]
+    assert by_key["asia/SV4a-114"]["illustrationId"] != by_key["international/sv01-125"]["illustrationId"]
+    assert by_key["asia/S8b-120"]["illustrationId"] == by_key["international/swsh12.5-101"]["illustrationId"]
+    assert by_key["asia/S8b-120"]["illustrationId"] != by_key["international/swsh7-111"]["illustrationId"]
+    assert by_key["international/col1-22"]["illustrationId"] != by_key["international/hgss3-10"]["illustrationId"]
+    assert by_key["international/pop8-14"]["illustrationId"] != by_key["international/dp2-52"]["illustrationId"]
+    assert by_key["international/sv01-240"]["illustrationId"] == by_key["asia/SV1S-099"]["illustrationId"]
+    assert by_key["international/sv01-241"]["illustrationId"] == by_key["asia/SV1V-098"]["illustrationId"]
+    assert len({
+        by_key["international/sv01-240"]["illustrationId"],
+        by_key["international/sv01-241"]["illustrationId"],
+        by_key["international/swsh1-201"]["illustrationId"],
+    }) == 3
+    assert by_key["asia/SVEL-018"]["illustrationId"] == by_key["international/sv01-189"]["illustrationId"]
+    assert by_key["asia/SVB-007"]["illustrationId"] == by_key["international/sv01-190"]["illustrationId"]
+    assert by_key["asia/SVEM-019"]["illustrationId"] == by_key["international/sv01-190"]["illustrationId"]
+    assert by_key["asia/SVHM-020"]["illustrationId"] == by_key["international/sv01-190"]["illustrationId"]
+    assert by_key["asia/SV11B-084"]["illustrationId"] == by_key["international/sv10.5b-085"]["illustrationId"]
+    assert by_key["international/sm4-108"]["illustrationId"] != by_key["international/sm5-116"]["illustrationId"]
+    assert by_key["asia/SC1b-019"]["illustrationId"] == by_key["international/swsh1-9"]["illustrationId"]
+    assert by_key["asia/SC1b-154"]["illustrationId"] == by_key["international/swsh1-187"]["illustrationId"]
+    assert by_key["asia/SV3s-202"]["illustrationId"] == by_key["international/sv03-213"]["illustrationId"]
+    assert by_key["asia/SV3s-207"]["illustrationId"] == by_key["international/sv03-217"]["illustrationId"]
+    assert by_key["asia/SV3s-197"]["illustrationId"] == by_key["international/sv04-219"]["illustrationId"]
+    assert by_key["asia/SV4s-144"]["illustrationId"] == by_key["international/svp-065"]["illustrationId"]
+    assert by_key["asia/S-P-158"]["illustrationId"] == by_key["international/swsh12.5-011"]["illustrationId"]
+    assert by_key["international/np-29"]["illustrationId"] == by_key["international/basep-50"]["illustrationId"]
+    assert by_key["international/xy9-105"]["illustrationId"] == by_key["international/tk-xy-n-14"]["illustrationId"]
+    assert by_key["international/xy9-105"]["illustrationId"] != by_key["international/bw2-95"]["illustrationId"]
+    assert by_key["international/ex6-103"]["illustrationId"] == by_key["international/ex9-89"]["illustrationId"]
+    assert by_key["asia/S12-114"]["illustrationId"] == by_key["international/swsh12-192"]["illustrationId"]
+    assert by_key["asia/S12-112"]["illustrationId"] == by_key["international/swsh12-188"]["illustrationId"]
 
     # Duplicate variant merge recovered Cardmarket ID 868187 on hgss2-82 ross-cawthorn.
     hgss2_82 = by_key["international/hgss2-82"]

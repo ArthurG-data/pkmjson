@@ -227,7 +227,7 @@ matched to the record it replaces through its aliases, and takes that record's U
 | card | `<region>/<card id>` | `set:<set UUID>/<number>`: a card whose set was renamed |
 | printing | `<card UUID>:<language>:<version key>` | its TCGdex variants: a printing whose promo types were renamed |
 | oracle | `fingerprint:<sha1 of its rules text>` | its cards' UUIDs: an oracle whose text TCGdex fixed |
-| illustration | `group:<id>`, `card:<region>/<card id>`, or `art:<sha1 of oracleId, illustrator and art style>` | its cards' UUIDs: an illustration whose grouping or override changed |
+| illustration | `group:<id>`, `tk:<region>/<set>:<oracleId>`, `card:<region>/<card id>`, or `art:<sha1 of oracleId, illustrator and art style>` | its cards' UUIDs: an illustration whose grouping or override changed |
 | product family | `tcgplayer:<lowest TCGplayer product id>`, else `id:<family id>` | its id, TCGplayer and Cardmarket products |
 | product release | `<family UUID>:<language>` | its id, TCGplayer products |
 
