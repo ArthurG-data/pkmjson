@@ -2,13 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/ArthurG-data/pkmjson/schema/set_metadata.schema.json",
   "title": "pkmjson set metadata overrides",
-  "description": "mappings/set_metadata.json: curated set metadata overrides and taxonomy mappings (series/set names, duplicate-ID rescues, setTypes, markets, parentSets, and cross-region setCorrespondences).",
+  "description": "mappings/set_metadata.json: curated set metadata overrides and taxonomy mappings (series/set names, duplicate-ID rescues, excluded duplicate/stub empty sets, setTypes, markets, parentSets, and cross-region setCorrespondences).",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "seriesNames",
     "setNames",
     "duplicateSetIdOverrides",
+    "excludedEmptySets",
     "setTypes",
     "markets",
     "parentSets",
@@ -67,6 +68,17 @@
     },
     "duplicateSetIdOverrides": {
       "description": "Set files whose upstream TCGdex .ts file accidentally declares a sibling set's id (<region>/<file> -> declared_id). Rescued under <file> when declared_id matches.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/setKey"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "excludedEmptySets": {
+      "description": "Upstream TCGdex duplicate or placeholder stub sets excluded from sets/sets.json while they hold zero cards (<region>/<set> -> reason). import_tcgdex.py fails loudly if any excluded set gains cards upstream.",
       "type": "object",
       "propertyNames": {
         "$ref": "#/$defs/setKey"

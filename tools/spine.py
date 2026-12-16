@@ -401,6 +401,9 @@ def set_metadata_errors(
         for skey in sorted(meta.get(section) or ()):
             if skey not in spine.sets:
                 errors.append(f"{meta_path}: {section} names missing set {skey}")
+    for skey in sorted(meta.get("excludedEmptySets") or ()):
+        if skey in spine.sets:
+            errors.append(f"{meta_path}: excludedEmptySets names live set {skey}")
     parent_sets = meta.get("parentSets") or {}
     for child, parent in sorted(parent_sets.items()):
         if child not in spine.sets:

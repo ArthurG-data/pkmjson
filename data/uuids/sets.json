@@ -573,6 +573,31 @@
 "international/xyp": "a10dd7f5-b34c-5598-a44f-fb7766583000"
 },
 "bridges": {
+"asia/CS1.5": "b4e84148-10a7-5496-b680-d62e177b7663",
+"asia/CS1a": "9d45a1d9-a019-5f9f-9e9a-c2dde1f7ae58",
+"asia/CS1b": "1db291e6-dc68-5c72-a435-c24615d120a2",
+"asia/CS2.5": "f087509f-171e-535e-be3a-fdfbd51b751a",
+"asia/CS2a": "79668b05-7dda-5eea-a914-ada30cea32d8",
+"asia/CS2b": "48d7b097-b729-5c50-86bd-3c609420a55d",
+"asia/CS3.5": "3331ee5b-6ab7-588a-901b-ab221b71a9c6",
+"asia/CS3a": "bfe3d188-6d20-552f-b37d-48e8ee3b84d3",
+"asia/CS3b": "414adc6a-af9e-5cea-861b-43535acc68c1",
+"asia/CS4": "b50d3d95-4963-5b20-ba80-cee851732781",
+"asia/CS4a": "85ad74d1-c3f0-52a9-8672-30db82e83c1e",
+"asia/CS4b": "d356be43-c5d4-559b-8ae3-71726c3601df",
+"asia/SM1+": "42333375-be70-5950-b550-53b616dfc8e5",
+"asia/SM3+": "8e80c37f-4ca5-5c10-867f-350d21e0b78c",
+"asia/SM4+": "06605322-fe8d-56b6-91ec-811061fe4a43",
+"asia/SM5+": "3fac4549-bd20-5785-815c-c0183799a73e",
+"asia/csm1.5": "0610ae72-030a-58cc-9023-1348615cbc8b",
+"asia/csm1a": "77466b00-bd3e-5a2d-a156-41e14f77ea40",
+"asia/csm1b": "f72a7993-4f3e-58ff-abf2-ab2a5abcf70a",
+"asia/csm1c": "5744d0ef-64ae-548c-9283-dd3ef93ffa95",
+"asia/csm2.5": "42a3360c-42d8-5c1c-a11e-4d9ae3d70812",
+"asia/csm2a": "a98d8c4d-c5b3-598e-b975-a8f5e7efff2e",
+"asia/csm2b": "2b0ed0bc-5c4a-5aec-84cc-8141849a9fea",
+"asia/csm2c": "ea0b6687-8c89-528c-a948-460ea4936c05",
+"asia/sm2+": "5fab4309-bfb2-5e40-8291-fb0f06130048",
 "tcgplayer:1367": "3a8ef6b6-ee80-5402-ade9-8a1fba0af0bd",
 "tcgplayer:1368": "78f09780-5254-57c0-b59d-72b184d7724f",
 "tcgplayer:1369": "382c5169-ac4f-5954-a9d7-b751e534e016",
@@ -776,7 +801,7 @@
 "tcgplayer:23689": "1bfa4ab7-aec6-5e0c-b970-6bd28f309cdf",
 "tcgplayer:23690": "7d95d3a2-babf-5a4a-8ccf-73a89d01b363",
 "tcgplayer:23691": "a457b771-692f-5cd6-a46b-b895f90b3195",
-"tcgplayer:23692": "970b8bce-5d8e-596e-bd5e-d40ce89a8724",
+"tcgplayer:23692": "42333375-be70-5950-b550-53b616dfc8e5",
 "tcgplayer:23693": "5fab4309-bfb2-5e40-8291-fb0f06130048",
 "tcgplayer:23694": "8e80c37f-4ca5-5c10-867f-350d21e0b78c",
 "tcgplayer:23695": "3fac4549-bd20-5785-815c-c0183799a73e",
@@ -962,5 +987,81 @@
 "tcgplayer:635": "ceffec27-86d7-5909-a9e7-381b0de514a7",
 "tcgplayer:648": "79c4b568-3653-5da9-bc64-fd07e9ee1c3e"
 },
-"successors": {}
+"successors": {
+"05f3843d-8161-5bef-a0fb-65d510866b09": [
+"d356be43-c5d4-559b-8ae3-71726c3601df"
+],
+"34b2913d-2fd0-51dd-bbe3-521d4f41e64a": [
+"a98d8c4d-c5b3-598e-b975-a8f5e7efff2e"
+],
+"582e042c-4b0c-5954-90e7-995969fb8352": [
+"79668b05-7dda-5eea-a914-ada30cea32d8"
+],
+"5c1a49f1-4360-5f0b-ac5f-c76dc477acc0": [
+"3fac4549-bd20-5785-815c-c0183799a73e"
+],
+"5c3a62b0-0c2a-59b5-b3a3-8195783f5538": [
+"5fab4309-bfb2-5e40-8291-fb0f06130048"
+],
+"5e56a39f-867e-5731-a7f9-a08d6a0058b4": [
+"06605322-fe8d-56b6-91ec-811061fe4a43"
+],
+"6658e537-f29c-5b3e-9921-3513de5f7806": [
+"f087509f-171e-535e-be3a-fdfbd51b751a"
+],
+"67211fe9-c9c7-5e61-bae0-04dd2f4534e1": [
+"85ad74d1-c3f0-52a9-8672-30db82e83c1e"
+],
+"68c0a444-b0b5-5f4f-b27d-ae2676e5b845": [
+"b50d3d95-4963-5b20-ba80-cee851732781"
+],
+"733f008f-570c-5c1e-a51b-d821fa53a926": [
+"ea0b6687-8c89-528c-a948-460ea4936c05"
+],
+"76a3e031-d509-572b-8154-0cb5393fdcbe": [
+"8e80c37f-4ca5-5c10-867f-350d21e0b78c"
+],
+"803787c2-53e2-57aa-b962-641a44567855": [
+"5744d0ef-64ae-548c-9283-dd3ef93ffa95"
+],
+"95486997-3234-5023-b993-5596673f2568": [
+"9d45a1d9-a019-5f9f-9e9a-c2dde1f7ae58"
+],
+"970b8bce-5d8e-596e-bd5e-d40ce89a8724": [
+"42333375-be70-5950-b550-53b616dfc8e5"
+],
+"996da57f-0d38-538d-a6ab-6f19a6c3f51a": [
+"3331ee5b-6ab7-588a-901b-ab221b71a9c6"
+],
+"a343f227-09a3-510f-b1b1-3f651b7675b3": [
+"2b0ed0bc-5c4a-5aec-84cc-8141849a9fea"
+],
+"b7be0c9e-b90f-56db-aa3b-fcf612925071": [
+"bfe3d188-6d20-552f-b37d-48e8ee3b84d3"
+],
+"ba80282c-dc56-53f0-b5fb-71b47c8961ec": [
+"f72a7993-4f3e-58ff-abf2-ab2a5abcf70a"
+],
+"bd4e290e-f566-549f-ab1f-2a9165a53746": [
+"0610ae72-030a-58cc-9023-1348615cbc8b"
+],
+"c4161bac-9d8a-53d2-933b-e8bc8086c1ff": [
+"77466b00-bd3e-5a2d-a156-41e14f77ea40"
+],
+"d1d13167-0875-5f87-b248-788f178976bb": [
+"48d7b097-b729-5c50-86bd-3c609420a55d"
+],
+"d7567cf3-b802-53b3-9622-700956c6fa9e": [
+"1db291e6-dc68-5c72-a435-c24615d120a2"
+],
+"d773d4d5-9979-56c0-a282-79cc2a398fdb": [
+"414adc6a-af9e-5cea-861b-43535acc68c1"
+],
+"da27762f-b804-54ab-90aa-b8e140ea20c6": [
+"b4e84148-10a7-5496-b680-d62e177b7663"
+],
+"e4f4e003-3159-5319-b4c8-ec41797cc461": [
+"42a3360c-42d8-5c1c-a11e-4d9ae3d70812"
+]
+}
 }

@@ -1,4 +1,30 @@
 {
  "series": {},
- "sets": {}
+ "sets": {
+  "asia/CS1.5": "asia/CS1.5C",
+  "asia/CS1a": "asia/CS1aC",
+  "asia/CS1b": "asia/CS1bC",
+  "asia/CS2.5": "asia/CS2.5C",
+  "asia/CS2a": "asia/CS2aC",
+  "asia/CS2b": "asia/CS2bC",
+  "asia/CS3.5": "asia/CS3.5C",
+  "asia/CS3a": "asia/CS3aC",
+  "asia/CS3b": "asia/CS3bC",
+  "asia/CS4": "asia/CS4.5C",
+  "asia/CS4a": "asia/CS4aC",
+  "asia/CS4b": "asia/CS4bC",
+  "asia/SM1+": "asia/SM1p",
+  "asia/SM3+": "asia/SM3p",
+  "asia/SM4+": "asia/SM4p",
+  "asia/SM5+": "asia/SM5p",
+  "asia/csm1.5": "asia/CSM1.5C",
+  "asia/csm1a": "asia/CSM1aC",
+  "asia/csm1b": "asia/CSM1bC",
+  "asia/csm1c": "asia/CSM1cC",
+  "asia/csm2.5": "asia/CSM2.5C",
+  "asia/csm2a": "asia/CSM2aC",
+  "asia/csm2b": "asia/CSM2bC",
+  "asia/csm2c": "asia/CSM2cC",
+  "asia/sm2+": "asia/SM2p"
+ }
 }

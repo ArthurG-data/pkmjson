@@ -1,8 +1,8 @@
 {
-  "id": "sm1plus-booster-box",
+  "id": "sm1p-booster-box",
   "uuid": "ce984fcd-bf8c-54ac-a4a4-36cec355c125",
   "region": "asia",
-  "set": "SM1+",
+  "set": "SM1p",
   "category": "booster_box",
   "name": "Sun & Moon Booster Box",
   "generatedBy": "import_tcgplayer",
@@ -10,7 +10,7 @@
   "contents": {
     "sealed": [
       {
-        "product": "sm1plus-booster-pack",
+        "product": "sm1p-booster-pack",
         "count": 20
       }
     ]

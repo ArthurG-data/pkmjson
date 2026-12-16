@@ -1780,3 +1780,79 @@ def test_spine_taxonomy_validation_and_all_sets_uuids(tmp_path):
     assert ("sets/sets.json: international/zz1sub2: parentSet international/zz1sub cannot itself be a subset"
             in spine_module.card_errors(sp))
 
+
+def test_excluded_empty_sets_and_stale_tcgdex_pruning(tmp_path, monkeypatch):
+    monkeypatch.setattr(tcgdex, "load_set_stamps", lambda: {})
+    series = [{"id": "SM", "file": "SM", "folder": "data-asia", "name": {"ja": "サン&ムーン"}}]
+    sets = [
+        {"id": "SM1p", "file": "SM1p", "folder": "data-asia", "serie": "SM",
+         "name": {"ja": "サン＆ムーン"}, "releaseDate": "2017-01-27", "cardCount": {"official": 1}},
+        {"id": "SM1+", "file": "SM1+", "folder": "data-asia", "serie": "SM",
+         "name": {"ja": "サン＆ムーン"}, "releaseDate": "2017-01-27", "cardCount": {"official": 1}},
+    ]
+    cards = [
+        {"id": "SM1p-001", "localId": "001", "set": "SM1p", "setFile": "SM1p", "serie": "SM", "folder": "data-asia",
+         "category": "Pokemon", "name": {"ja": "ピカチュウ"}, "hp": 60, "types": ["Lightning"],
+         "languages": ["ja"], "images": {}, "variants": None, "legacyVariants": True, "legal": {}},
+    ]
+    dump, sets_path = _write_dump(tmp_path, series, sets, cards)
+    # Pre-seed a deleted-upstream TCGdex set (has 'tcgdex') and a sealed-only non-TCGdex set (no 'tcgdex').
+    sets_path.write_text(json.dumps({
+        "asia/SM3+": {"region": "asia", "set": "SM3+", "serie": "SM",
+                      "tcgdex": {"name": {"ja": "ひかる伝説"}}, "languages": {}},
+        "asia/SEALEDONLY": {"region": "asia", "set": "SEALEDONLY", "game": "tcg",
+                            "setType": "expansion", "market": "jp", "cardDataStatus": "empty", "languages": {}},
+    }), encoding="utf-8")
+    meta = {
+        "seriesNames": {},
+        "setNames": {},
+        "duplicateSetIdOverrides": {},
+        "excludedEmptySets": {
+            "asia/SM1+": "duplicate of asia/SM1p",
+            "asia/GONE": "already removed upstream; must not fail",
+        },
+        "setTypes": {},
+        "markets": {},
+        "parentSets": {},
+        "setCorrespondences": {},
+    }
+    _, out_sets, _, _, _ = import_tcgdex.build(dump, sets_path, {}, set_metadata=meta)
+    assert "asia/SM1p" in out_sets
+    assert "asia/SM1+" not in out_sets
+    assert "asia/SM3+" not in out_sets
+    assert "asia/SEALEDONLY" in out_sets
+
+    # If upstream adds a card to an excludedEmptySets entry, build() fails loudly instead of silently dropping it.
+    cards_with_excluded = [
+        *cards,
+        {"id": "SM1+-001", "localId": "001", "set": "SM1+", "setFile": "SM1+", "serie": "SM", "folder": "data-asia",
+         "category": "Pokemon", "name": {"ja": "ピカチュウ"}, "hp": 60, "types": ["Lightning"],
+         "languages": ["ja"], "images": {}, "variants": None, "legacyVariants": True, "legal": {}},
+    ]
+    nonempty = tmp_path / "nonempty"
+    nonempty.mkdir()
+    dump2, sets_path2 = _write_dump(nonempty, series, sets, cards_with_excluded)
+    with pytest.raises(SystemExit, match=r"excludes asia/SM1\+.*1 card"):
+        import_tcgdex.build(dump2, sets_path2, {}, set_metadata=meta)
+
+    # set_metadata_errors flags an excludedEmptySets entry that is still present in live sets.
+    val_dir = tmp_path / "val"
+    val_dir.mkdir()
+    sp = write_spine(val_dir, [card("zz1-1")], sets={
+        "international/zz1": {
+            "region": "international", "set": "zz1", "serie": "zz",
+            "game": "tcg", "setType": "expansion", "market": "international",
+            "releaseDate": "2024-01-01", "cardDataStatus": "complete", "languages": {},
+        },
+    })
+    sp.stamp()
+    meta_path = tmp_path / "val" / "set_metadata.json"
+    meta_path.write_text(json.dumps({
+        "seriesNames": {}, "setNames": {}, "duplicateSetIdOverrides": {},
+        "excludedEmptySets": {"international/zz1": "should have been excluded"},
+        "setTypes": {}, "markets": {}, "parentSets": {}, "setCorrespondences": {},
+    }), encoding="utf-8")
+    assert any("excludedEmptySets names live set international/zz1" in e
+               for e in spine_module.set_metadata_errors(sp, meta_path, tmp_path / "val" / "no_pools.json"))
+
+

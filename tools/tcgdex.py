@@ -1405,6 +1405,7 @@ def load_set_metadata(path: Path = MAPPINGS / "set_metadata.json") -> dict:
         "seriesNames": {},
         "setNames": {},
         "duplicateSetIdOverrides": {},
+        "excludedEmptySets": {},
         "setTypes": {},
         "markets": {},
         "parentSets": {},
