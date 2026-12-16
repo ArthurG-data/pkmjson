@@ -424,7 +424,8 @@ def file_errors(sets_path: Path = SETS, mappings: Path = MAPPINGS, registry: Pat
               (mappings / "formats.json", _schema("formats.schema.json")),
               (mappings / "mechanics.json", _schema("mechanics.schema.json")),
               (mappings / "illustrations.json", _schema("illustrations.schema.json")),
-              (mappings / "finishes.json", _schema("finishes.schema.json"))]
+              (mappings / "finishes.json", _schema("finishes.schema.json")),
+              (mappings / "images.json", _schema("images.schema.json"))]
     defs = _schema("mappings.schema.json")
     for name in ("tcgplayer_groups", "cardmarket_sealed", "pack_pools", "tcgdex_renames", "sources"):
         checks.append((mappings / f"{name}.json", {**defs, "$ref": f"#/$defs/{name}"}))

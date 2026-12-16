@@ -824,6 +824,17 @@ def load_finishes(path: Path = MAPPINGS / "finishes.json") -> dict[str, tuple[st
     return {k: tuple(v) for k, v in cards.items() if isinstance(v, list) and v}
 
 
+def load_images(path: Path = MAPPINGS / "images.json") -> dict[str, tuple[str, ...]]:
+    """<region>/<card id> -> tuple of verified live image languages from mappings/images.json."""
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    cards = raw.get("cards") if isinstance(raw, dict) else None
+    if not isinstance(cards, dict):
+        return {}
+    return {k: tuple(v) for k, v in cards.items() if isinstance(v, list) and v}
+
+
 def detailed_variants(card: dict, fallback_finishes: Iterable[str] | None = None) -> list[dict] | None:
     """The card's variants, legacy boolean variants rebuilt the way TCGdex's compiler rebuilds them. When TCGdex
     has no variant data (its API would invent one "normal" variant), falls back to ``fallback_finishes`` (from

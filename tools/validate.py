@@ -47,8 +47,8 @@ def main(argv: list[str] | None = None) -> int:
         errors += (spine.oracle_split_errors(whole) + spine.trainer_energy_name_errors(whole)
                    + spine.language_integrity_errors(whole) + spine.set_metadata_errors(whole)
                    + spine.variant_hygiene_errors(whole) + spine.finishes_errors(whole)
-                   + legality.format_errors(whole) + mechanics.mechanics_errors(whole)
-                   + illustrations.illustration_errors(whole))
+                   + spine.images_errors(whole) + legality.format_errors(whole)
+                   + mechanics.mechanics_errors(whole) + illustrations.illustration_errors(whole))
     if not errors:
         errors += release_schema.id_errors(spine.release_records(whole))
     if args.since:
@@ -61,15 +61,18 @@ def main(argv: list[str] | None = None) -> int:
     for error in errors:
         print(error, file=sys.stderr)
     if not errors:
-        stale = spine.stale_finishes(whole)
-        if stale:
-            sample = ", ".join(stale[:5])
-            suffix = f" (+{len(stale) - 5} more)" if len(stale) > 5 else ""
-            print(
-                f"warning: mappings/finishes.json has {len(stale)} stale key(s) absent from the spine "
-                f"({sample}{suffix}); re-run tools/import_finishes.py to prune",
-                file=sys.stderr,
-            )
+        for label, tool, stale in (
+            ("mappings/finishes.json", "tools/import_finishes.py", spine.stale_finishes(whole)),
+            ("mappings/images.json", "tools/import_images.py", spine.stale_images(whole)),
+        ):
+            if stale:
+                sample = ", ".join(stale[:5])
+                suffix = f" (+{len(stale) - 5} more)" if len(stale) > 5 else ""
+                print(
+                    f"warning: {label} has {len(stale)} stale key(s) absent from the spine "
+                    f"({sample}{suffix}); re-run {tool} to prune",
+                    file=sys.stderr,
+                )
     cards = sum(len(b["cards"]) for b in whole.cards.values())
     vc = spine.variant_completeness_stats(whole)
     by_reg = ", ".join(f"{r}: {d['null']}" for r, d in sorted(vc["byRegion"].items()))

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ArthurG-data/pkmjson/schema/images.schema.json",
+  "title": "pkmjson verified card image languages mapping",
+  "description": "mappings/images.json: additional canonical languages verified live (HTTP 200 image/webp) on assets.tcgdex.net for cards omitted from TCGdex's assets.tcgdex.net/datas.json index. Merged as a union with upstream datas.json in tools/import_tcgdex.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cards"
+  ],
+  "properties": {
+    "cards": {
+      "description": "AllCards key (<region>/<card id>) -> sorted list of verified live canonical image languages absent from TCGdex's datas.json.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^(international|asia)/[^/]+-[^/]+$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "en",
+            "fr",
+            "es",
+            "es-mx",
+            "it",
+            "pt",
+            "de",
+            "nl",
+            "pl",
+            "ru",
+            "ja",
+            "ko",
+            "zh-tw",
+            "zh-cn",
+            "id",
+            "th"
+          ]
+        }
+      }
+    }
+  }
+}
