@@ -150,4 +150,10 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   disambiguation, while uncredited cards stay card-scoped (`card:<region>/<id>`). Optional offline perceptual-hash
   comparison is available via `uv run --with pillow python tools/illustrations.py --oracle <card key> --phash` (never
   invoked in CI).
+- `finishes.json`: fallback physical card finishes (`nonfoil`, `holo`, `reverse-holo`) derived from TCGplayer
+  (`tcgcsv.com` `/products` and `/prices`) by `tools/import_finishes.py`, read by `tools/import_tcgdex.py` strictly as
+  a fallback when upstream TCGdex omits variant data (`detailed_variants(card)` is `None`). Upstream TCGdex variants
+  always take precedence when present, and digital-only Pokémon TCG Pocket sets are excluded. Checked against
+  `schema/finishes.schema.json` and the spine by `tools/validate.py`.
+
 

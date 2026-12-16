@@ -46,7 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     if not errors:
         errors += (spine.oracle_split_errors(whole) + spine.trainer_energy_name_errors(whole)
                    + spine.language_integrity_errors(whole) + spine.set_metadata_errors(whole)
-                   + spine.variant_hygiene_errors(whole)
+                   + spine.variant_hygiene_errors(whole) + spine.finishes_errors(whole)
                    + legality.format_errors(whole) + mechanics.mechanics_errors(whole)
                    + illustrations.illustration_errors(whole))
     if not errors:

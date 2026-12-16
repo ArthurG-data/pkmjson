@@ -38,6 +38,7 @@ HOME_LANGUAGE = {"international": "en", "asia": "ja"}
 # Three finishes, Scryfall style. Metal and lenticular cards take the closest finish, plus a card-stock promo type.
 FINISH = {"normal": "nonfoil", "holo": "holo", "reverse": "reverse-holo", "metal": "holo", "lenticular": "nonfoil"}
 FINISHES = ("nonfoil", "holo", "reverse-holo")
+FINISH_TO_TCGDEX = {"nonfoil": "normal", "holo": "holo", "reverse-holo": "reverse"}
 GENERATED = "generated"
 # The rules fields that define a gameplay card. Everything else (set, number, rarity, artist, flavour text,
 # regulation mark, variants) can change between reprints of one card.
@@ -812,13 +813,32 @@ def load_set_stamps(path: Path = MAPPINGS / "set_stamps.json") -> dict[tuple[str
     return {tuple(key.split("/", 1)): name for key, name in json.loads(path.read_text(encoding="utf-8")).items()}
 
 
-def detailed_variants(card: dict) -> list[dict] | None:
-    """The card's variants, legacy boolean variants rebuilt the way TCGdex's compiler rebuilds them. None when TCGdex
-    has no variant data (its API would invent one "normal" variant)."""
+def load_finishes(path: Path = MAPPINGS / "finishes.json") -> dict[str, tuple[str, ...]]:
+    """<region>/<card id> -> canonical tuple of fallback physical finishes from mappings/finishes.json."""
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    cards = raw.get("cards") if isinstance(raw, dict) else None
+    if not isinstance(cards, dict):
+        return {}
+    return {k: tuple(v) for k, v in cards.items() if isinstance(v, list) and v}
+
+
+def detailed_variants(card: dict, fallback_finishes: Iterable[str] | None = None) -> list[dict] | None:
+    """The card's variants, legacy boolean variants rebuilt the way TCGdex's compiler rebuilds them. When TCGdex
+    has no variant data (its API would invent one "normal" variant), falls back to ``fallback_finishes`` (from
+    mappings/finishes.json) when provided, else None."""
     if not card.get("legacyVariants"):
-        return card.get("variants")
+        variants = card.get("variants")
+        if variants:
+            return variants
+        if fallback_finishes:
+            return [{"type": FINISH_TO_TCGDEX[f], "variantId": GENERATED} for f in fallback_finishes]
+        return variants
     flags = card.get("variants")
     if not flags:
+        if fallback_finishes:
+            return [{"type": FINISH_TO_TCGDEX[f], "variantId": GENERATED} for f in fallback_finishes]
         return None
     out = []
     for kind, default in (("normal", True), ("reverse", False), ("holo", False)):
@@ -847,7 +867,8 @@ def version_key(promos: Iterable[str], oversized: bool) -> str:
 
 
 def versions(card: dict, lang: str, promo_map: dict, stats: Counter | None = None,
-             set_stamp: str | None = None, collisions: list[dict] | None = None) -> dict[str, dict]:
+             set_stamp: str | None = None, collisions: list[dict] | None = None,
+             fallback_finishes: Iterable[str] | None = None) -> dict[str, dict]:
     """{version key: {"promos", "keyed", "oversized", "finishes": {finish: merged TCGdex variant}}} of the card
     in one language. A variant that names its languages is only in those.
 
@@ -861,7 +882,7 @@ def versions(card: dict, lang: str, promo_map: dict, stats: Counter | None = Non
     types the key is made of. A card whose variants differ only by that stamp is refused."""
     out: dict[str, dict] = {}
     stamped: dict[str, bool] = {}
-    for v in detailed_variants(card) or []:
+    for v in detailed_variants(card, fallback_finishes) or []:
         if v.get("languages") and lang not in v["languages"]:
             continue
         if v.get("type") not in FINISH:

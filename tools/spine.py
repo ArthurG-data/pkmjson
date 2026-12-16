@@ -7,6 +7,7 @@ records: AllSets, AllCards, AllPrintings and AllProducts.
 from __future__ import annotations
 
 from collections import Counter
+from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -518,6 +519,43 @@ def variant_hygiene_errors(spine: uuids.Spine, promo_map_path=None) -> list[str]
                     for mkt in ("cardmarketProductIds", "cardtraderIds"):
                         if mkt in ids:
                             errors.append(f"{where}: {p['id']}: {mkt} must not appear on zh-cn printing")
+    return errors
+
+
+def finishes_errors(spine: uuids.Spine, path: Path | None = None) -> list[str]:
+    """Validate ``mappings/finishes.json`` against its schema and the spine:
+    - every referenced ``<region>/<card id>`` exists in the spine and is not a Pocket card;
+    - each card's finishes are in canonical order (``nonfoil``, ``holo``, ``reverse-holo``).
+    """
+    import tcgdex
+    from pkmjson import MAPPINGS
+
+    cfg_path = MAPPINGS / "finishes.json" if path is None else path
+    if not cfg_path.exists():
+        return []
+    schema = Draft202012Validator(_schema("finishes.schema.json"), format_checker=FormatChecker())
+    raw = read_json(cfg_path)
+    schema_errs = [f"{cfg_path}: {e.json_path}: {e.message}" for e in schema.iter_errors(raw)]
+    if schema_errs:
+        return schema_errs
+
+    live_cards: dict[str, str] = {}
+    for skey, body in spine.cards.items():
+        game = (spine.sets.get(skey) or {}).get("game", "tcg")
+        for card in body["cards"]:
+            live_cards[f"{body['region']}/{card['id']}"] = game
+
+    errors: list[str] = []
+    for card_key, finishes in sorted((raw.get("cards") or {}).items()):
+        game = live_cards.get(card_key)
+        if game is None:
+            errors.append(f"{cfg_path}: names missing card {card_key}")
+            continue
+        if game == "pocket":
+            errors.append(f"{cfg_path}: {card_key}: digital-only Pocket cards must not have fallback physical finishes")
+        canonical = [f for f in tcgdex.FINISHES if f in finishes]
+        if finishes != canonical:
+            errors.append(f"{cfg_path}: {card_key}: finishes {finishes!r} must be in canonical order {canonical!r}")
     return errors
 
 
