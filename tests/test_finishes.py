@@ -10,7 +10,7 @@ import import_tcgdex
 import spine
 import tcgdex
 import uuids
-from pkmjson import MAPPINGS, ROOT, read_json
+from pkmjson import CARDS, MAPPINGS, ROOT, SEALED, SERIES, SETS, UUIDS, read_json
 
 
 def _dummy_spine(cards_by_set: dict[str, dict], sets_by_key: dict[str, dict]) -> uuids.Spine:
@@ -52,6 +52,15 @@ def test_product_matches_identity_normalizations():
         ["Pikachu", "Zekrom"], "Pikachu & Zekrom-GX - 033/095", is_pokemon=True,
     )
     assert not import_finishes.product_matches_identity(["Pikachu", "Zekrom"], "Pikachu-GX - 033/095", is_pokemon=True)
+    # Whole-word boundaries prevent Energy type confusion and Pokémon prefix/substring false positives.
+    assert not import_finishes.product_matches_identity(["Fire Energy"], "Water Energy - 002", is_pokemon=False)
+    assert not import_finishes.product_matches_identity(["Basic Fire Energy"], "Water Energy - 002", is_pokemon=False)
+    assert not import_finishes.product_matches_identity(["Grass Energy"], "Fighting Energy - 005", is_pokemon=False)
+    assert not import_finishes.product_matches_identity(["Grass Energy"], "Lightning Energy - 004", is_pokemon=False)
+    assert not import_finishes.product_matches_identity(["Lightning Energy"], "Metal Energy - 008", is_pokemon=False)
+    assert not import_finishes.product_matches_identity(["Mew"], "Mewtwo-EX - 061/162", is_pokemon=True)
+    assert not import_finishes.product_matches_identity(["Abra"], "Kadabra - 064/165", is_pokemon=True)
+    assert not import_finishes.product_matches_identity(["Porygon"], "Porygon2 - 100/135", is_pokemon=True)
 
 
 def test_resolve_card_finishes_tier1_pid():
@@ -76,6 +85,42 @@ def test_resolve_card_finishes_tier1_asia_preserves_mirror_sibling():
     )
     assert fin == ["nonfoil", "reverse-holo"]
     assert reason == "pid"
+
+
+def test_resolve_card_finishes_rejects_normal_only_foil_booster_rarity():
+    """Reject TCGplayer Normal-only catalog errors on guaranteed-foil booster rarities, but allow deck/Evolutions prints."""
+    cramorant_prod = {
+        "productId": 571070,
+        "name": "Cramorant V - 155/190",
+        "extendedData": [{"name": "Number", "value": "155/190"}, {"name": "Rarity", "value": "Double Rare"}],
+    }
+    fin, reason = import_finishes.resolve_card_finishes(
+        {"id": "S4a-155", "localId": "155", "category": "Pokemon"},
+        "asia",
+        190,
+        {571070: {"Normal"}},
+        {"155": [cramorant_prod]},
+        expected_names=["Cramorant"],
+    )
+    assert fin is None
+    assert reason == "foil-rarity-normal-mismatch"
+
+    # Unrarified Japanese deck V reprints (e.g. SVF-002 Lumineon V) are genuinely non-holo.
+    deck_v_prod = {
+        "productId": 588960,
+        "name": "Lumineon V",
+        "extendedData": [{"name": "Number", "value": "002/038"}],
+    }
+    fin2, reason2 = import_finishes.resolve_card_finishes(
+        {"id": "SVF-002", "localId": "002", "category": "Pokemon"},
+        "asia",
+        38,
+        {588960: {"Normal"}},
+        {"2": [deck_v_prod]},
+        expected_names=["Lumineon"],
+    )
+    assert fin2 == ["nonfoil"]
+    assert reason2 == "number"
 
 
 def test_resolve_card_finishes_single_candidate_identity_mismatch_rejected():
@@ -114,6 +159,63 @@ def test_resolve_card_finishes_single_candidate_identity_mismatch_rejected():
     )
     assert fin3 is None
     assert reason3 == "no-identity"
+
+
+def test_build_refuses_divergent_numbering_set_as_a_whole(tmp_path: Path):
+    """When most number-matched cards in a set fail identity, refuse Tier 2 for the whole set (even lucky hits)."""
+    dump = tmp_path / "dump"
+    dump.mkdir()
+    (dump / "series.jsonl").write_text("", encoding="utf-8")
+    (dump / "sets.jsonl").write_text("", encoding="utf-8")
+    raw_cards = [
+        {"folder": "data-asia", "set": "SVHM", "setFile": "SVHM", "id": "SVHM-001", "localId": "001",
+         "category": "Pokemon", "dexId": [457], "name": {"zh-tw": "霓虹魚V"}, "legacyVariants": True, "variants": None},
+        {"folder": "data-asia", "set": "SVHM", "setFile": "SVHM", "id": "SVHM-002", "localId": "002",
+         "category": "Pokemon", "dexId": [25], "name": {"zh-tw": "皮卡丘"}, "legacyVariants": True, "variants": None},
+        {"folder": "data-asia", "set": "SVHM", "setFile": "SVHM", "id": "SVHM-003", "localId": "003",
+         "category": "Pokemon", "dexId": [836], "name": {"zh-tw": "逐電犬"}, "legacyVariants": True, "variants": None},
+        {"folder": "data-asia", "set": "SVHM", "setFile": "SVHM", "id": "SVHM-004", "localId": "004",
+         "category": "Pokemon", "dexId": [1008], "name": {"zh-tw": "密勒頓ex"}, "legacyVariants": True, "variants": None},
+    ]
+    (dump / "cards.jsonl").write_text("\n".join(json.dumps(c) for c in raw_cards) + "\n", encoding="utf-8")
+
+    sets_path = tmp_path / "sets.json"
+    sets_path.write_text(json.dumps({
+        "asia/SVHM": {"region": "asia", "set": "SVHM", "game": "tcg", "identifiers": {"tcgplayerGroupIds": [23811]}},
+    }), encoding="utf-8")
+
+    cards_dir = tmp_path / "cards" / "asia"
+    cards_dir.mkdir(parents=True)
+    (cards_dir / "SVHM.json").write_text(json.dumps({
+        "region": "asia",
+        "set": "SVHM",
+        "cards": [
+            {"id": c["id"], "localId": c["localId"], "category": c["category"], "dexId": c["dexId"], "name": c["name"]}
+            for c in raw_cards
+        ],
+    }), encoding="utf-8")
+
+    class _StubFetcher:
+        def get(self, url: str) -> dict:
+            if url.endswith("/products"):
+                return {"results": [
+                    # Lucky hit on #001 (Lumineon V), wrong cards on #002..#004.
+                    {"productId": 1, "name": "Lumineon V - 001/053", "extendedData": [{"name": "Number", "value": "001/053"}]},
+                    {"productId": 2, "name": "Raichu - 002/053", "extendedData": [{"name": "Number", "value": "002/053"}]},
+                    {"productId": 3, "name": "Radiant Greninja - 003/053", "extendedData": [{"name": "Number", "value": "003/053"}]},
+                    {"productId": 4, "name": "Beheeyem - 004/053", "extendedData": [{"name": "Number", "value": "004/053"}]},
+                ]}
+            return {"results": [
+                {"productId": 1, "subTypeName": "Holofoil"},
+                {"productId": 2, "subTypeName": "Normal"},
+                {"productId": 3, "subTypeName": "Holofoil"},
+                {"productId": 4, "subTypeName": "Normal"},
+            ]}
+
+    resolved, stats = import_finishes.build(dump, sets_path, tmp_path / "cards", _StubFetcher())  # type: ignore[arg-type]
+    assert resolved == {}
+    assert stats["skipped_divergent_set"] == 1
+    assert stats["outcome:name-mismatch"] == 3
 
 
 def test_resolve_card_finishes_japanese_mirror_pair():
@@ -256,16 +358,18 @@ def test_detailed_variants_and_grouped_versions_use_fallback_when_absent():
 def test_finishes_errors_accepts_live_mapping():
     cfg_path = MAPPINGS / "finishes.json"
     assert cfg_path.exists()
-    data = read_json(cfg_path)
-    cards = data["cards"]
+    whole = uuids.Spine.load(SEALED, SERIES, SETS, CARDS, UUIDS)
+    assert spine.finishes_errors(whole) == []
+    assert spine.stale_finishes(whole) == []
+    cards = read_json(cfg_path)["cards"]
     assert len(cards) > 6000
     assert cards["international/sm1-1"] == ["nonfoil", "reverse-holo"]
     assert cards["asia/S4a-001"] == ["nonfoil", "reverse-holo"]
     assert cards["international/bwp-BW04"] == ["holo"]
     assert cards["international/bwp-BW05"] == ["holo"]
-    # Divergent regional decks and confirmed number-only mismatches must not appear.
+    # Divergent regional decks, number-only mismatches, and Normal-only Double Rare errors must not appear.
     assert not any(k.startswith(("asia/SVHK-", "asia/SVHM-")) for k in cards)
-    for bad_key in ("asia/SV-P-56", "international/tk-xy-n-29", "asia/SK-030", "asia/S-P-064"):
+    for bad_key in ("asia/SV-P-56", "international/tk-xy-n-29", "asia/SK-030", "asia/S-P-064", "asia/S4a-155"):
         assert bad_key not in cards
 
 

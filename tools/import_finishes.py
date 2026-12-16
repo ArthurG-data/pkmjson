@@ -47,20 +47,47 @@ SUBTYPE_MAP: dict[str, str] = {
     "Unlimited Holofoil": "holo",
 }
 
+# TCGplayer booster rarities that are always printed holofoil; a Normal-only price subtype on these indicates a
+# catalog error (e.g. asia/S4a-155 Cramorant V Double Rare). Secret Rare is intentionally excluded because XY
+# Evolutions Secret Rares (xy12-109..113) are genuinely non-holo, and unrarified deck reprints (SI, SVF) have no rarity.
+_FOIL_ONLY_RARITIES: frozenset[str] = frozenset({
+    "Double Rare",
+    "Triple Rare",
+    "Shiny Secret Rare",
+    "Special Art Rare",
+    "Art Rare",
+    "Illustration Rare",
+    "Special Illustration Rare",
+    "Amazing Rare",
+    "Radiant Rare",
+    "Hyper Rare",
+    "Rainbow Rare",
+    "Holo Rare",
+    "Holo Rare V",
+    "Holo Rare VMAX",
+    "Holo Rare VSTAR",
+    "Holo Rare GX",
+    "Holo Rare EX",
+    "Shiny Holo Rare",
+    "Prism Rare",
+    "ACE SPEC Rare",
+})
+
 # Full Pokémon type words -> 1-letter TCGplayer shorthand codes (including 'o' for Dragon on Fairy Charm).
-_TYPE_TO_CODE: tuple[tuple[str, str], ...] = (
-    ("grass", "g"),
-    ("fire", "r"),
-    ("water", "w"),
-    ("lightning", "l"),
-    ("psychic", "p"),
-    ("fighting", "f"),
-    ("darkness", "d"),
-    ("metal", "m"),
-    ("fairy", "y"),
-    ("colorless", "c"),
-    ("dragon", "o"),
-)
+_TYPE_TO_CODE: dict[str, str] = {
+    "grass": "g",
+    "fire": "r",
+    "water": "w",
+    "lightning": "l",
+    "psychic": "p",
+    "fighting": "f",
+    "darkness": "d",
+    "metal": "m",
+    "fairy": "y",
+    "colorless": "c",
+    "dragon": "o",
+}
+_TYPE_RUN_RE = re.compile(r"(?:" + "|".join(_TYPE_TO_CODE) + r")+", re.IGNORECASE)
 
 _MIRROR_RE = re.compile(
     r"\((?:Mirror Holo(?:foil)?|Reverse Holofoil|Pokeball Pattern|Master Ball Pattern)\)",
@@ -131,70 +158,86 @@ def _extract_bracketed_latin(text: str) -> str:
     return text
 
 
-def _norm_tokens(text: str) -> str:
+def _word_tokens(text: str) -> tuple[str, ...]:
     s = _ascii_fold(_extract_bracketed_latin(text)).lower()
     s = s.replace("prism star", " ").replace("◇", " ")
-    return re.sub(r"[^a-z0-9]", "", s)
+    s = s.replace("'", "").replace("\u2019", "")
+    return tuple(re.findall(r"[a-z0-9]+", s))
 
 
-def _collapse_type_words(text: str) -> str:
-    s = _ascii_fold(_extract_bracketed_latin(text)).lower()
-    for word, code in _TYPE_TO_CODE:
-        s = s.replace(word, code)
-    return re.sub(r"[^a-z0-9]", "", s)
+def _collapse_type_token(token: str) -> str:
+    """Collapse a standalone type word or concatenated type run (e.g. 'water' -> 'w', 'grassfirewater' -> 'grw')."""
+    if _TYPE_RUN_RE.fullmatch(token):
+        return re.sub(
+            "|".join(_TYPE_TO_CODE),
+            lambda m: _TYPE_TO_CODE[m.group(0)],
+            token,
+        )
+    return token
 
 
-def _name_variants(en_name: str) -> list[str]:
-    """Acceptable normalized substrings for matching a canonical English card/species name against TCGplayer."""
+def _collapsed_word_tokens(tokens: tuple[str, ...]) -> tuple[str, ...]:
+    return tuple(_collapse_type_token(t) for t in tokens)
+
+
+def _contains_subseq(haystack: tuple[str, ...], needle: tuple[str, ...]) -> bool:
+    n = len(needle)
+    if n == 0 or n > len(haystack):
+        return False
+    return any(haystack[i : i + n] == needle for i in range(len(haystack) - n + 1))
+
+
+def _name_variants(en_name: str) -> list[tuple[str, ...]]:
+    """Acceptable whole-word token sequences for matching a canonical English card/species name against TCGplayer."""
     base = _extract_bracketed_latin(en_name)
-    out = [_norm_tokens(base)]
+    out: list[tuple[str, ...]] = [_word_tokens(base)]
     # Non-ASCII-dropped form matches TCGplayer listings that strip accented chars (e.g. 'PokéStop' -> 'PokStop').
-    ascii_only = re.sub(r"[^a-z0-9]", "", "".join(c for c in base if ord(c) < 128).lower())
+    ascii_only = _word_tokens("".join(c for c in base if ord(c) < 128))
     if ascii_only:
         out.append(ascii_only)
-    collapsed = _collapse_type_words(base)
-    if collapsed:
-        out.append(collapsed)
     if base.lower().startswith("basic ") and base.lower().endswith(" energy"):
-        out.append(_norm_tokens(base[6:]))
+        out.append(_word_tokens(base[6:]))
     if "team flare" in base.lower():
-        out.append(_norm_tokens(re.sub(r"\s*team flare.*$", "", base, flags=re.IGNORECASE)))
+        out.append(_word_tokens(re.sub(r"\s*team flare.*$", "", base, flags=re.IGNORECASE)))
     stripped = re.sub(
-        r"\s+(?:TAG TEAM|V-UNION|VMAX|VSTAR|BREAK|LV\.X|EX|GX|ex|V|M|Prism Star)$",
+        r"[\s-]+(?:TAG TEAM|V-UNION|VMAX|VSTAR|BREAK|LV\.X|EX|GX|ex|V|M|Prism Star)$",
         "",
         base,
         flags=re.IGNORECASE,
     )
     if stripped != base:
-        out.append(_norm_tokens(stripped))
+        out.append(_word_tokens(stripped))
     if "♀" in base:
-        out.append(_norm_tokens(base.replace("♀", "f")))
-        out.append(_norm_tokens(base.replace("♀", "")))
+        out.append(_word_tokens(base.replace("♀", " f")))
+        out.append(_word_tokens(base.replace("♀", " female")))
     if "♂" in base:
-        out.append(_norm_tokens(base.replace("♂", "m")))
-        out.append(_norm_tokens(base.replace("♂", "")))
+        out.append(_word_tokens(base.replace("♂", " m")))
+        out.append(_word_tokens(base.replace("♂", " male")))
     if "(" in base:
-        out.append(_norm_tokens(base.split("(", 1)[0]))
+        out.append(_word_tokens(base.split("(", 1)[0]))
     return list(dict.fromkeys(v for v in out if v))
 
 
 def product_matches_identity(expected_names: list[str], product_name: str, is_pokemon: bool) -> bool:
-    """Return True iff ``product_name`` matches the expected English card/species name(s)."""
+    """Return True iff ``product_name`` matches the expected English card/species name(s) on whole-word boundaries."""
     if not expected_names or not product_name:
         return False
-    pnorm = _norm_tokens(product_name)
-    pcollapsed = _collapse_type_words(product_name)
-    pwords = re.findall(r"[a-z0-9]+", _ascii_fold(product_name).lower())
-    if not pnorm:
+    pwords = _word_tokens(product_name)
+    if not pwords:
         return False
+    pcollapsed = _collapsed_word_tokens(pwords)
 
     def _matches_one(en_name: str) -> bool:
         for variant in _name_variants(en_name):
-            if len(variant) < 3:
-                # Short names such as 'N' require an exact leading word match.
-                if pwords and pwords[0] == variant:
+            if len(variant) == 1 and len(variant[0]) < 3:
+                # Short single-token names such as 'N' require an exact leading word match.
+                if pwords[0] == variant[0]:
                     return True
-            elif variant in pnorm or variant in pcollapsed:
+                continue
+            if _contains_subseq(pwords, variant):
+                return True
+            collapsed = _collapsed_word_tokens(variant)
+            if collapsed != variant and _contains_subseq(pcollapsed, collapsed):
                 return True
         return False
 
@@ -232,6 +275,13 @@ def expected_english_names(
     return [guessed[0]] if guessed else []
 
 
+def _is_suspect_foil_normal(product: dict | None, finishes: set[str]) -> bool:
+    """True when a guaranteed-foil booster rarity has only Normal prices on TCGplayer."""
+    if not product or finishes != {"nonfoil"}:
+        return False
+    return (ext_value(product, "Rarity") or "") in _FOIL_ONLY_RARITIES
+
+
 def resolve_card_finishes(
     card: dict,
     region: str,
@@ -239,6 +289,7 @@ def resolve_card_finishes(
     prices_by_pid: Mapping[int, set[str]],
     prods_by_num: Mapping[str, list[dict]],
     expected_names: list[str] | None = None,
+    prods_by_pid: Mapping[int, dict] | None = None,
 ) -> tuple[list[str] | None, str]:
     """Resolve canonical finishes for one card lacking TCGdex variants, returning (finishes | None, reason)."""
     is_pokemon = card.get("category") == "Pokemon"
@@ -249,6 +300,8 @@ def resolve_card_finishes(
     if isinstance(tp_pid, int):
         mapped = map_subtypes(prices_by_pid.get(tp_pid, ()))
         if mapped:
+            if prods_by_pid and _is_suspect_foil_normal(prods_by_pid.get(tp_pid), mapped):
+                return None, "foil-rarity-normal-mismatch"
             # Future-proofing: if TCGdex adds TCGplayer IDs to Asian cards, preserve sibling Mirror Holofoil reverse-holo.
             if region == "asia" and expected_names:
                 siblings = [
@@ -308,11 +361,15 @@ def resolve_card_finishes(
         return None, "unmatched"
 
     if len({frozenset(f) for _, f in cand_fins}) == 1:
+        if all(_is_suspect_foil_normal(pr, f) for pr, f in cand_fins):
+            return None, "foil-rarity-normal-mismatch"
         return canonical_order(cand_fins[0][1]), "number"
 
     # Drop special-variant promo/staff/foil-pattern products if the remaining plain products agree.
     plain = [(pr, f) for pr, f in cand_fins if not is_special_variant_product(pr.get("name") or "")]
     if plain and len({frozenset(f) for _, f in plain}) == 1:
+        if all(_is_suspect_foil_normal(pr, f) for pr, f in plain):
+            return None, "foil-rarity-normal-mismatch"
         return canonical_order(plain[0][1]), "number"
 
     # Explicit finish split of the exact same card, e.g. "(Non-Holo)" + "(Holofoil)" in Alternate Art Promos (xya).
@@ -395,6 +452,7 @@ def build(
         official = ((s.get("tcgdex") or {}).get("cardCount") or {}).get("official")
         prices_by_pid: dict[int, set[str]] = defaultdict(set)
         prods_by_num: dict[str, list[dict]] = defaultdict(list)
+        prods_by_pid: dict[int, dict] = {}
         for gid in gids:
             products, prices = _load_group(fetcher, category, gid)
             for row in prices:
@@ -406,6 +464,8 @@ def build(
                     continue
                 prices_by_pid[row["productId"]].add(st)
             for prod in products:
+                if isinstance(prod.get("productId"), int):
+                    prods_by_pid[prod["productId"]] = prod
                 num = normalize_card_number(ext_value(prod, "Number"))
                 if num:
                     prods_by_num[num].append(prod)
@@ -422,7 +482,7 @@ def build(
             # Combine normalized spine fields (clean category, dexId, stripped colliding langs) with raw thirdParty.
             merged_card = {**live_card, "thirdParty": raw_card.get("thirdParty")}
             finishes, reason = resolve_card_finishes(
-                merged_card, region, official, prices_by_pid, prods_by_num, exp_names,
+                merged_card, region, official, prices_by_pid, prods_by_num, exp_names, prods_by_pid,
             )
             set_reasons[reason] += 1
             if finishes:
