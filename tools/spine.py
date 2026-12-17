@@ -376,6 +376,17 @@ def language_integrity_errors(
         if views and set_entry["region"] == "asia":
             for card_id, bad in sorted(tcgdex.set_colliding_languages(views, species, te, extra_species).items()):
                 errors.append(f"data/cards/{key}.json: {card_id}: colliding language(s) {', '.join(bad)}")
+        # Only a printing with its own number can take another card's: the card numbers of a set are unique.
+        body = spine.cards.get(key) or {"cards": []}
+        renumbered = {lang for c in body["cards"] for v in c["versions"] for lang, own in v["printings"].items()
+                      if "localId" in own}
+        for lang in sorted(renumbered):
+            holder: dict[str, str] = {}
+            for c in body["cards"]:
+                for number in {v["printings"][lang].get("localId", c["localId"]) for v in c["versions"]
+                               if lang in v["printings"]}:
+                    if (other := holder.setdefault(number, c["id"])) != c["id"]:
+                        errors.append(f"data/cards/{key}.json: {other} and {c['id']} both have number {number} in {lang}")
     return errors
 
 
@@ -881,7 +892,7 @@ def all_cards_and_printings(
                             "localId": card["localId"], **{k: v for k, v in p.items() if k not in ("uuid", "id")},
                             "tournamentLegal": legality.is_tournament_legal(card, s, p, ntl)}
                 if p["language"] in images and serie:
-                    printing["image"] = image(serie, set_id, card["localId"], p["language"])
+                    printing["image"] = image(serie, set_id, printing["localId"], p["language"])
                 prints[key] = printing
     return cards, prints
 

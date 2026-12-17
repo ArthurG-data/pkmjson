@@ -31,6 +31,14 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   stamp. Changing an entry keeps the printings' UUIDs, through their TCGdex variant ids.
 - `tcgdex_renames.json`: ids TCGdex changed, `{"sets": {"<region>/<old>": "<region>/<new>"}, "series": {...}}`. The
   renamed set keeps its UUID, and so do its cards. Empty until TCGdex renames something.
+- `market_numbers.json`: the cards a market numbers otherwise than Japan, `{"sets": {"<region>/<set>": {"<language>":
+  {"<card number>": {"localId", "name", "source"}}}}}`. The key is the card's number in pkmjson. `localId` is the
+  number that language prints, `name` the name it prints, and `source` the page that shows both. `asia/SV4K` `ko` `059`
+  has `localId` `060`: the text TCGdex files as Korean 060 is card 059's. `tools/import_tcgdex.py` moves it there and
+  writes `localId` on the printing. A text filed under a mapped card that has none of the mapped names is left
+  out and listed in `review/tcgdex.json`. An entry TCGdex has no text for still gets its name and printing
+  (`asia/SV5K` `ko` `063`). Covers `SV4K`, `SV4M` and `SV5K` in Korean, and `SV-P` in Traditional Chinese and Thai.
+  The name of a Trainer or Energy must also be in `trainer_energy_names.csv`, or the card leaves its English oracle.
 - `species_names.csv`: Pokédex species id (`dex_id`) → official species name (`name`) in 9 languages (`de`, `en`, `es`,
   `fr`, `it`, `ja`, `ko`, `zh-cn`, `zh-tw`) for all 1,025 species, exported from
   `PokeAPI/pokeapi@5787c890a4d0650e4c624bf1d17e5e7286b4500c` (`data/v2/csv/pokemon_species_names.csv`,
@@ -52,7 +60,7 @@ Lookup tables the import tools read. Each row is a fact another source states; n
   English name for individual non-English cards whose TCGdex name is ambiguous or omits a symbol (`asia/SM8-092`
   *Lusamine ◇*, where TCGdex omits `◇`; `asia/E1-051` *Power Charge*; `asia/PCG1-081` *EXP. ALL*).
 - `trainer_energy_names.csv`: non-English Trainer and Energy card name (`category`, `lang`, `name`) → canonical
-  English card name (`en_name`) across `ja`, `zh-tw`, `zh-cn`, `id`, `th`, and `ko` (2,349 rows). Built from
+  English card name (`en_name`) across `ja`, `zh-tw`, `zh-cn`, `id`, `th`, and `ko` (2,352 rows). Built from
   Pokémon-verified 1:1 aligned TCGplayer Pokémon Japan set catalogues (category 85 via `mappings/tcgplayer_groups.json`),
   Bulbapedia TCG card pages (`jname` and `{{Langtable}}` templates), multi-language propagation across non-promo
   Asian sets, and curated verified entries (Basic Energies, Prism Star cards, vintage `PMCG`–`PCG` names, and recent

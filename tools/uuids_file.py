@@ -26,6 +26,10 @@ A UUID no record holds is retired: `{"status": "retired", "successors": [...]}`,
 records (tools/uuids.py), and the id it had when one is known. A retired printing keeps its card's oracleId while
 the card is live.
 
+`retiredReasons` is no kind: {code: {"description", "printings": [UUID]}} says why each retired printing without a
+successor left (uuids.RETIRED_REASONS). It is beside the kinds and not on the entry because the shared schema, which
+the four datasets hold one copy of, lets a retired entry have no other field.
+
 errors() is the build's check: the document against dataset_uuids.schema.json, and each live record in it once,
 live, under its kind, with its id.
 """
@@ -154,12 +158,24 @@ def _entries(kind: str, now: dict[str, dict], registry: dict, card_oracles: dict
     return out
 
 
+def retired_reasons(printings: dict[str, dict], registry: dict) -> dict[str, dict]:
+    """{code: {"description", "printings"}} for every retired printing of `printings` (Uuids.json's entries) without a
+    successor. One the registry holds no reason for is only no longer listed."""
+    recorded = registry["printings"].get("reasons", {})
+    found = collections.defaultdict(list)
+    for u, entry in sorted(printings.items()):
+        if entry.get("status") == "retired" and not entry["successors"]:
+            found[recorded.get(u, "not-listed")].append(u)
+    return {code: {"description": uuids.RETIRED_REASONS[code], "printings": us} for code, us in sorted(found.items())}
+
+
 def document(now: dict[str, dict], registry: dict, meta: dict, card_oracles: dict[str, str],
              live_cards: dict[str, str]) -> dict:
     """Uuids.json, from live() and the registry. `meta` is the release files' meta, `card_oracles` {card UUID:
     its oracleId} and `live_cards` {card UUID: its AllCards key} of the live cards."""
+    data = {kind: _entries(kind, now[kind], registry, card_oracles, live_cards) for kind in KINDS}
     return {"meta": {**meta, "uuidsVersion": VERSION},
-            "data": {kind: _entries(kind, now[kind], registry, card_oracles, live_cards) for kind in KINDS}}
+            "data": {**data, "retiredReasons": retired_reasons(data["printings"], registry)}}
 
 
 def build(whole: uuids.Spine, records: dict[str, dict], registry: dict, meta: dict) -> tuple[dict, dict]:
@@ -219,8 +235,8 @@ def errors(doc: dict, now: dict[str, dict]) -> list[str]:
         mine += [f"Uuids.json {kind}: id {x} is on {n} entries" for x, n in sorted(held.items()) if n > 1]
         out += _capped(mine)
     where: dict[str, list[str]] = collections.defaultdict(list)
-    for kind, entries in data.items():
-        for u in entries:
+    for kind in KINDS:
+        for u in data.get(kind, {}):
             where[u].append(kind)
     out += _capped([f"Uuids.json: uuid {u} is in {' and '.join(k)}" for u, k in sorted(where.items()) if len(k) > 1])
     return out

@@ -163,6 +163,8 @@ def grouped_versions(card: dict, region: str, promo_map: dict, stats: Counter,
             ids.update(facts["own"])
             if ids:
                 own["identifiers"] = ids
+            if number := (card.get("localIds") or {}).get(lang):
+                own["localId"] = number
             printings[lang] = own
         entry["printings"] = printings
         out.append(entry)
@@ -247,10 +249,70 @@ def _merge_language_supplement(base: dict, extra: dict) -> dict:
     return merged
 
 
+def _fitting_text(text: dict, card: dict, lang: str) -> dict:
+    """What of `text`, one language of a TCGdex record, is sure to be `card`'s. TCGdex lays a language's text out on
+    the card it files it under, so its attacks can be cut short, padded or named "0": they are kept only when there
+    is one for each of the card's. So are its abilities. Text of a kind the card has none of is left out."""
+    out = {"languages": [lang], "images": text.get("images") or {}, "name": text["name"]}
+    if "effect" in text and (card.get("effect") or card["category"] != "Pokemon"):
+        out["effect"] = text["effect"]
+    if "evolveFrom" in text and card.get("evolveFrom"):
+        out["evolveFrom"] = text["evolveFrom"]
+    if "description" in text and card["category"] == "Pokemon":
+        out["description"] = text["description"]
+    for key in ("attacks", "abilities"):
+        named = [m for m in text.get(key) or [] if (name := (m.get("name") or {}).get(lang)) and not name.isdigit()]
+        if named and len(named) == len(card.get(key) or []):
+            out[key] = named
+    return out
+
+
+def renumber_language(cards: dict[str, dict], lang: str, numbers: dict[str, dict], region: str, set_id: str,
+                      review: list[dict]) -> None:
+    """Put a set's `lang` text on the cards it names, in place, where mappings/market_numbers.json says that language
+    numbers them otherwise. `cards` is {number: card} and `numbers` {number: {"localId", "name"}}: the number the
+    language prints on that card, and its name.
+
+    TCGdex files such a text under the card's number or under the printed one, card by card. The name says which:
+    the text with the mapped name is the card's. A card whose text is under neither gets the mapped name alone. A
+    text filed under a mapped card that names none of them is left out, and `review` says so."""
+    def named(number: str, name: str) -> bool:
+        text = (cards.get(number, {}).get("name") or {}).get(lang)
+        return bool(text) and tcgdex.normalize_species_name(text) == tcgdex.normalize_species_name(name)
+
+    def note(number: str, reason: str) -> None:
+        review.append({"region": region, "card": f"{set_id}-{number}", "languages": [lang], "reason": reason})
+
+    found: dict[str, str | None] = {}
+    for number, entry in numbers.items():
+        if number in cards:
+            found[number] = next((n for n in (number, entry["localId"]) if named(n, entry["name"])), None)
+        else:
+            note(number, "in mappings/market_numbers.json but not in TCGdex")
+    texts = {n: tcgdex.only_language(cards[n], lang) for n in found.values() if n}
+    for number in sorted({*found, *texts}):
+        if number not in texts and tcgdex._has_lang(cards[number], lang):
+            note(number, "left out this language's text: it names a card mappings/market_numbers.json does not have")
+        cards[number] = tcgdex.strip_language(cards[number], lang)
+    for number, source in found.items():
+        entry, card = numbers[number], cards[number]
+        if source is None:
+            extra = {"languages": [lang], "name": {lang: entry["name"]}}
+            note(number, "TCGdex has no text of this language's card; named by mappings/market_numbers.json")
+        else:
+            extra = _fitting_text(texts[source], card, lang)
+            if source != entry["localId"]:
+                # An image link is built from the printed number, and TCGdex files this one under another.
+                extra["images"] = {}
+        cards[number] = {**_merge_language_supplement(card, extra),
+                         "localIds": {**(card.get("localIds") or {}), lang: entry["localId"]}}
+
+
 def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
           set_metadata: dict | None = None,
           finishes_map: dict[str, tuple[str, ...]] | None = None,
-          images_map: dict[str, tuple[str, ...]] | None = None):
+          images_map: dict[str, tuple[str, ...]] | None = None,
+          market_numbers: dict[str, dict[str, dict[str, dict]]] | None = None):
     """(series, sets, card files {(region, set): body}, review, stats) from a dump, sets.json as it is, and the
     TCGplayer groups the mapping ties to each set."""
     raw_series, raw_sets, raw_cards = tcgdex.load_dump(dump)
@@ -259,6 +321,7 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
     finishes = tcgdex.load_finishes() if finishes_map is None else finishes_map
     extra_images = tcgdex.load_images() if images_map is None else images_map
     metadata = tcgdex.load_set_metadata() if set_metadata is None else set_metadata
+    numbering = tcgdex.load_market_numbers() if market_numbers is None else market_numbers
     series_overrides = metadata.get("seriesNames") or {}
     id_overrides = metadata.get("duplicateSetIdOverrides") or {}
     excluded_empty = metadata.get("excludedEmptySets") or {}
@@ -386,18 +449,27 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
                     else:
                         tcg.pop(field)
             review.append({"region": region, "set": set_id, "language": "zh-cn", "cards": stripped,
-                           "reason": "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"})
+                           "reason": tcgdex.COPIED_TEXT})
     for k in list(home_cards):
         home_cards[k] = tcgdex.normalize_card_gameplay(home_cards[k], k[0])
     species_names = tcgdex.load_species_names()
     te_names = tcgdex.load_trainer_energy_names()
     extra_species = tcgdex.build_extra_species_names(home_cards.values())
-    for (region, _set_id), card_keys in sorted(cards_by_set.items()):
+    for (region, set_id), card_keys in sorted(cards_by_set.items()):
         if region != "asia":
             continue
+        # Judged on the text as TCGdex files it: once the mapped texts are on their own cards, a set that numbers
+        # its cards by market no longer looks like one, and a text left behind would pass for its card's.
         bad_by_id = tcgdex.set_colliding_languages(
             (home_cards[k] for k in card_keys), species_names, te_names, extra_species,
         )
+        for lang, numbers in sorted(numbering.get(f"{region}/{set_id}", {}).items()):
+            numbered = {home_cards[k]["localId"]: home_cards[k] for k in card_keys}
+            renumber_language(numbered, lang, numbers, region, set_id, review)
+            for c in numbered.values():
+                home_cards[region, c["id"]] = c
+                if c["localId"] in numbers and c["id"] in bad_by_id:   # its text is its own now
+                    bad_by_id[c["id"]] = [code for code in bad_by_id[c["id"]] if code != lang]
         for region, card_id in card_keys:
             if bad_langs := bad_by_id.get(card_id):
                 card = home_cards[region, card_id]
@@ -405,7 +477,7 @@ def build(dump: Path, sets_path: Path, groups: dict[tuple[str, str], list[int]],
                     card = tcgdex.strip_language(card, lang)
                 home_cards[region, card_id] = card
                 review.append({"region": region, "card": card_id, "languages": bad_langs,
-                               "reason": "quarantined colliding language(s) naming a different card"})
+                               "reason": tcgdex.OTHER_CARD})
     files: dict[tuple[str, str], dict] = {}
     seen = set(home_cards)
     for (region, _), card in sorted(home_cards.items()):

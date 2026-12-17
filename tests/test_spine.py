@@ -1180,13 +1180,180 @@ def test_cross_language_collision_detection_and_quarantine(tmp_path, monkeypatch
          "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v1"}]},
     ]
     dump, sets_path = _write_dump(tmp_path, series, sets, raw_cards)
-    _, _, files, review, _ = import_tcgdex.build(dump, sets_path, {})
+    _, _, files, review, _ = import_tcgdex.build(dump, sets_path, {}, market_numbers={})
     for c in files[("asia", "SV-P")]["cards"]:
         assert list(c["versions"][0]["printings"]) == ["ja"]
         assert "zh-tw" not in c["name"]
     assert {(r["card"], tuple(r["languages"])) for r in review if "card" in r} == {
         ("SV-P-002", ("zh-tw",)), ("SV-P-057", ("zh-tw",)),
     }
+
+
+def _korean_card(number, ja, ko, effect=None, **more):
+    """A TCGdex Trainer of asia/SV4K, with the Korean text TCGdex files under its number."""
+    langs = ["ja", *(["ko"] if ko else [])]
+    return {"id": f"SV4K-{number}", "localId": number, "set": "SV4K", "setFile": "SV4K", "folder": "data-asia",
+            "serie": "SV", "category": "Trainer", "trainerType": "Item", "rarity": "Uncommon", "languages": langs,
+            "images": {}, "name": {"ja": ja, **({"ko": ko} if ko else {})},
+            "effect": {"ja": f"{ja}.", **({"ko": f"{ko}."} if ko else {})},
+            "legacyVariants": False, "variants": [{"type": "normal", "variantId": "v1"}], **more}
+
+
+def _build_korean(tmp_path, monkeypatch, cards, numbers):
+    monkeypatch.setattr(import_tcgdex.tcgdex, "load_set_stamps", lambda: {})
+    series = [{"id": "SV", "folder": "data-asia", "name": {"ja": "SV"}}]
+    sets = [{"id": "SV4K", "file": "SV4K", "folder": "data-asia", "serie": "SV", "name": {"ja": "古代の咆哮", "ko": "고대의 포효"},
+             "releaseDate": "2023-10-27", "cardCount": {"official": 66, "total": len(cards)}}]
+    dump, sets_path = _write_dump(tmp_path, series, sets, cards)
+    _, _, files, review, _ = import_tcgdex.build(dump, sets_path, {}, market_numbers={"asia/SV4K": {"ko": numbers}})
+    return {c["localId"]: c for c in files["asia", "SV4K"]["cards"]}, review
+
+
+def _number(local_id, name):
+    return {"localId": local_id, "name": name, "source": "https://pokemoncard.co.kr/cards/detail/BS2023021001"}
+
+
+def test_a_language_numbered_otherwise_goes_to_the_card_it_names_with_its_own_number(tmp_path, monkeypatch):
+    cards, review = _build_korean(tmp_path, monkeypatch, [
+        # TCGdex files the Korean text by the number printed on the Korean card.
+        _korean_card("059", "カビゴンドール", "대지의 그릇"),
+        _korean_card("060", "大地の器", "잠만보인형", images={"ja": "x", "ko": "y"}),
+        # The text is on the right card, and only its number is Japan's.
+        _korean_card("091", "オーリム博士の気迫", "올림박사의 기백", images={"ko": "z"}),
+        _korean_card("092", "メロコ", "멜로코"),
+        _korean_card("058", "パッチール", "얼루기"),
+    ], {"059": _number("060", "잠만보인형"), "060": _number("059", "대지의 그릇"),
+        "091": _number("092", "올림박사의 기백"), "092": _number("091", "멜로코")})
+    assert {n: c["name"]["ko"] for n, c in cards.items()} == {
+        "058": "얼루기", "059": "잠만보인형", "060": "대지의 그릇", "091": "올림박사의 기백", "092": "멜로코"}
+    assert {n: c["effect"]["ko"] for n, c in cards.items()}["059"] == "잠만보인형."
+    assert cards["059"]["name"]["ja"] == "カビゴンドール"
+    assert {n: c["versions"][0]["printings"]["ko"].get("localId") for n, c in cards.items()} == {
+        "058": None, "059": "060", "060": "059", "091": "092", "092": "091"}
+    assert all("localId" not in c["versions"][0]["printings"]["ja"] for c in cards.values())
+    # An image TCGdex files by the printed number follows its text. One filed by another number is left out, since
+    # an image link is built from the number.
+    assert cards["059"]["imageLanguages"] == ["ko"]
+    assert cards["060"]["imageLanguages"] == ["ja"]
+    assert "imageLanguages" not in cards["091"]
+    assert review == []
+
+
+def test_a_mapped_number_tcgdex_has_no_text_for_is_named_by_the_mapping(tmp_path, monkeypatch):
+    cards, review = _build_korean(tmp_path, monkeypatch, [
+        _korean_card("061", "おとりよせボックス", None),
+        _korean_card("063", "なかよしポフィン", "주문박스"),
+    ], {"061": _number("063", "주문박스"), "063": _number("062", "절친 포핀")})
+    assert cards["061"]["name"]["ko"] == "주문박스" and cards["061"]["effect"]["ko"] == "주문박스."
+    assert cards["061"]["versions"][0]["printings"]["ko"]["localId"] == "063"
+    assert cards["063"]["name"]["ko"] == "절친 포핀"
+    assert "ko" not in cards["063"]["effect"]   # not the other card's text
+    assert cards["063"]["versions"][0]["printings"]["ko"]["localId"] == "062"
+    assert [(r["card"], r["languages"], r["reason"]) for r in review] == [
+        ("SV4K-063", ["ko"], "TCGdex has no text of this language's card; named by mappings/market_numbers.json")]
+
+
+def test_mapped_numbers_survive_tcgdex_moving_the_text_to_the_right_card(tmp_path, monkeypatch):
+    cards, review = _build_korean(tmp_path, monkeypatch, [
+        _korean_card("059", "カビゴンドール", "잠만보 인형"),   # fixed upstream, and spaced otherwise
+        _korean_card("060", "大地の器", "대지의 그릇"),
+    ], {"059": _number("060", "잠만보인형"), "060": _number("059", "대지의 그릇"), "077": _number("078", "없음")})
+    assert {n: c["name"]["ko"] for n, c in cards.items()} == {"059": "잠만보 인형", "060": "대지의 그릇"}
+    assert cards["059"]["versions"][0]["printings"]["ko"]["localId"] == "060"
+    assert [(r["card"], r["reason"]) for r in review] == [
+        ("SV4K-077", "in mappings/market_numbers.json but not in TCGdex")]
+
+
+def test_a_promo_set_numbered_by_market_keeps_only_text_that_is_its_cards(tmp_path, monkeypatch):
+    """Japan and Taiwan number asia/SV-P apart. TCGdex lays Taiwan's attacks out on the Japanese card of that number."""
+    monkeypatch.setattr(import_tcgdex.tcgdex, "load_set_stamps", lambda: {})
+
+    def promo(number, dex, ja, zh, attacks, **more):
+        return {"id": f"SV-P-{number}", "localId": number, "set": "SV-P", "setFile": "SV-P", "folder": "data-asia",
+                "serie": "SV", "category": "Pokemon", "dexId": [dex], "hp": 100, "languages": ["ja", "zh-tw"],
+                "images": {}, "name": {"ja": ja, "zh-tw": zh}, "legacyVariants": False,
+                "attacks": [{"cost": ["Colorless"], **({"damage": d} if d else {}),
+                             "name": {k: v for k, v in (("ja", j), ("zh-tw", z)) if v}} for j, z, d in attacks],
+                "variants": [{"type": "normal", "variantId": "v1"}], **more}
+
+    raw = [
+        promo("001", 25, "ピカチュウ", "皮卡丘", [("でんき", "電擊", "10")]),
+        promo("002", 918, "ワナイダー", "新葉喵", [("いとでしばる", "小吸取", "30")]),
+        promo("003", 59, "ウインディ", "操陷蛛", [("かみくだく", "千絲束縛", "60")], description={"zh-tw": "操陷蛛的說明"}),
+        promo("004", 977, "ヘイラッシャ", "風速狗", [("ぶちかます", "0", "70")]),
+        promo("005", 1008, "ミライドン", "吃吼霸", [("するどいキバ", "頭突", "40"), ("レーザー", None, "140")]),
+        promo("006", 956, "クエスパトラ", "密勒頓", [("オーロラ", "銳利之牙", None), ("ちょうねんりき", None, "60")]),
+    ]
+    sets = [{"id": "SV-P", "file": "SV-P", "folder": "data-asia", "serie": "SV", "name": {"ja": "SV-P", "zh-tw": "SV-P"},
+             "releaseDate": "2022-11-18", "cardCount": {"official": 0, "total": 6}}]
+    dump, sets_path = _write_dump(tmp_path, [{"id": "SV", "folder": "data-asia", "name": {"ja": "SV"}}], sets, raw)
+    numbers = {"002": _number("003", "操陷蛛"), "003": _number("004", "風速狗"), "004": _number("005", "吃吼霸"),
+               "005": _number("006", "密勒頓")}
+    _, _, files, review, _ = import_tcgdex.build(dump, sets_path, {}, market_numbers={"asia/SV-P": {"zh-tw": numbers}})
+    cards = {c["localId"]: c for c in files["asia", "SV-P"]["cards"]}
+    assert {n: c["name"].get("zh-tw") for n, c in cards.items()} == {
+        "001": "皮卡丘", "002": "操陷蛛", "003": "風速狗", "004": "吃吼霸", "005": "密勒頓", "006": None}
+    attacks = {n: [a["name"].get("zh-tw") for a in c["attacks"]] for n, c in cards.items()}
+    assert attacks["002"] == ["千絲束縛"] and cards["002"]["description"]["zh-tw"] == "操陷蛛的說明"
+    assert attacks["003"] == [None]              # TCGdex's "0" is no name
+    assert attacks["004"] == ["頭突"]             # one attack, padded to the other card's two
+    assert attacks["005"] == [None, None]         # cut short: which attack it names is not certain
+    # 006's text went to 005, so Taiwan's printing of 006 is not known. 002's text names no mapped card.
+    assert {(r["card"], r["reason"]) for r in review} == {
+        ("SV-P-006", tcgdex.OTHER_CARD),
+        ("SV-P-002", "left out this language's text: it names a card mappings/market_numbers.json does not have")}
+    assert list(cards["006"]["versions"][0]["printings"]) == ["ja"]
+
+
+def test_the_taiwanese_and_thai_promos_are_on_the_japanese_card_they_reprint():
+    """Issue #58: SV-P-002 is Japan's Spidops, which Taiwan numbers 005 and Thailand 001."""
+    sp = uuids.Spine.load()
+    by_number = {c["localId"]: c for c in sp.cards["asia/SV-P"]["cards"]}
+    spidops = by_number["002"]
+    assert spidops["name"] == {"ja": "ワナイダー", "zh-tw": "操陷蛛", "th": "วาไนเดอร์"}
+    assert {lang: own.get("localId") for lang, own in spidops["versions"][0]["printings"].items()} == {
+        "ja": None, "zh-tw": "005", "th": "001"}
+    assert "zh-tw" not in by_number["014"]["name"]   # Taiwan's 014 is Japan's 011
+
+
+def test_a_printing_with_its_own_number_is_released_with_it_and_its_image(tmp_path):
+    sp = write_spine(tmp_path, [card("zz1-59", versions=[{"finishes": ["nonfoil"], "printings": {"en": {}, "fr": {}}}])])
+    c = sp.cards["international/zz1"]["cards"][0]
+    c["imageLanguages"] = ["en", "fr"]
+    c["versions"][0]["printings"]["fr"]["localId"] = "60"
+    prints = spine_module.release_records(sp)["AllPrintings"]
+    assert prints["international/zz1-59~en"]["localId"] == c["localId"]
+    assert prints["international/zz1-59~fr"]["localId"] == "60"
+    assert prints["international/zz1-59~en"]["image"].endswith(f"/{c['localId']}")
+    assert prints["international/zz1-59~fr"]["image"].endswith("/60")
+
+
+def test_two_cards_of_a_set_cannot_print_one_number_in_one_language(tmp_path):
+    sp = write_spine(tmp_path, [card("zz1-1")])
+    sp.sets["asia/SV4K"] = {"region": "asia", "set": "SV4K", "serie": "SV", "languages": {}, "tcgdex": {"name": {"ja": "x"}}}
+    sp.cards["asia/SV4K"] = {"region": "asia", "set": "SV4K", "cards": [
+        {"id": f"SV4K-{n}", "localId": n, "category": "Trainer", "name": {"ja": ja, "ko": ko},
+         "versions": [{"finishes": ["nonfoil"], "printings": {"ja": {}, "ko": own}}]}
+        for n, ja, ko, own in (("059", "カビゴンドール", "잠만보인형", {"localId": "060"}),
+                               ("060", "大地の器", "대지의 그릇", {}))]}
+    assert spine_module.language_integrity_errors(sp) == [
+        "data/cards/asia/SV4K.json: SV4K-059 and SV4K-060 both have number 060 in ko"]
+    sp.cards["asia/SV4K"]["cards"][1]["versions"][0]["printings"]["ko"]["localId"] = "059"
+    assert spine_module.language_integrity_errors(sp) == []
+
+
+def test_the_korean_sv4k_and_sv4m_printings_are_on_the_card_their_name_matches():
+    """Issue #58: checked against pokemoncard.co.kr on 2026-12-16."""
+    sp = uuids.Spine.load()
+    want = {"asia/SV4K": {"059": ("060", "잠만보인형"), "060": ("059", "대지의 그릇"), "063": ("061", "기술머신 데볼루션"),
+                          "066": ("064", "멜로코"), "087": ("085", "멜로코"), "092": ("091", "멜로코")},
+            "asia/SV4M": {"061": ("063", "저주의 먼지떨이"), "065": ("066", "투로박사의 시나리오"), "087": ("086", "리파")},
+            "asia/SV5K": {"061": ("063", "주문박스"), "063": ("062", "절친 포핀"), "090": ("092", "탐험가의 선도")}}
+    for key, cards in want.items():
+        by_number = {c["localId"]: c for c in sp.cards[key]["cards"]}
+        for number, (korean, name) in cards.items():
+            assert by_number[number]["name"]["ko"] == name
+            assert by_number[number]["versions"][0]["printings"]["ko"]["localId"] == korean
 
 
 def test_language_integrity_errors_catches_phantom_zh_cn_and_collisions(tmp_path):
@@ -1880,3 +2047,19 @@ def test_excluded_empty_sets_and_stale_tcgdex_pruning(tmp_path, monkeypatch):
     assert any("sets rename international/zz1 targets itself" in e for e in errs)
 
 
+
+
+def test_a_name_a_market_number_gives_a_card_does_not_take_it_out_of_its_oracle():
+    """A Trainer joins its English oracle only when every language's name is in trainer_energy_names.csv, so a name
+    mappings/market_numbers.json adds has to be there too. 절친 포핀 was not, which split なかよしポフィン off."""
+    names = tcgdex.load_trainer_energy_names()
+    spine = uuids.Spine.load()
+    cards = {f"{key}-{c['localId']}": uuids.card_view(c, body["region"], None)
+             for key, body in spine.cards.items() for c in body["cards"]}
+    unresolved = [(f"{key}-{number}", lang, entry["name"])
+                  for key, langs in tcgdex.load_market_numbers().items() for lang, numbers in langs.items()
+                  for number, entry in numbers.items() if (c := cards[f"{key}-{number}"])["category"] != "Pokemon"
+                  if tcgdex.guess_en_te_name(c, names) is None]
+    assert unresolved == []
+    english = next(c for c in spine.cards["international/sv05"]["cards"] if c["id"] == "sv05-144")
+    assert cards["asia/SV5K-063"]["oracleId"] == english["oracleId"]

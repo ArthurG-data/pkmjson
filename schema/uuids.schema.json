@@ -48,6 +48,19 @@
           "$ref": "#/$defs/uuid"
         }
       }
+    },
+    "reasons": {
+      "description": "printings.json only: a retired printing with no successor -> why it retired (tools/uuids.py, RETIRED_REASONS). Absent when nothing has a reason.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/uuid"
+      },
+      "additionalProperties": {
+        "enum": [
+          "never-printed",
+          "other-card"
+        ]
+      }
     }
   },
   "$defs": {

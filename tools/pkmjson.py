@@ -131,6 +131,8 @@ def printings(card: dict) -> list[dict]:
             identifiers = {**version.get("identifiers", {}), **own.get("identifiers", {})}
             printing = {"id": printing_id(card["id"], lang, version), "uuid": own.get("uuid"), "language": lang,
                         "versionKey": version.get("key", "")}
+            if "localId" in own:   # the number this language prints on the card, when it is not the card's
+                printing["localId"] = own["localId"]
             printing.update({k: version[k] for k in ("promoTypes", "oversized") if k in version})
             printing["finishes"] = own["finishes"] if "finishes" in own else version["finishes"]
             if identifiers := {k: v for k, v in identifiers.items() if v is not None}:
@@ -430,7 +432,8 @@ def file_errors(sets_path: Path = SETS, mappings: Path = MAPPINGS, registry: Pat
               (mappings / "mechanics.json", _schema("mechanics.schema.json")),
               (mappings / "illustrations.json", _schema("illustrations.schema.json")),
               (mappings / "finishes.json", _schema("finishes.schema.json")),
-              (mappings / "images.json", _schema("images.schema.json"))]
+              (mappings / "images.json", _schema("images.schema.json")),
+              (mappings / "market_numbers.json", _schema("market_numbers.schema.json"))]
     defs = _schema("mappings.schema.json")
     for name in ("tcgplayer_groups", "cardmarket_sealed", "pack_pools", "tcgdex_renames", "sources"):
         checks.append((mappings / f"{name}.json", {**defs, "$ref": f"#/$defs/{name}"}))
