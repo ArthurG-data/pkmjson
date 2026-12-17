@@ -3,6 +3,7 @@ data/uuids/."""
 import copy
 
 import spine as spine_module
+import tcgdex
 import uuids
 import uuids_file
 from conftest import card, write_spine
@@ -59,6 +60,45 @@ def test_a_retired_printing_keeps_its_id_and_oracle_and_names_its_successor(tmp_
     assert data["printings"][old] == {"status": "retired", "successors": [new],
                                       "id": "international/zz1-1~en~galaxy-foil", "oracleId": c["oracleId"]}
     assert data["printings"][new] == {"id": "international/zz1-1~en", "oracleId": c["oracleId"]}
+
+
+def test_a_printing_retired_for_no_other_says_why(tmp_path):
+    before = write_spine(tmp_path, [card(f"zz1-{n}", versions=[
+        {"finishes": ["nonfoil"], "printings": {"en": {}, "fr": {}, "de": {}}}]) for n in (1, 2)])
+    one, two = before.cards["international/zz1"]["cards"]
+    gone = {(c["id"], lang): c["versions"][0]["printings"][lang]["uuid"] for c in (one, two) for lang in ("fr", "de")}
+    after = copy.deepcopy(before)
+    for c in after.cards["international/zz1"]["cards"]:
+        for lang in ("fr", "de"):
+            del c["versions"][0]["printings"][lang]
+    after.stamp(before)
+    registry = uuids.load_registry(after.registry_path)
+    review = [{"region": "international", "card": "zz1-1", "languages": ["fr"], "reason": tcgdex.OTHER_CARD},
+              {"region": "international", "set": "zz1", "language": "de", "cards": 2, "reason": tcgdex.COPIED_TEXT}]
+    uuids.record_reasons(after, registry, review)
+    uuids.save_registry(registry, after.registry_path)
+    reasons = _build(after)["retiredReasons"]
+    assert {code: r["printings"] for code, r in reasons.items()} == {
+        "other-card": [gone["zz1-1", "fr"]], "never-printed": sorted([gone["zz1-1", "de"], gone["zz1-2", "de"]]),
+        "not-listed": [gone["zz1-2", "fr"]]}
+    assert all(r["description"] for r in reasons.values())
+
+    # A reason outlives the review entry it came from, and ends when the printing is live again.
+    uuids.record_reasons(after, registry, [])
+    assert registry["printings"]["reasons"][gone["zz1-1", "fr"]] == "other-card"
+    uuids.record_reasons(before, registry, review)
+    assert registry["printings"]["reasons"] == {}
+
+
+def test_every_printing_retired_for_no_other_has_a_reason_in_the_committed_data():
+    """Issue #58: a reader can tell a printing that never existed from one whose card does."""
+    whole = uuids.Spine.load()
+    data = _build(whole)
+    alone = {u for u, e in data["printings"].items() if e.get("status") == "retired" and not e["successors"]}
+    reasons = {code: r["printings"] for code, r in data["retiredReasons"].items()}
+    assert sorted(u for us in reasons.values() for u in us) == sorted(alone)
+    assert {code: len(us) for code, us in reasons.items()}.items() >= {"never-printed": 933, "other-card": 47}.items()
+    assert all(data["printings"][u]["id"].startswith("asia/SV-P-") for u in reasons["other-card"])
 
 
 def test_a_rekeyed_printing_lists_the_id_it_had_as_an_alias(tmp_path):

@@ -1,0 +1,106 @@
+{"sets": {
+ "asia/SV-P": {
+  "th": {
+   "002": {"localId": "001", "name": "วาไนเดอร์", "source": "https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(TTCG)"}
+  },
+  "zh-tw": {
+   "002": {"localId": "005", "name": "操陷蛛", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7804/"},
+   "003": {"localId": "006", "name": "風速狗", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7805/"},
+   "004": {"localId": "007", "name": "吃吼霸", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7806/"},
+   "005": {"localId": "008", "name": "密勒頓", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7807/"},
+   "006": {"localId": "009", "name": "超能豔鴕", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7808/"},
+   "007": {"localId": "010", "name": "故勒頓", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7809/"},
+   "008": {"localId": "011", "name": "飄香豚", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7810/"},
+   "009": {"localId": "012", "name": "摩托蜥ex", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7811/"},
+   "010": {"localId": "013", "name": "精靈球", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7812/"},
+   "011": {"localId": "014", "name": "寶可夢交替", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7813/"},
+   "012": {"localId": "015", "name": "妮莫", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7814/"},
+   "013": {"localId": "016", "name": "洛托姆", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7824/"},
+   "023": {"localId": "017", "name": "迷你芙", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7825/"},
+   "024": {"localId": "018", "name": "卡蒂狗", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7826/"},
+   "025": {"localId": "019", "name": "茸茸羊", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7827/"},
+   "026": {"localId": "020", "name": "墓揚犬", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7828/"},
+   "027": {"localId": "021", "name": "毛崖蟹ex", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7829/"},
+   "028": {"localId": "022", "name": "噗隆隆", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7830/"},
+   "029": {"localId": "023", "name": "寇沙", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7831/"},
+   "035": {"localId": "027", "name": "布撥", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8120/"},
+   "048": {"localId": "028", "name": "密勒頓", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8671/"},
+   "049": {"localId": "029", "name": "故勒頓", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8672/"},
+   "050": {"localId": "030", "name": "榛果球", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8083/"},
+   "051": {"localId": "031", "name": "凍脊龍", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8084/"},
+   "052": {"localId": "032", "name": "電肚蛙", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8085/"},
+   "053": {"localId": "033", "name": "來悲茶", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8086/"},
+   "054": {"localId": "034", "name": "泥泥鰍", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8087/"},
+   "055": {"localId": "035", "name": "獒教父ex", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8088/"},
+   "056": {"localId": "036", "name": "秋明", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8089/"},
+   "058": {"localId": "041", "name": "浩大鯨", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8673/"},
+   "089": {"localId": "043", "name": "狠辣椒ex", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8738/"},
+   "090": {"localId": "044", "name": "利牙魚", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8739/"},
+   "091": {"localId": "045", "name": "毒電嬰", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8740/"},
+   "092": {"localId": "046", "name": "皮寶寶", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8741/"},
+   "093": {"localId": "047", "name": "沙基拉斯", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8742/"},
+   "094": {"localId": "048", "name": "普隆隆姆", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8743/"},
+   "095": {"localId": "049", "name": "月光丘陵", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8744/"},
+   "098": {"localId": "050", "name": "名偵探皮卡丘", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8745/"},
+   "111": {"localId": "059", "name": "爆香猴", "source": "https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(TCTCG)"},
+   "112": {"localId": "060", "name": "墨海馬", "source": "https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(TCTCG)"},
+   "113": {"localId": "061", "name": "哭哭面具", "source": "https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(TCTCG)"},
+   "114": {"localId": "062", "name": "巨鍛匠", "source": "https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(TCTCG)"},
+   "115": {"localId": "063", "name": "鹽石巨靈ex", "source": "https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(TCTCG)"},
+   "116": {"localId": "064", "name": "多邊獸Ⅱ", "source": "https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(TCTCG)"},
+   "117": {"localId": "065", "name": "蕾荷", "source": "https://bulbapedia.bulbagarden.net/wiki/SV-P_Promotional_cards_(TCTCG)"},
+   "119": {"localId": "098", "name": "拉帝亞斯", "source": "https://asia.pokemon-card.com/tw/card-search/detail/10516/"},
+   "120": {"localId": "040", "name": "皮卡丘", "source": "https://asia.pokemon-card.com/tw/card-search/detail/8737/"},
+   "121": {"localId": "087", "name": "烏波", "source": "https://asia.pokemon-card.com/tw/card-search/detail/10109/"},
+   "122": {"localId": "088", "name": "沼王", "source": "https://asia.pokemon-card.com/tw/card-search/detail/10110/"},
+   "123": {"localId": "089", "name": "鑰圈兒", "source": "https://asia.pokemon-card.com/tw/card-search/detail/10111/"},
+   "124": {"localId": "090", "name": "纏紅鶴ex", "source": "https://asia.pokemon-card.com/tw/card-search/detail/10112/"},
+   "125": {"localId": "091", "name": "巢穴球", "source": "https://asia.pokemon-card.com/tw/card-search/detail/10113/"},
+   "126": {"localId": "092", "name": "寶可夢交替", "source": "https://asia.pokemon-card.com/tw/card-search/detail/10114/"},
+   "127": {"localId": "093", "name": "泰姆", "source": "https://asia.pokemon-card.com/tw/card-search/detail/10116/"},
+   "151": {"localId": "080", "name": "密勒頓", "source": "https://asia.pokemon-card.com/tw/card-search/detail/10102/"},
+   "152": {"localId": "079", "name": "故勒頓", "source": "https://asia.pokemon-card.com/tw/card-search/detail/10101/"},
+   "213": {"localId": "002", "name": "新葉喵", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7801/"},
+   "214": {"localId": "003", "name": "呆火鱷", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7802/"},
+   "215": {"localId": "004", "name": "潤水鴨", "source": "https://asia.pokemon-card.com/tw/card-search/detail/7803/"}
+  }
+ },
+ "asia/SV4K": {
+  "ko": {
+   "059": {"localId": "060", "name": "잠만보인형", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021060"},
+   "060": {"localId": "059", "name": "대지의 그릇", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021059"},
+   "061": {"localId": "062", "name": "부스트에너지 고대", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021062"},
+   "062": {"localId": "063", "name": "오기조끼", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021063"},
+   "063": {"localId": "061", "name": "기술머신 데볼루션", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021061"},
+   "064": {"localId": "065", "name": "올림박사의 기백", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021065"},
+   "065": {"localId": "066", "name": "종길", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021066"},
+   "066": {"localId": "064", "name": "멜로코", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021064"},
+   "085": {"localId": "086", "name": "올림박사의 기백", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021086"},
+   "086": {"localId": "087", "name": "종길", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021087"},
+   "087": {"localId": "085", "name": "멜로코", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021085"},
+   "091": {"localId": "092", "name": "올림박사의 기백", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021092"},
+   "092": {"localId": "091", "name": "멜로코", "source": "https://pokemoncard.co.kr/cards/detail/BS2023021091"}
+  }
+ },
+ "asia/SV4M": {
+  "ko": {
+   "061": {"localId": "063", "name": "저주의 먼지떨이", "source": "https://pokemoncard.co.kr/cards/detail/BS2023022063"},
+   "063": {"localId": "061", "name": "기술머신 에볼루션", "source": "https://pokemoncard.co.kr/cards/detail/BS2023022061"},
+   "065": {"localId": "066", "name": "투로박사의 시나리오", "source": "https://pokemoncard.co.kr/cards/detail/BS2023022066"},
+   "066": {"localId": "065", "name": "리파", "source": "https://pokemoncard.co.kr/cards/detail/BS2023022065"},
+   "086": {"localId": "087", "name": "투로박사의 시나리오", "source": "https://pokemoncard.co.kr/cards/detail/BS2023022087"},
+   "087": {"localId": "086", "name": "리파", "source": "https://pokemoncard.co.kr/cards/detail/BS2023022086"},
+   "091": {"localId": "092", "name": "투로박사의 시나리오", "source": "https://pokemoncard.co.kr/cards/detail/BS2023022092"},
+   "092": {"localId": "091", "name": "리파", "source": "https://pokemoncard.co.kr/cards/detail/BS2023022091"}
+  }
+ },
+ "asia/SV5K": {
+  "ko": {
+   "061": {"localId": "063", "name": "주문박스", "source": "https://pokemoncard.co.kr/cards/detail/BS2024004063"},
+   "063": {"localId": "062", "name": "절친 포핀", "source": "https://pokemoncard.co.kr/cards/detail/BS2024004062"},
+   "090": {"localId": "092", "name": "탐험가의 선도", "source": "https://pokemoncard.co.kr/cards/detail/BS2024004092"},
+   "091": {"localId": "090", "name": "비파", "source": "https://pokemoncard.co.kr/cards/detail/BS2024004090"},
+   "092": {"localId": "091", "name": "유빈의 확신", "source": "https://pokemoncard.co.kr/cards/detail/BS2024004091"}
+  }
+ }
+}}

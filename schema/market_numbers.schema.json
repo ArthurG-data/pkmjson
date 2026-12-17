@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ArthurG-data/pkmjson/schema/market_numbers.schema.json",
+  "title": "pkmjson card numbers that differ by language",
+  "description": "mappings/market_numbers.json: the cards a language numbers otherwise than the card's own number, read by tools/import_tcgdex.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sets"
+  ],
+  "properties": {
+    "sets": {
+      "description": "<region>/<set> -> language -> the card's number (its localId) -> what that language prints on it.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^asia/[^/]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": {
+          "enum": [
+            "en",
+            "fr",
+            "es",
+            "es-mx",
+            "it",
+            "pt",
+            "de",
+            "nl",
+            "pl",
+            "ru",
+            "ja",
+            "ko",
+            "zh-tw",
+            "zh-cn",
+            "id",
+            "th"
+          ]
+        },
+        "additionalProperties": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "localId",
+              "name",
+              "source"
+            ],
+            "properties": {
+              "localId": {
+                "description": "The number printed on the card in this language.",
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "description": "The card's name in this language. It finds TCGdex's text of the card.",
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "description": "The page that states both.",
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

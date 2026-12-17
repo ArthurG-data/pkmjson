@@ -11,7 +11,7 @@ are what no other source publishes: the booster packs in a booster box, the pack
 Elite Trainer Box, and so on.
 
 The data holds 543 sets in 39 series, and 42672 cards: 24012 international and 18660 Asian. They are 18631 oracles
-and 171671 printings. 31295 printings carry a TCGplayer product and 140684 a Cardmarket product.
+and 171750 printings. 31295 printings carry a TCGplayer product and 140759 a Cardmarket product.
 
 The data also holds 3189 product families in 4445 language releases. 2905 families are international and
 284 are Japanese. By language, the releases are 2905 English, 553 French, 284 Japanese, 249 German, 230 Italian and
@@ -29,7 +29,7 @@ Each release attaches eight files to a GitHub release, each with its JSON schema
 | `AllCards.json` | `<region>/<card id>` (`international/sv08-001`) | the card's UUID, its oracle id and `illustrationId`, its set and set UUID, its number, its strictly typed normalized gameplay facts and text in every language, its oracle-level `ruleBox`, optional `mechanics`, optional `multiCard` links (for 2-card LEGEND pairs and 4-card V-UNION sets), `legalities`, and the keys of its printings |
 | `AllPrintings.json` | `<region>/<printing id>` (`international/sv08-001~fr`) | one card in one language and version: its UUID, its card's, oracle's and illustration's UUIDs (`cardUuid`, `oracleId`, `illustrationId`), `tournamentLegal` (`true`/`false`), its finishes, promo types, image, TCGdex variant ids, the TCGplayer and Cardmarket product and the CardTrader id of each finish |
 | `AllProducts.json` | `<family id>:<language>` (`sv08-etb:fr`) | one sealed product in one language: its `id` (its key), its UUID, its family's UUID, its contents (each card with its printing's UUID, each pool set with its UUID) and the sources that state them |
-| `Uuids.json` | kind, then UUID | every UUID pkmjson ever gave: the key of its record, the ids it had before, and for a UUID no record holds any more, what replaced it (§ Resolving a UUID). Its schema is `dataset_uuids.schema.json` |
+| `Uuids.json` | kind, then UUID | every UUID pkmjson ever gave: the key of its record, the ids it had before, and for a UUID no record holds any more, what replaced it, or why it left (§ Resolving a UUID). Its schema is `dataset_uuids.schema.json` |
 | `AllUuids.json` | kind, then UUID | every UUID and the natural key of its record: a set's or series' `<region>/<code>`, a card's key and oracle id, a printing's card key, language and version key, an oracle's cards, an illustration's cards, a product release's key and family UUID. It is 19 MB, for a reader that only needs to match its own rows to pkmjson's UUIDs. It keeps this shape until its readers have moved to `Uuids.json` |
 | `AllTranslations.json` | language, then enum | localised labels for TCGdex's English enum keys across 12 languages (`de`, `es`, `fr`, `it`, `pt` from TCGdex, plus curated official Pokémon TCG terms for `es-mx`, `id`, `ja`, `ko`, `th`, `zh-cn`, `zh-tw`). Cards and printings state their category, rarity, stage, types, finishes and so on as English keys; any key a language lacks is shown in English |
 
@@ -74,7 +74,8 @@ in one language, a record of AllProducts), which the four datasets share, and pk
  "oracles": {"<uuid>": {"id": "<sha1 of its rules text>"}},
  "illustrations": {"<uuid>": {"id": "art:<sha1 of oracleId, illustrator and art style>"}},
  "sets": {"<uuid>": {"id": "international/sv08"}},
- "products": {"<uuid>": {"id": "sv08-etb:fr"}}}
+ "products": {"<uuid>": {"id": "sv08-etb:fr"}},
+ "retiredReasons": {"never-printed": {"description": "…", "printings": ["<uuid>"]}}}
 ```
 
 - A live entry's `id` is its record's key in AllPrintings, AllSets, AllProducts, AllCards, the series' key, or the
@@ -89,6 +90,10 @@ in one language, a record of AllProducts), which the four datasets share, and pk
   whose cards joined another, or a printing TCGdex re-described (it dropped the galaxy foil of the base sets'
   variants, and gave some cards a rainbow or gold foil), whose new printing is its successor. A successor can be
   retired in turn.
+- `retiredReasons` lists every retired printing without a successor under the reason it left, so a reader can tell one
+  that never existed from one whose card may. `never-printed`: TCGdex had copied another language's text into this one.
+  `other-card`: the name and text the printing had are another card's, which that market gives this number, and whether
+  this card was printed in this language is not known. `not-listed`: TCGdex dropped the printing.
 
 ### Regions
 
@@ -106,6 +111,8 @@ have a `neo1`), so a set or card is always named with its region. TCG Pocket is 
   category (no `"uncategorized"` entries). A version is what tells a
   card's printings apart, so a stamp that a whole set carries (`mappings/set_stamps.json`: the McDonald's sets, 30th
   Celebration) is one of its printings' promo types but not part of their key: `international/30th-001~en`.
+  A printing's `localId` is the number printed on it, which can differ from its card's: Korea numbers `asia/SV4K-059`
+  060 (`mappings/market_numbers.json`). Ids always use the card's number.
   A printing lists its finishes (`nonfoil`, `holo`, `reverse-holo`), or `null` when neither TCGdex nor the fallback
   finishes mapping (`mappings/finishes.json`) knows the card's finishes (such as digital-only TCG Pocket or sets
   without TCGplayer variant coverage; fallback finishes appear identically to upstream legacy variants). It also
@@ -161,7 +168,7 @@ of its own. `AllPrintings` lays them out one printing per entry.
 - `data/sealed/<region>/<set>/<id>.json` holds one product family.
 - `data/uuids/<kind>.json` is the UUID registry.
 - `mappings/` holds the hand-kept inputs: the TCGdex commit (`sources.json`), the promo types (`promo_types.csv`), the
-  ids TCGdex renamed (`tcgdex_renames.json`), the format legality rules and banlists (`formats.json`), the mechanics
+  ids TCGdex renamed (`tcgdex_renames.json`), the card numbers that differ by market (`market_numbers.json`), the format legality rules and banlists (`formats.json`), the mechanics
   and multi-card overrides (`mechanics.json`), the curated artwork groups (`illustrations.json`), and the TCGplayer
   and Cardmarket mappings and pack pools.
 - `review/` lists what the tools could not decide.
@@ -244,6 +251,9 @@ same card and language, its successor is the new printing whose version key is n
 and it is that one's nearest too. `tools/uuids.py --successors-since <ref>` applies the same rules between the data
 at a git ref and now, for UUIDs that left before successors were recorded.
 
+The registry's `reasons` says why a retired printing without a successor left. `tools/uuids.py` reads it from
+`review/tcgdex.json`, and a reason outlives the review entry it came from.
+
 `validate.py --since <ref>` refuses a registry that dropped or changed a UUID the registry at `<ref>` gave. CI runs
 it on every pull request and push. Import tools write unstamped records; `tools/uuids.py` stamps every record once at
 the end of the import chain (so later tools can attach bridging ids before a UUID is assigned). After running any
@@ -258,6 +268,10 @@ importer or making a hand edit, run `tools/uuids.py`.
   `tools/import_tcgdex.py` turns the dump into the spine. Placeholder files in the repository (a set file declaring
   another file's set id, cards in no language of their set) are left out and listed in `review/tcgdex.json`.
   `sync_tcgdex.sh --latest` moves the pin forward.
+- **Numbers that differ by market:** TCGdex files some Korean, Taiwanese and Thai text by the number printed in that
+  market, which is another card's number in Japan. `mappings/market_numbers.json` says which card each belongs to, and
+  `tools/import_tcgdex.py` moves the text there. The numbers are read by hand from pokemoncard.co.kr,
+  asia.pokemon-card.com and Bulbapedia, and each cites its page. No tool fetches them.
 - **English and Japanese contents:** `tools/import_tcgplayer.py` reads TCGplayer's product text through tcgcsv.com,
   from category 3 for English and, with `--category 85`, category 85 for Japanese. A file stays `partial` when the text
   leaves something out or names something the tool cannot pin to a product or card. What was left over goes to

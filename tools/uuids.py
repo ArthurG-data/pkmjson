@@ -36,8 +36,12 @@ A printing whose TCGdex variants all changed id has no alias left to name it by:
 the same card and language, a retired one whose version key is nearest one new printing's, when that new one's
 nearest is it, has that one as its successor (`redescribed`).
 
-A UUID that is live again loses its successors. `--successors-since REF` applies both rules between the spine and
-registry as git REF had them and the spine now, for the UUIDs that left before successors were recorded.
+A printing that retired and has no successor can have a reason (`RETIRED_REASONS`), read from review/tcgdex.json,
+which says what tools/import_tcgdex.py left out: the registry keeps it, so it outlives the review entry.
+
+A UUID that is live again loses its successors and its reason. `--successors-since REF` applies both successor rules
+between the spine and registry as git REF had them and the spine now, for the UUIDs that left before successors were
+recorded.
 """
 from __future__ import annotations
 
@@ -58,6 +62,7 @@ from pkmjson import (
     CARDS,
     LANGUAGE_ALIASES,
     MAPPINGS,
+    REVIEW,
     ROOT,
     SEALED,
     SERIES,
@@ -89,6 +94,15 @@ TRANSIENT = {"cards", "printings", "oracles", "illustrations"}
 # Kinds whose identity starts with another record's UUID, saved grouped by it to keep the file small.
 NESTED = {"printings"}
 
+# Why a printing retired that no other replaced: {code: what it tells a reader}. Uuids.json publishes both.
+RETIRED_REASONS = {
+    "never-printed": "TCGdex had copied another language's text into this one. No such printing exists.",
+    "other-card": "TCGdex files this language's text by that market's own numbers, so the name and text it gave this "
+                  "printing are another card's, a real one. Whether this card was printed in this language is not "
+                  "known.",
+    "not-listed": "TCGdex no longer lists the printing. Whether it exists is not known.",
+}
+
 
 class Conflict(Exception):
     """Two live records whose identity keys hold one UUID: a record came back while the one that took its UUID is
@@ -96,7 +110,7 @@ class Conflict(Exception):
 
 
 def empty() -> dict:
-    return {k: {"keys": {}, "bridges": {}, "successors": {}} for k in KINDS}
+    return {k: {"keys": {}, "bridges": {}, "successors": {}, "reasons": {}} for k in KINDS}
 
 
 def _unpack(kind: str, part: dict) -> dict:
@@ -105,7 +119,8 @@ def _unpack(kind: str, part: dict) -> dict:
     if kind in NESTED:
         keys = {f"{owner}:{rest}": u for owner, group in keys.items() for rest, u in group.items()}
     return {"keys": keys, "bridges": dict(part.get("bridges", {})),
-            "successors": {u: list(s) for u, s in part.get("successors", {}).items()}}
+            "successors": {u: list(s) for u, s in part.get("successors", {}).items()},
+            "reasons": dict(part.get("reasons", {}))}
 
 
 def _pack(kind: str, part: dict) -> dict:
@@ -117,7 +132,8 @@ def _pack(kind: str, part: dict) -> dict:
             grouped.setdefault(owner, {})[rest] = u
         keys = grouped
     return {"keys": keys, "bridges": {} if kind in TRANSIENT else dict(sorted(part["bridges"].items())),
-            "successors": {u: sorted(s) for u, s in sorted(part.get("successors", {}).items())}}
+            "successors": {u: sorted(s) for u, s in sorted(part.get("successors", {}).items())},
+            **({"reasons": dict(sorted(part["reasons"].items()))} if part.get("reasons") else {})}
 
 
 def load_registry(path: Path = UUIDS) -> dict:
@@ -259,6 +275,33 @@ def record_successors(part: dict, found: dict[str, set[str]], held: set[str]) ->
         recorded[old] = sorted(set(recorded.get(old, [])) | new)
     for u in held & set(recorded):
         del recorded[u]
+
+
+def record_reasons(spine: Spine, registry: dict, review: list[dict]) -> None:
+    """Record in `registry` why each retired printing without a successor left, from `review` (review/tcgdex.json).
+    One `review` says nothing about keeps the reason it has, and one that is live or replaced loses it."""
+    import tcgdex  # tcgdex builds on pkmjson, as this module does
+    part = registry["printings"]
+    other = {(f"{r['region']}/{r['card']}", lang) for r in review if r.get("reason") == tcgdex.OTHER_CARD
+             for lang in r["languages"]}
+    copied = {(f"{r['region']}/{r['set']}", r["language"]) for r in review if r.get("reason") == tcgdex.COPIED_TEXT}
+    cards = {c["uuid"]: (f"{body['region']}/{c['id']}", key) for key, body in spine.cards.items()
+             for c in body["cards"]}
+    live = set(_printings_of(spine))
+    recorded = part.get("reasons", {})
+    found = {}
+    for identity, u in part["keys"].items():
+        if u in live or part["successors"].get(u):
+            continue
+        card_uuid, lang, _ = identity.split(":", 2)
+        card, set_key = cards.get(card_uuid, (None, None))
+        if (card, lang) in other:
+            found[u] = "other-card"
+        elif (set_key, lang) in copied:
+            found[u] = "never-printed"
+        elif u in recorded:
+            found[u] = recorded[u]
+    part["reasons"] = found
 
 
 def stamp_field(record: dict, name: str, after: str | None, value: str) -> None:
@@ -562,6 +605,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sets", default=SETS, type=Path)
     parser.add_argument("--series", default=SERIES, type=Path)
     parser.add_argument("--registry", default=UUIDS, type=Path)
+    parser.add_argument("--review", default=REVIEW / "tcgdex.json", type=Path,
+                        help="what import_tcgdex.py left out: why a printing retired")
     parser.add_argument("--previous-ref", metavar="REF", default=None,
                         help="git ref of the previous stamped spine for transient aliases and redescribed printing "
                              "successors (defaults to HEAD on repository paths; pass '' to disable)")
@@ -600,7 +645,8 @@ def main(argv: list[str] | None = None) -> int:
         for ref in args.successors_since:
             with tempfile.TemporaryDirectory() as tmp:
                 successors_since(spine, registry, spine_at(ref, Path(tmp)), registry_at(ref))
-        save_registry(registry, args.registry)
+    record_reasons(spine, registry, read_json(args.review) if args.review.exists() else [])
+    save_registry(registry, args.registry)
     live = spine.live()
     print("uuids: " + ", ".join(
         f"{len(live[k])} {k} ({len(set(registry[k]['keys'].values()) - {_uuid_of(e.targets[0]) for e in live[k].values()})} retired, "

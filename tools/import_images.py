@@ -145,7 +145,9 @@ def build(
             card_key = f"{region}/{card['id']}"
             up_langs = upstream.get(card_key, set())
             prev_card_langs = prev_langs.get(card_key, set())
-            card_langs = list(dict.fromkeys(lang for v in card["versions"] for lang in v["printings"]))
+            # A language with its own number is left out: TCGdex files another card's image under this card's number.
+            card_langs = list(dict.fromkeys(lang for v in card["versions"] for lang, own in v["printings"].items()
+                                            if "localId" not in own))
             for lang in card_langs:
                 if lang in up_langs:
                     active_set_lang.add((skey, lang))

@@ -835,6 +835,12 @@ def load_images(path: Path = MAPPINGS / "images.json") -> dict[str, tuple[str, .
     return {k: tuple(v) for k, v in cards.items() if isinstance(v, list) and v}
 
 
+def load_market_numbers(path: Path = MAPPINGS / "market_numbers.json") -> dict[str, dict[str, dict[str, dict]]]:
+    """{<region>/<set>: {language: {card number: {"localId", "name", "source"}}}} from mappings/market_numbers.json:
+    the cards a language numbers otherwise than the card's own number."""
+    return json.loads(path.read_text(encoding="utf-8"))["sets"] if path.exists() else {}
+
+
 def detailed_variants(card: dict, fallback_finishes: Iterable[str] | None = None) -> list[dict] | None:
     """The card's variants, legacy boolean variants rebuilt the way TCGdex's compiler rebuilds them. When TCGdex
     has no variant data (its API would invent one "normal" variant), falls back to ``fallback_finishes`` (from
@@ -986,6 +992,9 @@ def marketplace_ids(card: dict, region: str, lang: str, version: dict) -> dict[s
 
 
 _LOCALIZED_CARD_FIELDS = ("name", "effect", "description", "evolveFrom")
+# Why review/tcgdex.json says the importer left a language out. tools/uuids.py reads why a printing retired from them.
+OTHER_CARD = "quarantined colliding language(s) naming a different card"
+COPIED_TEXT = "stripped phantom zh-cn copied verbatim from zh-tw with no zh-cn images"
 
 
 def _localized_dicts(card: dict) -> Iterable[dict]:
@@ -1310,6 +1319,14 @@ def strip_language(card: dict, lang: str) -> dict:
                 new_variants.append(v)
         out["variants"] = new_variants
     return out
+
+
+def only_language(card: dict, lang: str) -> dict:
+    """A copy of ``card`` with ``lang``'s text, images and variants only."""
+    others = {code for d in _localized_dicts(card) for code in d} | set(card.get("languages") or ())
+    for other in sorted(others - {lang}):
+        card = strip_language(card, other)
+    return {**card, "languages": [lang]}
 
 
 def _normalize_lang_dict(value: dict) -> dict:

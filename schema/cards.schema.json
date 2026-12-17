@@ -569,6 +569,11 @@
                 "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
                 "description": "The printing's pkmjson UUID."
               },
+              "localId": {
+                "description": "The number this language prints on the card, when it is not the card's localId (mappings/market_numbers.json).",
+                "type": "string",
+                "minLength": 1
+              },
               "finishes": {
                 "description": "null when neither TCGdex nor mappings/finishes.json knows the card's physical finishes.",
                 "anyOf": [
