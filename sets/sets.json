@@ -25952,7 +25952,8 @@
     "es": "Fulgor Negro",
     "fr": "Foudre Noire",
     "it": "Luce Nera",
-    "pt": "Raio Preto"
+    "pt": "Raio Preto",
+    "es-mx": "Fulgor Negro"
    },
    "releaseDate": "2025-07-17",
    "cardCount": {
@@ -26041,7 +26042,8 @@
     "es": "Llama Blanca",
     "fr": "Flamme Blanche",
     "it": "Fuoco Bianco",
-    "pt": "Fogo Branco"
+    "pt": "Fogo Branco",
+    "es-mx": "Llama Blanca"
    },
    "releaseDate": "2025-07-17",
    "cardCount": {
@@ -26192,7 +26194,8 @@
     "es": "SVP Black Star Promos",
     "fr": "SVP Black Star Promos",
     "it": "SVP Black Star Promos",
-    "pt": "SVP Black Star Promos"
+    "pt": "SVP Black Star Promos",
+    "es-mx": "SVP Black Star Promos"
    },
    "releaseDate": "2023-03-31",
    "cardCount": {

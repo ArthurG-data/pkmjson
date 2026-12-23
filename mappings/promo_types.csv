@@ -37,6 +37,8 @@ type,metal,metal,card-stock
 type,lenticular,lenticular,card-stock
 foil,cosmos,cosmos-foil,foil-pattern
 foil,cracked-ice,cracked-ice-foil,foil-pattern
+foil,crosshatch,crosshatch-foil,foil-pattern
+foil,firework,firework-foil,foil-pattern
 foil,galaxy,galaxy-foil,foil-pattern
 foil,glitter,glitter-foil,foil-pattern
 foil,gold,gold-foil,foil-pattern
@@ -46,6 +48,8 @@ foil,starlight,starlight-foil,foil-pattern
 foil,tinsel,tinsel-foil,foil-pattern
 foil,energy,energy-foil,foil-pattern
 foil,pokeball,pokeball-foil,foil-pattern
+foil,greatball,greatball-foil,foil-pattern
+foil,ultraball,ultraball-foil,foil-pattern
 foil,masterball,masterball-foil,foil-pattern
 foil,duskball,duskball-foil,foil-pattern
 foil,friendball,friendball-foil,foil-pattern

@@ -2438,28 +2438,6 @@
  },
  {
   "region": "international",
-  "card": "sv10-096",
-  "versionKey": "",
-  "finish": "holo",
-  "languages": [
-   "de",
-   "en",
-   "es",
-   "es-mx",
-   "fr",
-   "it",
-   "pt"
-  ],
-  "reason": "duplicate (versionKey, finish) variant in TCGdex; conflicting thirdParty IDs (kept first)",
-  "conflictingThirdParty": {
-   "cardmarket": [
-    825969,
-    828209
-   ]
-  }
- },
- {
-  "region": "international",
   "card": "sv10.5b-034",
   "versionKey": "player-rewards-program",
   "finish": "holo",
@@ -2467,6 +2445,7 @@
    "de",
    "en",
    "es",
+   "es-mx",
    "fr",
    "it",
    "pt"
