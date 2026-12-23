@@ -10,8 +10,8 @@ sell it. The sealed products come from TCGplayer's product text, pokemon-card.co
 are what no other source publishes: the booster packs in a booster box, the packs, promo cards and accessories in an
 Elite Trainer Box, and so on.
 
-The data holds 543 sets in 39 series, and 42672 cards: 24012 international and 18660 Asian. They are 18631 oracles
-and 171750 printings. 31295 printings carry a TCGplayer product and 140759 a Cardmarket product.
+The data holds 543 sets in 39 series, and 42809 cards: 24012 international and 18797 Asian. They are 18658 oracles
+and 173075 printings. 31520 printings carry a TCGplayer product and 141585 a Cardmarket product.
 
 The data also holds 3189 product families in 4445 language releases. 2905 families are international and
 284 are Japanese. By language, the releases are 2905 English, 553 French, 284 Japanese, 249 German, 230 Italian and
