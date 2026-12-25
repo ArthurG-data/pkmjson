@@ -719,6 +719,7 @@ def test_committed_dataset_illustrations_and_variant_hygiene():
     for key in (
         "1st-place", "2nd-place", "3rd-place", "4th-place", "game-on", "build-a-bear", "toys-r-us",
         "crosshatch-foil", "firework-foil", "greatball-foil", "ultraball-foil",
+        "ross-cawthon", "worlds-2011", "worlds-2026",
     ):
         assert key in promo_names
 
@@ -795,9 +796,9 @@ def test_committed_dataset_illustrations_and_variant_hygiene():
     assert by_key["asia/S12-114"]["illustrationId"] == by_key["international/swsh12-192"]["illustrationId"]
     assert by_key["asia/S12-112"]["illustrationId"] == by_key["international/swsh12-188"]["illustrationId"]
 
-    # Duplicate variant merge recovered Cardmarket ID 868187 on hgss2-82 ross-cawthorn.
+    # Duplicate variant merge recovered Cardmarket ID 868187 on hgss2-82 ross-cawthon.
     hgss2_82 = by_key["international/hgss2-82"]
-    ross = next(v for v in hgss2_82["versions"] if v.get("key") == "ross-cawthorn")
+    ross = next(v for v in hgss2_82["versions"] if v.get("key") == "ross-cawthon")
     assert ross["identifiers"]["cardmarketProductIds"] == {"nonfoil": 868187}
 
     # review/tcgdex.json records duplicate collisions including merged and conflicting thirdParty entries.
